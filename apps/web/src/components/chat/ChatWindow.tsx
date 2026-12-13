@@ -3,8 +3,8 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { ArrowLeft, Pencil, Trash2 } from "lucide-react"
-import { createClient } from "@/lib/supabase/client"
-import { sendMessage, editMessage, deleteMessage } from "@/lib/actions/adherence"
+import { sendMessage, editMessage, deleteMessage, getMessages, markMessagesRead } from "@/lib/actions/adherence"
+import { useLiveMessages } from "@/lib/hooks/useLiveMessages"
 import { MessageComposer, type ComposerHandle } from "@/components/chat/MessageComposer"
 import { ChatBubble, type ChatMessage as Message } from "@/components/chat/ChatBubble"
 import { toast } from "sonner"
@@ -38,30 +38,15 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
     )
   }
 
-  // Supabase Realtime subscription
-  useEffect(() => {
-    const supabase = createClient()
-    const channel = supabase
-      .channel(`chat:${patientId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "messages",
-          filter: `patient_id=eq.${patientId}`,
-        },
-        (payload) => upsert(payload.new as Message)
-      )
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "messages", filter: `patient_id=eq.${patientId}` },
-        (payload) => upsert(payload.new as Message)
-      )
-      .subscribe()
-
-    return () => { supabase.removeChannel(channel) }
-  }, [patientId])
+  // Nowe wiadomości od pacjenta i zmiany — odpytywanie co 5 s (patrz useLiveMessages)
+  useLiveMessages(
+    () => getMessages(patientId),
+    (list) => {
+      setMessages(list)
+      // Czat jest otwarty, więc to, co właśnie przyszło, jest przeczytane (licznik nieprzeczytanych)
+      if (list.some((m) => m.sender_type === "patient" && !m.read_at)) markMessagesRead(patientId)
+    }
+  )
 
   async function handleSend() {
     const trimmed = text.trim()

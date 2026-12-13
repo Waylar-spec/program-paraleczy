@@ -3,8 +3,8 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
-import { createClient } from "@/lib/supabase/client"
-import { sendPatientMessage } from "@/lib/actions/patient-chat"
+import { sendPatientMessage, getPatientMessages } from "@/lib/actions/patient-chat"
+import { useLiveMessages } from "@/lib/hooks/useLiveMessages"
 import { MessageComposer, type ComposerHandle } from "@/components/chat/MessageComposer"
 import { ChatBubble, type ChatMessage as Message } from "@/components/chat/ChatBubble"
 import { toast } from "sonner"
@@ -16,7 +16,7 @@ interface Props {
   initialMessages: Message[]
 }
 
-export function PatientChatWindow({ patientId, patientName, kod, initialMessages }: Props) {
+export function PatientChatWindow({ kod, initialMessages }: Props) {
   const [messages, setMessages] = useState<Message[]>(initialMessages)
   const [text, setText] = useState("")
   const [sending, setSending] = useState(false)
@@ -34,29 +34,8 @@ export function PatientChatWindow({ patientId, patientName, kod, initialMessages
     )
   }
 
-  useEffect(() => {
-    const supabase = createClient()
-    const channel = supabase
-      .channel(`patient-chat:${patientId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "messages",
-          filter: `patient_id=eq.${patientId}`,
-        },
-        (payload) => upsert(payload.new as Message)
-      )
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "messages", filter: `patient_id=eq.${patientId}` },
-        (payload) => upsert(payload.new as Message)
-      )
-      .subscribe()
-
-    return () => { supabase.removeChannel(channel) }
-  }, [patientId])
+  // Odpowiedzi fizjoterapeuty i zmiany — odpytywanie co 5 s przez kod dostępu (patrz useLiveMessages)
+  useLiveMessages(() => getPatientMessages(kod), setMessages)
 
   async function handleSend() {
     const trimmed = text.trim()
