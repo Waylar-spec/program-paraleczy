@@ -3,6 +3,7 @@
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { patientPortalLink, patientSurveyLink, sendProgramLinkEmail, sendSurveyLinkEmail } from "@/lib/email"
 import { sendSms } from "@/lib/sms"
+import { getSurveyMeta } from "@/lib/survey-meta"
 
 export type SendLinkResult = { ok: true; to: string } | { ok: false; error: string }
 type Result = SendLinkResult
@@ -76,7 +77,7 @@ export async function sendPatientSurveyLink(assignmentId: string, channel: "emai
   const supabase = await createClient()
   const { data: assignment } = await supabase
     .from("patient_program_surveys")
-    .select("id, surveys(name), patient_programs!inner(patient_id)")
+    .select("id, survey_id, patient_programs!inner(patient_id)")
     .eq("id", assignmentId)
     .single()
   const owner = assignment?.patient_programs as unknown as { patient_id: string } | null
@@ -93,7 +94,7 @@ export async function sendPatientSurveyLink(assignmentId: string, channel: "emai
   ])
   if (!patient) return { ok: false, error: "Nie znaleziono pacjenta" }
 
-  const surveyName = (assignment.surveys as unknown as { name: string } | null)?.name ?? "Kwestionariusz"
+  const surveyName = (await getSurveyMeta(user.id, [assignment.survey_id])).get(assignment.survey_id)?.name ?? "Kwestionariusz"
   const link = patientSurveyLink(patient.access_code, assignment.id)
 
   if (channel === "email") {

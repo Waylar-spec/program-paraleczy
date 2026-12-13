@@ -1,6 +1,7 @@
 "use server"
 
 import { createClient, getAuthUser } from "@/lib/supabase/server"
+import { getVasFirstQuestions } from "@/lib/survey-meta"
 
 export async function getPatientAdherence(patientId: string) {
   const supabase = await createClient()
@@ -110,14 +111,14 @@ export async function getPatientVasData(patientId: string): Promise<VasPoint[]> 
   since.setDate(since.getDate() - 90)
   const sinceIso = since.toISOString()
 
-  const [{ data: logs }, { data: vasSurveys }] = await Promise.all([
+  const [{ data: logs }, firstQ] = await Promise.all([
     supabase
       .from("patient_exercise_logs")
       .select("logged_at, pain_after")
       .eq("patient_id", patientId)
       .not("pain_after", "is", null)
       .gte("logged_at", sinceIso),
-    supabase.from("surveys").select("id").ilike("name", "VAS%"),
+    getVasFirstQuestions(user.id),
   ])
 
   const byDay = new Map<string, { sum: number; n: number; survey?: number }>()
@@ -132,23 +133,15 @@ export async function getPatientVasData(patientId: string): Promise<VasPoint[]> 
     byDay.set(d, e)
   }
 
-  const vasIds = (vasSurveys ?? []).map((v) => v.id)
+  const vasIds = [...firstQ.keys()]
   if (vasIds.length) {
-    const [{ data: questions }, { data: responses }] = await Promise.all([
-      supabase.from("survey_questions").select("id, survey_id, order").in("survey_id", vasIds),
-      supabase
-        .from("patient_survey_responses")
-        .select("survey_id, answers, completed_at")
-        .eq("patient_id", patientId)
-        .in("survey_id", vasIds)
-        .gte("completed_at", sinceIso)
-        .order("completed_at", { ascending: true }),
-    ])
-    // Pierwsze pytanie każdej ankiety VAS = ocena bólu
-    const firstQ = new Map<string, string>()
-    for (const q of [...(questions ?? [])].sort((x, y) => x.order - y.order)) {
-      if (!firstQ.has(q.survey_id)) firstQ.set(q.survey_id, q.id)
-    }
+    const { data: responses } = await supabase
+      .from("patient_survey_responses")
+      .select("survey_id, answers, completed_at")
+      .eq("patient_id", patientId)
+      .in("survey_id", vasIds)
+      .gte("completed_at", sinceIso)
+      .order("completed_at", { ascending: true })
     for (const r of responses ?? []) {
       const qid = firstQ.get(r.survey_id)
       const num = qid ? Number((r.answers as Record<string, unknown>)[qid]) : NaN

@@ -4,6 +4,7 @@ import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { isSurveyDue } from "@/lib/survey-due"
+import { getSurveyMeta } from "@/lib/survey-meta"
 
 export type Survey = {
   id: string
@@ -87,17 +88,18 @@ export async function getSurveys(): Promise<Survey[]> {
 }
 
 export async function getSurvey(id: string): Promise<SurveyWithQuestions | null> {
-  const supabase = await createClient()
   const user = await getAuthUser()
   if (!user) return null
 
-  const { data, error } = await supabase
+  // Globalne ankiety są niewidoczne przez RLS — patrz lib/survey-meta.ts
+  const { data, error } = await createServiceClient()
     .from("surveys")
     .select(`
       id, name, description, is_public, practitioner_id,
       survey_questions(id, survey_id, order, question, type, options, min_label, max_label, min_value, max_value)
     `)
     .eq("id", id)
+    .or(`practitioner_id.eq.${user.id},practitioner_id.is.null`)
     .single()
 
   if (error || !data) return null
@@ -220,14 +222,16 @@ export async function getPatientSurveys(patientId: string): Promise<PatientSurve
     .from("patient_programs")
     .select(`
       id, name, status, end_date,
-      patient_program_surveys(
-        id, survey_id, program_id, schedule, custom_interval_days,
-        surveys(id, name, description, is_public, practitioner_id)
-      )
+      patient_program_surveys(id, survey_id, program_id, schedule, custom_interval_days)
     `)
     .eq("patient_id", patientId)
 
   if (error) return []
+
+  const meta = await getSurveyMeta(
+    user.id,
+    (data ?? []).flatMap((p) => (p.patient_program_surveys ?? []).map((pps) => pps.survey_id))
+  )
 
   const extra: Record<string, { custom_interval_days: number | null; program_end_date: string | null; program_status: string | null }> = {}
 
@@ -236,14 +240,15 @@ export async function getPatientSurveys(patientId: string): Promise<PatientSurve
 
   for (const prog of data ?? []) {
     for (const pps of prog.patient_program_surveys ?? []) {
-      if (!pps.surveys) continue
+      const survey = meta.get(pps.survey_id)
+      if (!survey) continue
       assignments.push({
         id: pps.id,
         survey_id: pps.survey_id,
         program_id: pps.program_id,
         program_name: prog.name,
         schedule: pps.schedule as SurveySchedule,
-        surveys: pps.surveys as unknown as Survey,
+        surveys: survey,
         last_response_at: null,
         due: false,
       })
