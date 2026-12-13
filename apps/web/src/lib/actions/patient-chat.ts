@@ -2,39 +2,53 @@
 
 import { createServiceClient } from "@/lib/supabase/service"
 
-export async function getPatientMessages(patientId: string) {
-  const supabase = createServiceClient()
+/**
+ * Czat po stronie pacjenta. Pacjent nie ma konta — identyfikuje go 8-znakowy kod dostępu.
+ * Akcje przyjmują KOD, nie id pacjenta: akcje serwerowe są publicznymi endpointami,
+ * więc wcześniej każdy, kto znał id, mógł czytać i pisać cudze wiadomości.
+ */
 
+const COLS = "id, sender_type, content, read_at, created_at, edited_at, deleted_at"
+const MAX_MESSAGE_LENGTH = 5000
+
+async function patientByCode(kod: string) {
+  const supabase = createServiceClient()
   const { data } = await supabase
+    .from("patients")
+    .select("id, practitioner_id")
+    .eq("access_code", kod.toUpperCase())
+    .is("archived_at", null)
+    .maybeSingle()
+  return data
+}
+
+export async function getPatientMessages(kod: string) {
+  const patient = await patientByCode(kod)
+  if (!patient) return []
+
+  const { data } = await createServiceClient()
     .from("messages")
-    .select("id, sender_type, content, read_at, created_at")
-    .eq("patient_id", patientId)
+    .select(COLS)
+    .eq("patient_id", patient.id)
     .order("created_at", { ascending: true })
 
   return data ?? []
 }
 
-export async function sendPatientMessage(patientId: string, content: string) {
-  const supabase = createServiceClient()
-
-  // Get practitioner_id for this patient
-  const { data: patient } = await supabase
-    .from("patients")
-    .select("practitioner_id")
-    .eq("id", patientId)
-    .single()
-
+export async function sendPatientMessage(kod: string, content: string) {
+  if (!content.trim() || content.length > MAX_MESSAGE_LENGTH) throw new Error("Nieprawidłowa treść")
+  const patient = await patientByCode(kod)
   if (!patient?.practitioner_id) throw new Error("Nie znaleziono fizjoterapeuty")
 
-  const { data, error } = await supabase
+  const { data, error } = await createServiceClient()
     .from("messages")
     .insert({
       practitioner_id: patient.practitioner_id,
-      patient_id: patientId,
+      patient_id: patient.id,
       sender_type: "patient",
       content: content.trim(),
     })
-    .select("id, sender_type, content, read_at, created_at")
+    .select(COLS)
     .single()
 
   if (error) throw new Error(error.message)

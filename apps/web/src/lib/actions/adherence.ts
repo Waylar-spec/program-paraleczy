@@ -150,7 +150,7 @@ export async function getMessages(patientId: string) {
 
   const { data } = await supabase
     .from("messages")
-    .select("id, sender_type, content, read_at, created_at")
+    .select("id, sender_type, content, read_at, created_at, edited_at, deleted_at")
     .eq("patient_id", patientId)
     .eq("practitioner_id", user.id)
     .order("created_at", { ascending: true })
@@ -158,10 +158,13 @@ export async function getMessages(patientId: string) {
   return data ?? []
 }
 
+const MAX_MESSAGE_LENGTH = 5000
+
 export async function sendMessage(patientId: string, content: string) {
   const supabase = await createClient()
   const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
+  if (!content.trim() || content.length > MAX_MESSAGE_LENGTH) throw new Error("Nieprawidłowa treść")
 
   const { data, error } = await supabase
     .from("messages")
@@ -171,7 +174,47 @@ export async function sendMessage(patientId: string, content: string) {
       sender_type: "practitioner",
       content: content.trim(),
     })
-    .select("id, sender_type, content, read_at, created_at")
+    .select("id, sender_type, content, read_at, created_at, edited_at, deleted_at")
+    .single()
+
+  if (error) throw new Error(error.message)
+  return data
+}
+
+/** Edycja własnej (klinicysty) wiadomości. Pacjent zobaczy nową treść z dopiskiem „edytowano”. */
+export async function editMessage(messageId: string, content: string) {
+  const supabase = await createClient()
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
+  if (!content.trim() || content.length > MAX_MESSAGE_LENGTH) throw new Error("Nieprawidłowa treść")
+
+  const { data, error } = await supabase
+    .from("messages")
+    .update({ content: content.trim(), edited_at: new Date().toISOString() })
+    .eq("id", messageId)
+    .eq("practitioner_id", user.id)
+    .eq("sender_type", "practitioner")
+    .is("deleted_at", null)
+    .select("id, sender_type, content, read_at, created_at, edited_at, deleted_at")
+    .single()
+
+  if (error) throw new Error(error.message)
+  return data
+}
+
+/** Usunięcie własnej wiadomości — treść znika, w czacie zostaje „Wiadomość usunięta”. */
+export async function deleteMessage(messageId: string) {
+  const supabase = await createClient()
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
+
+  const { data, error } = await supabase
+    .from("messages")
+    .update({ content: "", deleted_at: new Date().toISOString() })
+    .eq("id", messageId)
+    .eq("practitioner_id", user.id)
+    .eq("sender_type", "practitioner")
+    .select("id, sender_type, content, read_at, created_at, edited_at, deleted_at")
     .single()
 
   if (error) throw new Error(error.message)

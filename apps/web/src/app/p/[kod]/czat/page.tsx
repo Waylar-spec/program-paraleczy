@@ -8,7 +8,7 @@ export default async function PatientChatPage({ params }: { params: Promise<{ ko
   const patient = await getPatientByCode(kod)
   if (!patient) notFound()
 
-  const messages = await getPatientMessages(patient.id)
+  const messages = await getPatientMessages(kod)
 
   return (
     <PatientChatWindow

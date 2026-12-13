@@ -136,7 +136,7 @@ export function ConversationList({ active, archived }: Props) {
                   <p className="text-sm font-semibold text-gray-900">{name}</p>
                   {lastMessage ? (
                     <p className="text-xs text-gray-500 truncate mt-0.5">
-                      {lastMessage.sender_type === "practitioner" ? "Ty: " : ""}{lastMessage.content}
+                      {lastMessage.sender_type === "practitioner" ? "Ty: " : ""}{lastMessage.content || "Wiadomość usunięta"}
                     </p>
                   ) : (
                     <p className="text-xs text-gray-400 mt-0.5">Brak wiadomości</p>

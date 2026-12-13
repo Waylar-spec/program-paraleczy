@@ -2,18 +2,12 @@
 
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
-import { ArrowLeft, Send } from "lucide-react"
+import { ArrowLeft, Pencil, Trash2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
-import { sendMessage } from "@/lib/actions/adherence"
+import { sendMessage, editMessage, deleteMessage } from "@/lib/actions/adherence"
+import { MessageComposer, type ComposerHandle } from "@/components/chat/MessageComposer"
+import { ChatBubble, type ChatMessage as Message } from "@/components/chat/ChatBubble"
 import { toast } from "sonner"
-
-type Message = {
-  id: string
-  sender_type: string
-  content: string
-  read_at: string | null
-  created_at: string
-}
 
 interface Props {
   patientId: string
@@ -26,13 +20,23 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
   const [messages, setMessages] = useState<Message[]>(initialMessages)
   const [text, setText] = useState("")
   const [sending, setSending] = useState(false)
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [draftBeforeEdit, setDraftBeforeEdit] = useState("")
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
+  const composerRef = useRef<ComposerHandle>(null)
 
-  // Scroll to bottom on new messages
+  // Przewijanie na dół tylko gdy przybywa wiadomości — nie przy edycji starej
+  const count = messages.length
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [messages])
+  }, [count])
+
+  function upsert(msg: Message) {
+    setMessages((prev) =>
+      prev.some((m) => m.id === msg.id) ? prev.map((m) => (m.id === msg.id ? { ...m, ...msg } : m)) : [...prev, msg]
+    )
+  }
 
   // Supabase Realtime subscription
   useEffect(() => {
@@ -47,43 +51,75 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
           table: "messages",
           filter: `patient_id=eq.${patientId}`,
         },
-        (payload) => {
-          const msg = payload.new as Message
-          setMessages((prev) =>
-            prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]
-          )
-        }
+        (payload) => upsert(payload.new as Message)
+      )
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "messages", filter: `patient_id=eq.${patientId}` },
+        (payload) => upsert(payload.new as Message)
       )
       .subscribe()
 
     return () => { supabase.removeChannel(channel) }
   }, [patientId])
 
-  async function handleSend(e?: React.FormEvent) {
-    e?.preventDefault()
+  async function handleSend() {
     const trimmed = text.trim()
     if (!trimmed || sending) return
     setSending(true)
+
+    if (editingId) {
+      try {
+        upsert(await editMessage(editingId, trimmed))
+        setEditingId(null)
+        setText(draftBeforeEdit)
+      } catch {
+        toast.error("Nie udało się zapisać zmian")
+      } finally {
+        setSending(false)
+        composerRef.current?.focus()
+      }
+      return
+    }
+
     setText("")
     try {
-      const msg = await sendMessage(patientId, trimmed)
-      setMessages((prev) => [...prev, msg])
+      upsert(await sendMessage(patientId, trimmed))
     } catch {
       toast.error("Błąd wysyłania wiadomości")
       setText(trimmed)
     } finally {
       setSending(false)
-      inputRef.current?.focus()
+      composerRef.current?.focus()
     }
   }
 
-  function formatTime(iso: string) {
-    const d = new Date(iso)
-    const today = new Date().toDateString()
-    if (d.toDateString() === today) {
-      return d.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" })
+  function startEdit(msg: Message) {
+    setConfirmDeleteId(null)
+    if (!editingId) setDraftBeforeEdit(text) // nie gubimy rozpoczętej nowej wiadomości
+    setEditingId(msg.id)
+    setText(msg.content)
+    composerRef.current?.focus()
+  }
+
+  function cancelEdit() {
+    setEditingId(null)
+    setText(draftBeforeEdit)
+  }
+
+  async function handleDelete(msg: Message) {
+    if (confirmDeleteId !== msg.id) {
+      setConfirmDeleteId(msg.id)
+      setTimeout(() => setConfirmDeleteId((id) => (id === msg.id ? null : id)), 3000)
+      return
     }
-    return d.toLocaleDateString("pl-PL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+    setConfirmDeleteId(null)
+    try {
+      upsert(await deleteMessage(msg.id))
+      if (editingId === msg.id) cancelEdit()
+    } catch {
+      toast.error("Nie udało się usunąć wiadomości")
+    }
   }
 
   return (
@@ -120,44 +156,54 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
         )}
         {messages.map((msg) => {
           const isMe = msg.sender_type === "practitioner"
+          const confirming = confirmDeleteId === msg.id
           return (
-            <div key={msg.id} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-xs lg:max-w-md xl:max-w-lg ${isMe ? "items-end" : "items-start"} flex flex-col gap-1`}>
-                <div className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${
-                  isMe
-                    ? "bg-navy-500 text-white rounded-br-md"
-                    : "bg-white text-gray-900 border border-gray-200 rounded-bl-md"
-                }`}>
-                  {msg.content}
-                </div>
-                <span className="text-xs text-gray-400 px-1">{formatTime(msg.created_at)}</span>
-              </div>
-            </div>
+            <ChatBubble
+              key={msg.id}
+              msg={msg}
+              mine={isMe}
+              highlighted={editingId === msg.id}
+              actions={
+                isMe ? (
+                  <>
+                    <button
+                      onClick={() => startEdit(msg)}
+                      title="Edytuj"
+                      className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-200 hover:text-gray-700"
+                    >
+                      <Pencil size={13} />
+                    </button>
+                    <button
+                      onClick={() => handleDelete(msg)}
+                      title="Usuń"
+                      className={`inline-flex items-center gap-1 p-1.5 rounded-lg text-xs font-medium ${
+                        confirming ? "bg-red-50 text-red-600 px-2" : "text-gray-400 hover:bg-gray-200 hover:text-red-500"
+                      }`}
+                    >
+                      <Trash2 size={13} />
+                      {confirming && "Usunąć?"}
+                    </button>
+                  </>
+                ) : undefined
+              }
+            />
           )
         })}
         <div ref={bottomRef} />
       </div>
 
       {/* Input */}
-      <form onSubmit={handleSend} className="flex items-center gap-3 px-6 py-4 bg-white border-t border-gray-200 shrink-0">
-        <input
-          ref={inputRef}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder={`Wiadomość do ${patientName.split(" ")[0]}...`}
-          className="flex-1 h-10 px-4 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-navy-400 bg-gray-50"
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend() }
-          }}
-        />
-        <button
-          type="submit"
-          disabled={!text.trim() || sending}
-          className="w-10 h-10 rounded-xl bg-navy-500 hover:bg-navy-600 disabled:opacity-40 text-white flex items-center justify-center transition-colors shrink-0"
-        >
-          <Send size={16} />
-        </button>
-      </form>
+      <MessageComposer
+        ref={composerRef}
+        value={text}
+        onChange={setText}
+        onSubmit={handleSend}
+        disabled={sending}
+        editing={editingId !== null}
+        onCancelEdit={cancelEdit}
+        toolbar
+        placeholder={`Wiadomość do ${patientName.split(" ")[0]}...`}
+      />
     </div>
   )
 }
