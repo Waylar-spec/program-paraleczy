@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
 const AFFILIATE_SUFFIX = "?sca_ref=11220768.wIBh3GWahK"
@@ -88,8 +88,7 @@ export async function getPatientSupplementsForPortal(patientId: string) {
 // ── Write ─────────────────────────────────────────────────────────────────────
 
 export async function prescribeSupplement(patientId: string, supplementId: string, notes?: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   // Use service client to bypass RLS for insert

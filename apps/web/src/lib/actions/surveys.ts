@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
 export type Survey = {
@@ -78,15 +78,14 @@ const _cachedFetchSurveys = unstable_cache(
 )
 
 export async function getSurveys(): Promise<Survey[]> {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
   return _cachedFetchSurveys(user.id)
 }
 
 export async function getSurvey(id: string): Promise<SurveyWithQuestions | null> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return null
 
   const { data, error } = await supabase
@@ -133,7 +132,7 @@ export async function assignSurveyToPatient(
   schedule: SurveySchedule
 ): Promise<string> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   // Find an existing active program for this patient
@@ -188,7 +187,7 @@ export async function assignSurveyToProgram(
   schedule: SurveySchedule
 ): Promise<string> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { data, error } = await supabase
@@ -210,7 +209,7 @@ export async function assignSurveyToProgram(
  */
 export async function getPatientSurveys(patientId: string): Promise<PatientSurveyAssignment[]> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
 
   // Get patient's programs, then their assigned surveys
@@ -296,7 +295,7 @@ export async function getPatientSurveyResponses(
   surveyId?: string
 ): Promise<SurveyResponse[]> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
 
   let query = supabase

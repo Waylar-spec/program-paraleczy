@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { createClient, getAuthUser } from "@/lib/supabase/server"
 
 function generateAccessCode(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -18,7 +18,7 @@ export async function createPatient(formData: {
   notes?: string
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const accessCode = generateAccessCode()
@@ -53,7 +53,7 @@ export async function getPatients({
   search = "",
 }: { archived?: boolean; page?: number; search?: string } = {}) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return { data: [], count: 0 }
 
   let query = supabase
@@ -102,7 +102,7 @@ export async function getPatients({
 
 export async function getPatient(id: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return null
 
   const { data, error } = await supabase
@@ -128,7 +128,7 @@ export async function getPatient(id: string) {
 export async function findPatientByEmail(email: string): Promise<{ id: string; first_name: string; last_name: string } | null> {
   if (!email.trim()) return null
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return null
   const { data } = await supabase
     .from("patients")
@@ -142,7 +142,7 @@ export async function findPatientByEmail(email: string): Promise<{ id: string; f
 
 export async function getPatientsList() {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
 
   const { data, error } = await supabase
@@ -158,7 +158,7 @@ export async function getPatientsList() {
 
 export async function archivePatient(id: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -173,7 +173,7 @@ export async function archivePatient(id: string) {
 
 export async function unarchivePatient(id: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -196,7 +196,7 @@ export async function updatePatient(id: string, formData: {
   notes?: string
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -219,7 +219,7 @@ export async function updatePatient(id: string, formData: {
 
 export async function deletePatient(id: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase

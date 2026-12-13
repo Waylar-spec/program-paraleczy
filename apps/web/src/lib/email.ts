@@ -16,12 +16,15 @@ export async function sendProgramAssignedEmail(params: {
 }) {
   const link = `${APP_URL}/p/${params.accessCode}`
 
-  await getResend().emails.send({
+  // Resend nie rzuca wyjątku przy odrzuceniu maila (zły adres, limit, klucz) —
+  // zwraca { error }. Bez tego sprawdzenia porażka była niewidoczna.
+  const { error } = await getResend().emails.send({
     from: FROM,
     to: params.toEmail,
     subject: `Nowy program ćwiczeń: ${params.programName}`,
     html: buildProgramEmail({ ...params, link }),
   })
+  if (error) throw new Error(`Resend: ${error.message}`)
 }
 
 function buildProgramEmail(p: {

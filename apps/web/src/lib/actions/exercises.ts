@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
 // ─── Cached query (uses service client — no request-scoped cookies needed) ────
@@ -29,16 +29,14 @@ const _cachedFetchExercises = unstable_cache(
 )
 
 export async function getExercises(filter?: { bodyPart?: string; search?: string }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
   return _cachedFetchExercises(user.id, filter?.bodyPart, filter?.search)
 }
 
 export async function uploadExerciseImage(formData: FormData): Promise<{ url: string } | { error: string }> {
   try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
+    const user = await getAuthUser()
     if (!user) return { error: "Brak autoryzacji" }
 
     const file = formData.get("file") as File
@@ -78,7 +76,7 @@ export async function createExercise(formData: {
   stepImages?: string[]
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
   const { data, error } = await supabase
     .from("exercises")
@@ -122,8 +120,7 @@ export async function updateExercise(id: string, formData: {
   thumbnailUrl?: string
   stepImages?: string[]
 }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -158,8 +155,7 @@ export async function updateExercise(id: string, formData: {
 }
 
 export async function deleteExercise(id: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -183,7 +179,7 @@ export async function deleteExercise(id: string) {
 
 export async function toggleFavorite(id: string, isFavorite: boolean) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase

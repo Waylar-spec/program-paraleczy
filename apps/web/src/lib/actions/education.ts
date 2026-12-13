@@ -1,12 +1,11 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
 export async function getEducationalContent() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
 
   // Service client bypasses RLS — needed to read rows with practitioner_id = null (shared library)
@@ -30,7 +29,7 @@ export async function createEducationalContent(formData: {
   bodyPart?: string
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { data, error } = await supabase
@@ -53,7 +52,7 @@ export async function createEducationalContent(formData: {
 
 export async function deleteEducationalContent(id: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const service = createServiceClient()
@@ -90,7 +89,7 @@ export async function deleteEducationalContent(id: string) {
 
 export async function toggleEducationFavorite(id: string, value: boolean) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   await supabase

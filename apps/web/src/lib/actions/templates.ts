@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
 // ─── Cached query ─────────────────────────────────────────────────────────────
@@ -44,15 +44,13 @@ const _cachedFetchTemplates = unstable_cache(
 )
 
 export async function getTemplates() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
   return _cachedFetchTemplates(user.id)
 }
 
 export async function getTemplate(id: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return null
 
   const sb = createServiceClient()
@@ -135,7 +133,7 @@ export async function createTemplate(formData: {
   bodyPart?: string
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { data, error } = await supabase
@@ -163,8 +161,7 @@ export async function addExerciseToTemplate(templateId: string, exerciseId: stri
   notes?: string
   order: number
 }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -187,8 +184,7 @@ export async function addExerciseToTemplate(templateId: string, exerciseId: stri
 }
 
 export async function removeExerciseFromTemplate(itemId: string, templateId: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -203,8 +199,7 @@ export async function removeExerciseFromTemplate(itemId: string, templateId: str
 }
 
 export async function addContentToTemplate(templateId: string, contentId: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -227,8 +222,7 @@ export async function addContentToTemplate(templateId: string, contentId: string
 }
 
 export async function removeContentFromTemplate(templateId: string, contentId: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -249,7 +243,7 @@ export async function updateTemplate(templateId: string, params: {
   bodyPart?: string
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -269,8 +263,7 @@ export async function updateTemplate(templateId: string, params: {
 }
 
 export async function addSurveyToTemplate(templateId: string, surveyId: string, schedule: string = "on_start") {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -293,8 +286,7 @@ export async function addSurveyToTemplate(templateId: string, surveyId: string, 
 }
 
 export async function removeSurveyFromTemplate(templateId: string, surveyId: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -316,8 +308,7 @@ export async function updateTemplateItem(itemId: string, templateId: string, par
   rest?: number | null
   notes?: string | null
 }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -338,8 +329,7 @@ export async function updateTemplateItem(itemId: string, templateId: string, par
 }
 
 export async function addSupplementToTemplate(templateId: string, supplementId: string, notes?: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -365,7 +355,7 @@ export async function removeSupplementFromTemplate(templateId: string, supplemen
 
 export async function deleteTemplate(templateId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase

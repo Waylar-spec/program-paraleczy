@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { sendProgramAssignedEmail } from "@/lib/email"
 
@@ -13,7 +13,7 @@ export async function assignTemplateToPatient(patientId: string, templateId: str
   contentIds?: string[]
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -146,13 +146,14 @@ export async function assignTemplateToPatient(patientId: string, templateId: str
     const practitionerName = practitioner
       ? `${practitioner.first_name} ${practitioner.last_name}`.trim()
       : "Twój fizjoterapeuta"
-    sendProgramAssignedEmail({
+    // await: na Vercelu funkcja kończy się po zwróceniu odpowiedzi, więc niedokończony mail by przepadł
+    await sendProgramAssignedEmail({
       toEmail: patient.email,
       patientName: `${patient.first_name} ${patient.last_name}`.trim(),
       programName: template.name,
       accessCode: patient.access_code,
       practitionerName,
-    }).catch(() => {})
+    }).catch((e) => console.error("[email] Nie wysłano maila z programem:", e))
   }
 
   revalidatePath(`/pacjenci/${patientId}`)
@@ -177,7 +178,7 @@ export async function createQuickProgram(params: {
   supplementIds?: string[]
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -273,13 +274,14 @@ export async function createQuickProgram(params: {
     const practitionerName = practitioner
       ? `${practitioner.first_name} ${practitioner.last_name}`.trim()
       : "Twój fizjoterapeuta"
-    sendProgramAssignedEmail({
+    // await: na Vercelu funkcja kończy się po zwróceniu odpowiedzi, więc niedokończony mail by przepadł
+    await sendProgramAssignedEmail({
       toEmail: patient.email,
       patientName: `${patient.first_name} ${patient.last_name}`.trim(),
       programName: params.name,
       accessCode: patient.access_code,
       practitionerName,
-    }).catch(() => {})
+    }).catch((e) => console.error("[email] Nie wysłano maila z programem:", e))
   }
 
   revalidatePath(`/pacjenci/${params.patientId}`)
@@ -287,8 +289,7 @@ export async function createQuickProgram(params: {
 }
 
 export async function getPatientProgramWithItems(programId: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return null
 
   // Use service client so public exercises (owned by other practitioners)
@@ -316,7 +317,7 @@ export async function getPatientProgramWithItems(programId: string) {
 
 export async function addContentToPatientProgram(programId: string, patientId: string, contentId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { data: existing } = await supabase
@@ -338,7 +339,7 @@ export async function addContentToPatientProgram(programId: string, patientId: s
 
 export async function removeContentFromPatientProgram(programId: string, patientId: string, contentId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -359,7 +360,7 @@ export async function addExerciseToPatientProgram(programId: string, patientId: 
   notes: string
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { data: existing } = await supabase
@@ -392,7 +393,7 @@ export async function addExerciseToPatientProgram(programId: string, patientId: 
 
 export async function removePatientProgramItem(itemId: string, patientId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -405,8 +406,7 @@ export async function removePatientProgramItem(itemId: string, patientId: string
 }
 
 export async function getPatientProgramForPrint(programId: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return null
 
   const sb = createServiceClient()
@@ -432,8 +432,7 @@ export async function getPatientProgramForPrint(programId: string) {
 }
 
 export async function getPatientPrograms(patientId: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
 
   const sb = createServiceClient()
@@ -456,7 +455,7 @@ export async function getPatientPrograms(patientId: string) {
 
 export async function deletePatientProgram(programId: string, patientId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   // Verify ownership before deleting
@@ -497,7 +496,7 @@ export async function deletePatientProgram(programId: string, patientId: string)
 
 export async function endPatientProgram(programId: string, patientId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -515,7 +514,7 @@ export async function updatePatientProgramItem(
   data: { sets?: number | null; reps?: number | null; durationSeconds?: number | null; notes?: string | null }
 ) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -534,7 +533,7 @@ export async function updatePatientProgramItem(
 
 export async function updatePatientProgramName(programId: string, patientId: string, name: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase

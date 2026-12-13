@@ -1,6 +1,6 @@
 "use server"
 
-import { createClient } from "@/lib/supabase/server"
+import { createClient, getAuthUser } from "@/lib/supabase/server"
 
 export type PractitionerNote = {
   id: string
@@ -13,7 +13,7 @@ const ARCHIVE_RETENTION_DAYS = 30
 
 export async function getNotes(): Promise<PractitionerNote[]> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
 
   const cutoff = new Date(Date.now() - ARCHIVE_RETENTION_DAYS * 24 * 60 * 60 * 1000).toISOString()
@@ -39,7 +39,7 @@ export async function createNote(content: string): Promise<PractitionerNote> {
   if (!trimmed) throw new Error("Notatka nie może być pusta")
 
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { data, error } = await supabase
@@ -54,7 +54,7 @@ export async function createNote(content: string): Promise<PractitionerNote> {
 
 export async function toggleNote(id: string, completed: boolean) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -68,7 +68,7 @@ export async function toggleNote(id: string, completed: boolean) {
 
 export async function deleteNote(id: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase

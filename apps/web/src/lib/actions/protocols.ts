@@ -2,7 +2,7 @@
 
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
 import { redirect } from "next/navigation"
-import { createClient } from "@/lib/supabase/server"
+import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { sendProgramAssignedEmail } from "@/lib/email"
 
@@ -54,15 +54,14 @@ const _cachedFetchProtocols = unstable_cache(
 // ─── Queries ─────────────────────────────────────────────────────────────────
 
 export async function getProtocols() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
   return _cachedFetchProtocols(user.id)
 }
 
 export async function getProtocol(id: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return null
 
   const sb = createServiceClient()
@@ -127,7 +126,7 @@ export async function createProtocol(formData: {
   totalWeeks?: number
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { data, error } = await supabase
@@ -155,8 +154,7 @@ export async function updateProtocol(id: string, formData: {
   bodyPart?: string
   totalWeeks?: number
 }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   // Use service client so system protocols (practitioner_id = null) can also be edited
@@ -179,8 +177,7 @@ export async function updateProtocol(id: string, formData: {
 }
 
 export async function deleteProtocol(id: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
@@ -217,7 +214,7 @@ export async function addPhase(protocolId: string, formData: {
   templateId?: string
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   // get current phase count for order
@@ -255,7 +252,7 @@ export async function updatePhase(phaseId: string, protocolId: string, formData:
   templateId?: string | null
 }) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -278,7 +275,7 @@ export async function updatePhase(phaseId: string, protocolId: string, formData:
 
 export async function deletePhase(phaseId: string, protocolId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -355,7 +352,7 @@ async function _createPatientProgramFromPhase(
 
 export async function assignProtocolToPatient(patientId: string, protocolId: string, startDate: string, startWeek?: number, customName?: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb2 = createServiceClient()
@@ -451,13 +448,14 @@ export async function assignProtocolToPatient(patientId: string, protocolId: str
     const practitionerName = practitioner
       ? `${practitioner.first_name} ${practitioner.last_name}`.trim()
       : "Twój fizjoterapeuta"
-    sendProgramAssignedEmail({
+    // await: na Vercelu funkcja kończy się po zwróceniu odpowiedzi, więc niedokończony mail by przepadł
+    await sendProgramAssignedEmail({
       toEmail: patient.email,
       patientName: `${patient.first_name} ${patient.last_name}`.trim(),
       programName: protocol.name,
       accessCode: patient.access_code,
       practitionerName,
-    }).catch(() => {})
+    }).catch((e) => console.error("[email] Nie wysłano maila z programem:", e))
   }
 
   revalidatePath(`/pacjenci/${patientId}`)
@@ -465,7 +463,7 @@ export async function assignProtocolToPatient(patientId: string, protocolId: str
 
 export async function advancePhase(patientProtocolId: string, patientId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { data: pp } = await supabase
@@ -519,7 +517,7 @@ export async function advancePhase(patientProtocolId: string, patientId: string)
 
 export async function setPatientPhase(patientProtocolId: string, patientId: string, phaseId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -555,7 +553,7 @@ export async function updatePatientProtocol(
   data: { customName?: string | null; startDate?: string }
 ) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const updateData: Record<string, unknown> = {}
@@ -576,7 +574,7 @@ export async function updatePatientProtocol(
 
 export async function removePatientProtocol(patientProtocolId: string, patientId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
   const { error } = await supabase
@@ -591,7 +589,7 @@ export async function removePatientProtocol(patientProtocolId: string, patientId
 
 export async function getPatientProtocols(patientId: string) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const user = await getAuthUser()
   if (!user) return []
 
   const { data, error } = await supabase
