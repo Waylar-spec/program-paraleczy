@@ -45,6 +45,8 @@ function exOf(item: PlayerItem): PlayerExercise | null {
 
 /** Time to get into position before each exercise; the voice cue plays here. */
 const PREP_SEC = 10
+/** "Trzy... dwa... jeden." lasts about 3 s and ends as the set starts. */
+const COUNTDOWN_SEC = 3.2
 /** Only used to estimate the total time on the start screen. */
 const SEC_PER_REP = 4
 
@@ -114,6 +116,9 @@ function useSounds() {
   const ref = useRef<{ sys: Record<string, HTMLAudioElement>; cue: HTMLAudioElement } | null>(null)
   const enabledRef = useRef(true)
   const cueWasPlaying = useRef(false)
+  /** True from the moment a cue is requested until it ends or fails, so the
+   * prep countdown can wait for the voice instead of talking over it. */
+  const cuePending = useRef(false)
 
   const get = () => {
     if (!ref.current) {
@@ -160,19 +165,36 @@ function useSounds() {
     const { cue } = get()
     cue.pause()
     cueWasPlaying.current = false
+    cuePending.current = false
     if (!url || !enabledRef.current) return
     try {
       if (cue.src !== url) cue.src = url
       cue.currentTime = 0
-      cue.play().catch(() => {})
-    } catch { /* ignore */ }
+      cuePending.current = true
+      const done = () => { cuePending.current = false }
+      cue.onended = done
+      cue.onerror = done
+      cue.play().catch(done)
+    } catch { cuePending.current = false }
   }
 
   const stopCue = () => {
     const { cue } = get()
     cue.pause()
     cueWasPlaying.current = false
+    cuePending.current = false
   }
+
+  /** Seconds the current cue still has to say, or null if nothing is due. */
+  const cueLeft = (): number | null => {
+    if (!cuePending.current) return null
+    const { cue } = get()
+    if (!Number.isFinite(cue.duration) || cue.duration <= 0) return Infinity // still loading
+    return Math.max(0, cue.duration - cue.currentTime)
+  }
+
+  /** Mark a cue as on its way before it actually starts (e.g. after a delay). */
+  const expectCue = () => { if (enabledRef.current) cuePending.current = true }
 
   /** Pausing mid-sentence has to stop the voice; resuming finishes it. */
   const pause = () => {
@@ -190,6 +212,7 @@ function useSounds() {
     enabledRef.current = on
     if (!on) {
       const { sys, cue } = get()
+      cuePending.current = false
       cue.pause()
       for (const a of Object.values(sys)) a.pause()
     }
@@ -201,7 +224,7 @@ function useSounds() {
     for (const a of Object.values(ref.current.sys)) a.pause()
   }, [])
 
-  return { unlock, play, playCue, stopCue, pause, resume, setEnabled }
+  return { unlock, play, playCue, stopCue, pause, resume, setEnabled, cueLeft, expectCue }
 }
 
 /** Keep the phone's screen on while training. Released automatically when
@@ -334,6 +357,10 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
   const playingRef = useRef(true)
   const firedRef = useRef(new Set<string>())
   const lastTickRef = useRef(0)
+  /** Prep steps stretched to fit their voice cue, by step index. */
+  const prepDurRef = useRef<Record<number, number>>({})
+  /** Same value for rendering (the ref is for the tick). */
+  const [prepDur, setPrepDur] = useState<{ step: number; dur: number } | null>(null)
   /** The final exercise is logged after the pain rating, so it carries it. */
   const pendingFinalRef = useRef<string | null>(null)
   const loggedRef = useRef(new Set<string>())
@@ -359,6 +386,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
       if (isLast) {
         sounds.stopCue()
         sounds.play("ostatnia-pozycja")
+        if (cue) sounds.expectCue()
         setTimeout(() => {
           // Only if the patient is still on this exercise and not paused.
           if (stepIdxRef.current === i && playingRef.current) sounds.playCue(cue)
@@ -407,6 +435,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
     }
     if (i >= steps.length) { finish(); return }
     stepIdxRef.current = i
+    delete prepDurRef.current[i]
     elapsedRef.current = 0
     lastTickRef.current = performance.now()
     setStepIdx(i)
@@ -425,14 +454,33 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
       if (!playingRef.current) return
 
       const s = steps[stepIdxRef.current]
-      const e = elapsedRef.current + delta
+      let e = elapsedRef.current + delta
+      let dur = stepDur(s)
+
+      if (s.kind === "prep" && dur !== null) {
+        // The spoken instruction runs 8–17 s, longer than the default prep.
+        // Stretch the countdown so it finishes first, then 3-2-1 — the set
+        // never starts mid-sentence and the countdown never talks over it.
+        const cueLeft = sounds.cueLeft()
+        if (cueLeft !== null) {
+          const needed = e + Math.min(cueLeft, 30) + COUNTDOWN_SEC
+          if (needed > (prepDurRef.current[stepIdxRef.current] ?? dur)) {
+            const stretched = Number.isFinite(needed) ? needed : dur
+            prepDurRef.current[stepIdxRef.current] = stretched
+            setPrepDur({ step: stepIdxRef.current, dur: stretched })
+          }
+          // Still loading (duration unknown): hold before the countdown.
+          if (!Number.isFinite(cueLeft) && dur - e <= COUNTDOWN_SEC) e = elapsedRef.current
+        }
+        dur = Math.max(dur, prepDurRef.current[stepIdxRef.current] ?? 0)
+      }
+
       elapsedRef.current = e
       setElapsed(e)
-      const dur = stepDur(s)
       if (dur === null) return
       const left = dur - e
 
-      if ((s.kind === "prep" || s.kind === "rest") && left <= 3.2) {
+      if ((s.kind === "prep" || s.kind === "rest") && left <= COUNTDOWN_SEC) {
         fireOnce("321", () => sounds.play("trzy-dwa-jeden"))
       }
       if (s.kind === "work" && s.mode === "time" && dur >= 25 && left <= 10) {
@@ -505,7 +553,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
     !step || step.kind === "prep" ? 0
     : step.kind === "work" ? (step.set - 1 + (stepDur(step) ? Math.min(1, elapsed / stepDur(step)!) : 0.5)) / step.sets
     : (step.nextSet - 1) / step.sets
-  const dur = step ? stepDur(step) : null
+  const baseDur = step ? stepDur(step) : null
+  const dur = baseDur !== null && step?.kind === "prep" && prepDur?.step === stepIdx ? Math.max(baseDur, prepDur.dur) : baseDur
   const left = dur !== null ? Math.max(0, dur - elapsed) : 0
   const frac = dur ? Math.min(1, elapsed / dur) : 0
 
