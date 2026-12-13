@@ -16,6 +16,7 @@ import { PatientProgramsSection } from "@/components/patients/PatientProgramsSec
 import { PatientArchiveButton } from "@/components/patients/PatientArchiveButton"
 import { EditPatientModal } from "@/components/patients/EditPatientModal"
 import { CopyPatientLink } from "@/components/patients/CopyPatientLink"
+import { SendProgramLinkButtons } from "@/components/patients/SendProgramLinkButtons"
 import { AssignSurveyModal } from "@/components/surveys/AssignSurveyModal"
 import { PatientSurveysSection } from "@/components/surveys/PatientSurveysSection"
 import { PatientSupplementsSection } from "@/components/supplements/PatientSupplementsSection"
@@ -183,7 +184,14 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
                   <code className="text-sm font-mono font-semibold tracking-widest text-navy-600 bg-navy-50 px-3 py-1.5 rounded-lg">
                     {patient.access_code}
                   </code>
-                  <CopyPatientLink accessCode={patient.access_code} />
+                  <div className="flex items-center gap-0.5">
+                    <CopyPatientLink accessCode={patient.access_code} />
+                    <SendProgramLinkButtons
+                      patientId={id}
+                      email={patient.email}
+                      phone={patient.phone}
+                    />
+                  </div>
                 </div>
               </div>
             </div>

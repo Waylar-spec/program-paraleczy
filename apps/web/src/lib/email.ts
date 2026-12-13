@@ -7,6 +7,25 @@ function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
 }
 
+export function patientPortalLink(accessCode: string) {
+  return `${APP_URL}/p/${accessCode}`
+}
+
+function escapeHtml(text: string) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+}
+
+async function send(to: string, subject: string, html: string) {
+  // Resend nie rzuca wyjątku przy odrzuceniu maila (zły adres, limit, klucz) —
+  // zwraca { error }. Bez tego sprawdzenia porażka była niewidoczna.
+  const { error } = await getResend().emails.send({ from: FROM, to, subject, html })
+  if (error) throw new Error(`Resend: ${error.message}`)
+}
+
 export async function sendProgramAssignedEmail(params: {
   toEmail: string
   patientName: string
@@ -14,25 +33,54 @@ export async function sendProgramAssignedEmail(params: {
   accessCode: string
   practitionerName: string
 }) {
-  const link = `${APP_URL}/p/${params.accessCode}`
+  await send(
+    params.toEmail,
+    `Nowy program ćwiczeń: ${params.programName}`,
+    buildProgramEmail({
+      patientName: params.patientName,
+      intro: `Twój fizjoterapeuta <strong>${escapeHtml(params.practitionerName)}</strong> przypisał Ci nowy program ćwiczeń.`,
+      programNames: [params.programName],
+      link: patientPortalLink(params.accessCode),
+    })
+  )
+}
 
-  // Resend nie rzuca wyjątku przy odrzuceniu maila (zły adres, limit, klucz) —
-  // zwraca { error }. Bez tego sprawdzenia porażka była niewidoczna.
-  const { error } = await getResend().emails.send({
-    from: FROM,
-    to: params.toEmail,
-    subject: `Nowy program ćwiczeń: ${params.programName}`,
-    html: buildProgramEmail({ ...params, link }),
-  })
-  if (error) throw new Error(`Resend: ${error.message}`)
+/** Ponowna wysyłka linku do panelu pacjenta — np. po zmianie programu albo gdy pacjent zgubił maila. */
+export async function sendProgramLinkEmail(params: {
+  toEmail: string
+  patientName: string
+  programNames: string[]
+  accessCode: string
+  practitionerName: string
+}) {
+  await send(
+    params.toEmail,
+    "Twój program ćwiczeń — Para Leczy",
+    buildProgramEmail({
+      patientName: params.patientName,
+      intro: `Twój fizjoterapeuta <strong>${escapeHtml(params.practitionerName)}</strong> przesyła link do Twojego aktualnego programu ćwiczeń.`,
+      programNames: params.programNames,
+      link: patientPortalLink(params.accessCode),
+    })
+  )
 }
 
 function buildProgramEmail(p: {
   patientName: string
-  programName: string
-  practitionerName: string
+  /** Gotowy HTML — zmienne w nim muszą być już przepuszczone przez escapeHtml */
+  intro: string
+  programNames: string[]
   link: string
 }) {
+  const programBadge = p.programNames.length
+    ? `<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px 20px;margin-bottom:28px">
+              <p style="margin:0 0 4px;font-size:11px;font-weight:600;color:#3b82f6;text-transform:uppercase;letter-spacing:.5px">${p.programNames.length > 1 ? "Programy" : "Program"}</p>
+              ${p.programNames
+                .map((n) => `<p style="margin:0;font-size:17px;font-weight:700;color:#1e3a5f">${escapeHtml(n)}</p>`)
+                .join("")}
+            </div>`
+    : ""
+
   return `<!DOCTYPE html>
 <html lang="pl">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -52,16 +100,12 @@ function buildProgramEmail(p: {
         <!-- Body -->
         <tr>
           <td style="padding:32px">
-            <p style="margin:0 0 8px;font-size:15px;color:#374151">Cześć, <strong>${p.patientName}</strong>!</p>
+            <p style="margin:0 0 8px;font-size:15px;color:#374151">Cześć, <strong>${escapeHtml(p.patientName)}</strong>!</p>
             <p style="margin:0 0 24px;font-size:15px;color:#6b7280;line-height:1.6">
-              Twój fizjoterapeuta <strong>${p.practitionerName}</strong> przypisał Ci nowy program ćwiczeń.
+              ${p.intro}
             </p>
 
-            <!-- Program name badge -->
-            <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px 20px;margin-bottom:28px">
-              <p style="margin:0 0 4px;font-size:11px;font-weight:600;color:#3b82f6;text-transform:uppercase;letter-spacing:.5px">Program</p>
-              <p style="margin:0;font-size:17px;font-weight:700;color:#1e3a5f">${p.programName}</p>
-            </div>
+            ${programBadge}
 
             <!-- CTA button -->
             <table width="100%" cellpadding="0" cellspacing="0">
