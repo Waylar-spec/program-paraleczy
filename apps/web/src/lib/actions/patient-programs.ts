@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
-import { sendProgramAssignedEmail } from "@/lib/email"
 
 export async function assignTemplateToPatient(patientId: string, templateId: string, params: {
   startDate: string
@@ -18,23 +17,12 @@ export async function assignTemplateToPatient(patientId: string, templateId: str
 
   const sb = createServiceClient()
 
-  const [{ data: template }, { data: patient }, { data: practitioner }] = await Promise.all([
-    sb
-      .from("program_templates")
-      .select("name, program_template_items(id, exercise_id, order, sets, reps, duration_seconds, rest_seconds, notes), program_template_content(content_id, order)")
-      .eq("id", templateId)
-      .single(),
-    supabase
-      .from("patients")
-      .select("first_name, last_name, email, access_code")
-      .eq("id", patientId)
-      .single(),
-    supabase
-      .from("practitioners")
-      .select("first_name, last_name")
-      .eq("id", user.id)
-      .single(),
-  ])
+  // Bez automatycznego maila do pacjenta — link wysyła się ręcznie przyciskiem przy kodzie dostępu
+  const { data: template } = await sb
+    .from("program_templates")
+    .select("name, program_template_items(id, exercise_id, order, sets, reps, duration_seconds, rest_seconds, notes), program_template_content(content_id, order)")
+    .eq("id", templateId)
+    .single()
 
   if (!template) throw new Error("Szablon nie istnieje")
 
@@ -142,20 +130,6 @@ export async function assignTemplateToPatient(patientId: string, templateId: str
     } catch { /* skip if duplicates or table issues */ }
   }
 
-  if (patient?.email && patient.access_code) {
-    const practitionerName = practitioner
-      ? `${practitioner.first_name} ${practitioner.last_name}`.trim()
-      : "Twój fizjoterapeuta"
-    // await: na Vercelu funkcja kończy się po zwróceniu odpowiedzi, więc niedokończony mail by przepadł
-    await sendProgramAssignedEmail({
-      toEmail: patient.email,
-      patientName: `${patient.first_name} ${patient.last_name}`.trim(),
-      programName: template.name,
-      accessCode: patient.access_code,
-      practitionerName,
-    }).catch((e) => console.error("[email] Nie wysłano maila z programem:", e))
-  }
-
   revalidatePath(`/pacjenci/${patientId}`)
   return program
 }
@@ -182,19 +156,6 @@ export async function createQuickProgram(params: {
   if (!user) throw new Error("Brak autoryzacji")
 
   const sb = createServiceClient()
-
-  const [{ data: patient }, { data: practitioner }] = await Promise.all([
-    supabase
-      .from("patients")
-      .select("first_name, last_name, email, access_code")
-      .eq("id", params.patientId)
-      .single(),
-    supabase
-      .from("practitioners")
-      .select("first_name, last_name")
-      .eq("id", user.id)
-      .single(),
-  ])
 
   let templateId: string | null = null
 
@@ -268,20 +229,6 @@ export async function createQuickProgram(params: {
       }))
       await sb.from("patient_supplements").upsert(suppRows, { onConflict: "patient_id,supplement_id", ignoreDuplicates: true })
     } catch { /* skip if duplicates */ }
-  }
-
-  if (patient?.email && patient.access_code) {
-    const practitionerName = practitioner
-      ? `${practitioner.first_name} ${practitioner.last_name}`.trim()
-      : "Twój fizjoterapeuta"
-    // await: na Vercelu funkcja kończy się po zwróceniu odpowiedzi, więc niedokończony mail by przepadł
-    await sendProgramAssignedEmail({
-      toEmail: patient.email,
-      patientName: `${patient.first_name} ${patient.last_name}`.trim(),
-      programName: params.name,
-      accessCode: patient.access_code,
-      practitionerName,
-    }).catch((e) => console.error("[email] Nie wysłano maila z programem:", e))
   }
 
   revalidatePath(`/pacjenci/${params.patientId}`)

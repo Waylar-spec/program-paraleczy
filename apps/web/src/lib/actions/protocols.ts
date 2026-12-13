@@ -4,7 +4,6 @@ import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
-import { sendProgramAssignedEmail } from "@/lib/email"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -357,28 +356,12 @@ export async function assignProtocolToPatient(patientId: string, protocolId: str
 
   const sb2 = createServiceClient()
 
-  const [{ data: allPhases }, { data: patient }, { data: practitioner }, { data: protocol }] = await Promise.all([
-    supabase
-      .from("protocol_phases")
-      .select("id, order, duration_weeks, template_id, name")
-      .eq("protocol_id", protocolId)
-      .order("order", { ascending: true }),
-    supabase
-      .from("patients")
-      .select("first_name, last_name, email, access_code")
-      .eq("id", patientId)
-      .single(),
-    supabase
-      .from("practitioners")
-      .select("first_name, last_name")
-      .eq("id", user.id)
-      .single(),
-    supabase
-      .from("rehabilitation_protocols")
-      .select("name")
-      .eq("id", protocolId)
-      .single(),
-  ])
+  // Bez automatycznego maila do pacjenta — link wysyła się ręcznie przyciskiem przy kodzie dostępu
+  const { data: allPhases } = await supabase
+    .from("protocol_phases")
+    .select("id, order, duration_weeks, template_id, name")
+    .eq("protocol_id", protocolId)
+    .order("order", { ascending: true })
 
   // Fetch protocol-level supplements
   let protocolSupplements: { supplement_id: string; notes: string | null }[] = []
@@ -442,20 +425,6 @@ export async function assignProtocolToPatient(patientId: string, protocolId: str
       }))
       await sb2.from("patient_supplements").upsert(suppRows, { onConflict: "patient_id,supplement_id", ignoreDuplicates: true })
     } catch { /* skip */ }
-  }
-
-  if (patient?.email && patient.access_code && protocol?.name) {
-    const practitionerName = practitioner
-      ? `${practitioner.first_name} ${practitioner.last_name}`.trim()
-      : "Twój fizjoterapeuta"
-    // await: na Vercelu funkcja kończy się po zwróceniu odpowiedzi, więc niedokończony mail by przepadł
-    await sendProgramAssignedEmail({
-      toEmail: patient.email,
-      patientName: `${patient.first_name} ${patient.last_name}`.trim(),
-      programName: protocol.name,
-      accessCode: patient.access_code,
-      practitionerName,
-    }).catch((e) => console.error("[email] Nie wysłano maila z programem:", e))
   }
 
   revalidatePath(`/pacjenci/${patientId}`)

@@ -21,7 +21,7 @@ export function NewPatientModal() {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", notes: "" })
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "", notes: "" })
   const [duplicate, setDuplicate] = useState<{ id: string; first_name: string; last_name: string } | null>(null)
   const emailCheckRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -48,11 +48,12 @@ export function NewPatientModal() {
         firstName: form.firstName,
         lastName: form.lastName,
         email: form.email || undefined,
+        phone: form.phone || undefined,
         notes: form.notes || undefined,
       })
       toast.success(`Pacjent ${form.firstName} ${form.lastName} dodany`)
       setOpen(false)
-      setForm({ firstName: "", lastName: "", email: "", notes: "" })
+      setForm({ firstName: "", lastName: "", email: "", phone: "", notes: "" })
       setDuplicate(null)
       router.push(`/pacjenci/${patient.id}`)
     } catch {
@@ -65,7 +66,7 @@ export function NewPatientModal() {
   function handleOpenChange(v: boolean) {
     setOpen(v)
     if (!v) {
-      setForm({ firstName: "", lastName: "", email: "", notes: "" })
+      setForm({ firstName: "", lastName: "", email: "", phone: "", notes: "" })
       setDuplicate(null)
     }
   }
@@ -133,6 +134,19 @@ export function NewPatientModal() {
                 </div>
               </div>
             )}
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="phone">Telefon</Label>
+            <Input
+              id="phone"
+              type="tel"
+              inputMode="tel"
+              maxLength={20}
+              value={form.phone}
+              onChange={(e) => update("phone", e.target.value)}
+              placeholder="600 100 200"
+            />
           </div>
 
           <div className="space-y-1.5">

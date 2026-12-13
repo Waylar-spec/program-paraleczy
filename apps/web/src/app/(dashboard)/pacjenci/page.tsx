@@ -1,20 +1,22 @@
 import Link from "next/link"
 import { Users } from "lucide-react"
-import { getPatients } from "@/lib/actions/patients"
+import { getPatients, type PatientsView } from "@/lib/actions/patients"
+import { INACTIVE_MONTHS } from "@/lib/patient-activity"
 import { NewPatientModal } from "@/components/patients/NewPatientModal"
 import { PatientsList } from "@/components/patients/PatientsList"
 
 export default async function PacjenciPage({
   searchParams,
 }: {
-  searchParams: Promise<{ archiwum?: string; q?: string; strona?: string }>
+  searchParams: Promise<{ archiwum?: string; nieaktywni?: string; q?: string; strona?: string }>
 }) {
-  const { archiwum, q, strona } = await searchParams
-  const archived = archiwum === "1"
+  const { archiwum, nieaktywni, q, strona } = await searchParams
+  const view: PatientsView = archiwum === "1" ? "archived" : nieaktywni === "1" ? "inactive" : "all"
+  const archived = view === "archived"
   const page = Math.max(0, parseInt(strona ?? "0") || 0)
   const search = q ?? ""
 
-  const { data: patients, count } = await getPatients({ archived, page, search })
+  const { data: patients, count } = await getPatients({ view, page, search })
 
   return (
     <div className="space-y-6">
@@ -33,36 +35,32 @@ export default async function PacjenciPage({
 
       {/* Tabs */}
       <div className="flex gap-1 border-b border-gray-200">
-        <Link
-          href="/pacjenci"
-          prefetch={false}
-          className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
-            !archived
-              ? "border-navy-500 text-navy-600"
-              : "border-transparent text-gray-500 hover:text-gray-700"
-          }`}
-        >
-          Aktywni
-        </Link>
-        <Link
-          href="/pacjenci?archiwum=1"
-          prefetch={false}
-          className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
-            archived
-              ? "border-navy-500 text-navy-600"
-              : "border-transparent text-gray-500 hover:text-gray-700"
-          }`}
-        >
-          Archiwum
-        </Link>
+        {([
+          { key: "all", href: "/pacjenci", label: "Wszyscy" },
+          { key: "inactive", href: "/pacjenci?nieaktywni=1", label: `Nieaktywni ${INACTIVE_MONTHS}+ mies.` },
+          { key: "archived", href: "/pacjenci?archiwum=1", label: "Archiwum" },
+        ] as const).map((tab) => (
+          <Link
+            key={tab.key}
+            href={tab.href}
+            prefetch={false}
+            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
+              view === tab.key
+                ? "border-navy-500 text-navy-600"
+                : "border-transparent text-gray-500 hover:text-gray-700"
+            }`}
+          >
+            {tab.label}
+          </Link>
+        ))}
       </div>
 
       {/* List or empty state */}
       {patients.length > 0 || search ? (
         <PatientsList
-          key={archived ? "archived" : "active"}
+          key={view}
           patients={patients}
-          isArchived={archived}
+          view={view}
           search={search}
           page={page}
           count={count}
@@ -73,14 +71,20 @@ export default async function PacjenciPage({
             <Users size={28} className="text-navy-500" />
           </div>
           <h2 className="text-lg font-medium text-gray-900 mb-2">
-            {archived ? "Brak zarchiwizowanych pacjentów" : "Brak pacjentów"}
+            {archived
+              ? "Brak zarchiwizowanych pacjentów"
+              : view === "inactive"
+                ? "Brak nieaktywnych pacjentów"
+                : "Brak pacjentów"}
           </h2>
           <p className="text-sm text-gray-500 mb-6 max-w-sm">
             {archived
               ? "Zarchiwizowani pacjenci pojawią się tutaj."
-              : "Dodaj pierwszego pacjenta i przypisz mu program ćwiczeń."}
+              : view === "inactive"
+                ? `Tu trafiają pacjenci bez wizyty, programu i logowania od ${INACTIVE_MONTHS} miesięcy.`
+                : "Dodaj pierwszego pacjenta i przypisz mu program ćwiczeń."}
           </p>
-          {!archived && <NewPatientModal />}
+          {view === "all" && <NewPatientModal />}
         </div>
       )}
     </div>

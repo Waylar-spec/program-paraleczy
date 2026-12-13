@@ -5,8 +5,18 @@ import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
 import { formatDistanceToNow } from "date-fns"
 import { pl } from "date-fns/locale"
-import { User, Search, X, Trash2, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react"
-import { deletePatient, unarchivePatient, getPatients } from "@/lib/actions/patients"
+import { Search, X, Trash2, RotateCcw, ChevronLeft, ChevronRight, Archive, Loader2 } from "lucide-react"
+import {
+  deletePatient,
+  unarchivePatient,
+  getPatients,
+  getPatientIds,
+  archivePatients,
+  unarchivePatients,
+  deletePatients,
+  type PatientsView,
+} from "@/lib/actions/patients"
+import { lastActivity } from "@/lib/patient-activity"
 import { toast } from "sonner"
 
 const PATIENTS_PAGE_SIZE = 25
@@ -27,13 +37,15 @@ type Patient = {
   gender: string | null
   access_code: string
   last_seen_at: string | null
+  last_visit_at?: string | null
+  created_at: string
   archived_at: string | null
   patient_programs: Program[]
 }
 
 interface PatientsListProps {
   patients: Patient[]
-  isArchived?: boolean
+  view: PatientsView
   search: string
   page: number
   count: number
@@ -45,7 +57,7 @@ function getActiveProgram(programs: Program[]) {
 
 export function PatientsList({
   patients,
-  isArchived = false,
+  view,
   search,
   page,
   count,
@@ -59,7 +71,11 @@ export function PatientsList({
   const [isPending, setIsPending] = useState(false)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
   const [loadingId, setLoadingId] = useState<string | null>(null)
+  const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [bulkBusy, setBulkBusy] = useState(false)
+  const [confirmBulkDelete, setConfirmBulkDelete] = useState(false)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const isArchived = view === "archived"
   // Monotonic sequence number — only the most recently dispatched fetch is allowed
   // to apply its results, so a slower older request can never clobber a newer one.
   const requestSeq = useRef(0)
@@ -69,7 +85,8 @@ export function PatientsList({
   /** Build a URL for this page preserving the archiwum flag (for shareable/bookmarkable links only) */
   function buildUrl({ q, strona }: { q?: string; strona?: number }) {
     const params = new URLSearchParams()
-    if (isArchived) params.set("archiwum", "1")
+    if (view === "archived") params.set("archiwum", "1")
+    if (view === "inactive") params.set("nieaktywni", "1")
     const finalQ = q !== undefined ? q : localSearch
     if (finalQ.trim()) params.set("q", finalQ.trim())
     const finalPage = strona !== undefined ? strona : listPage
@@ -82,7 +99,7 @@ export function PatientsList({
     const seq = ++requestSeq.current
     setIsPending(true)
     try {
-      const result = await getPatients({ archived: isArchived, page: pg, search: q })
+      const result = await getPatients({ view, page: pg, search: q })
       if (seq !== requestSeq.current) return // a newer request already superseded this one
       setList(result.data)
       setListCount(result.count)
@@ -95,6 +112,7 @@ export function PatientsList({
 
   function handleSearchChange(value: string) {
     setLocalSearch(value)
+    setSelected(new Set())
     if (debounceRef.current) clearTimeout(debounceRef.current)
     debounceRef.current = setTimeout(() => {
       runSearch(value, 0)
@@ -103,6 +121,7 @@ export function PatientsList({
 
   function clearSearch() {
     setLocalSearch("")
+    setSelected(new Set())
     if (debounceRef.current) clearTimeout(debounceRef.current)
     runSearch("", 0)
   }
@@ -138,6 +157,98 @@ export function PatientsList({
     }
   }
 
+  // ─── Zaznaczanie i akcje grupowe ─────────────────────────────────────────────
+  const pageIds = list.map((p) => p.id)
+  const allOnPageSelected = pageIds.length > 0 && pageIds.every((id) => selected.has(id))
+
+  function toggle(id: string) {
+    setConfirmBulkDelete(false)
+    setSelected((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+
+  function togglePage() {
+    setConfirmBulkDelete(false)
+    setSelected((prev) => {
+      const next = new Set(prev)
+      if (allOnPageSelected) pageIds.forEach((id) => next.delete(id))
+      else pageIds.forEach((id) => next.add(id))
+      return next
+    })
+  }
+
+  async function selectAllMatching() {
+    setBulkBusy(true)
+    try {
+      setSelected(new Set(await getPatientIds({ view, search: localSearch })))
+    } finally {
+      setBulkBusy(false)
+    }
+  }
+
+  async function runBulk(kind: "archive" | "unarchive" | "delete") {
+    const ids = [...selected]
+    if (ids.length === 0) return
+    if (kind === "delete" && !confirmBulkDelete) {
+      setConfirmBulkDelete(true)
+      return
+    }
+    setBulkBusy(true)
+    try {
+      const fn = kind === "archive" ? archivePatients : kind === "unarchive" ? unarchivePatients : deletePatients
+      const n = await fn(ids)
+      const label = kind === "archive" ? "Zarchiwizowano" : kind === "unarchive" ? "Przywrócono" : "Usunięto"
+      toast.success(`${label}: ${n} ${n === 1 ? "pacjent" : "pacjentów"}`)
+      setSelected(new Set())
+      setConfirmBulkDelete(false)
+      // Ta sama strona mogła się opróżnić — wracamy na stronę, która jeszcze istnieje
+      const remaining = Math.max(0, listCount - n)
+      const lastPage = Math.max(0, Math.ceil(remaining / PATIENTS_PAGE_SIZE) - 1)
+      await runSearch(localSearch, Math.min(listPage, lastPage))
+      router.refresh()
+    } catch {
+      toast.error("Nie udało się wykonać operacji")
+    } finally {
+      setBulkBusy(false)
+    }
+  }
+
+  function renderCheckbox(id: string) {
+    return (
+      <span
+        role="checkbox"
+        aria-checked={selected.has(id)}
+        tabIndex={0}
+        onClick={(e) => {
+          // Wiersz jest linkiem do pacjenta — kliknięcie w checkbox nie może w niego wchodzić
+          e.preventDefault()
+          e.stopPropagation()
+          toggle(id)
+        }}
+        onKeyDown={(e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault()
+            e.stopPropagation()
+            toggle(id)
+          }
+        }}
+        className="flex justify-center cursor-pointer"
+      >
+        <input
+          type="checkbox"
+          readOnly
+          tabIndex={-1}
+          checked={selected.has(id)}
+          className="h-4 w-4 rounded border-gray-300 accent-navy-600 pointer-events-none"
+        />
+      </span>
+    )
+  }
+
   return (
     <div className="space-y-4">
       {/* Search */}
@@ -159,6 +270,71 @@ export function PatientsList({
         )}
       </div>
 
+      {/* Akcje grupowe */}
+      {selected.size > 0 && (
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 rounded-xl border border-navy-100 bg-navy-50 text-sm">
+          <span className="font-medium text-navy-700">
+            Zaznaczono: {selected.size}
+          </span>
+          {selected.size < listCount && (
+            <button
+              onClick={selectAllMatching}
+              disabled={bulkBusy}
+              className="text-navy-600 hover:underline disabled:opacity-50"
+            >
+              Zaznacz wszystkich ({listCount})
+            </button>
+          )}
+          <button
+            onClick={() => { setSelected(new Set()); setConfirmBulkDelete(false) }}
+            disabled={bulkBusy}
+            className="text-gray-500 hover:text-gray-700"
+          >
+            Odznacz
+          </button>
+
+          <div className="ml-auto flex items-center gap-2">
+            {bulkBusy && <Loader2 size={14} className="animate-spin text-navy-600" />}
+            {view !== "archived" && (
+              <button
+                onClick={() => runBulk("archive")}
+                disabled={bulkBusy}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+              >
+                <Archive size={13} />
+                Archiwizuj
+              </button>
+            )}
+            {view === "archived" && (
+              <button
+                onClick={() => runBulk("unarchive")}
+                disabled={bulkBusy}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+              >
+                <RotateCcw size={13} />
+                Przywróć
+              </button>
+            )}
+            {view !== "all" && (
+              <button
+                onClick={() => runBulk("delete")}
+                disabled={bulkBusy}
+                className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-sm font-medium disabled:opacity-50 ${
+                  confirmBulkDelete
+                    ? "bg-red-500 hover:bg-red-600 text-white"
+                    : "border border-gray-200 bg-white text-red-600 hover:bg-red-50"
+                }`}
+              >
+                <Trash2 size={13} />
+                {confirmBulkDelete
+                  ? `Usuń bezpowrotnie (${selected.size}) — z programami i historią`
+                  : "Usuń"}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       <div
         className={`bg-white rounded-xl border border-gray-200 overflow-hidden transition-opacity duration-150 ${
           isPending ? "opacity-60" : "opacity-100"
@@ -170,7 +346,15 @@ export function PatientsList({
             isArchived ? "grid-cols-[40px_1fr_120px_auto]" : "grid-cols-[40px_1fr_120px_1fr]"
           }`}
         >
-          <div></div>
+          <div className="flex justify-center">
+            <input
+              type="checkbox"
+              aria-label="Zaznacz wszystkich na stronie"
+              checked={allOnPageSelected}
+              onChange={togglePage}
+              className="h-4 w-4 rounded border-gray-300 accent-navy-600 cursor-pointer"
+            />
+          </div>
           <div>Pacjent</div>
           <div>Rok ur.</div>
           <div>{isArchived ? "Akcje" : "Aktywny program"}</div>
@@ -179,7 +363,11 @@ export function PatientsList({
         {/* Rows */}
         {list.length === 0 ? (
           <div className="py-10 text-center text-sm text-gray-400">
-            {localSearch ? `Brak wyników dla "${localSearch}"` : "Brak pacjentów"}
+            {localSearch
+              ? `Brak wyników dla "${localSearch}"`
+              : view === "inactive"
+                ? "Brak nieaktywnych pacjentów"
+                : "Brak pacjentów"}
           </div>
         ) : (
           list.map((patient) => {
@@ -190,16 +378,28 @@ export function PatientsList({
 
             const rowContent = (
               <>
-                <div className="text-gray-400 text-sm text-center">
-                  <User size={16} className="mx-auto" />
-                </div>
+                {renderCheckbox(patient.id)}
 
                 <div>
                   <span className="text-sm font-medium text-gray-900">
                     {patient.first_name}{" "}
                     <span className="font-semibold">{patient.last_name}</span>
                   </span>
-                  {patient.last_seen_at && (
+                  {view === "inactive" ? (
+                    <p className="text-xs text-gray-400 mt-0.5">
+                      Ostatnia aktywność{" "}
+                      {formatDistanceToNow(lastActivity(patient), { addSuffix: true, locale: pl })}
+                    </p>
+                  ) : patient.last_visit_at ? (
+                    <p className="text-xs text-gray-400 mt-0.5">
+                      Wizyta{" "}
+                      {new Date(patient.last_visit_at).toLocaleDateString("pl-PL", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </p>
+                  ) : patient.last_seen_at ? (
                     <p className="text-xs text-gray-400 mt-0.5">
                       Ostatnio widziany{" "}
                       {formatDistanceToNow(new Date(patient.last_seen_at), {
@@ -207,7 +407,7 @@ export function PatientsList({
                         locale: pl,
                       })}
                     </p>
-                  )}
+                  ) : null}
                 </div>
 
                 <div className="text-sm text-gray-600">{patient.birth_year ?? "—"}</div>
@@ -219,7 +419,7 @@ export function PatientsList({
                 <div
                   key={patient.id}
                   className={`grid grid-cols-[40px_1fr_120px_auto] gap-4 px-5 py-3.5 border-b border-gray-50 items-center last:border-0 transition-colors ${
-                    isConfirming ? "bg-red-50" : ""
+                    isConfirming ? "bg-red-50" : selected.has(patient.id) ? "bg-navy-50/50" : ""
                   }`}
                 >
                   {rowContent}
@@ -270,7 +470,9 @@ export function PatientsList({
                 key={patient.id}
                 href={`/pacjenci/${patient.id}`}
                 prefetch={false}
-                className="grid grid-cols-[40px_1fr_120px_1fr] gap-4 px-5 py-3.5 border-b border-gray-50 hover:bg-gray-50 transition-colors items-center last:border-0"
+                className={`grid grid-cols-[40px_1fr_120px_1fr] gap-4 px-5 py-3.5 border-b border-gray-50 hover:bg-gray-50 transition-colors items-center last:border-0 ${
+                  selected.has(patient.id) ? "bg-navy-50/50" : ""
+                }`}
               >
                 {rowContent}
 

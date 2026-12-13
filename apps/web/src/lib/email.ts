@@ -26,25 +26,6 @@ async function send(to: string, subject: string, html: string) {
   if (error) throw new Error(`Resend: ${error.message}`)
 }
 
-export async function sendProgramAssignedEmail(params: {
-  toEmail: string
-  patientName: string
-  programName: string
-  accessCode: string
-  practitionerName: string
-}) {
-  await send(
-    params.toEmail,
-    `Nowy program ćwiczeń: ${params.programName}`,
-    buildProgramEmail({
-      patientName: params.patientName,
-      intro: `Twój fizjoterapeuta <strong>${escapeHtml(params.practitionerName)}</strong> przypisał Ci nowy program ćwiczeń.`,
-      programNames: [params.programName],
-      link: patientPortalLink(params.accessCode),
-    })
-  )
-}
-
 /** Ponowna wysyłka linku do panelu pacjenta — np. po zmianie programu albo gdy pacjent zgubił maila. */
 export async function sendProgramLinkEmail(params: {
   toEmail: string

@@ -11,6 +11,7 @@ type Patient = {
   first_name: string
   last_name: string
   email: string | null
+  phone: string | null
   notes: string | null
 }
 
@@ -26,6 +27,7 @@ export function EditPatientModal({ patient }: Props) {
     firstName: patient.first_name,
     lastName: patient.last_name,
     email: patient.email ?? "",
+    phone: patient.phone ?? "",
     notes: patient.notes ?? "",
   })
 
@@ -41,8 +43,9 @@ export function EditPatientModal({ patient }: Props) {
       await updatePatient(patient.id, {
         firstName: form.firstName.trim(),
         lastName: form.lastName.trim(),
-        email: form.email || undefined,
-        notes: form.notes || undefined,
+        email: form.email,
+        phone: form.phone,
+        notes: form.notes,
       })
       toast.success("Dane zaktualizowane")
       setOpen(false)
@@ -93,10 +96,18 @@ export function EditPatientModal({ patient }: Props) {
             </div>
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-gray-700">E-mail</label>
-            <input type="email" value={form.email} onChange={(e) => set("email", e.target.value)}
-              className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400" />
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-gray-700">E-mail</label>
+              <input type="email" value={form.email} onChange={(e) => set("email", e.target.value)}
+                className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400" />
+            </div>
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-gray-700">Telefon</label>
+              <input type="tel" inputMode="tel" maxLength={20} value={form.phone} onChange={(e) => set("phone", e.target.value)}
+                placeholder="600 100 200"
+                className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400" />
+            </div>
           </div>
 
           <div className="space-y-1">
