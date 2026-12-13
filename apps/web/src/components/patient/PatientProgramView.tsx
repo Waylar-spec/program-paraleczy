@@ -9,6 +9,8 @@ import { useVimeoThumbnail } from "@/lib/hooks/useVimeoThumbnail"
 import { BreathingPlayer } from "./BreathingPlayer"
 import { TimedSessionCard } from "./TimedSessionCard"
 import { VoiceCueButton, hasOwnVoiceCue } from "./VoiceCueButton"
+import { VasPainModal } from "./VasPainModal"
+import { WorkoutPlayer, isGuidedExercise } from "./WorkoutPlayer"
 
 type ExerciseData = {
   id: string
@@ -22,6 +24,7 @@ type ExerciseData = {
   breathing_config?: any
   running_config?: any
   audio_cue_url?: string | null
+  default_rest_seconds?: number | null
 }
 
 type ExerciseItem = {
@@ -30,6 +33,7 @@ type ExerciseItem = {
   sets: number | null
   reps: number | null
   duration_seconds: number | null
+  rest_seconds?: number | null
   notes: string | null
   exercises: ExerciseData | ExerciseData[] | null
 }
@@ -169,11 +173,14 @@ export function PatientProgramView({ program, patientId, patientName, kod, doneT
   const [active, setActive] = useState<ExerciseItem | null>(null)
   const [phaseOpen, setPhaseOpen] = useState(false)
   const [contentOpen, setContentOpen] = useState(false)
+  const [guided, setGuided] = useState<ExerciseItem[] | null>(null)
 
   const items = program.patient_program_items
   const allDone = items.length > 0 && items.every((item) => done.has(item.id))
+  const guidedItems = items.filter(isGuidedExercise)
+  const guidedUndone = guidedItems.filter((i) => !done.has(i.id))
 
-  async function handleMark(item: ExerciseItem, pain: number | null = null) {
+  async function handleMark(item: ExerciseItem, pain: number | null = null, silent = false) {
     if (done.has(item.id)) return
     const next = new Set(done)
     next.add(item.id)
@@ -187,12 +194,25 @@ export function PatientProgramView({ program, patientId, patientName, kod, doneT
         completedReps: item.reps,
         painAfter: pain,
       })
-      toast.success("Ćwiczenie zaliczone!")
+      if (!silent) toast.success("Ćwiczenie zaliczone!")
     } catch {
       next.delete(item.id)
       setDone(new Set(next))
       toast.error("Błąd zapisu")
     }
+  }
+
+  if (guided) {
+    return (
+      <WorkoutPlayer
+        items={guided}
+        onExerciseDone={(itemId, pain) => {
+          const it = items.find((i) => i.id === itemId)
+          if (it) return handleMark(it, pain, true)
+        }}
+        onClose={() => setGuided(null)}
+      />
+    )
   }
 
   if (active) {
@@ -212,6 +232,7 @@ export function PatientProgramView({ program, patientId, patientName, kod, doneT
         showVasOnComplete={isLastUndone}
         phaseInfo={phaseInfo}
         kod={kod}
+        onStartGuided={isGuidedExercise(active) ? () => { setActive(null); setGuided([active]) } : undefined}
       />
     )
   }
@@ -242,6 +263,20 @@ export function PatientProgramView({ program, patientId, patientName, kod, doneT
               </span>
             )}
           </div>
+
+          {guidedItems.length > 0 && (
+            <button
+              onClick={() => setGuided(guidedUndone.length > 0 ? guidedUndone : guidedItems)}
+              className="w-full mb-4 h-14 rounded-2xl bg-navy-600 hover:bg-navy-700 text-white font-semibold flex items-center justify-center gap-2.5 shadow-sm transition-colors"
+            >
+              <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+                <Play size={14} className="fill-white ml-0.5" />
+              </span>
+              {guidedUndone.length > 0 && guidedUndone.length < guidedItems.length
+                ? `Kontynuuj trening · zostało ${guidedUndone.length}`
+                : allDone ? "Powtórz trening" : "Rozpocznij trening"}
+            </button>
+          )}
 
           {/* Mobile: collapsible info banners — before exercises */}
           <div className="lg:hidden space-y-2 mb-4">
@@ -568,9 +603,10 @@ interface SessionProps {
   showVasOnComplete: boolean
   phaseInfo?: PhaseInfo
   kod: string
+  onStartGuided?: () => void
 }
 
-function ExerciseSession({ item, isDone, onMark, onClose, onNext, hasNext, showVasOnComplete, phaseInfo }: SessionProps) {
+function ExerciseSession({ item, isDone, onMark, onClose, onNext, hasNext, showVasOnComplete, phaseInfo, onStartGuided }: SessionProps) {
   const [timerActive, setTimerActive] = useState(false)
   const [timeLeft, setTimeLeft] = useState(item.duration_seconds ?? 0)
   const [timerDone, setTimerDone] = useState(false)
@@ -713,6 +749,14 @@ function ExerciseSession({ item, isDone, onMark, onClose, onNext, hasNext, showV
 
   const actionsBlock = (
     <div className="flex flex-col gap-2">
+      {onStartGuided && (
+        <button
+          onClick={onStartGuided}
+          className="w-full h-11 rounded-xl border border-navy-200 text-navy-600 font-medium text-sm flex items-center justify-center gap-2 hover:bg-navy-50 transition-colors"
+        >
+          <Play size={14} /> Ćwicz z prowadzeniem
+        </button>
+      )}
       {!isDone && (
         <button
           onClick={() => showVasOnComplete ? setShowVas(true) : onMark(null)}
@@ -961,76 +1005,6 @@ function ExerciseSession({ item, isDone, onMark, onClose, onNext, hasNext, showV
             )}
           </div>
         </div>
-    </div>
-  )
-}
-
-// ─── VAS pain modal ───────────────────────────────────────────────────────────
-
-interface VasModalProps {
-  onSubmit: (pain: number | null) => void
-}
-
-function VasPainModal({ onSubmit }: VasModalProps) {
-  const [pain, setPain] = useState<number | null>(null)
-  const COLORS = ["#22c55e","#4ade80","#86efac","#bef264","#fde047","#fbbf24","#fb923c","#f97316","#ef4444","#dc2626","#991b1b"]
-  const LABELS = ["Brak bólu","","","Lekki","","","Umiarkowany","","","Silny","Maksymalny"]
-
-  return (
-    <div className="fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="bg-white w-full sm:max-w-sm sm:rounded-2xl rounded-t-2xl shadow-xl px-5 pt-6 pb-8">
-        <h3 className="font-bold text-gray-900 text-center text-base mb-1">Jak się czujesz po treningu?</h3>
-        <p className="text-xs text-gray-400 text-center mb-5">Oceń ogólny poziom bólu — 0 = brak, 10 = maksymalny</p>
-
-        {/* Number grid */}
-        <div className="grid grid-cols-11 gap-1 mb-2">
-          {Array.from({ length: 11 }, (_, i) => (
-            <button
-              key={i}
-              onClick={() => setPain(i)}
-              className="aspect-square rounded-lg text-sm font-bold transition-all"
-              style={{
-                backgroundColor: pain === i ? COLORS[i] : `${COLORS[i]}33`,
-                color: pain === i ? "#fff" : COLORS[i],
-                transform: pain === i ? "scale(1.15)" : "scale(1)",
-                boxShadow: pain === i ? `0 2px 8px ${COLORS[i]}66` : "none",
-              }}
-            >
-              {i}
-            </button>
-          ))}
-        </div>
-        <div className="flex justify-between text-[10px] text-gray-400 mb-5">
-          <span>Brak bólu</span>
-          <span>Maksymalny ból</span>
-        </div>
-
-        {/* Selected label */}
-        {pain !== null && (
-          <div className="text-center mb-4">
-            <span className="text-sm font-semibold" style={{ color: COLORS[pain] }}>
-              {pain} — {LABELS[pain] || ""}
-            </span>
-          </div>
-        )}
-
-        <div className="flex gap-3">
-          <button
-            onClick={() => onSubmit(null)}
-            className="flex-1 h-11 rounded-xl border border-gray-200 text-sm text-gray-500 hover:bg-gray-50 transition-colors"
-          >
-            Pomiń
-          </button>
-          <button
-            onClick={() => pain !== null && onSubmit(pain)}
-            disabled={pain === null}
-            className="flex-1 h-11 rounded-xl text-white font-semibold text-sm transition-all disabled:opacity-40"
-            style={{ backgroundColor: pain !== null ? COLORS[pain] : "#94a3b8" }}
-          >
-            Zapisz
-          </button>
-        </div>
-      </div>
     </div>
   )
 }
