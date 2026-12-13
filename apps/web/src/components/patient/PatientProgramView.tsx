@@ -8,6 +8,7 @@ import { toast } from "sonner"
 import { useVimeoThumbnail } from "@/lib/hooks/useVimeoThumbnail"
 import { BreathingPlayer } from "./BreathingPlayer"
 import { TimedSessionCard } from "./TimedSessionCard"
+import { VoiceCueButton, hasOwnVoiceCue } from "./VoiceCueButton"
 
 type ExerciseData = {
   id: string
@@ -20,6 +21,7 @@ type ExerciseData = {
   exercise_type?: string | null
   breathing_config?: any
   running_config?: any
+  audio_cue_url?: string | null
 }
 
 type ExerciseItem = {
@@ -910,6 +912,8 @@ function ExerciseSession({ item, isDone, onMark, onClose, onNext, hasNext, showV
               <h1 className="text-lg font-bold text-gray-900 leading-tight">{ex?.name}</h1>
               {ex?.body_part && <p className="text-sm text-gray-400 mt-0.5">{ex.body_part}</p>}
             </div>
+
+            {ex && hasOwnVoiceCue(ex.audio_cue_url) && <VoiceCueButton url={ex.audio_cue_url!} />}
 
             {paramsBlock}
 
