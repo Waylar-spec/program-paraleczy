@@ -69,15 +69,22 @@ export default async function PatientSurveysPage({
                       {" · "}
                       {assignment.program_name}
                     </p>
-                    {lastFilled ? (
+                    {assignment.due ? (
+                      <div className="flex items-center gap-1 mt-1.5">
+                        <Clock size={12} className="text-amber-400" />
+                        <span className="text-xs text-amber-500">
+                          Do wypełnienia{lastFilled ? ` · ostatnio ${lastFilled}` : ""}
+                        </span>
+                      </div>
+                    ) : lastFilled ? (
                       <div className="flex items-center gap-1 mt-1.5">
                         <CheckCircle2 size={12} className="text-green-500" />
-                        <span className="text-xs text-green-600">Ostatnio: {lastFilled}</span>
+                        <span className="text-xs text-green-600">Wypełniony: {lastFilled}</span>
                       </div>
                     ) : (
                       <div className="flex items-center gap-1 mt-1.5">
-                        <Clock size={12} className="text-amber-400" />
-                        <span className="text-xs text-amber-500">Do wypełnienia</span>
+                        <Clock size={12} className="text-gray-300" />
+                        <span className="text-xs text-gray-400">Możesz wypełnić w dowolnym momencie</span>
                       </div>
                     )}
                   </div>

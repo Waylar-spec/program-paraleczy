@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
-import { CheckCircle2, Clock, Dumbbell } from "lucide-react"
+import { CheckCircle2, ChevronRight, ClipboardList, Clock, Dumbbell } from "lucide-react"
 import { getPatientByCode, getPatientPrograms, getTodayLogs, getPatientProtocolsForPortal } from "@/lib/actions/patient-portal"
 import { getPatientSurveysForPortal } from "@/lib/actions/surveys"
 import { SurveyPopup } from "@/components/patient/SurveyPopup"
@@ -29,20 +29,9 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
     (p) => p.status !== "active" && !protocolTemplateIds.has((p as any).template_id)
   )
 
-  // Surveys that are pending: on_start never filled, or weekly not filled this week
-  const today = new Date()
-  const weekAgo = new Date(today)
-  weekAgo.setDate(weekAgo.getDate() - 7)
-
+  // Do wypełnienia teraz — reguły dla wszystkich harmonogramów w lib/survey-due.ts
   const pendingSurveys = allSurveys
-    .filter((s) => {
-      if (s.schedule === "on_start" && !s.last_response_at) return true
-      if (s.schedule === "weekly") {
-        if (!s.last_response_at) return true
-        return new Date(s.last_response_at) < weekAgo
-      }
-      return false
-    })
+    .filter((s) => s.due)
     .map((s) => ({
       id: s.id,
       surveyName: s.surveys.name,
@@ -62,6 +51,40 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
           <p className="text-xs text-gray-500">Twoje programy ćwiczeń</p>
         </div>
       </div>
+
+      {/* Kwestionariusze — popup łatwo zamknąć, więc stała karta na górze */}
+      {allSurveys.length > 0 && (
+        <Link href={`/p/${kod}/kwestionariusze`} prefetch={false} className="block">
+          <div
+            className={`rounded-2xl border p-4 flex items-center gap-3 transition-all hover:shadow-sm ${
+              pendingSurveys.length > 0
+                ? "bg-amber-50 border-amber-200 hover:border-amber-300"
+                : "bg-white border-gray-200 hover:border-navy-300"
+            }`}
+          >
+            <div
+              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                pendingSurveys.length > 0 ? "bg-amber-100" : "bg-navy-50"
+              }`}
+            >
+              <ClipboardList size={20} className={pendingSurveys.length > 0 ? "text-amber-600" : "text-navy-600"} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-gray-900">
+                {pendingSurveys.length > 0
+                  ? `Kwestionariusze do wypełnienia (${pendingSurveys.length})`
+                  : "Kwestionariusze"}
+              </p>
+              <p className="text-xs text-gray-500 mt-0.5">
+                {pendingSurveys.length > 0
+                  ? "Fizjoterapeuta prosi o kilka odpowiedzi — zajmie to chwilę"
+                  : "Wszystko wypełnione — dziękujemy!"}
+              </p>
+            </div>
+            <ChevronRight size={16} className="text-gray-300 shrink-0" />
+          </div>
+        </Link>
+      )}
 
       {/* Protocol journey */}
       {patientProtocols.length > 0 && (

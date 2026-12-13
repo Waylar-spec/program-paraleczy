@@ -7,14 +7,12 @@ import { submitSurveyResponse } from "@/lib/actions/surveys"
 import type { SurveyQuestion } from "@/lib/actions/surveys"
 
 interface Props {
-  patientId: string
-  surveyId: string
   assignmentId: string
   questions: SurveyQuestion[]
   kod: string
 }
 
-export function SurveyForm({ patientId, surveyId, assignmentId, questions, kod }: Props) {
+export function SurveyForm({ assignmentId, questions, kod }: Props) {
   const router = useRouter()
   const [answers, setAnswers] = useState<Record<string, unknown>>({})
   const [submitting, setSubmitting] = useState(false)
@@ -31,7 +29,7 @@ export function SurveyForm({ patientId, surveyId, assignmentId, questions, kod }
     if (!allAnswered) return
     setSubmitting(true)
     try {
-      await submitSurveyResponse(patientId, surveyId, assignmentId, answers)
+      await submitSurveyResponse(kod, assignmentId, answers)
       setDone(true)
     } catch {
       alert("Nie udało się wysłać odpowiedzi. Spróbuj ponownie.")

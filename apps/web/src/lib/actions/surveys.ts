@@ -3,6 +3,7 @@
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { isSurveyDue } from "@/lib/survey-due"
 
 export type Survey = {
   id: string
@@ -39,6 +40,8 @@ export type PatientSurveyAssignment = {
   schedule: SurveySchedule
   surveys: Survey
   last_response_at?: string | null
+  /** Czy pacjent powinien go teraz wypełnić (patrz lib/survey-due.ts) */
+  due: boolean
 }
 
 export type SurveyResponse = {
@@ -216,15 +219,17 @@ export async function getPatientSurveys(patientId: string): Promise<PatientSurve
   const { data, error } = await supabase
     .from("patient_programs")
     .select(`
-      id, name,
+      id, name, status, end_date,
       patient_program_surveys(
-        id, survey_id, program_id, schedule,
+        id, survey_id, program_id, schedule, custom_interval_days,
         surveys(id, name, description, is_public, practitioner_id)
       )
     `)
     .eq("patient_id", patientId)
 
   if (error) return []
+
+  const extra: Record<string, { custom_interval_days: number | null; program_end_date: string | null; program_status: string | null }> = {}
 
   const assignments: PatientSurveyAssignment[] = []
   const assignmentIds: string[] = []
@@ -240,7 +245,13 @@ export async function getPatientSurveys(patientId: string): Promise<PatientSurve
         schedule: pps.schedule as SurveySchedule,
         surveys: pps.surveys as unknown as Survey,
         last_response_at: null,
+        due: false,
       })
+      extra[pps.id] = {
+        custom_interval_days: pps.custom_interval_days,
+        program_end_date: prog.end_date,
+        program_status: prog.status,
+      }
       assignmentIds.push(pps.id)
     }
   }
@@ -266,24 +277,63 @@ export async function getPatientSurveys(patientId: string): Promise<PatientSurve
     }
   }
 
+  for (const a of assignments) {
+    a.due = isSurveyDue({ schedule: a.schedule, last_response_at: a.last_response_at ?? null, ...extra[a.id] })
+  }
+
   return assignments
 }
 
+const MAX_ANSWER_LENGTH = 5000
+
+/**
+ * Zapis odpowiedzi pacjenta. Pacjent nie ma konta — tożsamość potwierdza kod dostępu,
+ * a przypisanie musi należeć do tego pacjenta (wcześniej wystarczyło samo id pacjenta).
+ */
 export async function submitSurveyResponse(
-  patientId: string,
-  surveyId: string,
-  programSurveyId: string | null,
+  kod: string,
+  assignmentId: string,
   answers: Record<string, unknown>
 ): Promise<void> {
   const supabase = createServiceClient()
 
+  const { data: patient } = await supabase
+    .from("patients")
+    .select("id")
+    .eq("access_code", kod.toUpperCase())
+    .is("archived_at", null)
+    .single()
+  if (!patient) throw new Error("Nieprawidłowy kod dostępu")
+
+  const { data: assignment } = await supabase
+    .from("patient_program_surveys")
+    .select("id, survey_id, patient_programs!inner(patient_id)")
+    .eq("id", assignmentId)
+    .single()
+  const owner = assignment?.patient_programs as unknown as { patient_id: string } | null
+  if (!assignment || owner?.patient_id !== patient.id) throw new Error("Nie znaleziono kwestionariusza")
+
+  // Zapisujemy tylko odpowiedzi na pytania tego kwestionariusza
+  const { data: questions } = await supabase
+    .from("survey_questions")
+    .select("id")
+    .eq("survey_id", assignment.survey_id)
+  const allowed = new Set((questions ?? []).map((q) => q.id))
+  const clean: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(answers ?? {})) {
+    if (!allowed.has(k)) continue
+    if (typeof v === "string") clean[k] = v.slice(0, MAX_ANSWER_LENGTH)
+    else if (typeof v === "number" || typeof v === "boolean") clean[k] = v
+  }
+  if (Object.keys(clean).length === 0) throw new Error("Brak odpowiedzi")
+
   const { error } = await supabase
     .from("patient_survey_responses")
     .insert({
-      patient_id: patientId,
-      survey_id: surveyId,
-      program_survey_id: programSurveyId,
-      answers,
+      patient_id: patient.id,
+      survey_id: assignment.survey_id,
+      program_survey_id: assignment.id,
+      answers: clean,
       completed_at: new Date().toISOString(),
     })
 
@@ -319,9 +369,9 @@ export async function getPatientSurveysForPortal(patientId: string) {
   const { data, error } = await supabase
     .from("patient_programs")
     .select(`
-      id, name,
+      id, name, status, end_date,
       patient_program_surveys(
-        id, survey_id, program_id, schedule,
+        id, survey_id, program_id, schedule, custom_interval_days,
         surveys(id, name, description)
       )
     `)
@@ -338,6 +388,10 @@ export async function getPatientSurveysForPortal(patientId: string) {
     surveys: { id: string; name: string; description: string | null }
     program_name: string
     last_response_at: string | null
+    due: boolean
+    custom_interval_days: number | null
+    program_end_date: string | null
+    program_status: string | null
   }
 
   const assignments: Row[] = []
@@ -354,6 +408,10 @@ export async function getPatientSurveysForPortal(patientId: string) {
         surveys: pps.surveys as unknown as { id: string; name: string; description: string | null },
         program_name: prog.name,
         last_response_at: null,
+        due: false,
+        custom_interval_days: pps.custom_interval_days,
+        program_end_date: prog.end_date,
+        program_status: prog.status,
       })
       ids.push(pps.id)
     }
@@ -378,6 +436,8 @@ export async function getPatientSurveysForPortal(patientId: string) {
       a.last_response_at = lastMap[a.id] ?? null
     }
   }
+
+  for (const a of assignments) a.due = isSurveyDue(a)
 
   return assignments
 }

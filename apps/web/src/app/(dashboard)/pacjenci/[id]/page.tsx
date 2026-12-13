@@ -149,6 +149,8 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
             <PatientSurveysSection
               assignments={patientSurveys}
               responses={surveyResponses}
+              email={patient.email}
+              phone={patient.phone}
             />
           </div>
 

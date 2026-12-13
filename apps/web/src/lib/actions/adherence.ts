@@ -88,59 +88,85 @@ export async function getPatientAdherence(patientId: string) {
   })
 }
 
-export async function getPatientVasData(patientId: string): Promise<{ date: string; value: number }[]> {
+export type VasPoint = {
+  date: string
+  /** Średni ból po sesjach ćwiczeń tego dnia (pain_after, 0–10) */
+  session?: number
+  /** Wynik kwestionariusza VAS tego dnia */
+  survey?: number
+}
+
+/**
+ * Ból w czasie (ostatnie 90 dni): oceny po sesjach ćwiczeń + kwestionariusz VAS.
+ * Wcześniej szukało ankiety o nazwie dokładnie „VAS” (w bazie: „VAS — Skala bólu”),
+ * więc wykres był zawsze pusty, a oceny z sesji w ogóle go nie zasilały.
+ */
+export async function getPatientVasData(patientId: string): Promise<VasPoint[]> {
   const supabase = await createClient()
   const user = await getAuthUser()
   if (!user) return []
 
-  // Find VAS survey id
-  const { data: vasSurveys } = await supabase
-    .from("surveys")
-    .select("id")
-    .eq("name", "VAS")
-    .limit(1)
-
-  if (!vasSurveys?.length) return []
-  const vasId = vasSurveys[0].id
-
-  // Get first question id
-  const { data: questions } = await supabase
-    .from("survey_questions")
-    .select("id")
-    .eq("survey_id", vasId)
-    .order("order", { ascending: true })
-    .limit(1)
-
-  if (!questions?.length) return []
-  const firstQuestionId = questions[0].id
-
-  // Get responses for last 90 days
   const since = new Date()
   since.setDate(since.getDate() - 90)
+  const sinceIso = since.toISOString()
 
-  const { data: responses } = await supabase
-    .from("patient_survey_responses")
-    .select("answers, completed_at")
-    .eq("patient_id", patientId)
-    .eq("survey_id", vasId)
-    .gte("completed_at", since.toISOString())
-    .order("completed_at", { ascending: true })
+  const [{ data: logs }, { data: vasSurveys }] = await Promise.all([
+    supabase
+      .from("patient_exercise_logs")
+      .select("logged_at, pain_after")
+      .eq("patient_id", patientId)
+      .not("pain_after", "is", null)
+      .gte("logged_at", sinceIso),
+    supabase.from("surveys").select("id").ilike("name", "VAS%"),
+  ])
 
-  if (!responses?.length) return []
+  const byDay = new Map<string, { sum: number; n: number; survey?: number }>()
+  const day = (ts: string) => ts.slice(0, 10)
 
-  return responses
-    .map((r) => {
-      const answers = r.answers as Record<string, unknown>
-      const val = answers[firstQuestionId]
-      if (val === null || val === undefined) return null
-      const num = Number(val)
-      if (isNaN(num)) return null
-      return {
-        date: r.completed_at.split("T")[0],
-        value: num,
-      }
-    })
-    .filter((x): x is { date: string; value: number } => x !== null)
+  for (const l of logs ?? []) {
+    if (l.pain_after === null) continue
+    const d = day(l.logged_at)
+    const e = byDay.get(d) ?? { sum: 0, n: 0 }
+    e.sum += l.pain_after
+    e.n += 1
+    byDay.set(d, e)
+  }
+
+  const vasIds = (vasSurveys ?? []).map((v) => v.id)
+  if (vasIds.length) {
+    const [{ data: questions }, { data: responses }] = await Promise.all([
+      supabase.from("survey_questions").select("id, survey_id, order").in("survey_id", vasIds),
+      supabase
+        .from("patient_survey_responses")
+        .select("survey_id, answers, completed_at")
+        .eq("patient_id", patientId)
+        .in("survey_id", vasIds)
+        .gte("completed_at", sinceIso)
+        .order("completed_at", { ascending: true }),
+    ])
+    // Pierwsze pytanie każdej ankiety VAS = ocena bólu
+    const firstQ = new Map<string, string>()
+    for (const q of [...(questions ?? [])].sort((x, y) => x.order - y.order)) {
+      if (!firstQ.has(q.survey_id)) firstQ.set(q.survey_id, q.id)
+    }
+    for (const r of responses ?? []) {
+      const qid = firstQ.get(r.survey_id)
+      const num = qid ? Number((r.answers as Record<string, unknown>)[qid]) : NaN
+      if (isNaN(num)) continue
+      const d = day(r.completed_at)
+      const e = byDay.get(d) ?? { sum: 0, n: 0 }
+      e.survey = num // przy kilku tego samego dnia — ostatnia
+      byDay.set(d, e)
+    }
+  }
+
+  return [...byDay.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, e]) => ({
+      date,
+      ...(e.n ? { session: Math.round((e.sum / e.n) * 10) / 10 } : {}),
+      ...(e.survey !== undefined ? { survey: e.survey } : {}),
+    }))
 }
 
 export async function getMessages(patientId: string) {

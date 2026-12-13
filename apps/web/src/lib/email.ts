@@ -11,6 +11,10 @@ export function patientPortalLink(accessCode: string) {
   return `${APP_URL}/p/${accessCode}`
 }
 
+export function patientSurveyLink(accessCode: string, assignmentId: string) {
+  return `${APP_URL}/p/${accessCode}/kwestionariusze/${assignmentId}`
+}
+
 function escapeHtml(text: string) {
   return text
     .replace(/&/g, "&amp;")
@@ -46,16 +50,41 @@ export async function sendProgramLinkEmail(params: {
   )
 }
 
+/** Prośba o wypełnienie konkretnego kwestionariusza — link prowadzi prosto do formularza. */
+export async function sendSurveyLinkEmail(params: {
+  toEmail: string
+  patientName: string
+  surveyName: string
+  link: string
+  practitionerName: string
+}) {
+  await send(
+    params.toEmail,
+    "Prośba o wypełnienie kwestionariusza — Para Leczy",
+    buildProgramEmail({
+      patientName: params.patientName,
+      intro: `Twój fizjoterapeuta <strong>${escapeHtml(params.practitionerName)}</strong> prosi o wypełnienie krótkiego kwestionariusza. Twoje odpowiedzi pomogą ocenić postępy terapii — zajmie to kilka minut.`,
+      programNames: [params.surveyName],
+      badgeLabel: "Kwestionariusz",
+      ctaLabel: "Wypełnij kwestionariusz →",
+      link: params.link,
+    })
+  )
+}
+
 function buildProgramEmail(p: {
   patientName: string
   /** Gotowy HTML — zmienne w nim muszą być już przepuszczone przez escapeHtml */
   intro: string
   programNames: string[]
   link: string
+  badgeLabel?: string
+  ctaLabel?: string
 }) {
+  const badgeLabel = p.badgeLabel ?? (p.programNames.length > 1 ? "Programy" : "Program")
   const programBadge = p.programNames.length
     ? `<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px 20px;margin-bottom:28px">
-              <p style="margin:0 0 4px;font-size:11px;font-weight:600;color:#3b82f6;text-transform:uppercase;letter-spacing:.5px">${p.programNames.length > 1 ? "Programy" : "Program"}</p>
+              <p style="margin:0 0 4px;font-size:11px;font-weight:600;color:#3b82f6;text-transform:uppercase;letter-spacing:.5px">${escapeHtml(badgeLabel)}</p>
               ${p.programNames
                 .map((n) => `<p style="margin:0;font-size:17px;font-weight:700;color:#1e3a5f">${escapeHtml(n)}</p>`)
                 .join("")}
@@ -94,7 +123,7 @@ function buildProgramEmail(p: {
                 <td align="center">
                   <a href="${p.link}"
                      style="display:inline-block;background:#1e3a5f;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 36px;border-radius:10px;letter-spacing:0.1px">
-                    Otwórz program ćwiczeń →
+                    ${escapeHtml(p.ctaLabel ?? "Otwórz program ćwiczeń →")}
                   </a>
                 </td>
               </tr>

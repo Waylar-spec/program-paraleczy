@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 import { getPatientByCode } from "@/lib/actions/patient-portal"
-import { getPatientSurveysForPortal, getSurveyForPortal } from "@/lib/actions/surveys"
+import { getSurveyForPortal } from "@/lib/actions/surveys"
 import { createServiceClient } from "@/lib/supabase/service"
 import { SurveyForm } from "@/components/surveys/SurveyForm"
 
@@ -37,8 +37,6 @@ export default async function SurveyFillPage({
       </div>
 
       <SurveyForm
-        patientId={patient.id}
-        surveyId={survey.id}
         assignmentId={assignment.id}
         questions={survey.survey_questions}
         kod={kod}

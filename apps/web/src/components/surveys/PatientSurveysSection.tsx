@@ -2,6 +2,8 @@
 
 import { ClipboardList, CheckCircle2, Clock } from "lucide-react"
 import type { PatientSurveyAssignment, SurveyResponse } from "@/lib/actions/surveys"
+import { sendPatientSurveyLink } from "@/lib/actions/patient-notify"
+import { SendLinkButtons } from "@/components/patients/SendProgramLinkButtons"
 
 const SCHEDULE_LABELS: Record<string, string> = {
   on_start: "Na początku",
@@ -13,9 +15,11 @@ const SCHEDULE_LABELS: Record<string, string> = {
 interface Props {
   assignments: PatientSurveyAssignment[]
   responses: SurveyResponse[]
+  email: string | null
+  phone: string | null
 }
 
-export function PatientSurveysSection({ assignments, responses }: Props) {
+export function PatientSurveysSection({ assignments, responses, email, phone }: Props) {
   if (assignments.length === 0) {
     return (
       <div className="text-center py-8 text-gray-400">
@@ -61,17 +65,33 @@ export function PatientSurveysSection({ assignments, responses }: Props) {
                   — {assignment.program_name}
                 </span>
               </div>
-              {lastResponse ? (
-                <div className="flex items-center gap-1.5 text-xs text-green-600 shrink-0 ml-2">
-                  <CheckCircle2 size={13} />
-                  <span>{lastResponse}</span>
-                </div>
-              ) : (
-                <div className="flex items-center gap-1.5 text-xs text-amber-500 shrink-0 ml-2">
-                  <Clock size={13} />
-                  <span>Brak</span>
-                </div>
-              )}
+              <div className="flex items-center gap-1 shrink-0 ml-2">
+                {assignment.due ? (
+                  <div
+                    className="flex items-center gap-1.5 text-xs text-amber-500 mr-1"
+                    title={lastResponse ? `Ostatnio: ${lastResponse}` : "Jeszcze nie wypełniony"}
+                  >
+                    <Clock size={13} />
+                    <span>Do wypełnienia</span>
+                  </div>
+                ) : lastResponse ? (
+                  <div className="flex items-center gap-1.5 text-xs text-green-600 mr-1">
+                    <CheckCircle2 size={13} />
+                    <span>{lastResponse}</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-1.5 text-xs text-gray-400 mr-1">
+                    <Clock size={13} />
+                    <span>Jeszcze nie teraz</span>
+                  </div>
+                )}
+                <SendLinkButtons
+                  email={email}
+                  phone={phone}
+                  what="link do kwestionariusza"
+                  onSend={(channel) => sendPatientSurveyLink(assignment.id, channel)}
+                />
+              </div>
             </div>
 
             {/* Responses table */}

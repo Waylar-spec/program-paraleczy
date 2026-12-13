@@ -3,7 +3,7 @@
 import { useRef, useState } from "react"
 import { Loader2, Mail, MessageSquare } from "lucide-react"
 import { toast } from "sonner"
-import { sendPatientProgramLink } from "@/lib/actions/patient-notify"
+import { sendPatientProgramLink, type SendLinkResult } from "@/lib/actions/patient-notify"
 
 type Channel = "email" | "sms"
 
@@ -13,12 +13,32 @@ interface Props {
   phone: string | null
 }
 
+interface LinkProps {
+  email: string | null
+  phone: string | null
+  /** Co wysyłamy — do podpowiedzi, np. „link do programu” */
+  what: string
+  onSend: (channel: Channel) => Promise<SendLinkResult>
+}
+
 /**
  * Ikonki obok kodu dostępu: ponowna wysyłka linku do programu mailem / SMS-em.
  * Pierwsze kliknięcie pyta o potwierdzenie (SMS kosztuje), drugie wysyła —
  * ten sam wzorzec co przycisk „Archiwizuj”.
  */
 export function SendProgramLinkButtons({ patientId, email, phone }: Props) {
+  return (
+    <SendLinkButtons
+      email={email}
+      phone={phone}
+      what="link do programu"
+      onSend={(channel) => sendPatientProgramLink(patientId, channel)}
+    />
+  )
+}
+
+/** Wspólne przyciski e-mail / SMS z potwierdzeniem — program i kwestionariusze. */
+export function SendLinkButtons({ email, phone, what, onSend }: LinkProps) {
   const [confirming, setConfirming] = useState<Channel | null>(null)
   const [sending, setSending] = useState<Channel | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -36,7 +56,7 @@ export function SendProgramLinkButtons({ patientId, email, phone }: Props) {
     setConfirming(null)
     setSending(channel)
     try {
-      const res = await sendPatientProgramLink(patientId, channel)
+      const res = await onSend(channel)
       if (res.ok) {
         toast.success(channel === "email" ? `Wysłano e-mail na ${res.to}` : `Wysłano SMS na ${res.to}`)
       } else {
@@ -64,7 +84,7 @@ export function SendProgramLinkButtons({ patientId, email, phone }: Props) {
             key={channel}
             onClick={() => handleClick(channel)}
             disabled={!target || sending !== null}
-            title={target ? `Wyślij link do programu (${label}): ${target}` : missing}
+            title={target ? `Wyślij ${what} (${label}): ${target}` : missing}
             className={`inline-flex items-center gap-1 p-1.5 rounded-lg text-xs font-medium transition-colors disabled:opacity-40 disabled:hover:bg-transparent ${
               isConfirming
                 ? "bg-navy-50 text-navy-600 hover:bg-navy-100 px-2"
