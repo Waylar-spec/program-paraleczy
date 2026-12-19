@@ -874,7 +874,12 @@ function ExerciseSession({ item, isDone, onMark, onClose, onNext, hasNext, showV
               ) : isDirectMp4 ? (
                 <video src={ex!.video_url!} className="w-full h-full object-contain" controls playsInline autoPlay loop onError={() => setMediaError(true)} />
               ) : isVideoFile ? (
-                <video src={ex!.animated_gif_url!} className="w-full h-full object-contain" controls playsInline autoPlay onError={() => setMediaError(true)} />
+                ex!.animated_gif_url!.includes("/loops/") ? (
+                  // Silent demonstration loop (own recordings): repeat it, no controls.
+                  <video src={ex!.animated_gif_url!} className="w-full h-full object-contain" muted playsInline autoPlay loop onError={() => setMediaError(true)} />
+                ) : (
+                  <video src={ex!.animated_gif_url!} className="w-full h-full object-contain" controls playsInline autoPlay onError={() => setMediaError(true)} />
+                )
               ) : ex?.animated_gif_url ? (
                 <img src={ex.animated_gif_url} alt={ex.name ?? ""} className="w-full h-full object-contain" onError={() => setMediaError(true)} />
               ) : (
