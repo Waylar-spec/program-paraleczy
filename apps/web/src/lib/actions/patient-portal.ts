@@ -1,6 +1,7 @@
 "use server"
 
 import { createServiceClient } from "@/lib/supabase/service"
+import { withMigratedMedia } from "@/lib/media-migration"
 
 export async function getPatientByCode(code: string) {
   const supabase = createServiceClient()
@@ -43,7 +44,13 @@ export async function getPatientPrograms(patientId: string) {
     .order("created_at", { ascending: false })
 
   if (error) return []
-  return data
+  return data.map((p) => ({
+    ...p,
+    patient_program_items: p.patient_program_items.map((i) => ({
+      ...i,
+      exercises: Array.isArray(i.exercises) ? i.exercises.map((e) => withMigratedMedia(e)) : i.exercises && withMigratedMedia(i.exercises),
+    })),
+  }))
 }
 
 export async function logExercise(params: {

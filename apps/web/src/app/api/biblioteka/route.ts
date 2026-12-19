@@ -10,6 +10,7 @@ export async function GET() {
     sb
       .from("exercises")
       .select("name, name_en, body_part, category, default_sets, default_reps, default_duration_seconds, animated_gif_url, video_url")
+      .or("migration_status.is.null,migration_status.neq.staged")
       .order("body_part", { ascending: true })
       .order("name", { ascending: true }),
     sb

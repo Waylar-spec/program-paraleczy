@@ -8,7 +8,7 @@ import { toast } from "sonner"
 import { useVimeoThumbnail } from "@/lib/hooks/useVimeoThumbnail"
 import { BreathingPlayer } from "./BreathingPlayer"
 import { TimedSessionCard } from "./TimedSessionCard"
-import { VoiceCueButton, hasOwnVoiceCue } from "./VoiceCueButton"
+import { VoiceCueButton, hasMatchingVoiceCue } from "./VoiceCueButton"
 import { VasPainModal } from "./VasPainModal"
 import { WorkoutPlayer, isGuidedExercise } from "./WorkoutPlayer"
 
@@ -918,7 +918,12 @@ function ExerciseSession({ item, isDone, onMark, onClose, onNext, hasNext, showV
               ) : isDirectMp4 ? (
                 <video src={ex!.video_url!} className="w-full h-full object-contain" controls playsInline autoPlay loop onError={() => setMediaError(true)} />
               ) : isVideoFile ? (
-                <video src={ex!.animated_gif_url!} className="w-full h-full object-contain" controls playsInline autoPlay onError={() => setMediaError(true)} />
+                ex!.animated_gif_url!.includes("/loops/") ? (
+                  // Silent demonstration loop (own recordings): repeat it, no controls.
+                  <video src={ex!.animated_gif_url!} className="w-full h-full object-contain" muted playsInline autoPlay loop onError={() => setMediaError(true)} />
+                ) : (
+                  <video src={ex!.animated_gif_url!} className="w-full h-full object-contain" controls playsInline autoPlay onError={() => setMediaError(true)} />
+                )
               ) : ex?.animated_gif_url ? (
                 <img src={ex.animated_gif_url} alt={ex.name ?? ""} className="w-full h-full object-contain" onError={() => setMediaError(true)} />
               ) : (
@@ -957,7 +962,7 @@ function ExerciseSession({ item, isDone, onMark, onClose, onNext, hasNext, showV
               {ex?.body_part && <p className="text-sm text-gray-400 mt-0.5">{ex.body_part}</p>}
             </div>
 
-            {ex && hasOwnVoiceCue(ex.audio_cue_url) && <VoiceCueButton url={ex.audio_cue_url!} />}
+            {ex && hasMatchingVoiceCue(ex) && <VoiceCueButton url={ex.audio_cue_url!} />}
 
             {paramsBlock}
 

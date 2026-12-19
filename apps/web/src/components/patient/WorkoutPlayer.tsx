@@ -5,6 +5,7 @@ import {
   X, Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Info, Check, Dumbbell, CheckCircle2,
 } from "lucide-react"
 import { VasPainModal } from "./VasPainModal"
+import { hasMatchingVoiceCue } from "./VoiceCueButton"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -381,7 +382,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
   const enterStep = useCallback((i: number) => {
     const s = steps[i]
     if (s.kind === "prep") {
-      const cue = exOf(items[s.ex])?.audio_cue_url
+      const cueEx = exOf(items[s.ex])
+      const cue = cueEx && hasMatchingVoiceCue(cueEx) ? cueEx.audio_cue_url : null
       const isLast = s.ex === items.length - 1 && items.length > 1
       if (isLast) {
         sounds.stopCue()
@@ -521,7 +523,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
     setVoiceOn(next)
     sounds.setEnabled(next)
     // Switching back on should be audible straight away.
-    if (next && step?.kind === "prep" && playingRef.current) sounds.playCue(ex?.audio_cue_url)
+    if (next && step?.kind === "prep" && playingRef.current) sounds.playCue(ex && hasMatchingVoiceCue(ex) ? ex.audio_cue_url : null)
   }
 
   const firstStepOf = (exIdx: number) => steps.findIndex((s) => s.ex === exIdx)

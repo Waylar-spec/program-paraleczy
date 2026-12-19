@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useMemo, useEffect, useRef } from "react"
+import Link from "next/link"
 import { Search, Filter, X, ChevronDown, ChevronUp } from "lucide-react"
 import { ExerciseCard } from "./ExerciseCard"
 
@@ -21,6 +22,7 @@ type Exercise = {
   is_favorite: boolean
   is_public: boolean
   practitioner_id: string | null
+  migration_status?: string | null
 }
 
 interface Props {
@@ -41,6 +43,7 @@ export function ExerciseLibrary({ exercises }: Props) {
   const [search, setSearch] = useState("")
   const [onlyOwn, setOnlyOwn] = useState(false)
   const [onlyPublic, setOnlyPublic] = useState(false)
+  const [onlyStaged, setOnlyStaged] = useState(false)
   const [onlyFavorites, setOnlyFavorites] = useState(false)
   const [selectedBodyParts, setSelectedBodyParts] = useState<Set<string>>(new Set())
   const [selectedCategories, setSelectedCategories] = useState<Set<string>>(new Set())
@@ -75,12 +78,14 @@ export function ExerciseLibrary({ exercises }: Props) {
   }, [exercises])
 
   const ownCount = exercises.filter((e) => !!e.practitioner_id).length
-  const publicCount = exercises.filter((e) => !e.practitioner_id).length
+  const isStaged = (e: Exercise) => e.migration_status === "staged"
+  const publicCount = exercises.filter((e) => !e.practitioner_id && !isStaged(e)).length
+  const stagedCount = exercises.filter(isStaged).length
 
   // Reset visible window whenever filters/search change
   useEffect(() => {
     setVisibleCount(PAGE_SIZE)
-  }, [search, onlyOwn, onlyPublic, onlyFavorites, selectedBodyParts, selectedCategories, selectedDifficulties])
+  }, [search, onlyOwn, onlyPublic, onlyStaged, onlyFavorites, selectedBodyParts, selectedCategories, selectedDifficulties])
 
   // Infinite scroll sentinel
   useEffect(() => {
@@ -105,14 +110,15 @@ export function ExerciseLibrary({ exercises }: Props) {
         if (!ex.name.toLowerCase().includes(q) && !(ex.name_en?.toLowerCase().includes(q))) return false
       }
       if (onlyOwn && !ex.practitioner_id) return false
-      if (onlyPublic && ex.practitioner_id) return false
+      if (onlyPublic && (ex.practitioner_id || isStaged(ex))) return false
+      if (onlyStaged && !isStaged(ex)) return false
       if (onlyFavorites && !ex.is_favorite) return false
       if (selectedBodyParts.size > 0 && (!ex.body_part || !selectedBodyParts.has(ex.body_part))) return false
       if (selectedCategories.size > 0 && (!ex.category || !selectedCategories.has(ex.category))) return false
       if (selectedDifficulties.size > 0 && (!ex.difficulty || !selectedDifficulties.has(ex.difficulty))) return false
       return true
     })
-  }, [exercises, search, onlyOwn, onlyPublic, onlyFavorites, selectedBodyParts, selectedCategories, selectedDifficulties])
+  }, [exercises, search, onlyOwn, onlyPublic, onlyStaged, onlyFavorites, selectedBodyParts, selectedCategories, selectedDifficulties])
 
   function toggleBodyPart(bp: string) {
     setSelectedBodyParts((prev) => {
@@ -142,6 +148,7 @@ export function ExerciseLibrary({ exercises }: Props) {
     setSearch("")
     setOnlyOwn(false)
     setOnlyPublic(false)
+    setOnlyStaged(false)
     setOnlyFavorites(false)
     setSelectedBodyParts(new Set())
     setSelectedCategories(new Set())
@@ -150,7 +157,7 @@ export function ExerciseLibrary({ exercises }: Props) {
   }
 
   const hasActiveFilters =
-    onlyOwn || onlyPublic || onlyFavorites ||
+    onlyOwn || onlyPublic || onlyStaged || onlyFavorites ||
     selectedBodyParts.size > 0 || selectedCategories.size > 0 || selectedDifficulties.size > 0
 
   const filteredBodyParts = useMemo(() => {
@@ -184,18 +191,32 @@ export function ExerciseLibrary({ exercises }: Props) {
           <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Źródło</p>
           <label className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors text-sm ${onlyOwn ? "bg-navy-500 text-white" : "hover:bg-gray-100 text-gray-700"}`}>
             <span className="flex items-center gap-2">
-              <input type="checkbox" checked={onlyOwn} onChange={(e) => { setOnlyOwn(e.target.checked); if (e.target.checked) setOnlyPublic(false) }} className="hidden" />
+              <input type="checkbox" checked={onlyOwn} onChange={(e) => { setOnlyOwn(e.target.checked); if (e.target.checked) { setOnlyPublic(false); setOnlyStaged(false) } }} className="hidden" />
               Moje ćwiczenia
             </span>
             <span className={`text-xs ${onlyOwn ? "text-white/70" : "text-gray-400"}`}>({ownCount})</span>
           </label>
           <label className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors text-sm ${onlyPublic ? "bg-navy-500 text-white" : "hover:bg-gray-100 text-gray-700"}`}>
             <span className="flex items-center gap-2">
-              <input type="checkbox" checked={onlyPublic} onChange={(e) => { setOnlyPublic(e.target.checked); if (e.target.checked) setOnlyOwn(false) }} className="hidden" />
+              <input type="checkbox" checked={onlyPublic} onChange={(e) => { setOnlyPublic(e.target.checked); if (e.target.checked) { setOnlyOwn(false); setOnlyStaged(false) } }} className="hidden" />
               Biblioteka ogólna
             </span>
             <span className={`text-xs ${onlyPublic ? "text-white/70" : "text-gray-400"}`}>({publicCount})</span>
           </label>
+          {stagedCount > 0 && (
+            <>
+              <label className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors text-sm ${onlyStaged ? "bg-emerald-600 text-white" : "hover:bg-gray-100 text-gray-700"}`}>
+                <span className="flex items-center gap-2">
+                  <input type="checkbox" checked={onlyStaged} onChange={(e) => { setOnlyStaged(e.target.checked); if (e.target.checked) { setOnlyOwn(false); setOnlyPublic(false) } }} className="hidden" />
+                  Nowe z migracji
+                </span>
+                <span className={`text-xs ${onlyStaged ? "text-white/70" : "text-gray-400"}`}>({stagedCount})</span>
+              </label>
+              <Link href="/biblioteka/migracja" className="block px-2.5 py-1 text-xs text-emerald-700 hover:underline">
+                Przegląd migracji →
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Favorites */}
@@ -342,6 +363,11 @@ export function ExerciseLibrary({ exercises }: Props) {
             {onlyPublic && (
               <span className="inline-flex items-center gap-1 text-xs bg-navy-50 text-navy-700 px-2 py-0.5 rounded-full">
                 Biblioteka ogólna <button onClick={() => setOnlyPublic(false)}><X size={11} /></button>
+              </span>
+            )}
+            {onlyStaged && (
+              <span className="inline-flex items-center gap-1 text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">
+                Nowe z migracji <button onClick={() => setOnlyStaged(false)}><X size={11} /></button>
               </span>
             )}
             {onlyFavorites && (

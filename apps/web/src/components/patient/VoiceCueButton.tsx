@@ -3,11 +3,18 @@
 import { useEffect, useRef, useState } from "react"
 import { Volume2, Pause } from "lucide-react"
 
-/** Cues recorded for this app live in our own storage. The ones borrowed
- * from Fizjofy (cdn.fizjofy.pl) stay out of this view until each has been
- * checked against the video it would play over. */
-export function hasOwnVoiceCue(url: string | null | undefined): url is string {
-  return !!url && url.includes("/exercise-media/cues/")
+const FIZJOFY_CDN = "https://cdn.fizjofy.pl/"
+
+/** True when the spoken instruction was recorded for the video the patient
+ * sees: our own cues, or a Fizjofy cue playing over the Fizjofy loop of the
+ * same exercise. A Fizjofy cue over a Physitrack video would describe a
+ * different recording, so it stays silent. */
+export function hasMatchingVoiceCue(ex: { audio_cue_url?: string | null; animated_gif_url?: string | null }): boolean {
+  const cue = ex.audio_cue_url
+  if (!cue) return false
+  if (cue.includes("/exercise-media/cues/")) return true
+  const slug = cue.startsWith(`${FIZJOFY_CDN}cues/`) ? cue.slice(`${FIZJOFY_CDN}cues/`.length).replace(/\.mp3$/, "") : null
+  return !!slug && ex.animated_gif_url === `${FIZJOFY_CDN}loops/${slug}.mp4`
 }
 
 /** Spoken instruction for the exercise. Tries to start on its own when the

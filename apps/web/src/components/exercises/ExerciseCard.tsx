@@ -26,6 +26,7 @@ type Exercise = {
   is_favorite: boolean
   is_public: boolean
   practitioner_id: string | null
+  migration_status?: string | null
 }
 
 
@@ -44,6 +45,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
   const { addExercise, removeExercise, hasExercise, exercises, isOpen: builderOpen } = useProgramBuilder()
   const inProgram = hasExercise(exercise.id)
   const isOwn = !!exercise.practitioner_id
+  const isStaged = exercise.migration_status === "staged"
 
   const hasThumb = !!exercise.thumbnail_url
   // Direct mp4 (e.g. Physitrack) — shown as looping demo video
@@ -176,8 +178,8 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
             )}
           </button>
 
-          {/* Favorite top-right */}
-          <button
+          {/* Favorite top-right (staged rows have no owner yet, so nothing to save it on) */}
+          {!isStaged && <button
             onClick={handleFavorite}
             className="absolute top-2 right-2 p-1.5 rounded-lg bg-white/80 hover:bg-white transition-colors z-10"
           >
@@ -185,9 +187,13 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
               size={14}
               className={favorite ? "text-yellow-400 fill-yellow-400" : "text-gray-400"}
             />
-          </button>
+          </button>}
 
-          {!isOwn && (
+          {isStaged ? (
+            <span className="absolute bottom-2 left-2 text-xs px-1.5 py-0.5 rounded bg-emerald-600 text-white font-medium z-10">
+              Nowe
+            </span>
+          ) : !isOwn && (
             <span className="absolute bottom-2 left-2 text-xs px-1.5 py-0.5 rounded bg-navy-500 text-white font-medium z-10">
               Biblioteka
             </span>

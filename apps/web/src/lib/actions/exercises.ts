@@ -3,6 +3,7 @@
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { withMigratedMedia } from "@/lib/media-migration"
 
 // ─── Cached query (uses service client — no request-scoped cookies needed) ────
 
@@ -10,8 +11,10 @@ async function _fetchExercises(userId: string, bodyPart?: string, search?: strin
   const sb = createServiceClient()
   let query = sb
     .from("exercises")
-    .select("id, name, name_en, description, body_part, category, difficulty, default_sets, default_reps, default_duration_seconds, thumbnail_url, animated_gif_url, video_url, is_favorite, is_public, practitioner_id")
-    .or(`practitioner_id.eq.${userId},is_public.eq.true`)
+    .select("id, name, name_en, description, body_part, category, difficulty, default_sets, default_reps, default_duration_seconds, thumbnail_url, animated_gif_url, video_url, is_favorite, is_public, practitioner_id, migration_status")
+    // Staged = imported by migrate-media.mjs and not published yet; shown here
+    // for review, invisible to the version currently in production.
+    .or(`practitioner_id.eq.${userId},is_public.eq.true,migration_status.eq.staged`)
     .order("is_favorite", { ascending: false })
     .order("created_at", { ascending: false })
 
@@ -19,12 +22,12 @@ async function _fetchExercises(userId: string, bodyPart?: string, search?: strin
   if (search) query = query.or(`name.ilike.%${search}%,name_en.ilike.%${search}%`)
 
   const { data } = await query
-  return data ?? []
+  return (data ?? []).map((e) => withMigratedMedia(e))
 }
 
 const _cachedFetchExercises = unstable_cache(
   _fetchExercises,
-  ["exercises"],
+  ["exercises-v2"],
   { tags: ["exercises"], revalidate: 120 },
 )
 
