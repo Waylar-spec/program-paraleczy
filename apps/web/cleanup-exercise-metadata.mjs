@@ -19,7 +19,7 @@
 
 import pg from '/Users/wojciechdymek/Documents/Local Sites/Program.paraleczy/node_modules/.pnpm/pg@8.20.0/node_modules/pg/lib/index.js'
 const { Client } = pg
-const client = new Client({ connectionString: 'postgresql://postgres.xehgkblqiixwhnhjupuv:VUYeoo9AdgdCTDH3@aws-0-eu-west-1.pooler.supabase.com:6543/postgres' })
+const client = new Client({ connectionString: process.env.DATABASE_URL /* uruchamiaj: node --env-file=.env.local <skrypt> */ })
 await client.connect()
 
 // ── BODY_PART cleanup ─────────────────────────────────────────────────────────
