@@ -11,7 +11,10 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code")
   const token_hash = searchParams.get("token_hash")
   const type = searchParams.get("type") as EmailOtpType | null
-  const next = searchParams.get("next") ?? "/pacjenci"
+  // Tylko ścieżka w obrębie aplikacji: "@evil.pl" albo "//evil.pl" po doklejeniu do origin
+  // przekierowałyby na obcą domenę (open redirect w linku z maila).
+  const rawNext = searchParams.get("next") ?? "/pacjenci"
+  const next = /^\/(?![\/\\])/.test(rawNext) ? rawNext : "/pacjenci"
 
   // Links requested from the browser use PKCE and arrive with `code`;
   // admin-generated links arrive with `token_hash`.
