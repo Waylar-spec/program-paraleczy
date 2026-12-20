@@ -13,14 +13,12 @@ export type IntroRow = { id: string; name: string; still: string | null; dose: s
 export function PlayerIntro({
   rows,
   minutes,
-  prepSec,
   starting,
   onStart,
   onClose,
 }: {
   rows: IntroRow[]
   minutes: number
-  prepSec: number
   starting: boolean
   onStart: () => void
   onClose: () => void
@@ -62,7 +60,7 @@ export function PlayerIntro({
             <div className="min-w-0">
               <p className="text-[15px] font-semibold">Włącz dźwięk w telefonie</p>
               <p className="text-[13.5px] leading-[1.45] mt-1" style={{ color: P.text2 }}>
-                Przed każdym ćwiczeniem masz {prepSec} s na ustawienie się. Czas serii i przerw leci sam,
+                Lektor podpowie, jak wykonać każde ćwiczenie. Czas serii i przerw leci sam,
                 a przy powtórzeniach ćwiczysz we własnym tempie i klikasz {"„Seria zrobiona”"}.
               </p>
             </div>

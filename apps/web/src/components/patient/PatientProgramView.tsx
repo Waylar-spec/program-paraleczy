@@ -10,6 +10,7 @@ import { Check, Play } from "lucide-react"
 import { toast } from "sonner"
 import { logExercise } from "@/lib/actions/patient-portal"
 import { WorkoutPlayer, isGuidedExercise } from "./WorkoutPlayer"
+import { PhaseHelp } from "./session/PhaseHelp"
 import { ExerciseSession } from "./session/ExerciseSession"
 import { ExerciseRow } from "./session/ExerciseRow"
 import { ExerciseThumb } from "./session/ExerciseThumb"
@@ -154,7 +155,10 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
 
         {/* Head */}
         <div className="px-5 pt-[18px]">
-          <p className="text-[13px] text-[#9a9a9a] truncate">{kicker}</p>
+          <div className="flex items-center gap-2 min-w-0">
+            <p className="text-[13px] text-[#9a9a9a] truncate">{kicker}</p>
+            {phaseInfo ? <PhaseHelp phase={phaseInfo} /> : null}
+          </div>
           <h1 className="mt-3 mb-2.5 text-[33px] leading-[36px] font-medium tracking-[-1.2px] text-white">
             {program.name}
           </h1>

@@ -5,7 +5,8 @@ import { Dumbbell } from "lucide-react"
 import { useProgramBuilder } from "@/store/programBuilder"
 import { ProgramBuilderPanel } from "./ProgramBuilderPanel"
 
-export function ProgramBuilderButton() {
+/** `block` = full-width button in the sidebar, preview opens to the right. */
+export function ProgramBuilderButton({ block = false }: { block?: boolean }) {
   const { exercises, contentItems, open, isOpen } = useProgramBuilder()
   const count = exercises.length + contentItems.length
   const [hovered, setHovered] = useState(false)
@@ -25,13 +26,15 @@ export function ProgramBuilderButton() {
 
   return (
     <div
-      className="relative"
+      className={block ? "relative w-full" : "relative"}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       <button
         onClick={open}
-        className="relative inline-flex items-center gap-1.5 h-7 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium transition-colors"
+        className={block
+          ? "relative w-full inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl bg-navy-500 hover:bg-navy-600 text-white text-[13.5px] font-semibold transition-colors"
+          : "relative inline-flex items-center gap-1.5 h-7 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium transition-colors"}
       >
         Edytor programów
         {count > 0 && (
@@ -48,7 +51,7 @@ export function ProgramBuilderButton() {
 
       {/* Hover preview — hidden when builder is open */}
       {hovered && !isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-xl border border-gray-200 shadow-lg z-50 overflow-hidden pointer-events-none">
+        <div className={`absolute ${block ? "left-full top-0 ml-3" : "right-0 top-full mt-2"} w-64 bg-white rounded-xl border border-gray-200 shadow-lg z-50 overflow-hidden pointer-events-none`}>
           <div className="px-4 py-3 border-b border-gray-100">
             <p className="text-xs font-semibold text-gray-700">Wybrana treść ({count})</p>
           </div>

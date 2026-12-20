@@ -53,8 +53,9 @@ function exOf(item: PlayerItem): PlayerExercise | null {
 
 // ─── Session plan ─────────────────────────────────────────────────────────────
 
-/** Time to get into position before each exercise; the voice cue plays here. */
-const PREP_SEC = 10
+/** Time to get into position before an exercise that has no voice instruction.
+ * Exercises with one start straight away and the voice talks over the loop. */
+const PREP_SEC = 5
 /** "Trzy... dwa... jeden." lasts about 3 s and ends as the set starts. */
 const COUNTDOWN_SEC = 3.2
 /** Only used to estimate the total time on the start screen. */
@@ -82,6 +83,18 @@ function stepDur(s: Step): number | null {
   return "dur" in s ? s.dur : null
 }
 
+function hasCue(item: PlayerItem) {
+  const ex = exOf(item)
+  return !!ex && hasMatchingVoiceCue(ex)
+}
+
+/** The first set of an exercise that starts without a prep step: its voice
+ * instruction plays as the set begins. */
+function opensWithCue(steps: Step[], i: number) {
+  const s = steps[i]
+  return s?.kind === "work" && s.set === 1 && steps[i - 1]?.kind !== "prep"
+}
+
 function buildSteps(items: PlayerItem[]): Step[] {
   const steps: Step[] = []
   if (items.length) steps.push({ kind: "talk", talk: "welcome", ex: 0, dur: TALK.welcome.dur })
@@ -92,7 +105,7 @@ function buildSteps(items: PlayerItem[]): Step[] {
     // The program's own rest wins over the exercise default; 0 means no rest.
     const rest = Math.min(180, Math.max(0, item.rest_seconds ?? exOf(item)?.default_rest_seconds ?? 30))
 
-    steps.push({ kind: "prep", ex, dur: PREP_SEC })
+    if (!hasCue(item)) steps.push({ kind: "prep", ex, dur: PREP_SEC })
     for (let set = 1; set <= sets; set++) {
       if (reps && hold && reps > 1) {
         // "10 × 10 s" = ten holds per set with a short release between them.
@@ -341,6 +354,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
   /** A sheet paused the session; closing it resumes only if it was playing. */
   const resumeAfterSheetRef = useRef(false)
   const landscape = useIsLandscape()
+  const startedRef = useRef(false)
 
   // The clock lives in refs so the 200 ms tick never has to re-subscribe.
   const stepIdxRef = useRef(0)
@@ -373,7 +387,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
     const s = steps[i]
     if (s.kind === "talk") {
       sounds.playCue(TALK[s.talk].url)
-    } else if (s.kind === "prep") {
+    } else if (s.kind === "prep" || opensWithCue(steps, i)) {
       const cueEx = exOf(items[s.ex])
       const cue = cueEx && hasMatchingVoiceCue(cueEx) ? cueEx.audio_cue_url : null
       const isLast = s.ex === items.length - 1 && items.length > 1
@@ -485,7 +499,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
         fireOnce("321", () => sounds.play("trzy-dwa-jeden"))
       }
       if (s.kind === "work" && s.mode === "time" && dur >= 25 && left <= 10) {
-        fireOnce("last10", () => sounds.play("ostatnie-dziesiec-sekund"))
+        if (!sounds.cueLeft()) fireOnce("last10", () => sounds.play("ostatnie-dziesiec-sekund"))
       }
       if (s.kind === "work" && s.mode === "hold") {
         // Chime at the end of every hold — the moment to let go.
@@ -501,7 +515,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
 
   // ── Controls ──
   const start = async () => {
-    if (starting) return
+    if (startedRef.current) return
+    startedRef.current = true
     setStarting(true)
     await sounds.unlock()
     setPhase("running")
@@ -525,7 +540,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
     sounds.setEnabled(next)
     // Switching back on should be audible straight away.
     if (next && step?.kind === "talk" && playingRef.current) sounds.playCue(TALK[step.talk].url)
-    if (next && step?.kind === "prep" && playingRef.current) sounds.playCue(ex && hasMatchingVoiceCue(ex) ? ex.audio_cue_url : null)
+    if (next && (step?.kind === "prep" || opensWithCue(steps, stepIdx)) && playingRef.current) sounds.playCue(ex && hasMatchingVoiceCue(ex) ? ex.audio_cue_url : null)
   }
 
   const firstStepOf = (exIdx: number) => steps.findIndex((s) => s.ex === exIdx && s.kind !== "talk")
@@ -617,7 +632,6 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
       <PlayerIntro
         rows={exerciseCards.map((c) => ({ id: c.id, name: c.name, still: c.still, dose: c.idleLabel }))}
         minutes={Math.max(1, Math.round(totalEstimate / 60))}
-        prepSec={PREP_SEC}
         starting={starting}
         onStart={start}
         onClose={onClose}
@@ -846,7 +860,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: P.accent }}>Wstęp</p>
                   <p className="mt-3 text-[28px] font-semibold tracking-[-0.03em] leading-tight">Witaj w programie</p>
                   <ul className="mt-5 space-y-2.5 text-left text-[15px] leading-[1.4] max-w-sm" style={{ color: "#d4d4d4" }}>
-                    <li>• Przed każdym ćwiczeniem usłyszysz instrukcję i masz chwilę na ustawienie się.</li>
+                    <li>• Przy każdym ćwiczeniu usłyszysz krótką instrukcję — ćwicz razem z nagraniem.</li>
                     <li>• Ćwicz spokojnie, we własnym tempie, oddychaj swobodnie.</li>
                     <li>• <span className="text-white font-semibold">Ostry lub narastający ból = przerwij</span> i napisz do fizjoterapeuty.</li>
                   </ul>

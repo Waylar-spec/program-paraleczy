@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Dumbbell } from "lucide-react"
+import { Watermark } from "./Watermark"
 
 export type MediaSource = {
   name: string
@@ -114,6 +115,7 @@ export function LoopMedia({ ex, playing }: { ex: MediaSource | null; playing: bo
             onError={onError}
           />
         )}
+        <Watermark />
       </div>
     </div>
   )

@@ -6,6 +6,7 @@ import { Check, ChevronRight, Clock, ListChecks, Play, RotateCcw, ShieldCheck, T
 import { BreathingPlayer } from "../BreathingPlayer"
 import { TimedSessionCard } from "../TimedSessionCard"
 import { VoiceCueButton, hasMatchingVoiceCue } from "../VoiceCueButton"
+import { Watermark } from "../player/Watermark"
 import { VasPainModal } from "../VasPainModal"
 import { ExerciseFlagButton } from "@/components/feedback/ExerciseFlagButton"
 import { DescriptionFormatter } from "./DescriptionFormatter"
@@ -34,9 +35,9 @@ interface Props {
 
 function getEmbedUrl(url: string): string | null {
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)
-  if (yt) return `https://www.youtube.com/embed/${yt[1]}?rel=0&autoplay=1`
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}?rel=0&autoplay=1&mute=1`
   const vi = url.match(/vimeo\.com\/(?:video\/)?(\d+)/)
-  if (vi) return `https://player.vimeo.com/video/${vi[1]}?autoplay=1&dnt=1`
+  if (vi) return `https://player.vimeo.com/video/${vi[1]}?autoplay=1&muted=1&dnt=1`
   return null
 }
 
@@ -135,6 +136,8 @@ export function ExerciseSession({
   const gifIsVideo = !!gif && /\.(mp4|webm)(\?|$)/i.test(gif)
   const hasMedia = !mediaError && (!!embedUrl || directMp4 || !!gif)
 
+  // Autoplaying footage starts muted. A computer lets it play with sound, and it
+  // would talk over the voice instruction (phones block that on their own).
   let media: React.ReactNode
   if (!hasMedia) {
     media = ex?.thumbnail_url && !mediaError ? (
@@ -152,13 +155,13 @@ export function ExerciseSession({
   } else if (embedUrl) {
     media = <iframe src={embedUrl} title={ex?.name ?? "Wideo"} className="w-full h-full" allowFullScreen allow="autoplay; encrypted-media" />
   } else if (directMp4) {
-    media = <video src={ex!.video_url!} className="w-full h-full object-contain" controls playsInline autoPlay loop onError={() => setMediaError(true)} />
+    media = <video src={ex!.video_url!} className="w-full h-full object-contain" controls muted playsInline autoPlay loop onError={() => setMediaError(true)} />
   } else if (gifIsVideo) {
     media = gif!.includes("/loops/") ? (
       // Silent demonstration loop (own recordings): repeat it, no controls.
       <video src={gif!} className="w-full h-full object-contain" muted playsInline autoPlay loop onError={() => setMediaError(true)} />
     ) : (
-      <video src={gif!} className="w-full h-full object-contain" controls playsInline autoPlay onError={() => setMediaError(true)} />
+      <video src={gif!} className="w-full h-full object-contain" controls muted playsInline autoPlay onError={() => setMediaError(true)} />
     )
   } else {
     media = <img src={gif!} alt={ex?.name ?? ""} className="w-full h-full object-contain" onError={() => setMediaError(true)} />
@@ -187,6 +190,7 @@ export function ExerciseSession({
       <div className="relative mx-auto max-w-[480px] pb-[112px]">
         <div className={`relative w-full h-[300px] overflow-hidden ${hasMedia ? "bg-black" : ""}`}>
           {media}
+          {hasMedia && <Watermark />}
           {!hasMedia ? <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#150d0c] pointer-events-none" /> : null}
         </div>
 
