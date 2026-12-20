@@ -1,0 +1,108 @@
+// Treści materiałów edukacyjnych (seria v3 — podejście neuro / P-DTR).
+// Bloki: p, h2, callout {title?, text}, table {head, rows}, steps [{t, d}], list [..], flags [..]
+// Zasady: prosty język, forma "Ty", bez wymyślonych liczb, bez dawek leków, bez obietnic wyleczenia.
+
+const FLAGS = [
+  "utrata kontroli nad pęcherzem lub jelitami",
+  "drętwienie w okolicy krocza i wewnętrznej strony ud",
+  "narastające osłabienie nogi lub ręki",
+  "gorączka razem z bólem kręgosłupa",
+  "ból po poważnym urazie (upadek, wypadek)",
+  "silny ból w nocy, niezależny od pozycji, albo utrata wagi bez przyczyny",
+]
+
+export const DOCS = [
+  {
+    slug: "jak-pracuje",
+    name: "Jak pracuję — metoda P-DTR i ćwiczenia",
+    body_part: "Ogólne",
+    kicker: "Para Leczy · jak pracuję",
+    title: "Dlaczego boli — i jak to zmieniamy",
+    lead: "Krótko i prostym językiem: na czym polega metoda P-DTR, dlaczego sam masaż zwykle daje ulgę tylko na chwilę i po co są ćwiczenia w aplikacji.",
+    blocks: [
+      { h2: "Ból i napięcie to decyzja układu nerwowego" },
+      { p: "Twój mózg cały czas dostaje informacje z milionów czujników — receptorów w skórze, mięśniach, ścięgnach, stawach i powięzi. Na ich podstawie ocenia: jest bezpiecznie albo jest zagrożenie. Kiedy uzna, że coś jest zagrożone, włącza ochronę: napina jedne mięśnie, wyłącza inne, ogranicza ruch i wysyła ból." },
+      { p: "To mądry mechanizm — po urazie chroni Cię przed kolejnym. Kłopot zaczyna się, gdy ochrona zostaje włączona dłużej, niż trzeba. Tkanka dawno się zagoiła, a układ nerwowy dalej „pamięta” stare skręcenie, upadek, bliznę po operacji czy przeciążenie i działa tak, jakby zagrożenie wciąż było." },
+      { callout: { title: "Jak alarm samochodowy", text: "Wyobraź sobie alarm, który wyje od podmuchu wiatru. Samochód jest cały — źle ustawiony jest czujnik. Wymiana szyb nic nie da. Trzeba przestawić czujnik." } },
+      { h2: "Dlaczego często boli gdzie indziej" },
+      { p: "Układ nerwowy działa jak jedna sieć. Ochrona po starym skręceniu kostki potrafi „wyłączyć” mięsień pośladkowy, a to przeciąża kolano albo plecy. Dlatego przyczyna bywa w zupełnie innym miejscu niż ból, a badania (RTG, rezonans) są „w normie” albo pokazują zmiany, które bólu nie tłumaczą." },
+      { h2: "Dlaczego sam masaż zwykle nie wystarcza" },
+      { p: "Masaż, rozluźnianie i rolowanie są przyjemne i dają ulgę. Ale mięsień jest napięty, bo układ nerwowy każe mu być napiętym. Jeśli rozluźnisz mięsień, a nie zmienisz informacji, która to napięcie zleca — po kilku godzinach albo dniach wszystko wraca. To jak wycieranie podłogi, kiedy kran dalej cieknie." },
+      { table: { head: ["", "Sam masaż / rozluźnianie", "P-DTR + ćwiczenia"], rows: [
+        ["Na co działa", "na mięsień, który jest napięty", "na informację, która każe mu być napiętym"],
+        ["Jak długo trzyma", "zwykle godziny lub dni", "zmiana, którą utrwalasz ćwiczeniami"],
+        ["Twoja rola", "leżysz i czekasz", "ćwiczysz krótko i regularnie"],
+      ] } },
+      { p: "Masaż nie jest zły — bywa dobrym dodatkiem. Po prostu sam nie zmienia przyczyny.", small: true },
+      { h2: "Na czym polega P-DTR" },
+      { p: "P-DTR (Proprioceptive Deep Tendon Reflex) to metoda pracy z układem nerwowym przez receptory i odruchy. Wizyta wygląda tak:" },
+      { steps: [
+        { t: "Testuję mięśnie", d: "Delikatny test siły to mój „wskaźnik” — pokazuje, jak Twój układ nerwowy reaguje na to, co robię." },
+        { t: "Szukam, co włącza ochronę", d: "Dotyk, ucisk, ustawienie stawu, rozciągnięcie, czasem ruch oczu albo oddech. Gdy mięsień nagle słabnie, wiem, że ten bodziec układ nerwowy odbiera jako zagrożenie." },
+        { t: "Koryguję", d: "Łączę ten bodziec z odruchem ze ścięgna (szybkie, lekkie stuknięcie). Układ nerwowy dostaje nową, poprawną informację i wyłącza niepotrzebną ochronę." },
+        { t: "Sprawdzam od razu", d: "Siła, zakres ruchu i ból zwykle zmieniają się jeszcze w trakcie wizyty — sprawdzamy to razem." },
+      ] },
+      { p: "Bez trzaskania, bez bólu, bez mocnego ugniatania. To delikatna, precyzyjna praca.", small: true },
+      { h2: "Po co ćwiczenia — przetorowanie nowej drogi" },
+      { p: "Korekta na wizycie otwiera nową drogę. Ale przez miesiące albo lata Twój układ nerwowy chodził starą, „ochronną” ścieżką — jest wydeptana i wygodna. Nowa droga jest na początku jak ścieżka w wysokiej trawie: da się nią przejść, ale łatwo zawrócić na starą." },
+      { p: "Ćwiczenia w aplikacji są dobrane tak, żeby tę nową drogę przetorować: wzmocnić mięśnie, które znów „się włączyły”, pokazać mózgowi, że ruch jest bezpieczny, i utrwalić nowy wzorzec. Każde powtórzenie to jeden krok po nowej ścieżce." },
+      { callout: { title: "Regularność ważniejsza niż wysiłek", text: "Lepiej 10 minut codziennie niż godzina raz w tygodniu. Układ nerwowy uczy się przez powtarzanie, nie przez zmęczenie." } },
+      { h2: "Czego się spodziewać" },
+      { list: [
+        "Często poczujesz różnicę już na pierwszej wizycie — lżejszy ruch, większy zakres, mniej bólu.",
+        "Przez dzień–dwa po wizycie możesz być zmęczony albo czuć się „inaczej” w ciele. To normalne — układ nerwowy się przestawia.",
+        "Objawy mogą na chwilę wracać, zwłaszcza po stresie, złym śnie albo dużym wysiłku. To nie porażka, tylko znak, że nowy wzorzec jeszcze się utrwala.",
+        "Zwykle potrzeba kilku wizyt w odstępach, a pomiędzy nimi — ćwiczeń.",
+      ] },
+      { h2: "Twoja rola" },
+      { list: [
+        "Rób ćwiczenia z aplikacji — krótko, regularnie, bez ostrego bólu.",
+        "Po treningu zaznacz, jak bolało — widzę to i dopasowuję plan.",
+        "Dbaj o sen i odpoczynek — zmęczony, zestresowany układ nerwowy szybciej włącza ochronę.",
+        "Pisz na czacie, jeśli coś Cię niepokoi.",
+      ] },
+      { flags: FLAGS },
+    ],
+  },
+  {
+    slug: "bol-przewlekly",
+    name: "Ból przewlekły — gdy alarm nie chce się wyłączyć",
+    body_part: "Ogólne",
+    replaces: "Bol Przewlekly",
+    kicker: "Para Leczy · edukacja",
+    title: "Ból przewlekły — gdy alarm nie chce się wyłączyć",
+    lead: "Dlaczego ból potrafi trwać, mimo że tkanki dawno się zagoiły, i co realnie możesz z tym zrobić.",
+    blocks: [
+      { h2: "Ból ostry a przewlekły" },
+      { p: "Ból ostry pojawia się przy urazie i jest potrzebny — mówi „uważaj, chroń to miejsce”. Gdy tkanka się goi, zwykle w ciągu kilku tygodni, ból słabnie." },
+      { p: "O bólu przewlekłym mówimy, gdy trwa ponad trzy miesiące. Najczęściej tkanka jest już zagojona, a ból został, bo zmienił się sam układ nerwowy: stał się nadwrażliwy. Działa jak wzmacniacz podkręcony na maksimum — zwykłe sygnały z ciała odbiera jako zagrożenie." },
+      { callout: { title: "Twój ból jest prawdziwy", text: "To, że badania wychodzą „w normie”, nie znaczy, że coś sobie wymyślasz. Znaczy, że problem leży w tym, jak układ nerwowy przetwarza sygnały — a to da się zmienić." } },
+      { h2: "Co się dzieje w układzie nerwowym" },
+      { list: [
+        "Próg bólu się obniża — boli przy rzeczach, które wcześniej nie bolały.",
+        "Ból się rozlewa albo wędruje — na sąsiednie okolice, czasem na drugą stronę ciała.",
+        "Na ból wpływa wszystko, co układ nerwowy odbiera jako obciążenie: stres, zły sen, zmęczenie, zmartwienia.",
+        "Receptory w miejscach dawnych urazów, blizn i przeciążeń dalej wysyłają sygnał „zagrożenie” — choć zagrożenia już nie ma.",
+      ] },
+      { p: "Zmiany „zwyrodnieniowe” na RTG czy rezonansie są bardzo częste także u osób, które nic nie boli. Same w sobie zwykle nie tłumaczą bólu przewlekłego." },
+      { h2: "Błędne koło" },
+      { p: "Ból → strach przed ruchem → unikanie → słabsze mięśnie i jeszcze czujniejszy układ nerwowy → więcej bólu. Z tego koła wychodzi się małymi, bezpiecznymi krokami — nie czekając, aż ból sam zniknie." },
+      { h2: "Jak pracujemy" },
+      { steps: [
+        { t: "Wyłączamy fałszywe alarmy (P-DTR)", d: "Szukam bodźców, na które Twój układ nerwowy reaguje ochroną — dawnych urazów, blizn, przeciążeń — i koryguję je przez receptory i odruchy. Czujność układu nerwowego spada." },
+        { t: "Przecieramy nową drogę (ćwiczenia)", d: "Stopniowe, regularne ćwiczenia pokazują mózgowi, że ruch jest bezpieczny, i utrwalają to, co odblokowaliśmy na wizycie." },
+        { t: "Uspokajamy całość (codzienność)", d: "Sen, oddech i stres to sygnały, które układ nerwowy dostaje przez całą dobę. Małe zmiany tutaj obniżają ogólną czujność." },
+      ] },
+      { h2: "Co możesz zrobić sam" },
+      { list: [
+        "Ruszaj się codziennie, ale trochę mniej, niż myślisz, że dasz radę. Dobra dawka to taka, po której następnego dnia nie jest gorzej.",
+        "Ból w trakcie ćwiczeń do ok. 3–4 na 10, który do następnego dnia wraca do Twojej normy, jest w porządku.",
+        "Kilka minut dziennie spokojnego oddechu z wydechem dłuższym niż wdech — to prosty sygnał bezpieczeństwa dla układu nerwowego.",
+        "Kładź się i wstawaj o podobnych porach — wyspany układ nerwowy jest mniej czujny.",
+        "Rób rzeczy, które lubisz, i spotykaj się z ludźmi. Przyjemność to też sygnał „jest bezpiecznie”.",
+        "Gorszy dzień to nie uszkodzenie. Zmniejsz dawkę, ale nie odstawiaj ruchu całkiem.",
+      ] },
+      { flags: FLAGS },
+    ],
+  },
+]

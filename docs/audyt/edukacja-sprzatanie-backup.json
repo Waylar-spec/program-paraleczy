@@ -1,0 +1,414 @@
+{
+ "deletedRows": {
+  "protocol_phase_content": [
+   {
+    "id": "b30f2e19-7c43-4822-ae91-d090ddcb2dc7",
+    "phase_id": "c7357ad5-9522-499f-be4a-9ad53206adcc",
+    "content_id": "3fb0d09e-2bff-438a-bc18-ace3834696cc",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "8d48cd0e-99b1-4f90-8f01-11d9537fe70c",
+    "phase_id": "f851a2a6-b7ae-485e-bee8-696008041285",
+    "content_id": "ae8d96d4-9f5a-458e-a73c-c61074e004b9",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "9d020ba3-cabc-435c-88fa-dce088974137",
+    "phase_id": "1ea556d8-26f4-4050-af7d-4fae8048019a",
+    "content_id": "453127b0-a464-463f-8be3-5d34df7310b1",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "73034ce3-c20b-4cf9-8226-1d78919291ec",
+    "phase_id": "36847470-698a-4fb4-98cc-076578558099",
+    "content_id": "d8ee0aba-b3e9-4113-8cbb-21d65a11390b",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "d1ac8fe2-d357-429c-821e-b79808a9d6e1",
+    "phase_id": "d1ddfd7f-684e-4212-a4bd-74f0f152445e",
+    "content_id": "046bcc18-9109-4db2-b3b6-b93a6767e8b8",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "708d80a3-82b3-47bf-8a8c-a901fd6b0d06",
+    "phase_id": "6816cefe-552f-4b4f-8461-fb0afeae0022",
+    "content_id": "dc790cd3-a5c6-43e3-a3ed-52426be1f352",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "d6ecf7cd-8454-4ba4-a1e8-32e5e71344e0",
+    "phase_id": "89860515-c1b1-4058-8752-a9d948ef0dae",
+    "content_id": "041c258b-0f6f-498a-ab80-f7c257803783",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "1ebbca43-c01c-468c-8161-01849a996d89",
+    "phase_id": "89860515-c1b1-4058-8752-a9d948ef0dae",
+    "content_id": "046bcc18-9109-4db2-b3b6-b93a6767e8b8",
+    "survey_id": null,
+    "order": 2
+   },
+   {
+    "id": "3f569fd0-e889-4b08-a2ca-438f2b5b107c",
+    "phase_id": "0be1e302-546f-42c9-bbc1-4145fe26a5bf",
+    "content_id": "e8b1e2a9-8e6a-45d3-8070-884f76f2f986",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "598725a7-54be-4ee0-948f-86c71f2baa4a",
+    "phase_id": "6a69698d-d0b0-4b80-8958-5fe8146af50b",
+    "content_id": "33c2b3bb-e2d5-40f1-8eb8-912b83061761",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "b460064a-f01e-4dea-a8e7-eefffdaa32ff",
+    "phase_id": "e36e6e7e-420f-4c7e-b7dc-f11d1b3b0118",
+    "content_id": "353f4f5f-6a56-4533-9915-643f5c2194d6",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "ac710071-e125-4647-9901-8e1572074f61",
+    "phase_id": "eef79fbd-53ca-4023-a776-dd5d7cd586a4",
+    "content_id": "a9f4c07c-44ed-42ce-b625-7af892c385ef",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "7c14f6bf-ef08-406b-b53b-ac36d97eaf21",
+    "phase_id": "eef79fbd-53ca-4023-a776-dd5d7cd586a4",
+    "content_id": "3fb0d09e-2bff-438a-bc18-ace3834696cc",
+    "survey_id": null,
+    "order": 2
+   },
+   {
+    "id": "f6db24a5-3a96-4325-9881-cbdb103a432d",
+    "phase_id": "80c426ab-6dcb-4d97-9315-1e6e96bc2c61",
+    "content_id": "c76a0a03-5fd9-419a-a890-aef9e29025d0",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "7fcbf3cb-d28a-4dca-8b68-1475ba0793cd",
+    "phase_id": "50168390-13fe-4bc0-a74a-5bd128c57217",
+    "content_id": "67451233-50f2-4957-a8a4-9cf100fc0887",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "7394aacb-9e39-43ab-9ee9-1b280d9cb56c",
+    "phase_id": "2ec593e1-3435-4e40-98f0-a1effa9ee789",
+    "content_id": "3ffd0b59-7b79-42c6-bee8-cbd43cda5711",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "6557498e-b7cd-4d2a-8155-db33b1a6021c",
+    "phase_id": "98d8d07a-afad-42b3-a41c-850d5ab5ce3c",
+    "content_id": "ae8d96d4-9f5a-458e-a73c-c61074e004b9",
+    "survey_id": null,
+    "order": 1
+   },
+   {
+    "id": "deb919b3-7804-493a-b391-0c90ffd6a0c4",
+    "phase_id": "f1e235d2-6629-4911-90e9-bd1d3e8d623e",
+    "content_id": "13dc36fc-bfff-429b-b0a4-ede12ecf6d57",
+    "survey_id": null,
+    "order": 1
+   }
+  ],
+  "program_template_content": [
+   {
+    "id": "7112461a-699d-4845-ba27-e1a7d3036d7c",
+    "template_id": "3710af2d-f89d-4034-b453-fefc50d57dde",
+    "content_id": "3fb0d09e-2bff-438a-bc18-ace3834696cc",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "155aa5df-e025-4045-b83e-02651d661572",
+    "template_id": "6ec33c87-351c-452c-83e5-9c6961dd8d6a",
+    "content_id": "ae8d96d4-9f5a-458e-a73c-c61074e004b9",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "00ff3c21-1ee5-400e-a493-00198d540eb1",
+    "template_id": "fc1ad436-504a-45ff-9453-ec0dbef0e659",
+    "content_id": "453127b0-a464-463f-8be3-5d34df7310b1",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "79474f83-73e4-4a93-855d-56c65cf62087",
+    "template_id": "edc5c2ed-2d65-4dd2-b982-738a66a88594",
+    "content_id": "d8ee0aba-b3e9-4113-8cbb-21d65a11390b",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "6b47f5e6-2813-46d9-bcd4-44fa0cc25811",
+    "template_id": "87131755-8c48-471d-b899-f88f715defe6",
+    "content_id": "046bcc18-9109-4db2-b3b6-b93a6767e8b8",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "09ab017c-232a-4b41-ba3d-20a20546ffa2",
+    "template_id": "a325a1ac-975d-4a3c-857a-0ace6218b760",
+    "content_id": "dc790cd3-a5c6-43e3-a3ed-52426be1f352",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "42e77333-8d6d-4c01-8d0f-943304c50c8a",
+    "template_id": "d2d4aa9b-ee98-4c84-9fc0-276d5471d8f1",
+    "content_id": "041c258b-0f6f-498a-ab80-f7c257803783",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "975dee77-b00a-4f2d-a22f-af4af014f4e8",
+    "template_id": "d2d4aa9b-ee98-4c84-9fc0-276d5471d8f1",
+    "content_id": "046bcc18-9109-4db2-b3b6-b93a6767e8b8",
+    "order": 2,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "200c2aae-d383-4fd6-a509-8a848295bb6b",
+    "template_id": "cc48a1cb-ccda-4c77-bdac-24dcf6231c39",
+    "content_id": "e8b1e2a9-8e6a-45d3-8070-884f76f2f986",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "dd33c8bd-2505-4509-9166-5ce8ee9fbfbb",
+    "template_id": "ab829f24-7de3-4a4a-b65c-de19a45f288f",
+    "content_id": "33c2b3bb-e2d5-40f1-8eb8-912b83061761",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "3633dabf-ab81-4c9e-bf22-fe105d1b4c0e",
+    "template_id": "33a936ee-78fc-4bac-993b-41018dd8e9a6",
+    "content_id": "353f4f5f-6a56-4533-9915-643f5c2194d6",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "e4a17805-7f1e-4341-ae6a-83c20de55ceb",
+    "template_id": "1e8d0ccb-b0c2-415f-8be7-5036569eee83",
+    "content_id": "a9f4c07c-44ed-42ce-b625-7af892c385ef",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "dd03e533-7a5f-43a3-8421-bd5e6946bbd9",
+    "template_id": "1e8d0ccb-b0c2-415f-8be7-5036569eee83",
+    "content_id": "3fb0d09e-2bff-438a-bc18-ace3834696cc",
+    "order": 2,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "751f889d-e4b0-4304-a061-5b90a5655264",
+    "template_id": "85212c62-7b0c-40b0-a77c-a551ded65288",
+    "content_id": "c76a0a03-5fd9-419a-a890-aef9e29025d0",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "2d1f167c-b1bb-4d85-aab3-e1b135d846d4",
+    "template_id": "86ecde47-16b6-4190-b2ba-4fc835e5542f",
+    "content_id": "67451233-50f2-4957-a8a4-9cf100fc0887",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "4dec53eb-ca55-4b94-a220-75478e42eb12",
+    "template_id": "eb25b36f-a02e-477d-adb2-730e29629a22",
+    "content_id": "3ffd0b59-7b79-42c6-bee8-cbd43cda5711",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "a9aa9aed-68a8-4a01-aadb-ea7365314940",
+    "template_id": "d054dee4-8993-4c20-910a-6d9b0e8416a9",
+    "content_id": "ae8d96d4-9f5a-458e-a73c-c61074e004b9",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "85f369c8-a381-46ea-b99f-3d80a2c88df8",
+    "template_id": "60881a6e-a724-46cf-8318-70939a6e5cb9",
+    "content_id": "13dc36fc-bfff-429b-b0a4-ede12ecf6d57",
+    "order": 1,
+    "created_at": "2026-12-20T15:06:45.736Z"
+   },
+   {
+    "id": "32df31a4-f9f8-4702-a68e-274300681b44",
+    "template_id": "8291a0dd-0650-4cd8-af75-910d86530cb8",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1,
+    "created_at": "2026-05-26T19:33:28.307Z"
+   },
+   {
+    "id": "b3ab63ca-e06c-4b2e-8fab-8cfd955f7a85",
+    "template_id": "a063c93c-cf26-4b62-8240-10daae3aab88",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1,
+    "created_at": "2026-05-26T19:42:34.137Z"
+   }
+  ],
+  "patient_program_content": [
+   {
+    "id": "0b300e9f-6755-4166-9baf-65fefb60da0a",
+    "program_id": "591bacf1-9346-4e6c-a8a6-952f4d209997",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   },
+   {
+    "id": "c2428f8e-5240-400a-acda-0328ddd4657b",
+    "program_id": "c420ef09-851d-4561-a181-5343d0419500",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   },
+   {
+    "id": "b116dc3b-744c-4a4c-a973-dd240ec09aef",
+    "program_id": "0266a6b0-546a-4121-bc6d-902be2f24215",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   },
+   {
+    "id": "2ae5609b-c11f-44fa-bd96-026a35c16bfd",
+    "program_id": "18c4566d-fd7e-4530-9d93-5987e702ab7d",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   },
+   {
+    "id": "a3a85d9f-6bef-41f5-929b-b83fec0d28fa",
+    "program_id": "b1ccff63-cc42-4611-a4d2-64251e03deca",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   },
+   {
+    "id": "15e068c5-4870-46f1-bbe1-6b5591f8ab93",
+    "program_id": "2e275c1b-fa94-4ec3-9d63-5038bf26572c",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   },
+   {
+    "id": "6b25727a-597e-4724-86ef-4b1d925dd0ad",
+    "program_id": "6bd6a02c-2145-4054-857b-85982dd9e04a",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   },
+   {
+    "id": "bede202b-4b24-4549-b238-631748483247",
+    "program_id": "521a7463-3d98-451c-953f-4acc1dfc926b",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   },
+   {
+    "id": "10b8035e-8fba-4431-8b45-b5e6292e3887",
+    "program_id": "e7a0ff4d-8839-4913-a3fb-683f3336b098",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   },
+   {
+    "id": "1928ece0-3608-480f-beae-de5a756ef275",
+    "program_id": "42e78f5d-5762-4e2c-8879-e021a57e9127",
+    "content_id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+    "order": 1
+   }
+  ]
+ },
+ "deletedContent": [
+  {
+   "id": "de46c705-3fff-42aa-9d6b-a48b9098c27e",
+   "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+   "name": "Skolioza",
+   "type": "pdf",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/1779823998829-ixep6fdt7tb.pdf",
+   "external_url": null,
+   "body_part": null,
+   "age_group": null,
+   "is_favorite": false,
+   "created_at": "2026-05-26T17:33:20.037Z"
+  },
+  {
+   "id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72",
+   "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+   "name": "12 week dieta",
+   "type": "link",
+   "file_url": null,
+   "external_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/dieta.pdf",
+   "body_part": null,
+   "age_group": null,
+   "is_favorite": false,
+   "created_at": "2026-07-19T18:43:39.012Z"
+  }
+ ],
+ "updatedPatientRows": [
+  {
+   "id": "07dee4fe-4769-4cd9-abd9-cc511c484501",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "4a2db037-3bdf-4861-b0ca-99313854844f",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "c56d73d9-a241-44c1-9ede-fc1d7655f2ca",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "8601be41-30da-4e90-b63d-bedbfe141dd1",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "a249ffe1-ea75-4df1-af2b-a6f8e2a20058",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "b9991fb8-811b-4b80-8140-310c4cfc3ea9",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "94a7ecb8-43e5-4e85-a68c-a0c3cab3811d",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "b854cb0e-f2bb-4fb6-8360-a3c12e9e763c",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "9056ecca-4f18-40c5-a50c-63eace596c71",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "6225c43b-bab6-4263-a2fc-5b0d77323db8",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  },
+  {
+   "id": "88bffcb8-34f7-465e-b3ec-7e3faba80465",
+   "content_id": "16fc1472-3dbb-4563-bf51-4b38d0ce2e72"
+  }
+ ],
+ "renamed": [
+  {
+   "id": "ae8d96d4-9f5a-458e-a73c-c61074e004b9",
+   "name": "PFPS Kolano Skoczka"
+  }
+ ]
+}
