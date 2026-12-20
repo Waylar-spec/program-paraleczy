@@ -137,7 +137,7 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
 
       <TopBar title={program.name} solid={scrolled} back={{ label: "Wróć do programów", href: `/p/${kod}` }} />
 
-      <div className={`relative mx-auto max-w-[480px] ${hasBar ? "pb-[104px]" : "pb-8"}`}>
+      <div className={`relative mx-auto max-w-[480px] lg:max-w-[720px] lg:pt-6 ${hasBar ? "pb-[104px]" : "pb-8"}`}>
         {/* Hero */}
         <div className="relative h-[330px] overflow-hidden bg-[#141414]">
           {heroEx ? (

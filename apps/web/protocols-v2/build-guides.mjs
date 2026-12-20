@@ -7,6 +7,7 @@ import fs from "fs"
 import path from "path"
 import { GUIDES, REGION } from "./guides.mjs"
 import { NEW_PROTOCOLS, FREQUENCY_DEFAULT, FREQUENCY_OVERRIDES } from "./plan.mjs"
+import { NEW_PATHS } from "./plan3.mjs"
 import { SURVEYS } from "./surveys.mjs"
 
 const require = createRequire(process.cwd() + "/package.json")
@@ -27,7 +28,7 @@ export const slugify = (s) =>
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 const weeks = (n) => `${n} ${n === 1 ? "tydzień" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "tygodnie" : "tygodni"}`
 const freqLabel = (f) => (f ? `${f}× w tygodniu` : "codziennie")
-const cleanPhase = (s) => s.replace(/^(FAZA|Faza)\s*\d+\s*[—–-]\s*/u, "").replace(/\s*\(tyg\.[^)]*\)\s*$/u, "")
+const cleanPhase = (s) => s.replace(/^\d+\.\s*/u, "").replace(/^(FAZA|Faza)\s*\d+\s*[—–:-]?\s*/u, "").replace(/\s*\(tyg\.[^)]*\)\s*$/u, "") || s
 
 function frequencyFor(protocolName, order) {
   for (const o of FREQUENCY_OVERRIDES) {
@@ -123,17 +124,18 @@ async function main() {
   await c.connect()
   const rows = (
     await c.query(
-      `select p.id, p.name, f."order", f.name phase, f.duration_weeks, f.patient_intro
-       from rehabilitation_protocols p join protocol_phases f on f.protocol_id = p.id order by p.name, f."order"`,
+      `select p.id, p.name, f."order", f.name phase, f.duration_weeks, f.patient_intro, t.sessions_per_week
+       from rehabilitation_protocols p join protocol_phases f on f.protocol_id = p.id
+       left join program_templates t on t.id = f.template_id order by p.name, f."order"`,
     )
   ).rows
   await c.end()
   const protos = new Map()
   for (const r of rows) {
     if (!protos.has(r.name)) protos.set(r.name, { name: r.name, phases: [] })
-    protos.get(r.name).phases.push({ name: r.phase, duration_weeks: r.duration_weeks, patient_intro: r.patient_intro })
+    protos.get(r.name).phases.push({ name: r.phase, duration_weeks: r.duration_weeks, patient_intro: r.patient_intro, sessions_per_week: r.sessions_per_week })
   }
-  for (const n of NEW_PROTOCOLS) if (!protos.has(n.name)) protos.set(n.name, n)
+  for (const n of [...NEW_PROTOCOLS, ...NEW_PATHS]) if (!protos.has(n.name)) protos.set(n.name, n)
 
   fs.mkdirSync(OUT, { recursive: true })
   const manifest = []

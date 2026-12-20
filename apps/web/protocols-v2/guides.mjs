@@ -552,3 +552,7 @@ export const GUIDES = [
     ],
   },
 ]
+
+// Ścieżki dodane w etapie 3
+import { NEW_GUIDES } from "./plan3.mjs"
+GUIDES.push(...NEW_GUIDES)

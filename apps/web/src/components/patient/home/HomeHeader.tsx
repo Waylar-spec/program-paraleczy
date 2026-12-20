@@ -16,8 +16,8 @@ export function HomeHeader({
   activeToday: boolean
 }) {
   return (
-    <header className="pt-2">
-      <div className="flex items-center justify-between">
+    <header className="pt-2 lg:pt-0">
+      <div className="flex items-center justify-between lg:hidden">
         <div className="flex items-center gap-2">
           <Image src="/logo.png" alt="" width={24} height={24} className="rounded-md" />
           <span className="text-[15px] font-semibold tracking-tight text-white">Para Leczy</span>
@@ -40,9 +40,8 @@ export function HomeHeader({
         </div>
       </div>
 
-      <h1 className="mt-7 text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] text-white">
-        {greeting},<br />
-        {firstName}
+      <h1 className="mt-7 text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] text-white lg:mt-0 lg:text-[34px]">
+        {greeting},<br className="lg:hidden" /> {firstName}
       </h1>
       <p className="mt-2 text-[14px] first-letter:uppercase" style={{ color: HOME.text2 }}>
         {dateLabel}

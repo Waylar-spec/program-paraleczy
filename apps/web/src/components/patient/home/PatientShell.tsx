@@ -18,7 +18,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className={`min-h-screen pb-16 ${dark ? "" : "bg-gray-50"}`}
+      className={`min-h-screen pb-16 lg:pb-0 lg:pl-60 ${dark ? "" : "bg-gray-50"}`}
       style={dark ? { background: DARK_BG } : undefined}
     >
       {children}

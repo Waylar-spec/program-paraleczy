@@ -140,9 +140,9 @@ export function PillButton({
  * list scrolls away underneath it. */
 export function BottomActionBar({ children }: { children: React.ReactNode }) {
   return (
-    <div className="fixed inset-x-0 bottom-14 z-20 pointer-events-none">
+    <div className="fixed inset-x-0 bottom-14 z-20 pointer-events-none lg:bottom-0 lg:left-60">
       <div
-        className="mx-auto max-w-[480px] px-5 pt-10 pb-3.5"
+        className="mx-auto max-w-[480px] px-5 pt-10 pb-3.5 lg:pb-6"
         style={{ background: `linear-gradient(to bottom, rgba(21,13,12,0), ${C.bg} 58%)` }}
       >
         <div className="pointer-events-auto flex flex-col gap-2.5">{children}</div>

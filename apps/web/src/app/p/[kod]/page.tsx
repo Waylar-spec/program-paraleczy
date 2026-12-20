@@ -22,6 +22,7 @@ import { TodayCard, type TodayProgram } from "@/components/patient/home/TodayCar
 import { WeekCard } from "@/components/patient/home/WeekCard"
 import { StreakCard } from "@/components/patient/home/StreakCard"
 import { PainCard } from "@/components/patient/home/PainCard"
+import { StatsStrip } from "@/components/patient/home/StatsStrip"
 import { HOME, greeting, localHour, longDayLabel } from "@/components/patient/home/format"
 
 type PortalPhase = { name: string; template_id: string | null }
@@ -115,7 +116,7 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
   return (
     // Ciemne tło całego widoku daje PatientShell w layoucie; tu na wypadek renderu poza nim
     <div className="min-h-screen" style={{ background: HOME.bg }}>
-      <div className="mx-auto max-w-2xl space-y-4 px-4 pb-8 pt-5">
+      <div className="mx-auto max-w-2xl space-y-4 px-4 pb-8 pt-5 lg:max-w-6xl lg:px-8 lg:pt-8">
         <SurveyPopup pending={pendingSurveys} kod={kod} />
 
         <HomeHeader
@@ -126,46 +127,63 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
           activeToday={streak.activeToday}
         />
 
-        <div className="pt-3">
-          <TodayCard kod={kod} programs={todayPrograms} />
+        {hasPlan && (
+          <StatsStrip
+            streak={streak}
+            adherence={adherence}
+            trend={trend}
+            doneToday={todayPrograms.reduce((s, p) => s + Math.min(p.doneToday, p.total), 0)}
+            totalToday={todayPrograms.reduce((s, p) => s + p.total, 0)}
+          />
+        )}
+
+        <div className="space-y-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-6 lg:space-y-0">
+          {/* Lewa kolumna: co robić */}
+          <div className="min-w-0 space-y-4">
+            <div className="pt-3 lg:pt-0">
+              <TodayCard kod={kod} programs={todayPrograms} />
+            </div>
+
+            {/* Ankiety do wypełnienia są pilne → zaraz pod planem dnia */}
+            {pendingSurveys.length > 0 && surveysCard}
+
+            {patientProtocols.length > 0 && (
+              <section className="pt-4 lg:pt-2">
+                <SectionTitle>Twoja droga rehabilitacji</SectionTitle>
+                <ProtocolJourney protocols={patientProtocols} kod={kod} />
+              </section>
+            )}
+
+            {completed.length > 0 && (
+              <section className="pt-4 lg:pt-2">
+                <SectionTitle>Zakończone</SectionTitle>
+                <ul className="overflow-hidden rounded-[22px]" style={{ background: HOME.card }}>
+                  {completed.map((program) => (
+                    <li
+                      key={program.id}
+                      className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-3.5 last:border-b-0"
+                    >
+                      <p className="truncate text-[14px]" style={{ color: HOME.text2 }}>
+                        {program.name}
+                      </p>
+                      <span className="shrink-0 rounded-full px-2.5 py-1 text-[11px]" style={{ background: HOME.cardSoft, color: HOME.text3 }}>
+                        Zakończony
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+
+          {/* Prawa kolumna: statystyki */}
+          <aside className="min-w-0 space-y-4 lg:sticky lg:top-6">
+            {hasPlan && <WeekCard adherence={adherence} today={today} />}
+            {(hasPlan || activeDays.size > 0) && <StreakCard streak={streak} weeks={calendar} />}
+            {(hasPlan || pain.length > 0) && <PainCard series={pain} trend={trend} today={today} kod={kod} />}
+            {pendingSurveys.length === 0 && surveysCard}
+          </aside>
         </div>
-
-        {/* Ankiety do wypełnienia są pilne → zaraz pod planem dnia */}
-        {pendingSurveys.length > 0 && surveysCard}
-
-        {hasPlan && <WeekCard adherence={adherence} today={today} />}
-        {(hasPlan || activeDays.size > 0) && <StreakCard streak={streak} weeks={calendar} />}
-        {(hasPlan || pain.length > 0) && <PainCard series={pain} trend={trend} today={today} kod={kod} />}
-
-        {patientProtocols.length > 0 && (
-          <section className="pt-4">
-            <SectionTitle>Twoja droga rehabilitacji</SectionTitle>
-            <ProtocolJourney protocols={patientProtocols} kod={kod} />
-          </section>
-        )}
-
-        {pendingSurveys.length === 0 && surveysCard}
-
-        {completed.length > 0 && (
-          <section className="pt-4">
-            <SectionTitle>Zakończone</SectionTitle>
-            <ul className="overflow-hidden rounded-[22px]" style={{ background: HOME.card }}>
-              {completed.map((program) => (
-                <li
-                  key={program.id}
-                  className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-3.5 last:border-b-0"
-                >
-                  <p className="truncate text-[14px]" style={{ color: HOME.text2 }}>
-                    {program.name}
-                  </p>
-                  <span className="shrink-0 rounded-full px-2.5 py-1 text-[11px]" style={{ background: HOME.cardSoft, color: HOME.text3 }}>
-                    Zakończony
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </div>
     </div>
   )
