@@ -753,18 +753,22 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
         Pomiń przerwę <ChevronsRight size={17} />
       </button>
     )
-  } else if (step.mode === "hold" && holdInfo) {
-    action = (
-      <p className="text-center text-[17px] font-semibold tracking-[-0.01em]" style={{ color: holdInfo.holding ? "#fff" : P.success }} aria-live="polite">
-        {holdInfo.holding ? "Trzymaj" : "Rozluźnij"}
-      </p>
-    )
   } else {
-    action = (
-      <p className="text-center text-[13.5px] font-medium" style={{ color: P.text2 }}>
-        Ćwiczenie {step.ex + 1} z {exCount}
-      </p>
+    // Timed set: the clock runs on its own, but the patient can finish the set
+    // early and still have it counted (the skip arrow doesn't count it).
+    const doneEarly = (
+      <button type="button" onClick={advance} className="h-12 px-5 rounded-full text-[14.5px] font-semibold flex items-center justify-center gap-2 transition active:scale-[0.97] shrink-0" style={{ background: P.chip }}>
+        <Check size={17} strokeWidth={2.8} /> {step.set < step.sets ? "Seria zrobiona" : "Zrobione"}
+      </button>
     )
+    action = step.mode === "hold" && holdInfo ? (
+      <div className="w-full flex items-center justify-between gap-3">
+        <p className="pl-2 text-[17px] font-semibold tracking-[-0.01em]" style={{ color: holdInfo.holding ? "#fff" : P.success }} aria-live="polite">
+          {holdInfo.holding ? "Trzymaj" : "Rozluźnij"}
+        </p>
+        {doneEarly}
+      </div>
+    ) : doneEarly
   }
 
   const iconBtn = "w-11 h-11 rounded-full flex items-center justify-center shrink-0 active:bg-white/10 transition-colors"
