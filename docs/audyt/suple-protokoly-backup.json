@@ -1,0 +1,424 @@
+{
+ "protocols": [
+  "97e22381-769e-4158-818d-d0b44cbe63d5",
+  "147c632c-9745-45ff-a9b2-6a26edf30031",
+  "f2264686-1533-49b1-9e0f-c5634913edc9",
+  "878c8665-596c-46f3-acd6-3acb1dea8552",
+  "0fb7b993-12a0-4af7-b7ac-18aadd2e5e44",
+  "b24b9272-0321-47c5-9554-d8305112c1a4",
+  "3e064136-1468-41e2-a5c8-914b7b31f1a0",
+  "87ff8c75-e60c-4240-bfb1-41947bc1d841",
+  "50848895-091e-4dfd-b147-67c22058093a",
+  "bb4f122f-d69e-452d-977c-9bb35db3f5cb",
+  "823b67d9-5a63-4db1-94ae-d1323fdc74e1",
+  "b693ac98-3096-4112-b0e1-b43ce57ba188"
+ ],
+ "rows": [
+  {
+   "id": "f72f07f4-5a3f-46c8-8d0f-d1091bef7f56",
+   "protocol_id": "50848895-091e-4dfd-b147-67c22058093a",
+   "supplement_id": "947f9a4c-63d8-453a-8171-73de1f7caf68",
+   "notes": "Regeneracja chrząstki stawowej i ścięgna rzepki. 1 kaps. dziennie z posiłkiem, przez cały protokół.",
+   "created_at": "2026-05-28T22:16:22.851Z"
+  },
+  {
+   "id": "f203398d-821a-47f4-833f-3fac30d52f8f",
+   "protocol_id": "50848895-091e-4dfd-b147-67c22058093a",
+   "supplement_id": "561af232-c107-46f3-a133-99d19869fa07",
+   "notes": "Działanie przeciwzapalne, zdrowie kości. 1 kaps. dziennie z tłustym posiłkiem.",
+   "created_at": "2026-05-28T22:16:22.952Z"
+  },
+  {
+   "id": "31c7e216-e7f6-4dfb-9805-2af6b7bfc3c7",
+   "protocol_id": "50848895-091e-4dfd-b147-67c22058093a",
+   "supplement_id": "f930cae2-03a3-4e88-a2a1-eb894a632465",
+   "notes": "Silne działanie przeciwzapalne — redukuje ból i obrzęk stawu rzepkowo-udowego. 2 kaps. dziennie z posiłkiem.",
+   "created_at": "2026-05-28T22:16:23.054Z"
+  },
+  {
+   "id": "6441d7a8-fde9-4a98-bbd7-6aaf36cf04c8",
+   "protocol_id": "50848895-091e-4dfd-b147-67c22058093a",
+   "supplement_id": "67c8e1bf-54c7-4f52-958b-a0157c0652a5",
+   "notes": "Wsparcie chrząstki stawu rzepkowo-udowego. 2 kaps. dziennie, min. 6–8 tygodni dla efektu.",
+   "created_at": "2026-05-28T22:16:23.152Z"
+  },
+  {
+   "id": "6312fb82-c309-4b46-85a8-a40459fd08c7",
+   "protocol_id": "50848895-091e-4dfd-b147-67c22058093a",
+   "supplement_id": "e9629c17-1d81-49b8-a19a-15b1ee34a276",
+   "notes": "Zmniejsza stan zapalny i ból stawu kolanowego. 2 kaps. dziennie z posiłkiem.",
+   "created_at": "2026-05-28T22:16:23.250Z"
+  },
+  {
+   "id": "bd695544-3f09-440f-a5fc-11264dab7b0c",
+   "protocol_id": "50848895-091e-4dfd-b147-67c22058093a",
+   "supplement_id": "2a7b3026-2fcf-4cac-9ad7-075902d0235c",
+   "notes": "Silne działanie przeciwzapalne — wspomaga redukcję bólu w fazie 1 i 2. 1 kaps. dziennie z czarnym pieprzem lub tłustym posiłkiem.",
+   "created_at": "2026-05-28T22:16:23.351Z"
+  },
+  {
+   "id": "b3419464-192e-4645-a883-63cf53ea9e55",
+   "protocol_id": "50848895-091e-4dfd-b147-67c22058093a",
+   "supplement_id": "7eaf2d55-4e6c-4704-a3f4-2e1bdad36062",
+   "notes": "Zmniejsza bolesne skurcze mięśniowe, wspomaga regenerację. 1–2 kaps. wieczorem.",
+   "created_at": "2026-05-28T22:16:23.450Z"
+  },
+  {
+   "id": "f7979330-0c4b-463a-a35b-f6e86b6c5ab8",
+   "protocol_id": "bb4f122f-d69e-452d-977c-9bb35db3f5cb",
+   "supplement_id": "947f9a4c-63d8-453a-8171-73de1f7caf68",
+   "notes": "Kolagen — 10–15 g dziennie z witaminą C. Wspiera regenerację chrząstki stawowej.",
+   "created_at": "2026-05-28T22:31:11.535Z"
+  },
+  {
+   "id": "e80363b1-97d5-4273-92fd-4f8c4b1419d6",
+   "protocol_id": "bb4f122f-d69e-452d-977c-9bb35db3f5cb",
+   "supplement_id": "67c8e1bf-54c7-4f52-958b-a0157c0652a5",
+   "notes": "Glukozamina — najlepiej przebadany suplement przy gonartrozie. Efekt po 6–8 tygodniach. Stosuj długoterminowo.",
+   "created_at": "2026-05-28T22:31:11.587Z"
+  },
+  {
+   "id": "16dd44ad-c5a8-43d4-9532-d15ebb3b8570",
+   "protocol_id": "bb4f122f-d69e-452d-977c-9bb35db3f5cb",
+   "supplement_id": "e9629c17-1d81-49b8-a19a-15b1ee34a276",
+   "notes": "MSM (metylosulfonylometan) — działa synergistycznie z glukozaminą. Redukcja bólu i sztywności stawów.",
+   "created_at": "2026-05-28T22:31:11.641Z"
+  },
+  {
+   "id": "f919e713-c711-4284-8c6e-1cb6e9f11b5f",
+   "protocol_id": "bb4f122f-d69e-452d-977c-9bb35db3f5cb",
+   "supplement_id": "534c3ef8-73ef-4613-baa1-35b869c92afa",
+   "notes": "Kwas hialuronowy — nawilżenie stawu, właściwości amortyzujące. Szczególnie ważne przy gonartrozie.",
+   "created_at": "2026-05-28T22:31:11.693Z"
+  },
+  {
+   "id": "9cd18fe7-313f-4882-9058-20278f58901f",
+   "protocol_id": "bb4f122f-d69e-452d-977c-9bb35db3f5cb",
+   "supplement_id": "f930cae2-03a3-4e88-a2a1-eb894a632465",
+   "notes": "Omega-3 — silne działanie przeciwzapalne. Zmniejsza sztywność poranną i ból przy gonartrozie.",
+   "created_at": "2026-05-28T22:31:11.745Z"
+  },
+  {
+   "id": "15fc075a-f4e9-4f17-b72e-cfe224c6f0cd",
+   "protocol_id": "bb4f122f-d69e-452d-977c-9bb35db3f5cb",
+   "supplement_id": "2a7b3026-2fcf-4cac-9ad7-075902d0235c",
+   "notes": "Kurkumina — naturalne działanie przeciwzapalne, alternatywa dla NLPZ przy długoterminowym stosowaniu.",
+   "created_at": "2026-05-28T22:31:11.797Z"
+  },
+  {
+   "id": "8c79d9c0-feb7-49db-ac6f-3380f480eaf3",
+   "protocol_id": "bb4f122f-d69e-452d-977c-9bb35db3f5cb",
+   "supplement_id": "561af232-c107-46f3-a133-99d19869fa07",
+   "notes": "Witamina D3 — niedobór D3 koreluje z nasileniem objawów gonartrozy. Suplementacja 4000 IU dziennie.",
+   "created_at": "2026-05-28T22:31:11.849Z"
+  },
+  {
+   "id": "41290f9e-d5d4-46da-9f0e-dc646db5c90d",
+   "protocol_id": "0fb7b993-12a0-4af7-b7ac-18aadd2e5e44",
+   "supplement_id": "947f9a4c-63d8-453a-8171-73de1f7caf68",
+   "notes": "Kolagen — 10–15 g na 30 min przed ćwiczeniami z wit. C. Kluczowy dla regeneracji tkanki łącznej (rozcięgno to czysta tkanka kolagenowa). Stosuj przez CAŁY protokół.",
+   "created_at": "2026-06-01T18:27:26.070Z"
+  },
+  {
+   "id": "8da1a775-e0b6-4f66-b59d-b8519a2d24f2",
+   "protocol_id": "0fb7b993-12a0-4af7-b7ac-18aadd2e5e44",
+   "supplement_id": "f930cae2-03a3-4e88-a2a1-eb894a632465",
+   "notes": "Omega-3 — silne działanie przeciwzapalne. Zmniejsza stan zapalny w obrębie rozcięgna. 2–3 g EPA+DHA dziennie.",
+   "created_at": "2026-06-01T18:27:26.135Z"
+  },
+  {
+   "id": "2821c764-1fd7-435a-ad67-5c92675e7049",
+   "protocol_id": "0fb7b993-12a0-4af7-b7ac-18aadd2e5e44",
+   "supplement_id": "2a7b3026-2fcf-4cac-9ad7-075902d0235c",
+   "notes": "Kurkumina — naturalne działanie przeciwzapalne. Szczególnie pomocna w ostrej fazie bólu. Łącz z pieprzem czarnym dla lepszego wchłaniania.",
+   "created_at": "2026-06-01T18:27:26.186Z"
+  },
+  {
+   "id": "f6971c91-c93f-4967-8cf5-ae3631714ad9",
+   "protocol_id": "0fb7b993-12a0-4af7-b7ac-18aadd2e5e44",
+   "supplement_id": "e9629c17-1d81-49b8-a19a-15b1ee34a276",
+   "notes": "MSM — synergistyczne działanie z kolagenem. Wspiera regenerację ścięgien i rozcięgna.",
+   "created_at": "2026-06-01T18:27:26.238Z"
+  },
+  {
+   "id": "f5cb0b85-bc90-4160-9867-e8b1c62cf1a1",
+   "protocol_id": "0fb7b993-12a0-4af7-b7ac-18aadd2e5e44",
+   "supplement_id": "ae49f412-a9d4-4df1-bc4c-c11145bf2708",
+   "notes": "Magnez + B6 — redukuje napięcie mięśniowe łydki, które przyczynia się do przeciążenia rozcięgna. Wieczorem przed snem.",
+   "created_at": "2026-06-01T18:27:26.545Z"
+  },
+  {
+   "id": "f12e277a-6734-442a-a242-95c3fc0738e1",
+   "protocol_id": "0fb7b993-12a0-4af7-b7ac-18aadd2e5e44",
+   "supplement_id": "561af232-c107-46f3-a133-99d19869fa07",
+   "notes": "Witamina D3 — wspiera regenerację tkanek i zmniejsza stan zapalny. Szczególnie ważne jesienią i zimą.",
+   "created_at": "2026-06-01T18:27:26.597Z"
+  },
+  {
+   "id": "f59590b8-ea2f-46f0-ad3a-1d594f09c78c",
+   "protocol_id": "b693ac98-3096-4112-b0e1-b43ce57ba188",
+   "supplement_id": "947f9a4c-63d8-453a-8171-73de1f7caf68",
+   "notes": "Kolagen — 15 g na 30 min przed ćwiczeniami z witaminą C. Kluczowy: ścięgno to niemal czysta tkanka kolagenowa. Stosuj przez CAŁY protokół — ścięgno regeneruje się powoli.",
+   "created_at": "2026-06-01T18:27:31.885Z"
+  },
+  {
+   "id": "2bc33e0f-415a-4a42-b1d0-2ac0690c0a2a",
+   "protocol_id": "b693ac98-3096-4112-b0e1-b43ce57ba188",
+   "supplement_id": "46388c6b-9d10-4214-845a-364b5142847e",
+   "notes": "BICAPS Collagen Max — wzmocniona formuła kolagenowa. Szczególnie polecana w tendinopatii — wyższe stężenie kolagenu.",
+   "created_at": "2026-06-01T18:27:31.937Z"
+  },
+  {
+   "id": "4557788f-bf8e-43d3-8dc4-be07b54a80b2",
+   "protocol_id": "b693ac98-3096-4112-b0e1-b43ce57ba188",
+   "supplement_id": "f930cae2-03a3-4e88-a2a1-eb894a632465",
+   "notes": "Omega-3 — działanie przeciwzapalne. 2–3 g EPA+DHA dziennie zmniejsza stan zapalny i ból ścięgna.",
+   "created_at": "2026-06-01T18:27:32.003Z"
+  },
+  {
+   "id": "b9c8a6ed-f517-4d59-a7b7-af8e389ec67e",
+   "protocol_id": "b693ac98-3096-4112-b0e1-b43ce57ba188",
+   "supplement_id": "e9629c17-1d81-49b8-a19a-15b1ee34a276",
+   "notes": "MSM — działa synergistycznie z kolagenem, wspiera regenerację ścięgien. Zmniejsza ból przy tendinopatii.",
+   "created_at": "2026-06-01T18:27:32.056Z"
+  },
+  {
+   "id": "d6b0277f-d749-47e0-bcf4-25055e38f04f",
+   "protocol_id": "b693ac98-3096-4112-b0e1-b43ce57ba188",
+   "supplement_id": "255b76ba-573b-48a3-9541-12a4e0729983",
+   "notes": "Boswellia — naturalne działanie przeciwzapalne i przeciwbólowe. Szczególnie skuteczna przy tendinopatii i bólach ścięgien.",
+   "created_at": "2026-06-01T18:27:32.107Z"
+  },
+  {
+   "id": "4c154ee1-642d-462d-a783-92f40c5469b4",
+   "protocol_id": "b693ac98-3096-4112-b0e1-b43ce57ba188",
+   "supplement_id": "2a7b3026-2fcf-4cac-9ad7-075902d0235c",
+   "notes": "Kurkumina — silne działanie przeciwzapalne. Wspomaga ból i regenerację przy tendinopatii. Łącz z pieprzem czarnym.",
+   "created_at": "2026-06-01T18:27:32.159Z"
+  },
+  {
+   "id": "81c060ed-5ae5-42f1-a837-3095164e8316",
+   "protocol_id": "b693ac98-3096-4112-b0e1-b43ce57ba188",
+   "supplement_id": "561af232-c107-46f3-a133-99d19869fa07",
+   "notes": "Witamina D3 — wspiera regenerację tkanek i kości. Niedobór D3 zwiększa ryzyko tendinopatii.",
+   "created_at": "2026-06-01T18:27:32.211Z"
+  },
+  {
+   "id": "946add7c-7362-4869-a31b-54ed0394584d",
+   "protocol_id": "3e064136-1468-41e2-a5c8-914b7b31f1a0",
+   "supplement_id": "947f9a4c-63d8-453a-8171-73de1f7caf68",
+   "notes": "Kolagen — 10–15 g z witaminą C. Kluczowy dla regeneracji więzadeł stawu skokowego. Więzadła to czysta tkanka kolagenowa — stosuj od razu po urazie przez cały protokół.",
+   "created_at": "2026-06-01T18:27:33.583Z"
+  },
+  {
+   "id": "36a46c1b-a00c-4111-983e-29af0fb42564",
+   "protocol_id": "3e064136-1468-41e2-a5c8-914b7b31f1a0",
+   "supplement_id": "ad903391-e311-4e80-b142-692bb07d9f4d",
+   "notes": "Bromelina — enzym proteolityczny z ananasa. Silne działanie przeciwzapalne i przyspieszające wchłanianie obrzęku. Szczególnie skuteczna w pierwszych 2 tygodniach po urazie. Na czczo między posiłkami.",
+   "created_at": "2026-06-01T18:27:33.635Z"
+  },
+  {
+   "id": "ee50c276-fe41-4994-a32f-98b23c7016c2",
+   "protocol_id": "3e064136-1468-41e2-a5c8-914b7b31f1a0",
+   "supplement_id": "f930cae2-03a3-4e88-a2a1-eb894a632465",
+   "notes": "Omega-3 — działanie przeciwzapalne. Zmniejsza obrzęk i ból po skręceniu. 2–3 g EPA+DHA dziennie.",
+   "created_at": "2026-06-01T18:27:33.689Z"
+  },
+  {
+   "id": "02487971-f333-4e82-abae-dd0774c44453",
+   "protocol_id": "3e064136-1468-41e2-a5c8-914b7b31f1a0",
+   "supplement_id": "2a7b3026-2fcf-4cac-9ad7-075902d0235c",
+   "notes": "Kurkumina — naturalne działanie przeciwzapalne i przeciwbólowe. Wspomaga gojenie więzadeł.",
+   "created_at": "2026-06-01T18:27:33.743Z"
+  },
+  {
+   "id": "dffa999c-a2ef-49ce-9ed0-480b92d98851",
+   "protocol_id": "3e064136-1468-41e2-a5c8-914b7b31f1a0",
+   "supplement_id": "2b1616f7-4d01-42ef-8fb1-26cc6a6b2b2a",
+   "notes": "Diosmina — wzmacnia naczynia krwionośne i limfatyczne. Przyspiesza wchłanianie obrzęku po urazie stawu skokowego.",
+   "created_at": "2026-06-01T18:27:33.795Z"
+  },
+  {
+   "id": "4da7864a-6e6c-4807-9bbc-3156ca25dd58",
+   "protocol_id": "3e064136-1468-41e2-a5c8-914b7b31f1a0",
+   "supplement_id": "561af232-c107-46f3-a133-99d19869fa07",
+   "notes": "Witamina D3 — wspiera regenerację więzadeł i tkanek. Niedobór D3 zwiększa ryzyko ponownych urazów.",
+   "created_at": "2026-06-01T18:27:33.847Z"
+  },
+  {
+   "id": "40d827b3-8bb3-4a52-949d-dc6d558949c4",
+   "protocol_id": "87ff8c75-e60c-4240-bfb1-41947bc1d841",
+   "supplement_id": "947f9a4c-63d8-453a-8171-73de1f7caf68",
+   "notes": "Kolagen — fundament regeneracji ścięgna pośladkowego. 15 g na 30 min przed ćwiczeniami z witaminą C. Stosuj przez cały protokół.",
+   "created_at": "2026-06-02T10:41:01.669Z"
+  },
+  {
+   "id": "a661ae07-3ce1-4158-ae4e-30e4e5b7e8a4",
+   "protocol_id": "87ff8c75-e60c-4240-bfb1-41947bc1d841",
+   "supplement_id": "46388c6b-9d10-4214-845a-364b5142847e",
+   "notes": "BICAPS Collagen Max — wzmocniona formuła kolagenowa dla ścięgien i tkanki łącznej biodra.",
+   "created_at": "2026-06-02T10:41:01.724Z"
+  },
+  {
+   "id": "cc0db5d2-b80c-4f0d-964e-353a5ba80978",
+   "protocol_id": "87ff8c75-e60c-4240-bfb1-41947bc1d841",
+   "supplement_id": "e9629c17-1d81-49b8-a19a-15b1ee34a276",
+   "notes": "MSM działa synergistycznie z kolagenem — wspiera regenerację ścięgien i zmniejsza ból.",
+   "created_at": "2026-06-02T10:41:01.782Z"
+  },
+  {
+   "id": "01f6cd7e-a256-43da-b99d-12ea87632ff5",
+   "protocol_id": "87ff8c75-e60c-4240-bfb1-41947bc1d841",
+   "supplement_id": "2a7b3026-2fcf-4cac-9ad7-075902d0235c",
+   "notes": "Kurkumina — silne działanie przeciwzapalne przy tendinopatii. Łącz z pieprzem czarnym lub tłustym posiłkiem.",
+   "created_at": "2026-06-02T10:41:01.837Z"
+  },
+  {
+   "id": "ab7506a4-c0bb-4a23-8c50-c384191ca2be",
+   "protocol_id": "87ff8c75-e60c-4240-bfb1-41947bc1d841",
+   "supplement_id": "f930cae2-03a3-4e88-a2a1-eb894a632465",
+   "notes": "Omega-3 — działanie przeciwzapalne, zmniejsza ból ścięgna i przyspiesza regenerację. 2 kaps. dziennie z posiłkiem.",
+   "created_at": "2026-06-02T10:41:01.891Z"
+  },
+  {
+   "id": "249906c4-5d32-446d-88a3-62ac1351edb7",
+   "protocol_id": "87ff8c75-e60c-4240-bfb1-41947bc1d841",
+   "supplement_id": "561af232-c107-46f3-a133-99d19869fa07",
+   "notes": "Witamina D3 4000 IU — niedobór D3 zwiększa ryzyko tendinopatii i spowalnia regenerację tkanek.",
+   "created_at": "2026-06-02T10:41:01.944Z"
+  },
+  {
+   "id": "5172c7cd-4cab-4873-b87c-9b78ae174f14",
+   "protocol_id": "878c8665-596c-46f3-acd6-3acb1dea8552",
+   "supplement_id": "947f9a4c-63d8-453a-8171-73de1f7caf68",
+   "notes": "Kolagen wspiera regenerację ścięgien przywodzicieli i chrząstki stawu biodrowego. 15 g dziennie z witaminą C.",
+   "created_at": "2026-06-02T10:41:01.996Z"
+  },
+  {
+   "id": "a3014ce0-a242-4014-a96b-f549857d4374",
+   "protocol_id": "878c8665-596c-46f3-acd6-3acb1dea8552",
+   "supplement_id": "e9629c17-1d81-49b8-a19a-15b1ee34a276",
+   "notes": "MSM — działanie przeciwzapalne i wsparcie tkanki łącznej stawu biodrowego i ścięgien.",
+   "created_at": "2026-06-02T10:41:02.049Z"
+  },
+  {
+   "id": "7d5896d9-aa20-4e1f-ae61-d665c522a849",
+   "protocol_id": "878c8665-596c-46f3-acd6-3acb1dea8552",
+   "supplement_id": "2a7b3026-2fcf-4cac-9ad7-075902d0235c",
+   "notes": "Kurkumina — naturalne działanie przeciwzapalne przy FAI i tendinopatii przywodzicieli.",
+   "created_at": "2026-06-02T10:41:02.101Z"
+  },
+  {
+   "id": "29e73cfd-5497-4075-a5c2-2c872cf8aa35",
+   "protocol_id": "878c8665-596c-46f3-acd6-3acb1dea8552",
+   "supplement_id": "255b76ba-573b-48a3-9541-12a4e0729983",
+   "notes": "Boswellia — naturalny inhibitor COX-2, szczególnie skuteczna przy bólu i zapaleniu stawu biodrowego.",
+   "created_at": "2026-06-02T10:41:02.153Z"
+  },
+  {
+   "id": "5239cc62-74f7-4242-ad3e-df708431b429",
+   "protocol_id": "878c8665-596c-46f3-acd6-3acb1dea8552",
+   "supplement_id": "f930cae2-03a3-4e88-a2a1-eb894a632465",
+   "notes": "Omega-3 — redukuje stan zapalny i ból stawu biodrowego. 2 kaps. dziennie z posiłkiem.",
+   "created_at": "2026-06-02T10:41:02.205Z"
+  },
+  {
+   "id": "d4b949c3-b0a3-4fc6-a552-95be1dcf6f08",
+   "protocol_id": "878c8665-596c-46f3-acd6-3acb1dea8552",
+   "supplement_id": "561af232-c107-46f3-a133-99d19869fa07",
+   "notes": "Witamina D3 4000 IU — wspiera zdrowie kości i regenerację tkanek.",
+   "created_at": "2026-06-02T10:41:02.256Z"
+  },
+  {
+   "id": "c5d38025-0641-44c9-a9f5-246d6826ade1",
+   "protocol_id": "823b67d9-5a63-4db1-94ae-d1323fdc74e1",
+   "supplement_id": "947f9a4c-63d8-453a-8171-73de1f7caf68",
+   "notes": "Kolagen — 10–15 g dziennie z witaminą C. Wspiera regenerację chrząstki stawu biodrowego.",
+   "created_at": "2026-06-02T10:41:02.308Z"
+  },
+  {
+   "id": "4038034f-2294-481e-a990-547f1c4394f3",
+   "protocol_id": "823b67d9-5a63-4db1-94ae-d1323fdc74e1",
+   "supplement_id": "67c8e1bf-54c7-4f52-958b-a0157c0652a5",
+   "notes": "Glukozamina — najlepiej przebadany suplement przy artrozie. Efekt po 6–8 tygodniach. Stosuj długoterminowo przez cały protokół.",
+   "created_at": "2026-06-02T10:41:02.358Z"
+  },
+  {
+   "id": "f39051b5-bcfe-409b-845d-b51f0b34e274",
+   "protocol_id": "823b67d9-5a63-4db1-94ae-d1323fdc74e1",
+   "supplement_id": "534c3ef8-73ef-4613-baa1-35b869c92afa",
+   "notes": "Kwas hialuronowy — nawilżenie stawu biodrowego, właściwości amortyzujące. Szczególnie ważne przy koksartrozie.",
+   "created_at": "2026-06-02T10:41:02.408Z"
+  },
+  {
+   "id": "3851d89b-5675-4d04-afaf-7af2ba524d6e",
+   "protocol_id": "823b67d9-5a63-4db1-94ae-d1323fdc74e1",
+   "supplement_id": "e9629c17-1d81-49b8-a19a-15b1ee34a276",
+   "notes": "MSM działa synergistycznie z glukozaminą — redukcja bólu i sztywności stawu biodrowego.",
+   "created_at": "2026-06-02T10:41:02.461Z"
+  },
+  {
+   "id": "68746357-7880-417d-8b65-8603be7def6f",
+   "protocol_id": "823b67d9-5a63-4db1-94ae-d1323fdc74e1",
+   "supplement_id": "2a7b3026-2fcf-4cac-9ad7-075902d0235c",
+   "notes": "Kurkumina — naturalne działanie przeciwzapalne, alternatywa dla NLPZ przy długoterminowym stosowaniu.",
+   "created_at": "2026-06-02T10:41:02.510Z"
+  },
+  {
+   "id": "f0308b01-6599-4278-a56f-136be1863ff8",
+   "protocol_id": "823b67d9-5a63-4db1-94ae-d1323fdc74e1",
+   "supplement_id": "f930cae2-03a3-4e88-a2a1-eb894a632465",
+   "notes": "Omega-3 — silne działanie przeciwzapalne. Zmniejsza sztywność poranną i ból przy koksartrozie.",
+   "created_at": "2026-06-02T10:41:02.560Z"
+  },
+  {
+   "id": "e93f9618-8646-46bc-bc16-de1fbe1c99d1",
+   "protocol_id": "823b67d9-5a63-4db1-94ae-d1323fdc74e1",
+   "supplement_id": "561af232-c107-46f3-a133-99d19869fa07",
+   "notes": "Witamina D3 4000 IU — niedobór D3 koreluje z nasileniem koksartrozy. Suplementacja kluczowa przez cały protokół.",
+   "created_at": "2026-06-02T10:41:02.612Z"
+  },
+  {
+   "id": "b3d38e19-a105-4fdb-b3b2-21252ef31c8e",
+   "protocol_id": "b24b9272-0321-47c5-9554-d8305112c1a4",
+   "supplement_id": "947f9a4c-63d8-453a-8171-73de1f7caf68",
+   "notes": "Kolagen wspiera chrząstkę stawową kolana i więzadła. 1 kaps. dziennie z posiłkiem, przez cały protokół.",
+   "created_at": "2026-06-02T10:41:02.664Z"
+  },
+  {
+   "id": "0339eb68-c1cc-4069-ac14-c7b5760b7602",
+   "protocol_id": "b24b9272-0321-47c5-9554-d8305112c1a4",
+   "supplement_id": "67c8e1bf-54c7-4f52-958b-a0157c0652a5",
+   "notes": "Glukozamina — wsparcie chrząstki stawu kolanowego. 2 kaps. dziennie, min. 6–8 tygodni dla efektu.",
+   "created_at": "2026-06-02T10:41:02.714Z"
+  },
+  {
+   "id": "04c083f8-6a5e-4d4f-9296-74a049bdd4f8",
+   "protocol_id": "b24b9272-0321-47c5-9554-d8305112c1a4",
+   "supplement_id": "e9629c17-1d81-49b8-a19a-15b1ee34a276",
+   "notes": "MSM zmniejsza stan zapalny i ból stawu kolanowego, działa synergistycznie z glukozaminą.",
+   "created_at": "2026-06-02T10:41:02.766Z"
+  },
+  {
+   "id": "76108c60-d4f3-4c37-b984-cb543852b751",
+   "protocol_id": "b24b9272-0321-47c5-9554-d8305112c1a4",
+   "supplement_id": "a64603f5-27dc-419f-8a1c-831b7539fb8e",
+   "notes": "Witamina K2+D3 — zdrowie kości i prawidłowa funkcja mięśni pośladkowych. 1 kaps. dziennie z tłustym posiłkiem.",
+   "created_at": "2026-06-02T10:41:02.820Z"
+  },
+  {
+   "id": "6a7f848a-b4b7-4ce1-8add-735d9f10d843",
+   "protocol_id": "b24b9272-0321-47c5-9554-d8305112c1a4",
+   "supplement_id": "ae49f412-a9d4-4df1-bc4c-c11145bf2708",
+   "notes": "Magnez z B6 — zmniejsza bolesne skurcze mięśniowe, wspomaga funkcję nerwowo-mięśniową. 1–2 kaps. wieczorem.",
+   "created_at": "2026-06-02T10:41:02.874Z"
+  },
+  {
+   "id": "1fd0a0c2-2b97-4e2b-ab5c-aec1194cb0ec",
+   "protocol_id": "b24b9272-0321-47c5-9554-d8305112c1a4",
+   "supplement_id": "f930cae2-03a3-4e88-a2a1-eb894a632465",
+   "notes": "Omega-3 — działanie przeciwzapalne. 2 kaps. dziennie z posiłkiem.",
+   "created_at": "2026-06-02T10:41:02.926Z"
+  }
+ ]
+}
