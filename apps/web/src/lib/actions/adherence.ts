@@ -341,7 +341,8 @@ export async function getAllConversations(archived = false) {
     unreadCounts.set(row.patient_id, (unreadCounts.get(row.patient_id) ?? 0) + 1)
   }
 
-  // Return in order of most recent message
+  // Unread conversations first, then by most recent message (sort is stable,
+  // so each group keeps the newest-first order from the query).
   return filteredIds
     .map((pid) => {
       const patient = patientMap.get(pid)
@@ -352,7 +353,8 @@ export async function getAllConversations(archived = false) {
         unreadCount: unreadCounts.get(pid) ?? 0,
       }
     })
-    .filter(Boolean) as { patient: { id: string; first_name: string; last_name: string }; lastMessage: MsgRow | null; unreadCount: number }[]
+    .filter(Boolean)
+    .sort((a, b) => Number(b!.unreadCount > 0) - Number(a!.unreadCount > 0)) as { patient: { id: string; first_name: string; last_name: string }; lastMessage: MsgRow | null; unreadCount: number }[]
 }
 
 export async function archiveConversation(patientId: string) {
