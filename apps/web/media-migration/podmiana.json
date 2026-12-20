@@ -1,0 +1,304 @@
+{
+ "swap_extra": {
+  "d22cd063": "single-leg-bridges"
+ },
+ "repoint": {
+  "b7285d9f": "b80cf5",
+  "862e1e5b": "e77ede",
+  "a32b1b0d": "cfce9d",
+  "d869d7da": "c11f45",
+  "07daf83a": "45e8cf",
+  "9e3192c6": "c6db57",
+  "2dda727b": "c6db57",
+  "aa780098": "1ce898",
+  "04eb86ae": "32f717",
+  "b6763488": "af3e00",
+  "3ba1a02f": "4f1fb9",
+  "0b10e042": "b2daf2",
+  "7d6e75f4": "8537fc",
+  "85b98246": "791d1b",
+  "d9ff18": "4038a522",
+  "7f2195": "4038a522",
+  "ada1d6d2": "d22cd063",
+  "72958898": "1b1a80",
+  "31802108": "c1077e",
+  "4877c6fa": "c1077e",
+  "2347bdd5": "7861d2",
+  "a17e9ffe": "39f687",
+  "88dac39c": "39f687",
+  "9658db33": "2b5962",
+  "7ffbb4c9": "c92448",
+  "c7313ed5": "1255c9",
+  "90b4cc": "1255c9",
+  "e1319240": "66e47e",
+  "c12b062f": "8a717d",
+  "22eedec6": "ce8776",
+  "5e939704": "9b56a7",
+  "225317": "c7925b",
+  "2f126a": "c7925b",
+  "c0959b54": "e5c805",
+  "da95c1d3": "f3d223",
+  "3e937a88": "67939d",
+  "4771f661": "5e09b5",
+  "1b2a846f": "3c52f0",
+  "bb7155be": "6f4c3f",
+  "1cd92154": "fb96b8",
+  "e7f85ea6": "fb96b8",
+  "46a657e9": "e292d0",
+  "7235f596": "d307e1",
+  "9fe545ae": "d307e1",
+  "21529f24": "8f33e7",
+  "e9b0a385": "180ff8",
+  "8282621a": "e55b4c",
+  "557fc3": "e55b4c",
+  "b7e01c9c": "1af054",
+  "166310": "1af054",
+  "596592c3": "ce1031",
+  "15ebdbc1": "f47b81",
+  "b17b5528": "f47b81"
+ },
+ "repoint_in": [
+  [
+   [
+    "3d3a2d",
+    "1a1579",
+    "8f5e37",
+    "151b14",
+    "6b0909"
+   ],
+   "20d094a9",
+   "cf8d3c"
+  ]
+ ],
+ "repoint_except": {
+  "7ffbb4c9": [
+   "fd9f39",
+   "a063c9",
+   "8da2e5",
+   "09714d",
+   "8291a0",
+   "83ac3b",
+   "7cb08e"
+  ]
+ },
+ "add": {
+  "fc1ad4": [
+   "f11da1"
+  ],
+  "333751": [
+   "3869a0"
+  ],
+  "b459d7": [
+   "8f33e7"
+  ],
+  "33a936": [
+   "f11da1"
+  ],
+  "74389e": [
+   "8f33e7"
+  ],
+  "221741": [
+   "1357d1"
+  ],
+  "6d266d": [
+   "8f33e7",
+   "3869a0"
+  ],
+  "8a079c": [
+   "830258",
+   "d59f20"
+  ],
+  "4bd411": [
+   "fb96b8"
+  ],
+  "cc7549": [
+   "3869a0"
+  ],
+  "e44bfd": [
+   "4297e3"
+  ],
+  "c53e7b": [
+   "4dc6c8"
+  ],
+  "1926c7": [
+   "ae0763",
+   "1656d7",
+   "b58dfd"
+  ],
+  "a325a1": [
+   "4297e3",
+   "f9ee99"
+  ],
+  "7c777a": [
+   "cfce9d"
+  ],
+  "d73f56": [
+   "cfce9d"
+  ],
+  "09c95e": [
+   "f9ee99"
+  ],
+  "d43aa5": [
+   "4dc6c8",
+   "e80703"
+  ],
+  "2386bb": [
+   "45e8cf"
+  ],
+  "5583dd": [
+   "04cf44"
+  ],
+  "b5e9e4": [
+   "0fa19b"
+  ],
+  "dcbf56": [
+   "cf8d3c"
+  ],
+  "453f44": [
+   "0fa19b"
+  ],
+  "ae8b86": [
+   "6af202"
+  ],
+  "eac1f4": [
+   "04cf44"
+  ],
+  "77b0b2": [
+   "643605"
+  ],
+  "b148b9": [
+   "04cf44"
+  ],
+  "e5c71d": [
+   "04cf44"
+  ],
+  "a91838": [
+   "0fa19b",
+   "6af202"
+  ],
+  "1031d3": [
+   "689a9e"
+  ],
+  "f3d10d": [
+   "4ebdd3"
+  ],
+  "26ac4b": [
+   "438b5f"
+  ],
+  "8e7322": [
+   "9710d5"
+  ],
+  "eb25b3": [
+   "4f1fb9"
+  ],
+  "100def": [
+   "438b5f"
+  ],
+  "4cbbea": [
+   "689a9e"
+  ],
+  "d2d4aa": [
+   "4f1fb9"
+  ],
+  "e5fa76": [
+   "438b5f"
+  ],
+  "60f965": [
+   "438b5f"
+  ],
+  "9f657c": [
+   "689a9e"
+  ],
+  "871317": [
+   "1b1a80"
+  ],
+  "eba597": [
+   "8ee19d"
+  ],
+  "6ec33c": [
+   "59a69b"
+  ],
+  "bed513": [
+   "ba7a82"
+  ],
+  "cc48a1": [
+   "1b1a80"
+  ],
+  "f64002": [
+   "203320"
+  ],
+  "4972ac": [
+   "0e55b4"
+  ],
+  "d054de": [
+   "59a69b"
+  ],
+  "b71bae": [
+   "1b1a80"
+  ],
+  "530318": [
+   "61ffd1"
+  ],
+  "a6181d": [
+   "0e55b4"
+  ],
+  "d8ed54": [
+   "0e55b4"
+  ],
+  "5688c9": [
+   "203320"
+  ],
+  "bf945e": [
+   "1b1a80"
+  ],
+  "edc5c2": [
+   "00626f"
+  ],
+  "a6c4ec": [
+   "a5b970"
+  ],
+  "86ecde": [
+   "00626f"
+  ],
+  "a17dfb": [
+   "92516e"
+  ],
+  "5f2c33": [
+   "3ca064"
+  ],
+  "ffdd0e": [
+   "78f14b",
+   "a5b970"
+  ],
+  "ff0208": [
+   "ddb236"
+  ],
+  "f94a29": [
+   "a5b970"
+  ],
+  "0e877f": [
+   "1af054"
+  ],
+  "1831f8": [
+   "4eff58"
+  ],
+  "4a3d34": [
+   "71e1b2",
+   "02dc5e"
+  ],
+  "05a8fa": [
+   "48491e"
+  ]
+ },
+ "keep": {
+  "20d094a9": "Bird-Dog klasyczny (McGill) — Twoje wersje są celowo w zgięciu / wyproście; podmieniony tylko w hiperlordozie i kręgozmyku",
+  "5c9911c4": "McGill Curl-up — Twój Curl up to inny ruch (prowadzenie mostkiem)",
+  "415cf07c": "Cat-Cow — w Fizjofy jest tylko wersja na łokciach, bez pętli",
+  "20b3c690": "Short Foot — Pseudo-łuk zwija palce, short foot celowo nie; dołożony obok w płaskostopiu",
+  "24ed846b": "Aktywacja TrA — brak nagrania",
+  "3e379c61": "CCF (Jull) — specyficzny test/ćwiczenie, brak nagrania",
+  "d1e4da26": "Wahadło Codmana — po operacji/zamrożony bark, brak nagrania",
+  "86448211": "Wspięcie na palce jednonóż — Twoje nagranie jest obunóż",
+  "070069f6": "Single leg Balance — VIMEO, znika 6.01! Brak odpowiednika"
+ }
+}
