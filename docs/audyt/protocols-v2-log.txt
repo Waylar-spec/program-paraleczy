@@ -1,0 +1,88 @@
+Przewodniki PDF: 36 (wgrane do Storage /education/przewodniki/)
++ ankieta: Wywiad przed rozpoczęciem protokołu (16 pytań)
++ ankieta: SPADI — Ból i niepełnosprawność barku (13 pytań)
++ ankieta: VISA-P — Ścięgno rzepki (8 pytań)
++ ankieta: Kujala (AKPS) — Ból przedniej części kolana (13 pytań)
++ ankieta: Lysholm — Funkcja kolana (8 pytań)
++ ankieta: ACL-RSI — Gotowość psychiczna do powrotu do sportu (12 pytań)
++ ankieta: PRTEE — Łokieć (ocena przez pacjenta) (15 pytań)
++ ankieta: BCTQ — Zespół cieśni nadgarstka (objawy) (11 pytań)
++ protokół: Po Rekonstrukcji ACL — Protokół Kryterialny (5 faz, 37 ćwiczeń)
++ protokół: ACL — Leczenie Zachowawcze (Bez Operacji) (4 faz, 27 ćwiczeń)
+• Ból Przedni Biodra (FAI / Tendinopatia Przywodzicieli)
+   F3: Squat (pełny) (nowa notatka: wersja domowa)
+   F3: RDL (Romanian Deadlift) → Martwy ciąg jednonóż
+• Ból Przedni Kolana (PFP / Chondromalacja Rzepki)
+   F3: Squat (pełny) (nowa notatka: wersja domowa)
+   F3: RDL (Romanian Deadlift) → Martwy ciąg jednonóż
+   F3: + Step Down (eccentric)
+   F3: + Chód bokiem z gumą
+• Cieśnia Nadgarstka (Zespół Kanału Nadgarstka)
+   F3: Spacer farmera (Farmer's Carry) (nowa notatka: wersja domowa)
+• Discektomia Lędźwiowa (Post-Op)
+   F3: Squat (pełny) (nowa notatka: wersja domowa)
+   F3: RDL (Romanian Deadlift) → HBC RDL — martwy ciąg z kijem na plecach
+   F4: RDL (Romanian Deadlift) → HBC RDL — martwy ciąg z kijem na plecach
+   F4: Spacer farmera (Farmer's Carry) → Pallof Press z gumą
+• Dolny Skrzyżowany Zespół (Hiperlordoza + Przodopochylenie Miednicy)
+   F3: Squat (pełny) (nowa notatka: wersja domowa)
+   F3: RDL (Romanian Deadlift) → HBC RDL — martwy ciąg z kijem na plecach
+   F3: + Mostek jednonóż
+• Endoproteza Biodra (TEP) — Dostęp Tylny
+   F3: Stationary Bike (niski opór) → Chair Stand (sit-to-stand)
+   F4: Squat (pełny) (nowa notatka: wersja domowa)
+   F4: RDL (Romanian Deadlift) → Martwy ciąg jednonóż
+   F4: + Chód bokiem z gumą
+   F4: + Mostek jednonóż
+• Endoproteza Kolana (TKA)
+   F3: Stationary Bike (niski opór) → Chair Stand (sit-to-stand)
+   F4: + Step Down (eccentric)
+   F4: + Chair Stand (sit-to-stand)
+• Epikondyloza Boczna (Łokieć Tenisisty)
+   F4: Spacer farmera (Farmer's Carry) (nowa notatka: wersja domowa)
+• Epikondyloza Przyśrodkowa (Łokieć Golfisty)
+   F3: Spacer farmera (Farmer's Carry) (nowa notatka: wersja domowa)
+• Gonartroza (Choroba Zwyrodnieniowa Kolana)
+   F3: + Chair Stand (sit-to-stand)
+   F3: + Wyprost kolana w staniu z gumą
+• Górny Skrzyżowany Zespół (Kifoza + Głowa do Przodu)
+   F3: Overhead Press → Ściąganie drążka z gumą
+   F3: Spacer farmera (Farmer's Carry) → Wiosłowanie z gumą (Rowing)
+• Impingement + Tendinopatia Stożka Rotatorów
+   F3: Overhead Press → Wznos ramienia w przód z gumą
+   F3: Spacer farmera (Farmer's Carry) → Wiosłowanie z gumą (Rowing)
+• Kręgozmyk (Spondylolisteza) — Stopień I–II
+   F3: Squat (pełny) (nowa notatka: wersja domowa)
+   F4: Squat (pełny) (nowa notatka: wersja domowa)
+• Łąkotka (Leczenie Zachowawcze / Post-op Meniscektomia)
+   F2: Leg press → Wyprost kolana w staniu z gumą
+   F3: Squat (pełny) (nowa notatka: wersja domowa)
+   F3: RDL (Romanian Deadlift) → Martwy ciąg jednonóż
+   F3: + Wykrok z gumą na kolanie
+• Niestabilność Barku / Po Zwichnięciu
+   F3: Overhead Press → Wznos ramienia w przód z gumą
+   F4: Plyometria barku (rzuty piłką lekarską z rotacją) → Pompka
+   F4: Overhead Press → Wznos ramienia w przód z gumą
+• Nieswoiste Bóle Kręgosłupa Lędźwiowego (NLBP)
+   F3: Goblet Squat → Squat (przysiad)
+   F4: RDL (Romanian Deadlift) → HBC RDL — martwy ciąg z kijem na plecach
+   F4: Spacer farmera (Farmer's Carry) → Skręt z gumą w staniu
+• Nieswoiste Bóle Szyi (NLBP Szyi)
+   F4: Spacer farmera (Farmer's Carry) → Wiosłowanie z gumą (Rowing)
+   F4: Overhead Press → Ściąganie drążka z gumą
+• Radikulopatia Szyjna
+   F3: Overhead Press → Ściąganie drążka z gumą
+• Rwa Kulszowa / Radikulopatia Lędźwiowa
+   F3: RDL (Romanian Deadlift) → HBC RDL — martwy ciąg z kijem na plecach
+• Skolioza — Stabilizacja i Korekcja
+   F3: Spacer farmera (Farmer's Carry) → Pallof Press z gumą
+   F4: Spacer farmera (Farmer's Carry) → Pallof Press z gumą
+• Tendinopatia de Quervain (Kciuk Matki)
+   F2: Odchylenie promieniowe nadgarstka z hantlą (nowa notatka: wersja domowa)
+   F3: Spacer farmera (Farmer's Carry) (nowa notatka: wersja domowa)
+• Tendinopatia Pośladkowa (GTPS)
+   F3: Spacer farmera (Farmer's Carry) → Pallof Press z gumą
+• Zamrożony Bark (Adhesive Capsulitis)
+   F3: Overhead Press → Wznos ramienia w przód z gumą
+
+Podsumowanie: zamiany 42, dodane ćwiczenia 10, częstotliwość 110 szablonów, teksty faz 3, ankiety podpięte 109, materiały podpięte 64

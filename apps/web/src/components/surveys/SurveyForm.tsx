@@ -22,7 +22,8 @@ export function SurveyForm({ assignmentId, questions, kod }: Props) {
     setAnswers((prev) => ({ ...prev, [questionId]: value }))
   }
 
-  const allAnswered = questions.every((q) => answers[q.id] !== undefined && answers[q.id] !== "")
+  // Pytania otwarte (tekst) są opcjonalne — nie blokują wysłania.
+  const allAnswered = questions.every((q) => q.type === "text" || (answers[q.id] !== undefined && answers[q.id] !== ""))
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()

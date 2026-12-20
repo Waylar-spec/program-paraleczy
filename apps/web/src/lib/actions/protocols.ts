@@ -350,6 +350,21 @@ async function _createPatientProgramFromPhase(
   }))
   if (contentRows.length) await supabase.from("patient_program_content").insert(contentRows)
 
+  // Ankiety z szablonu fazy (wywiad + kwestionariusz na start, kwestionariusz na koniec protokołu)
+  const { data: tplSurveys } = await sb
+    .from("program_template_surveys")
+    .select("survey_id, schedule")
+    .eq("template_id", phase.template_id)
+  if (tplSurveys?.length) {
+    await supabase.from("patient_program_surveys").insert(
+      tplSurveys.map((ts: { survey_id: string; schedule: string }) => ({
+        program_id: program.id,
+        survey_id: ts.survey_id,
+        schedule: ts.schedule,
+      })),
+    )
+  }
+
   return program
 }
 

@@ -311,6 +311,32 @@ function meanIndex(items: ItemAnswer[], minAnswered: number): number | null {
   return mean(mc.map((i) => i.index))
 }
 
+
+/** Suma punktów wg tabeli (pozycja pytania = order − 1, indeks opcji → punkty). Wymaga wszystkich pytań z tabeli. */
+function pointsTable(items: ItemAnswer[], table: number[][]): number | null {
+  let sum = 0
+  for (let q = 0; q < table.length; q++) {
+    const it = items.find((i) => i.order === q + 1 && i.type === "multiple_choice")
+    if (!it) return null
+    const pts = table[q][it.index]
+    if (pts === undefined) return null
+    sum += pts
+  }
+  return sum
+}
+
+/** Wartość skali dla pytania o danym `order` (1-based). */
+function scaleAt(items: ItemAnswer[], order: number): number | null {
+  const it = items.find((i) => i.order === order && i.type === "scale")
+  return it ? it.raw : null
+}
+
+// Tabele punktów (indeks 0 = pierwsza, najlepsza opcja) — zgodne z protocols-v2/surveys.mjs.
+const KUJALA_POINTS = [[5, 3, 0], [5, 3, 0], [5, 3, 2, 0], [10, 8, 5, 2, 0], [5, 4, 3, 2, 0], [10, 8, 6, 3, 0], [10, 7, 2, 0], [10, 8, 6, 4, 0], [10, 8, 6, 3, 0], [10, 8, 6, 4, 0], [10, 6, 4, 2, 0], [5, 3, 0], [5, 3, 0]]
+const LYSHOLM_POINTS = [[5, 3, 0], [5, 2, 0], [15, 10, 6, 2, 0], [25, 20, 15, 10, 5, 0], [25, 20, 15, 10, 5, 0], [10, 6, 2, 0], [10, 6, 2, 0], [5, 4, 2, 0]]
+const VISAP_Q7 = [10, 7, 4, 0]
+const VISAP_Q8 = [30, 21, 20, 14, 14, 10, 10, 7, 7, 5, 4, 2, 0]
+
 /**
  * Instrumenty obecne w bazie (globalne `surveys`, practitioner_id = NULL) — stan na 2026-12.
  * Kolejność ma znaczenie: pierwsze dopasowanie wygrywa (QuickDASH przed DASH).
@@ -318,6 +344,130 @@ function meanIndex(items: ItemAnswer[], minAnswered: number): number | null {
  * (wyjątek: VISA-A — od najgorszej do najlepszej).
  */
 export const INSTRUMENTS: InstrumentConfig[] = [
+  {
+    key: "intake",
+    label: "PSFS",
+    match: /^Wywiad przed rozpocz/i,
+    direction: "higher_better",
+    min: 0,
+    max: 10,
+    unit: "pkt",
+    mcid: { value: 2, source: "Stratford i wsp., Physiother Can 1995;47:258–263 (średnia PSFS, 2 pkt)" },
+    note: "Wywiad wstępny; wynik = średnia z ocen dwóch czynności wskazanych przez pacjenta (PSFS).",
+    score: (items) => {
+      const a = scaleAt(items, 4)
+      const b = scaleAt(items, 6)
+      if (a === null) return null
+      return b === null ? a : (a + b) / 2
+    },
+  },
+  {
+    key: "spadi",
+    label: "SPADI",
+    match: /^SPADI\b/i,
+    direction: "lower_better",
+    min: 0,
+    max: 100,
+    unit: "pkt",
+    mcid: { value: 13, source: "Roy i wsp., Arthritis Rheum 2009;61:623–632 (MCID 8–13 pkt)" },
+    score: (items) => {
+      const xs = numeric(items, "scale")
+      if (xs.length < 11) return null
+      return mean(xs.map((i) => i.raw)) * 10
+    },
+  },
+  {
+    key: "visap",
+    label: "VISA-P",
+    match: /^VISA-?P\b/i,
+    direction: "higher_better",
+    min: 0,
+    max: 100,
+    unit: "pkt",
+    mcid: { value: 13, source: "Hernandez-Sanchez i wsp., J Sci Med Sport 2014 (MCID ≈13 pkt; próg orientacyjny)" },
+    score: (items) => {
+      let sum = 0
+      for (let o = 1; o <= 6; o++) {
+        const v = scaleAt(items, o)
+        if (v === null) return null
+        sum += v
+      }
+      const q7 = items.find((i) => i.order === 7)
+      const q8 = items.find((i) => i.order === 8)
+      if (!q7 || !q8) return null
+      return sum + (VISAP_Q7[q7.index] ?? 0) + (VISAP_Q8[q8.index] ?? 0)
+    },
+  },
+  {
+    key: "kujala",
+    label: "Kujala",
+    match: /^Kujala/i,
+    direction: "higher_better",
+    min: 0,
+    max: 100,
+    unit: "pkt",
+    mcid: { value: 10, source: "Crossley i wsp., Arch Phys Med Rehabil 2004;85:815–822 (MCID 8–10 pkt)" },
+    score: (items) => pointsTable(items, KUJALA_POINTS),
+  },
+  {
+    key: "lysholm",
+    label: "Lysholm",
+    match: /^Lysholm/i,
+    direction: "higher_better",
+    min: 0,
+    max: 100,
+    unit: "pkt",
+    mcid: { value: 10, source: "Briggs i wsp., Am J Sports Med 2009;37:890–897 (MDC ≈9–10 pkt po urazie ACL)" },
+    score: (items) => pointsTable(items, LYSHOLM_POINTS),
+  },
+  {
+    key: "aclrsi",
+    label: "ACL-RSI",
+    match: /^ACL-?RSI/i,
+    direction: "higher_better",
+    min: 0,
+    max: 100,
+    unit: "pkt",
+    mcid: null,
+    note: "Brak zwalidowanego MCID. Orientacyjnie: < 56 pkt po 6 mies. wiąże się z mniejszą szansą powrotu do sportu (Ardern 2013).",
+    score: (items) => {
+      const xs = numeric(items, "scale")
+      if (xs.length < 10) return null
+      return mean(xs.map((i) => i.raw)) * 10
+    },
+  },
+  {
+    key: "prtee",
+    label: "PRTEE",
+    match: /^PRTEE/i,
+    direction: "lower_better",
+    min: 0,
+    max: 100,
+    unit: "pkt",
+    mcid: { value: 11, source: "Poltawski i Watson, Physiotherapy 2011;97:1–6 (11 pkt lub 37%)" },
+    score: (items) => {
+      const pain: number[] = []
+      const fn: number[] = []
+      for (const i of numeric(items, "scale")) (i.order <= 5 ? pain : fn).push(i.raw)
+      if (pain.length < 5 || fn.length < 9) return null
+      // Ból: suma (0–50). Funkcja: średnia × 10 elementów / 2 (0–50) — brakujące pytania zastępuje średnia.
+      return pain.reduce((a, b) => a + b, 0) + (mean(fn) * 10) / 2
+    },
+  },
+  {
+    key: "bctq",
+    label: "BCTQ-SSS",
+    match: /^BCTQ/i,
+    direction: "lower_better",
+    min: 1,
+    max: 5,
+    unit: "pkt",
+    mcid: { value: 1.14, source: "Ozyurekoglu i wsp., J Hand Surg Am 2006;31:733–738 (SSS 1,14 pkt)" },
+    score: (items) => {
+      const m = meanIndex(items, 10)
+      return m === null ? null : m + 1
+    },
+  },
   {
     key: "vas",
     label: "VAS",
