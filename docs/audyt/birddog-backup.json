@@ -1,0 +1,100 @@
+{
+ "created_at": "2026-12-20T20:50:37.180Z",
+ "from": "20d094a9-faff-4b29-8781-183a3ef9bba9",
+ "tpl": [
+  {
+   "id": "c83fa0dc-5101-4bec-8b31-70284c22c744",
+   "name": "Kręgosłup lędźwiowy — ćwiczenia ogólne"
+  },
+  {
+   "id": "0952ecaf-e0da-41ca-9512-4373c64ffc48",
+   "name": "Rwa Kulszowa / Radikulopatia Lędźwiowa · Faza 3 — Utrzymanie"
+  },
+  {
+   "id": "5d012113-abd5-4517-93e2-6bb40312dc1e",
+   "name": "CPPS"
+  },
+  {
+   "id": "65525972-9a7f-4e90-9755-95816b1322cc",
+   "name": "Skolioza — Stabilizacja i Korekcja 2"
+  },
+  {
+   "id": "d763b78e-fcf8-49e5-be1f-104f0ecfa0e7",
+   "name": "NLBP faza 2"
+  },
+  {
+   "id": "31fd3c62-7818-4706-a026-ebae3ba48099",
+   "name": "Rwa kulszowa faza 2"
+  },
+  {
+   "id": "03ee9531-3549-4496-bf00-49ecc39bb764",
+   "name": "Skolioza · Faza 3 — Utrzymanie"
+  },
+  {
+   "id": "784251f6-cbfb-4281-8b29-a51ba86ff866",
+   "name": "Discektomia — F2: Stabilizacja podstawowa"
+  },
+  {
+   "id": "a8906132-8db2-48ec-a56b-6ad3058245bd",
+   "name": "Discektomia — F4: Powrót do pełnej aktywności"
+  },
+  {
+   "id": "0aa6f12e-1432-4cf8-89b1-9eba29056fcb",
+   "name": "Przepuklina dysku · Faza 2 — Stabilizacja i powrót do obciążeń (tyg. 3–8)"
+  },
+  {
+   "id": "c2c52eef-68c6-43f0-a5dc-ea3104e8a7b0",
+   "name": "Przepuklina dysku · Faza 3 — Utrzymanie"
+  },
+  {
+   "id": "ba0c3a52-c065-4428-9e1f-233480de1691",
+   "name": "Discektomia Lędźwiowa · Faza 3 — Utrzymanie"
+  },
+  {
+   "id": "47fdb9cf-441c-4947-85de-c7498d1d8633",
+   "name": "Nieswoiste Bóle Kręgosłupa Lędźwiowego · Faza 3 — Utrzymanie"
+  }
+ ],
+ "pat": [
+  {
+   "id": "1fc5d9ee-fa96-4ede-9bfc-eb7a3ab2d7f9",
+   "name": "Rwa kulszowa faza 2"
+  },
+  {
+   "id": "33b1c4ad-d467-4203-8278-bdeeebc6ccc4",
+   "name": "Rwa kulszowa faza 2"
+  },
+  {
+   "id": "b5200ea1-4c93-4885-99f4-1633c847d4c7",
+   "name": "NLBP faza 2"
+  },
+  {
+   "id": "f9029037-ddae-4b7d-939a-2b31d605292f",
+   "name": "Rwa kulszowa faza 2"
+  },
+  {
+   "id": "230bb91a-1487-426c-aac6-9e969ea1ec92",
+   "name": "Rwa kulszowa faza 2"
+  },
+  {
+   "id": "683579cb-7aca-40ab-bde4-601b5156a6aa",
+   "name": "Rwa kulszowa faza 2"
+  },
+  {
+   "id": "e84e343c-8f96-4a7c-ac44-3c88dd924084",
+   "name": "Dolny Skrzyżowany — F2: Aktywacja słabych mięśni"
+  },
+  {
+   "id": "fc0e47c3-9bf2-45d8-9c9a-e597735b3bff",
+   "name": "Dolny Skrzyżowany — F2: Aktywacja słabych mięśni"
+  },
+  {
+   "id": "bf9779fd-09e7-44ad-9eec-7e7991c20149",
+   "name": "CPPS"
+  },
+  {
+   "id": "e8d1c912-3b61-4620-a27d-aa7801749186",
+   "name": "Przepuklina dysku · Faza 2 — Stabilizacja i powrót do obciążeń (tyg. 3–8)"
+  }
+ ]
+}
