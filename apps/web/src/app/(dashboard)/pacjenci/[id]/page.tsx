@@ -4,14 +4,13 @@ import { ArrowLeft, MessageCircle } from "lucide-react"
 import { getPatient } from "@/lib/actions/patients"
 import { getTemplates } from "@/lib/actions/templates"
 import { getProtocols, getPatientProtocols } from "@/lib/actions/protocols"
-import { getPatientVasData } from "@/lib/actions/adherence"
 import { getSurveys, getPatientSurveys, getPatientSurveyResponses } from "@/lib/actions/surveys"
 import { getPatientSupplements, getSupplements } from "@/lib/actions/supplements"
 import { AssignProgramModal } from "@/components/patients/AssignProgramModal"
 import { AssignProtocolModal } from "@/components/protocols/AssignProtocolModal"
 import { PatientProtocolCard } from "@/components/protocols/PatientProtocolCard"
 import { PatientAdherenceSection } from "@/components/analytics/adherence/PatientAdherenceSection"
-import { VasChart } from "@/components/patients/VasChart"
+import { OutcomesPanel } from "@/components/analytics/outcomes/OutcomesSection"
 import { PatientProgramsSection } from "@/components/patients/PatientProgramsSection"
 import { PatientArchiveButton } from "@/components/patients/PatientArchiveButton"
 import { EditPatientModal } from "@/components/patients/EditPatientModal"
@@ -24,7 +23,7 @@ import { PrescribeSupplementModal } from "@/components/supplements/PrescribeSupp
 
 export default async function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const [patient, templates, protocols, patientProtocols, surveys, patientSurveys, surveyResponses, vasData, patientSupplements, allSupplements] = await Promise.all([
+  const [patient, templates, protocols, patientProtocols, surveys, patientSurveys, surveyResponses, patientSupplements, allSupplements] = await Promise.all([
     getPatient(id),
     getTemplates(),
     getProtocols(),
@@ -32,7 +31,6 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
     getSurveys(),
     getPatientSurveys(id),
     getPatientSurveyResponses(id),
-    getPatientVasData(id),
     getPatientSupplements(id),
     getSupplements(),
   ])
@@ -126,11 +124,8 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           {/* Współpraca z programem (adherencja) */}
           <PatientAdherenceSection patientId={id} />
 
-          {/* VAS chart */}
-          <div className="bg-white rounded-xl border border-gray-200 p-5">
-            <h2 className="font-semibold text-gray-900 mb-4">Ból w czasie (VAS)</h2>
-            <VasChart data={vasData} />
-          </div>
+          {/* Miary wyników: ból (VAS) + kwestionariusze w czasie */}
+          <OutcomesPanel patientId={id} />
 
           {/* Kwestionariusze */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
