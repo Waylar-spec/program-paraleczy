@@ -2,7 +2,7 @@
 
 import { createServiceClient } from "@/lib/supabase/service"
 import { withMigratedMedia } from "@/lib/media-migration"
-import { dbValueToDayKey, toDayKey } from "@/lib/analytics/patient-progress"
+import { warsawDayStartUtc } from "@/lib/dates"
 
 export async function getPatientByCode(code: string) {
   const supabase = createServiceClient()
@@ -23,6 +23,16 @@ export async function getPatientByCode(code: string) {
     .eq("id", data.id)
 
   return data
+}
+
+/**
+ * Sprawdzenie kodu na ekranie logowania. Zwraca tylko tak/nie — wcześniej formularz
+ * wołał getPatientByCode, więc każdy zgadujący kod dostawał imię, nazwisko i rok urodzenia.
+ */
+export async function verifyAccessCode(code: string): Promise<boolean> {
+  const normalized = code.trim().toUpperCase()
+  if (!/^[A-Z0-9]{8}$/.test(normalized)) return false
+  return (await getPatientByCode(normalized)) !== null
 }
 
 export async function getPatientPrograms(patientId: string) {
@@ -65,6 +75,24 @@ export async function logExercise(params: {
 }) {
   const supabase = createServiceClient()
 
+  // Akcja jest publicznym endpointem: sprawdzamy, że ćwiczenie należy do programu,
+  // a program do aktywnego (niezarchiwizowanego) pacjenta, i że wartości mają sens.
+  const { data: item } = await supabase
+    .from("patient_program_items")
+    .select("id, program_id, patient_programs!inner(patient_id, patients!inner(archived_at))")
+    .eq("id", params.programItemId)
+    .eq("program_id", params.programId)
+    .maybeSingle()
+  const owner = item?.patient_programs as unknown as { patient_id: string; patients: { archived_at: string | null } } | null
+  if (!item || owner?.patient_id !== params.patientId || owner.patients?.archived_at) {
+    throw new Error("Nie znaleziono ćwiczenia")
+  }
+  const intIn = (v: number | null, min: number, max: number) =>
+    v === null || (Number.isInteger(v) && v >= min && v <= max)
+  if (!intIn(params.completedSets, 0, 100) || !intIn(params.completedReps, 0, 1000) || !intIn(params.painAfter, 0, 10)) {
+    throw new Error("Nieprawidłowe dane")
+  }
+
   const { error } = await supabase
     .from("patient_exercise_logs")
     .insert({
@@ -74,7 +102,7 @@ export async function logExercise(params: {
       completed_sets: params.completedSets,
       completed_reps: params.completedReps,
       pain_after: params.painAfter,
-      notes: params.notes || null,
+      notes: params.notes?.slice(0, 2000) || null,
     })
 
   if (error) throw new Error(error.message)
@@ -135,19 +163,15 @@ export async function getPatientProtocolsForPortal(patientId: string) {
 
 export async function getTodayLogs(patientId: string, programId: string) {
   const supabase = createServiceClient()
-  // "Today" is the patient's day in Poland, not the UTC day (logged_at is stored as UTC
-  // without a zone). Fetch a 36 h window, then keep logs whose Warsaw day is today.
-  const since = new Date(Date.now() - 36 * 3600 * 1000).toISOString().slice(0, 19)
-  const today = toDayKey(new Date())
+  // „Dziś” według czasu polskiego, nie UTC (Vercel) — logged_at to UTC bez strefy
+  const dayStart = warsawDayStartUtc()
 
   const { data } = await supabase
     .from("patient_exercise_logs")
     .select("program_item_id, logged_at")
     .eq("patient_id", patientId)
     .eq("program_id", programId)
-    .gte("logged_at", since)
+    .gte("logged_at", dayStart)
 
-  return (data ?? [])
-    .filter((l) => l.logged_at && dbValueToDayKey(l.logged_at as string) === today)
-    .map((l) => l.program_item_id as string)
+  return (data ?? []).map((l) => l.program_item_id as string)
 }

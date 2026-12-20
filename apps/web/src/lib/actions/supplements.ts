@@ -31,6 +31,8 @@ export type PatientSupplement = {
 // ── Read ─────────────────────────────────────────────────────────────────────
 
 export async function getSupplements(search?: string): Promise<Supplement[]> {
+  const user = await getAuthUser()
+  if (!user) return []
   const sb = createServiceClient()
   let q = sb
     .from("supplements")
@@ -39,7 +41,9 @@ export async function getSupplements(search?: string): Promise<Supplement[]> {
     .order("name")
 
   if (search) {
-    q = q.or(`name.ilike.%${search}%,product_type.ilike.%${search}%,tags.ilike.%${search}%`)
+    // Przecinki i nawiasy rozbijałyby filtr PostgREST .or() — usuwamy je z frazy
+    const term = search.replace(/[,()*%\\]/g, " ").trim()
+    if (term) q = q.or(`name.ilike.%${term}%,product_type.ilike.%${term}%,tags.ilike.%${term}%`)
   }
 
   const { data, error } = await q
@@ -47,8 +51,17 @@ export async function getSupplements(search?: string): Promise<Supplement[]> {
   return data ?? []
 }
 
+/** Czy pacjent należy do zalogowanego klinicysty — akcje używają klienta serwisowego (bez RLS). */
+async function ownsPatient(sb: ReturnType<typeof createServiceClient>, patientId: string, userId: string) {
+  const { data } = await sb.from("patients").select("id").eq("id", patientId).eq("practitioner_id", userId).maybeSingle()
+  return !!data
+}
+
 export async function getPatientSupplements(patientId: string): Promise<PatientSupplement[]> {
+  const user = await getAuthUser()
+  if (!user) return []
   const sb = createServiceClient()
+  if (!(await ownsPatient(sb, patientId, user.id))) return []
   const { data, error } = await sb
     .from("patient_supplements")
     .select(`
@@ -93,6 +106,7 @@ export async function prescribeSupplement(patientId: string, supplementId: strin
 
   // Use service client to bypass RLS for insert
   const sb = createServiceClient()
+  if (!(await ownsPatient(sb, patientId, user.id))) throw new Error("Brak uprawnień")
   const { error } = await sb
     .from("patient_supplements")
     .insert({
@@ -107,11 +121,16 @@ export async function prescribeSupplement(patientId: string, supplementId: strin
 }
 
 export async function removePatientSupplement(patientSupplementId: string, patientId: string) {
+  // Wcześniej bez logowania — każdy mógł usunąć dowolną rekomendację po id
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
   const sb = createServiceClient()
+  if (!(await ownsPatient(sb, patientId, user.id))) throw new Error("Brak uprawnień")
   const { error } = await sb
     .from("patient_supplements")
     .delete()
     .eq("id", patientSupplementId)
+    .eq("patient_id", patientId)
 
   if (error) throw new Error(error.message)
   revalidatePath(`/pacjenci/${patientId}`)
