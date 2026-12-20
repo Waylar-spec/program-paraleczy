@@ -101,9 +101,17 @@ export async function toggleEducationFavorite(id: string, value: boolean) {
   revalidatePath("/biblioteka/edukacja")
 }
 
+const ALLOWED_UPLOAD_EXT = new Set(["pdf", "png", "jpg", "jpeg", "webp", "mp4"])
+
 export async function getUploadUrl(fileName: string, contentType: string) {
+  // Bez tego sprawdzenia każdy mógł dostać podpisany URL i wrzucić dowolny plik do publicznego bucketu
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
+  void contentType
+
   const service = createServiceClient()
-  const ext = fileName.split(".").pop()
+  const ext = (fileName.split(".").pop() ?? "").toLowerCase()
+  if (!ALLOWED_UPLOAD_EXT.has(ext)) throw new Error("Niedozwolony typ pliku")
   const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
 
   const { data, error } = await service.storage
@@ -115,6 +123,8 @@ export async function getUploadUrl(fileName: string, contentType: string) {
 }
 
 export async function getPublicUrl(path: string) {
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
   const service = createServiceClient()
   const { data } = service.storage.from("education").getPublicUrl(path)
   return data.publicUrl

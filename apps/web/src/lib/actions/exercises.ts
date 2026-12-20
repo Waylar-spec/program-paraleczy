@@ -19,7 +19,9 @@ async function _fetchExercises(userId: string, bodyPart?: string, search?: strin
     .order("created_at", { ascending: false })
 
   if (bodyPart) query = query.eq("body_part", bodyPart)
-  if (search) query = query.or(`name.ilike.%${search}%,name_en.ilike.%${search}%`)
+  // Przecinki i nawiasy rozbijałyby filtr PostgREST .or() — usuwamy je z frazy
+  const term = search?.replace(/[,()*%\\]/g, " ").trim()
+  if (term) query = query.or(`name.ilike.%${term}%,name_en.ilike.%${term}%`)
 
   const { data } = await query
   return (data ?? []).map((e) => withMigratedMedia(e))
@@ -197,6 +199,8 @@ export async function toggleFavorite(id: string, isFavorite: boolean) {
 }
 
 export async function getExerciseTemplateUsage(exerciseId: string): Promise<{ id: string; name: string }[]> {
+  const user = await getAuthUser()
+  if (!user) return []
   const sb = createServiceClient()
   const { data } = await sb
     .from("program_template_items")
@@ -217,6 +221,8 @@ export async function getExerciseTemplateUsage(exerciseId: string): Promise<{ id
 
 export async function getExercisesByIds(ids: string[]) {
   if (!ids.length) return []
+  const user = await getAuthUser()
+  if (!user) return []
   const sb = createServiceClient()
   const { data } = await sb
     .from("exercises")

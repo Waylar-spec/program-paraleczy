@@ -342,6 +342,9 @@ export async function addSupplementToTemplate(templateId: string, supplementId: 
 }
 
 export async function removeSupplementFromTemplate(templateId: string, supplementId: string) {
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
+
   const sb = createServiceClient()
   const { error } = await sb
     .from("program_template_supplements")

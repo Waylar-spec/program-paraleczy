@@ -94,6 +94,8 @@ export async function getProtocol(id: string) {
 }
 
 export async function addSupplementToProtocol(protocolId: string, supplementId: string, notes?: string) {
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
   const sb = createServiceClient()
   const { error } = await sb
     .from("protocol_supplements")
@@ -104,6 +106,8 @@ export async function addSupplementToProtocol(protocolId: string, supplementId: 
 }
 
 export async function removeSupplementFromProtocol(protocolId: string, supplementId: string) {
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
   const sb = createServiceClient()
   const { error } = await sb
     .from("protocol_supplements")
