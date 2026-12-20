@@ -1,0 +1,235 @@
+{
+ "policies": [
+  {
+   "tablename": "messages",
+   "policyname": "messages_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "practitioners",
+   "policyname": "practitioners_self",
+   "qual": "(id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "patients",
+   "policyname": "patients_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "program_templates",
+   "policyname": "program_templates_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "surveys",
+   "policyname": "surveys_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "practitioner_notes",
+   "policyname": "practitioner_notes_all",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_protocols",
+   "policyname": "patient_protocols_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "program_template_items",
+   "policyname": "program_template_items_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM program_templates pt\n  WHERE ((pt.id = program_template_items.template_id) AND (pt.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_programs",
+   "policyname": "patient_programs_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM patients p\n  WHERE ((p.id = patient_programs.patient_id) AND (p.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "exercises",
+   "policyname": "exercises_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "educational_content",
+   "policyname": "educational_content_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "survey_questions",
+   "policyname": "survey_questions_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM surveys s\n  WHERE ((s.id = survey_questions.survey_id) AND (s.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_program_items",
+   "policyname": "patient_program_items_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM (patient_programs pp\n     JOIN patients p ON ((p.id = pp.patient_id)))\n  WHERE ((pp.id = patient_program_items.program_id) AND (p.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_program_content",
+   "policyname": "patient_program_content_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM (patient_programs pp\n     JOIN patients p ON ((p.id = pp.patient_id)))\n  WHERE ((pp.id = patient_program_content.program_id) AND (p.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_program_surveys",
+   "policyname": "patient_program_surveys_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM (patient_programs pp\n     JOIN patients p ON ((p.id = pp.patient_id)))\n  WHERE ((pp.id = patient_program_surveys.program_id) AND (p.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_exercise_logs",
+   "policyname": "patient_exercise_logs_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM patients p\n  WHERE ((p.id = patient_exercise_logs.patient_id) AND (p.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_survey_responses",
+   "policyname": "patient_survey_responses_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM patients p\n  WHERE ((p.id = patient_survey_responses.patient_id) AND (p.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "rehabilitation_protocols",
+   "policyname": "rehab_protocols_own",
+   "qual": "((practitioner_id = auth.uid()) OR (practitioner_id IS NULL))",
+   "with_check": null
+  },
+  {
+   "tablename": "rehabilitation_protocols",
+   "policyname": "rehabilitation_protocols_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": null
+  },
+  {
+   "tablename": "protocol_phase_content",
+   "policyname": "protocol_phase_content_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM (protocol_phases pp\n     JOIN rehabilitation_protocols rp ON ((rp.id = pp.protocol_id)))\n  WHERE ((pp.id = protocol_phase_content.phase_id) AND ((rp.practitioner_id = auth.uid()) OR (rp.practitioner_id IS NULL)))))",
+   "with_check": null
+  },
+  {
+   "tablename": "program_template_content",
+   "policyname": "Practitioner manages own template content",
+   "qual": "(EXISTS ( SELECT 1\n   FROM program_templates pt\n  WHERE ((pt.id = program_template_content.template_id) AND (pt.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "program_template_content",
+   "policyname": "practitioners manage template content",
+   "qual": "(template_id IN ( SELECT program_templates.id\n   FROM program_templates\n  WHERE ((program_templates.practitioner_id = auth.uid()) OR (program_templates.is_public = true))))",
+   "with_check": "(template_id IN ( SELECT program_templates.id\n   FROM program_templates\n  WHERE (program_templates.practitioner_id = auth.uid())))"
+  },
+  {
+   "tablename": "protocol_phases",
+   "policyname": "protocol_phases_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM rehabilitation_protocols rp\n  WHERE ((rp.id = protocol_phases.protocol_id) AND ((rp.practitioner_id = auth.uid()) OR (rp.practitioner_id IS NULL)))))",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_session_feedback",
+   "policyname": "patient_session_feedback_read_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM patients p\n  WHERE ((p.id = patient_session_feedback.patient_id) AND (p.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "program_template_surveys",
+   "policyname": "Practitioner manages own template surveys",
+   "qual": "(EXISTS ( SELECT 1\n   FROM program_templates pt\n  WHERE ((pt.id = program_template_surveys.template_id) AND (pt.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "program_template_surveys",
+   "policyname": "Practitioners can delete their own template surveys",
+   "qual": "(EXISTS ( SELECT 1\n   FROM program_templates pt\n  WHERE ((pt.id = program_template_surveys.template_id) AND (pt.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "program_template_surveys",
+   "policyname": "Practitioners can insert their own template surveys",
+   "qual": null,
+   "with_check": "(EXISTS ( SELECT 1\n   FROM program_templates pt\n  WHERE ((pt.id = program_template_surveys.template_id) AND (pt.practitioner_id = auth.uid()))))"
+  },
+  {
+   "tablename": "program_template_surveys",
+   "policyname": "Practitioners can view their own template surveys",
+   "qual": "(EXISTS ( SELECT 1\n   FROM program_templates pt\n  WHERE ((pt.id = program_template_surveys.template_id) AND ((pt.practitioner_id = auth.uid()) OR (pt.is_public = true)))))",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_exercise_feedback",
+   "policyname": "patient_exercise_feedback_read_own",
+   "qual": "(EXISTS ( SELECT 1\n   FROM patients p\n  WHERE ((p.id = patient_exercise_feedback.patient_id) AND (p.practitioner_id = auth.uid()))))",
+   "with_check": null
+  },
+  {
+   "tablename": "patient_protocol_phase_notes",
+   "policyname": "patient_protocol_phase_notes_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": "(practitioner_id = auth.uid())"
+  },
+  {
+   "tablename": "patient_protocol_phase_events",
+   "policyname": "patient_protocol_phase_events_own",
+   "qual": "(practitioner_id = auth.uid())",
+   "with_check": "(practitioner_id = auth.uid())"
+  },
+  {
+   "tablename": "patient_supplements",
+   "policyname": "patient_supplements_all",
+   "qual": "((practitioner_id = auth.uid()) OR (patient_id IN ( SELECT patients.id\n   FROM patients\n  WHERE (patients.practitioner_id = auth.uid()))))",
+   "with_check": null
+  }
+ ],
+ "indexes": [
+  "idx_patient_exercise_feedback_program_id",
+  "idx_patient_exercise_feedback_program_item_id",
+  "idx_patient_exercise_feedback_exercise_id",
+  "idx_educational_content_practitioner_id",
+  "idx_exercises_practitioner_id",
+  "idx_messages_practitioner_id",
+  "idx_patient_exercise_logs_program_id",
+  "idx_patient_program_content_content_id",
+  "idx_patient_program_items_exercise_id",
+  "idx_patient_program_surveys_survey_id",
+  "idx_patient_programs_practitioner_id",
+  "idx_patient_programs_template_id",
+  "idx_patient_protocols_practitioner_id",
+  "idx_patient_protocols_protocol_id",
+  "idx_patient_protocols_current_phase_id",
+  "idx_patient_survey_responses_survey_id",
+  "idx_patient_survey_responses_program_survey_id",
+  "idx_program_templates_practitioner_id",
+  "idx_protocol_phase_content_phase_id",
+  "idx_protocol_phase_content_content_id",
+  "idx_protocol_phase_content_survey_id",
+  "idx_protocol_phases_template_id",
+  "idx_rehabilitation_protocols_practitioner_id",
+  "idx_surveys_practitioner_id",
+  "idx_program_template_content_template_id",
+  "idx_program_template_content_content_id",
+  "idx_program_template_surveys_survey_id",
+  "idx_patient_supplements_practitioner_id",
+  "idx_program_template_supplements_supplement_id",
+  "idx_protocol_supplements_supplement_id",
+  "idx_conversation_archives_patient_id",
+  "idx_patient_protocol_phase_notes_phase_id",
+  "idx_patient_protocol_phase_notes_practitioner_id",
+  "idx_patient_protocol_phase_events_phase_id",
+  "idx_patient_protocol_phase_events_from_phase_id",
+  "idx_patient_protocol_phase_events_practitioner_id",
+  "idx_patient_session_feedback_program_id"
+ ]
+}
