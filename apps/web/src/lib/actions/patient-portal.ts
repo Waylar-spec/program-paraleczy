@@ -25,6 +25,16 @@ export async function getPatientByCode(code: string) {
   return data
 }
 
+/**
+ * Sprawdzenie kodu na ekranie logowania. Zwraca tylko tak/nie — wcześniej formularz
+ * wołał getPatientByCode, więc każdy zgadujący kod dostawał imię, nazwisko i rok urodzenia.
+ */
+export async function verifyAccessCode(code: string): Promise<boolean> {
+  const normalized = code.trim().toUpperCase()
+  if (!/^[A-Z0-9]{8}$/.test(normalized)) return false
+  return (await getPatientByCode(normalized)) !== null
+}
+
 export async function getPatientPrograms(patientId: string) {
   const supabase = createServiceClient()
 

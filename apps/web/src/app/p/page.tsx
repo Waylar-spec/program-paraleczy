@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { getPatientByCode } from "@/lib/actions/patient-portal"
+import { verifyAccessCode } from "@/lib/actions/patient-portal"
 
 export default function PatientLoginPage() {
   const router = useRouter()
@@ -21,8 +21,8 @@ export default function PatientLoginPage() {
     setLoading(true)
     setError("")
     try {
-      const patient = await getPatientByCode(trimmed)
-      if (!patient) {
+      const ok = await verifyAccessCode(trimmed)
+      if (!ok) {
         setError("Nie znaleziono pacjenta. Sprawdź kod.")
         setLoading(false)
         return
