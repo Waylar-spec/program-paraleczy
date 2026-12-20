@@ -13,6 +13,7 @@ import { DOCS } from "./teksty.mjs"
 const OUT = fileURLToPath(new URL("../../../PDF/edukacja-v3/", import.meta.url))
 const backupPath = fileURLToPath(new URL("../../../docs/audyt/edukacja-v3-backup.json", import.meta.url))
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+const LOGO = "data:image/png;base64," + readFileSync(fileURLToPath(new URL("./assets/logo.png", import.meta.url))).toString("base64")
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 
 const block = (b) => {
@@ -26,42 +27,45 @@ const block = (b) => {
   throw new Error("nieznany blok " + JSON.stringify(b))
 }
 
-const html = (d) => `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>${esc(d.name)}</title><style>
+const html = (d) => `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>${esc(d.name)}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
 @page { size: A4; margin: 15mm 16mm 17mm; }
 * { box-sizing: border-box; }
-body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d1d1f; font-size: 10.6pt; line-height: 1.5; margin: 0; }
-.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #D8323C; padding-bottom: 6px; margin-bottom: 16px; }
-.brand { font-weight: 700; font-size: 10pt; } .brand i { font-style: normal; color: #D8323C; }
+body { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; color: #1a1a2e; font-size: 10.6pt; line-height: 1.5; margin: 0; }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #2d6ae0; padding-bottom: 6px; margin-bottom: 16px; }
+.brand { display: flex; align-items: center; gap: 7px; font-family: "Outfit", "Segoe UI", sans-serif; font-weight: 600; font-size: 12.5pt; color: #1a1a2e; } .brand img { width: 26px; height: 26px; }
 .kicker { color: #8a8a8a; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .06em; }
-h1 { font-size: 22pt; line-height: 1.12; margin: 0 0 8px; letter-spacing: -.01em; }
+h1, h2, .callout b, ol.steps b, .flags b, thead th { font-family: "Outfit", "Segoe UI", sans-serif; }
+h1 { font-size: 23pt; font-weight: 700; line-height: 1.12; margin: 0 0 8px; letter-spacing: -.01em; }
 .lead { font-size: 11.5pt; color: #4a4a4f; margin: 0 0 6px; }
-h2 { font-size: 13pt; margin: 20px 0 6px; padding-left: 9px; border-left: 3px solid #D8323C; break-after: avoid; }
+h2 { font-size: 13pt; margin: 20px 0 6px; padding-left: 9px; border-left: 3px solid #2d6ae0; break-after: avoid; }
 p { margin: 0 0 8px; } p.small { color: #6a6a70; font-size: 9.6pt; }
 ul { margin: 0 0 8px; padding-left: 18px; } li { margin-bottom: 4px; }
-.callout { background: #fbeeee; border-radius: 10px; padding: 10px 14px; margin: 10px 0 12px; break-inside: avoid; }
-.callout b { display: block; color: #a8222b; margin-bottom: 2px; }
+.callout { background: #eef3fd; border-radius: 10px; padding: 10px 14px; margin: 10px 0 12px; break-inside: avoid; }
+.callout b { display: block; color: #2558c5; margin-bottom: 2px; }
 table { width: 100%; border-collapse: collapse; margin: 8px 0 6px; font-size: 9.8pt; break-inside: avoid; }
 th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid #e6e6e9; }
-thead th { background: #1d1d1f; color: #fff; font-weight: 600; } thead th:last-child { background: #D8323C; }
+thead th { background: #1a1a2e; color: #fff; font-weight: 600; } thead th:last-child { background: #2d6ae0; }
 tbody th { color: #6a6a70; font-weight: 600; width: 22%; } tbody td:last-child { font-weight: 600; }
 ol.steps { list-style: none; padding: 0; margin: 6px 0 8px; }
 ol.steps li { display: flex; gap: 11px; margin-bottom: 8px; break-inside: avoid; }
-ol.steps .n { flex: 0 0 24px; height: 24px; border-radius: 50%; background: #D8323C; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 10pt; }
+ol.steps .n { flex: 0 0 24px; height: 24px; border-radius: 50%; background: #2d6ae0; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 10pt; }
 ol.steps b { display: block; } ol.steps span { color: #3d3d42; }
-.flags { border: 1.5px solid #D8323C; border-radius: 10px; padding: 10px 14px; margin-top: 18px; break-inside: avoid; font-size: 9.8pt; }
-.flags b { display: block; color: #a8222b; } .flags ul { margin: 4px 0 0; }
+.flags { border: 1.5px solid #2d6ae0; border-radius: 10px; padding: 10px 14px; margin-top: 18px; break-inside: avoid; font-size: 9.8pt; }
+.flags b { display: block; color: #2558c5; } .flags ul { margin: 4px 0 0; }
+.foot b { color: #1a1a2e; }
 .foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #e6e6e9; color: #8a8a8a; font-size: 8.5pt; }
 </style></head><body>
-<div class="top"><span class="brand">Para <i>Leczy</i></span><span class="kicker">${esc(d.kicker)}</span></div>
+<div class="top"><span class="brand"><img src="${LOGO}" alt="">Para Leczy</span><span class="kicker">${esc(d.kicker)}</span></div>
 <h1>${esc(d.title)}</h1><p class="lead">${esc(d.lead)}</p>
 ${d.blocks.map(block).join("\n")}
-<div class="foot">Para Leczy · mgr Wojciech Dymek · fizjoterapia z pracą na układzie nerwowym (P-DTR). Materiał edukacyjny — nie zastępuje konsultacji.</div>
+<div class="foot"><b>Para Leczy</b> — Gabinet Fizjoterapii i Rehabilitacji · mgr Wojciech Dymek · ul. Wyszyńskiego 2/5, Łomża · tel. 665 064 377 · paraleczy.pl<br>Materiał edukacyjny — nie zastępuje konsultacji lekarskiej.</div>
 </body></html>`
 
 mkdirSync(OUT, { recursive: true })
 for (const d of DOCS) {
   writeFileSync(`${OUT}${d.slug}.html`, html(d))
-  execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${OUT}${d.slug}.pdf`, `file://${OUT}${d.slug}.html`], { stdio: "ignore" })
+  execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", `--print-to-pdf=${OUT}${d.slug}.pdf`, `file://${OUT}${d.slug}.html`], { stdio: "ignore" })
   console.log("PDF:", `${OUT}${d.slug}.pdf`)
 }
 
