@@ -4,13 +4,20 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  /* Navy brand palette */
+/* Navy brand palette — plain @theme (not inline), so utilities read the
+   variables and the clinician dark theme below can remap them. */
+@theme {
   --color-navy-50: #E8F1F9;
   --color-navy-100: #C5D9EE;
+  --color-navy-200: #9FC0E2;
+  --color-navy-300: #6E9DCB;
+  --color-navy-400: #3A74AA;
   --color-navy-500: #0F4C81;
   --color-navy-600: #0D4374;
   --color-navy-700: #0A3560;
+}
+
+@theme inline {
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -134,4 +141,114 @@
   html {
     @apply font-sans;
   }
+}
+/* ─── Panel terapeuty: ciemny motyw jak portal pacjenta (Fizjofy) ─────────────
+   Panel używa „na sztywno” klas bg-white / text-gray-* / navy-*. Zamiast
+   przepisywać ~2000 klas, odwracamy palety w jednym miejscu. Znacznik
+   .clinician-dark jest tylko w layoucie (dashboard), a :has() na <html>
+   obejmuje też okna i menu renderowane w portalach poza layoutem. */
+html:has(.clinician-dark) {
+  color-scheme: dark;
+
+  --clin-bg: #120b0a;
+  --clin-card: #1a1a1a;
+
+  --color-gray-50: #212121;
+  --color-gray-100: #2a2a2a;
+  --color-gray-200: #303030;
+  --color-gray-300: #474747;
+  --color-gray-400: #7d7d7d;
+  --color-gray-500: #949494;
+  --color-gray-600: #ababab;
+  --color-gray-700: #c8c8c8;
+  --color-gray-800: #e0e0e0;
+  --color-gray-900: #f4f4f4;
+  --color-gray-950: #ffffff;
+
+  /* Akcent: czerwień Para Leczy zamiast granatu; jaśniejsze odcienie = wyższe numery */
+  --color-navy-50: #2a1517;
+  --color-navy-100: #3a1b1e;
+  --color-navy-200: #55242a;
+  --color-navy-300: #7d2c33;
+  --color-navy-400: #b8323b;
+  --color-navy-500: #d8323c;
+  --color-navy-600: #e5505a;
+  --color-navy-700: #ef7179;
+
+  --color-red-50: color-mix(in oklab, #ef4444 13%, #1a1a1a);
+  --color-red-100: color-mix(in oklab, #ef4444 22%, #1a1a1a);
+  --color-red-200: color-mix(in oklab, #ef4444 32%, #1a1a1a);
+  --color-red-700: #f87171;
+  --color-red-800: #fca5a5;
+  --color-green-50: color-mix(in oklab, #22c55e 12%, #1a1a1a);
+  --color-green-100: color-mix(in oklab, #22c55e 20%, #1a1a1a);
+  --color-green-200: color-mix(in oklab, #22c55e 30%, #1a1a1a);
+  --color-green-700: #4ade80;
+  --color-green-800: #86efac;
+  --color-emerald-50: color-mix(in oklab, #10b981 12%, #1a1a1a);
+  --color-emerald-100: color-mix(in oklab, #10b981 20%, #1a1a1a);
+  --color-emerald-200: color-mix(in oklab, #10b981 30%, #1a1a1a);
+  --color-emerald-700: #34d399;
+  --color-emerald-800: #6ee7b7;
+  --color-amber-50: color-mix(in oklab, #f59e0b 12%, #1a1a1a);
+  --color-amber-100: color-mix(in oklab, #f59e0b 20%, #1a1a1a);
+  --color-amber-200: color-mix(in oklab, #f59e0b 30%, #1a1a1a);
+  --color-amber-700: #fbbf24;
+  --color-amber-800: #fcd34d;
+  --color-yellow-50: color-mix(in oklab, #eab308 12%, #1a1a1a);
+  --color-yellow-100: color-mix(in oklab, #eab308 20%, #1a1a1a);
+  --color-yellow-200: color-mix(in oklab, #eab308 30%, #1a1a1a);
+  --color-yellow-700: #facc15;
+  --color-yellow-800: #fde047;
+  --color-orange-50: color-mix(in oklab, #f97316 12%, #1a1a1a);
+  --color-orange-100: color-mix(in oklab, #f97316 20%, #1a1a1a);
+  --color-orange-200: color-mix(in oklab, #f97316 30%, #1a1a1a);
+  --color-orange-700: #fb923c;
+  --color-orange-800: #fdba74;
+  --color-blue-50: color-mix(in oklab, #3b82f6 12%, #1a1a1a);
+  --color-blue-100: color-mix(in oklab, #3b82f6 20%, #1a1a1a);
+  --color-blue-200: color-mix(in oklab, #3b82f6 30%, #1a1a1a);
+  --color-blue-700: #60a5fa;
+  --color-blue-800: #93c5fd;
+  --color-purple-50: color-mix(in oklab, #a855f7 12%, #1a1a1a);
+  --color-purple-100: color-mix(in oklab, #a855f7 20%, #1a1a1a);
+  --color-purple-700: #c084fc;
+  --color-teal-50: color-mix(in oklab, #14b8a6 12%, #1a1a1a);
+  --color-teal-700: #2dd4bf;
+
+  --background: var(--clin-bg);
+  --foreground: #f4f4f4;
+  --card: var(--clin-card);
+  --card-foreground: #f4f4f4;
+  --popover: #1f1f1f;
+  --popover-foreground: #f4f4f4;
+  --primary: #d8323c;
+  --primary-foreground: #ffffff;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #f4f4f4;
+  --muted: #2a2a2a;
+  --muted-foreground: #949494;
+  --accent: #2a2a2a;
+  --accent-foreground: #f4f4f4;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #d8323c;
+
+  background: var(--clin-bg);
+}
+
+/* Biały = tło kart. text-white zostaje biały (inna zmienna nie wchodzi w grę,
+   bo Tailwind używa tej samej --color-white), więc podmieniamy tylko tła.
+   W warstwie utilities po wygenerowanych klasach: ta sama waga, późniejsza
+   kolejność, a hover:bg-* (wyższa waga) dalej działa. */
+@layer utilities {
+  html:has(.clinician-dark) :where(.bg-white) { background-color: var(--clin-card); }
+  html:has(.clinician-dark) :where(.bg-white\/80, .bg-white\/90, .bg-white\/95) { background-color: color-mix(in oklab, var(--clin-card) 92%, transparent); }
+  html:has(.clinician-dark) :where(.border-white) { border-color: var(--clin-card); }
+  html:has(.clinician-dark) :where(.from-white) { --tw-gradient-from: var(--clin-card); }
+  @media (hover: hover) {
+    html:has(.clinician-dark) :where(.hover\:bg-white:hover) { background-color: #242424; }
+  }
+  html:has(.clinician-dark) :where(input, textarea, select):not([type="checkbox"]):not([type="radio"]) { background-color: #161616; color: #f4f4f4; }
+  html:has(.clinician-dark) :where(.shadow-sm, .shadow, .shadow-md) { --tw-shadow-color: rgb(0 0 0 / 0.5); }
 }
