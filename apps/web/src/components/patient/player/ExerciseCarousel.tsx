@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
-import { Check, Dumbbell } from "lucide-react"
+import { Check, Dumbbell, Flag, Hand } from "lucide-react"
 import { RingProgress } from "./RingProgress"
 import { P } from "./theme"
 
@@ -14,6 +14,8 @@ export type CarouselItem = {
   /** Inside the ring on a card that isn't playing ("0:45", "10×"). */
   idleRing: string
   sets: number
+  /** Talk cards (welcome / wrap-up) show an icon instead of a still. */
+  icon?: "hello" | "finish"
 }
 
 export type ActiveCardView = {
@@ -86,7 +88,7 @@ export function ExerciseCarousel({
             type="button"
             onClick={() => !isActive && onSelect(i)}
             aria-current={isActive ? "step" : undefined}
-            aria-label={`${i + 1}. ${it.name}`}
+            aria-label={it.icon ? it.name : `${i + (items[0]?.icon ? 0 : 1)}. ${it.name}`}
             className="snap-center shrink-0 flex items-center gap-3.5 rounded-[18px] border py-3.5 pl-3.5 pr-3.5 text-left transition-[border-color,opacity] active:opacity-80"
             style={{
               width: cardW || "86%",
@@ -96,7 +98,9 @@ export function ExerciseCarousel({
             }}
           >
             <div className="w-[52px] h-[52px] rounded-[11px] overflow-hidden shrink-0 flex items-center justify-center" style={{ background: P.thumb }}>
-              {it.still ? (
+              {it.icon ? (
+                it.icon === "hello" ? <Hand size={22} style={{ color: P.accent }} /> : <Flag size={22} style={{ color: P.success }} />
+              ) : it.still ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={it.still} alt="" loading="lazy" className="w-full h-full object-cover" />
               ) : (

@@ -68,6 +68,15 @@ type Step =
   | { kind: "prep"; ex: number; dur: number }
   | WorkStep
   | { kind: "rest"; ex: number; nextSet: number; sets: number; dur: number }
+  /** Spoken welcome before the first exercise and wrap-up after the last.
+   * `ex` points at the neighbouring exercise so its loop plays underneath. */
+  | { kind: "talk"; talk: TalkKind; ex: number; dur: number }
+
+type TalkKind = "welcome" | "outro"
+const TALK: Record<TalkKind, { url: string; dur: number }> = {
+  welcome: { url: "/audio/system/powitanie.mp3", dur: 23 },
+  outro: { url: "/audio/system/zakonczenie.mp3", dur: 17 },
+}
 
 function stepDur(s: Step): number | null {
   return "dur" in s ? s.dur : null
@@ -75,6 +84,7 @@ function stepDur(s: Step): number | null {
 
 function buildSteps(items: PlayerItem[]): Step[] {
   const steps: Step[] = []
+  if (items.length) steps.push({ kind: "talk", talk: "welcome", ex: 0, dur: TALK.welcome.dur })
   items.forEach((item, ex) => {
     const sets = Math.max(1, item.sets ?? 1)
     const reps = item.reps && item.reps > 0 ? item.reps : null
@@ -97,6 +107,7 @@ function buildSteps(items: PlayerItem[]): Step[] {
       if (set < sets && rest > 0) steps.push({ kind: "rest", ex, nextSet: set + 1, sets, dur: rest })
     }
   })
+  if (items.length) steps.push({ kind: "talk", talk: "outro", ex: items.length - 1, dur: TALK.outro.dur })
   return steps
 }
 
@@ -360,7 +371,9 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
 
   const enterStep = useCallback((i: number) => {
     const s = steps[i]
-    if (s.kind === "prep") {
+    if (s.kind === "talk") {
+      sounds.playCue(TALK[s.talk].url)
+    } else if (s.kind === "prep") {
       const cueEx = exOf(items[s.ex])
       const cue = cueEx && hasMatchingVoiceCue(cueEx) ? cueEx.audio_cue_url : null
       const isLast = s.ex === items.length - 1 && items.length > 1
@@ -394,12 +407,13 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
     }
   }, [])
 
-  const finish = useCallback(() => {
+  /** `quiet` = the spoken wrap-up already said goodbye, skip the jingle. */
+  const finish = useCallback((quiet = false) => {
     setPhase("finished")
     setPlaying(false)
     playingRef.current = false
     sounds.stopCue()
-    sounds.play("koniec-sesji")
+    if (!quiet) sounds.play("koniec-sesji")
     setSessionSec(activeSecRef.current)
     setExitOpen(false)
     setInfoOpen(false)
@@ -413,12 +427,12 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
   const goTo = useCallback((i: number, completed: boolean) => {
     const cur = steps[stepIdxRef.current]
     const next = steps[i]
-    if (completed && cur?.kind === "work" && cur.set === cur.sets && (!next || next.kind === "prep")) {
+    if (completed && cur?.kind === "work" && cur.set === cur.sets && (!next || next.kind === "prep" || next.kind === "talk")) {
       const id = items[cur.ex].id
       if (cur.ex === items.length - 1) { pendingFinalRef.current = id; setHasPendingFinal(true) }
       else logItem(id, null)
     }
-    if (i >= steps.length) { finish(); return }
+    if (i >= steps.length) { finish(cur?.kind === "talk"); return }
     stepIdxRef.current = i
     delete prepDurRef.current[i]
     elapsedRef.current = 0
@@ -443,20 +457,21 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
       let e = elapsedRef.current + delta
       let dur = stepDur(s)
 
-      if (s.kind === "prep" && dur !== null) {
+      if ((s.kind === "prep" || s.kind === "talk") && dur !== null) {
+        const tail = s.kind === "prep" ? COUNTDOWN_SEC : 0.8
         // The spoken instruction runs 8–17 s, longer than the default prep.
         // Stretch the countdown so it finishes first, then 3-2-1 — the set
         // never starts mid-sentence and the countdown never talks over it.
         const cueLeft = sounds.cueLeft()
         if (cueLeft !== null) {
-          const needed = e + Math.min(cueLeft, 30) + COUNTDOWN_SEC
+          const needed = e + Math.min(cueLeft, 40) + tail
           if (needed > (prepDurRef.current[stepIdxRef.current] ?? dur)) {
             const stretched = Number.isFinite(needed) ? needed : dur
             prepDurRef.current[stepIdxRef.current] = stretched
             setPrepDur({ step: stepIdxRef.current, dur: stretched })
           }
           // Still loading (duration unknown): hold before the countdown.
-          if (!Number.isFinite(cueLeft) && dur - e <= COUNTDOWN_SEC) e = elapsedRef.current
+          if (!Number.isFinite(cueLeft) && dur - e <= tail) e = elapsedRef.current
         }
         dur = Math.max(dur, prepDurRef.current[stepIdxRef.current] ?? 0)
       }
@@ -509,18 +524,23 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
     setVoiceOn(next)
     sounds.setEnabled(next)
     // Switching back on should be audible straight away.
+    if (next && step?.kind === "talk" && playingRef.current) sounds.playCue(TALK[step.talk].url)
     if (next && step?.kind === "prep" && playingRef.current) sounds.playCue(ex && hasMatchingVoiceCue(ex) ? ex.audio_cue_url : null)
   }
 
-  const firstStepOf = (exIdx: number) => steps.findIndex((s) => s.ex === exIdx)
+  const firstStepOf = (exIdx: number) => steps.findIndex((s) => s.ex === exIdx && s.kind !== "talk")
+  const outroIdx = steps.findIndex((s) => s.kind === "talk" && s.talk === "outro")
   const nextExercise = () => {
     if (!step) return
+    if (step.kind === "talk") { goTo(stepIdxRef.current + 1, false); return }
     const target = firstStepOf(step.ex + 1)
-    if (target === -1) finish()
-    else goTo(target, false)
+    if (target !== -1) goTo(target, false)
+    else if (outroIdx !== -1) goTo(outroIdx, false)
+    else finish()
   }
   const prevExercise = () => {
     if (!step) return
+    if (step.kind === "talk") { goTo(step.talk === "welcome" ? 0 : firstStepOf(step.ex), false); return }
     const startOfThis = firstStepOf(step.ex)
     // Like a music player: back restarts this exercise unless you're at its very start.
     const target = stepIdx === startOfThis && elapsed < 2 && step.ex > 0 ? firstStepOf(step.ex - 1) : startOfThis
@@ -558,7 +578,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
 
   // ── Derived display ──
   const exCount = items.length
-  const carouselItems = useMemo<CarouselItem[]>(() => items.map((it) => {
+  const exerciseCards = useMemo<CarouselItem[]>(() => items.map((it) => {
     const e = exOf(it)
     return {
       id: it.id,
@@ -569,8 +589,13 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
       sets: Math.max(1, it.sets ?? 1),
     }
   }), [items])
+  const carouselItems = useMemo<CarouselItem[]>(() => [
+    { id: "__welcome", name: "Witaj w programie", still: null, icon: "hello", idleLabel: "Wstęp", idleRing: "", sets: 1 },
+    ...exerciseCards,
+    { id: "__outro", name: "Podsumowanie", still: null, icon: "finish", idleLabel: "Zakończenie", idleRing: "", sets: 1 },
+  ], [exerciseCards])
   const baseDur = step ? stepDur(step) : null
-  const dur = baseDur !== null && step?.kind === "prep" && prepDur?.step === stepIdx ? Math.max(baseDur, prepDur.dur) : baseDur
+  const dur = baseDur !== null && (step?.kind === "prep" || step?.kind === "talk") && prepDur?.step === stepIdx ? Math.max(baseDur, prepDur.dur) : baseDur
   const left = dur !== null ? Math.max(0, dur - elapsed) : 0
   const frac = dur ? Math.min(1, elapsed / dur) : 0
 
@@ -590,7 +615,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
   if (phase === "intro") {
     return (
       <PlayerIntro
-        rows={carouselItems.map((c) => ({ id: c.id, name: c.name, still: c.still, dose: c.idleLabel }))}
+        rows={exerciseCards.map((c) => ({ id: c.id, name: c.name, still: c.still, dose: c.idleLabel }))}
         minutes={Math.max(1, Math.round(totalEstimate / 60))}
         prepSec={PREP_SEC}
         starting={starting}
@@ -641,7 +666,15 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
 
   const setLabel = (s: WorkStep) => (s.sets > 1 ? `Seria ${s.set} z ${s.sets}` : "Aktualna pozycja")
   let view: ActiveCardView
-  if (step.kind === "prep") {
+  if (step.kind === "talk") {
+    view = {
+      label: step.talk === "welcome" ? "Wstęp · posłuchaj" : "Koniec treningu",
+      labelColor: step.talk === "welcome" ? P.accent : P.success,
+      ringProgress: frac,
+      ringColor: step.talk === "welcome" ? "#fff" : P.success,
+      ringContent: fmt(left),
+    }
+  } else if (step.kind === "prep") {
     view = {
       label: "Przygotuj się",
       labelColor: P.accent,
@@ -682,7 +715,13 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
   const trackFrac = dur !== null ? frac : step.kind === "work" ? (step.set - 1) / step.sets : 0
 
   let action: ReactNode
-  if (step.kind === "work" && step.mode === "reps") {
+  if (step.kind === "talk") {
+    action = (
+      <button type="button" onClick={() => goTo(stepIdxRef.current + 1, false)} className="w-full h-12 rounded-full bg-white text-[#0b0b0c] text-[15px] font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.97]">
+        {step.talk === "welcome" ? "Zaczynamy" : "Zobacz podsumowanie"} <ChevronsRight size={17} />
+      </button>
+    )
+  } else if (step.kind === "work" && step.mode === "reps") {
     action = (
       <button type="button" onClick={advance} className="w-full h-12 rounded-full bg-white text-[#0b0b0c] text-[15px] font-semibold flex items-center justify-center gap-2 transition active:scale-[0.97]">
         <Check size={18} strokeWidth={2.8} /> Seria zrobiona
@@ -720,10 +759,10 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
     <>
       <ExerciseCarousel
         items={carouselItems}
-        active={step.ex}
+        active={step.kind === "talk" ? (step.talk === "welcome" ? 0 : exCount + 1) : step.ex + 1}
         view={view}
-        doneIds={doneIds}
-        onSelect={(i) => goTo(firstStepOf(i), false)}
+        doneIds={stepIdx > 0 ? ["__welcome", ...doneIds] : doneIds}
+        onSelect={(i) => goTo(i === 0 ? 0 : i > exCount ? outroIdx : firstStepOf(i - 1), false)}
       />
 
       <div className="max-w-xl mx-auto w-full px-8 mt-5">
@@ -781,7 +820,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
             </button>
           </div>
           <span className="text-[13px] font-semibold tabular-nums" style={{ color: P.text2 }}>
-            {step.ex + 1} / {exCount}
+            {step.kind === "talk" ? (step.talk === "welcome" ? "Wstęp" : "Koniec") : `${step.ex + 1} / ${exCount}`}
           </span>
           <button type="button" onClick={requestClose} className="h-[38px] px-[18px] rounded-full text-[13.5px] font-semibold active:opacity-70" style={{ background: P.glass }}>
             Zakończ trening
@@ -797,6 +836,29 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
               <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur text-[11px] font-semibold uppercase tracking-[0.12em]">
                 Przygotuj się · <span className="tabular-nums">{Math.ceil(left)}</span>
               </span>
+            </div>
+          )}
+
+          {step.kind === "talk" && (
+            <div className="absolute inset-0 bg-black/70 backdrop-blur-[4px] flex flex-col items-center justify-center text-center px-8 pointer-events-none animate-in fade-in duration-300">
+              {step.talk === "welcome" ? (
+                <>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: P.accent }}>Wstęp</p>
+                  <p className="mt-3 text-[28px] font-semibold tracking-[-0.03em] leading-tight">Witaj w programie</p>
+                  <ul className="mt-5 space-y-2.5 text-left text-[15px] leading-[1.4] max-w-sm" style={{ color: "#d4d4d4" }}>
+                    <li>• Przed każdym ćwiczeniem usłyszysz instrukcję i masz chwilę na ustawienie się.</li>
+                    <li>• Ćwicz spokojnie, we własnym tempie, oddychaj swobodnie.</li>
+                    <li>• <span className="text-white font-semibold">Ostry lub narastający ból = przerwij</span> i napisz do fizjoterapeuty.</li>
+                  </ul>
+                </>
+              ) : (
+                <>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: P.success }}>Koniec treningu</p>
+                  <p className="mt-3 text-[28px] font-semibold tracking-[-0.03em] leading-tight">Świetna robota!</p>
+                  <p className="mt-3 text-[15px]" style={{ color: "#d4d4d4" }}>Ukończone ćwiczenia: {doneCount} z {exCount}</p>
+                  <p className="mt-1.5 text-[14px] max-w-xs" style={{ color: P.text2 }}>Regularność jest ważniejsza niż intensywność.</p>
+                </>
+              )}
             </div>
           )}
 
@@ -868,7 +930,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
               <PrimaryPill onClick={closeExit}>Wróć do treningu</PrimaryPill>
             </div>
             <div className="mt-1">
-              {doneCount > 0 && <GhostAction onClick={finish}>Zakończ i zobacz podsumowanie</GhostAction>}
+              {doneCount > 0 && <GhostAction onClick={() => finish()}>Zakończ i zobacz podsumowanie</GhostAction>}
               <GhostAction muted={doneCount > 0} onClick={onClose}>
                 {doneCount > 0 ? "Wyjdź bez podsumowania" : "Wyjdź z treningu"}
               </GhostAction>
