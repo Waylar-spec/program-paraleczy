@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Printer, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { PatientProgramEditModal } from "./PatientProgramEditModal"
-import { deletePatientProgram } from "@/lib/actions/patient-programs"
+import { deletePatientProgram, updatePatientProgramFrequency } from "@/lib/actions/patient-programs"
 
 type Program = {
   id: string
@@ -12,6 +12,7 @@ type Program = {
   status: string
   start_date: string
   end_date: string | null
+  sessions_per_week?: number | null
 }
 
 interface Props {
@@ -63,6 +64,28 @@ export function PatientProgramsSection({ programs, patientId }: Props) {
                       <> · kończy się {new Date(program.end_date).toLocaleDateString("pl-PL", { day: "numeric", month: "short" })}</>
                     )}
                   </p>
+                  {program.status === "active" && (
+                    <select
+                      aria-label="Jak często ćwiczyć"
+                      value={String(program.sessions_per_week ?? 7)}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={async (e) => {
+                        const v = Number(e.target.value)
+                        try {
+                          await updatePatientProgramFrequency(program.id, patientId, v === 7 ? null : v)
+                          toast.success(v === 7 ? "Codziennie" : `${v}× w tygodniu`)
+                        } catch {
+                          toast.error("Nie udało się zapisać")
+                        }
+                      }}
+                      className="mt-1.5 h-7 px-2 text-xs border border-gray-200 rounded-md bg-white text-gray-600"
+                    >
+                      <option value="7">Codziennie</option>
+                      {[6, 5, 4, 3, 2, 1].map((n) => (
+                        <option key={n} value={String(n)}>{n}× w tygodniu</option>
+                      ))}
+                    </select>
+                  )}
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0 ml-2">
                   <a

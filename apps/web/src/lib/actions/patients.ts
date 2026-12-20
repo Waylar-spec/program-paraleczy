@@ -204,7 +204,8 @@ export async function getPatient(id: string) {
         name,
         status,
         start_date,
-        end_date
+        end_date,
+        sessions_per_week
       )
     `)
     .eq("id", id)

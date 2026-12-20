@@ -32,6 +32,8 @@ export type PlannedProgram = {
   startDate: string | null
   endDate: string | null
   itemIds: string[]
+  /** Ile dni w tygodniu (1–7) zlecił fizjoterapeuta; null = codziennie. */
+  sessionsPerWeek?: number | null
 }
 
 // ─── Daty ────────────────────────────────────────────────────────────────────
@@ -222,13 +224,35 @@ export function weeklyAdherence(
   const monday = startOfWeek(today)
   const week = Array.from({ length: 7 }, (_, i) => addDays(monday, i))
   const days = dayPlans(programs, logs, week, timeZone)
+
+  // Programy „codziennie” (bez częstotliwości): jak dotąd, dzień po dniu do dziś.
+  const daily = programs.filter((p) => !p.sessionsPerWeek)
+  const dailyDays = daily.length === programs.length ? days : dayPlans(daily, logs, week, timeZone)
   let done = 0
   let planned = 0
-  for (const d of days) {
+  for (const d of dailyDays) {
     if (d.day > today) continue
     if (d.day === today && d.done === 0) continue
     done += d.done
     planned += d.planned
+  }
+
+  // Programy z częstotliwością (np. 3× w tygodniu): cel na cały tydzień = ćwiczenia × min(f, dni programu w tym tygodniu).
+  // Wynik rośnie z każdą sesją, a nie spada w dni wolne od ćwiczeń.
+  const doneByDay = itemsDoneByDay(logs, timeZone)
+  for (const p of programs) {
+    if (!p.sessionsPerWeek) continue
+    const plannedDays = week.filter((d) => isProgramPlannedOn(p, d)).length
+    const target = p.itemIds.length * Math.min(p.sessionsPerWeek, plannedDays)
+    if (target === 0) continue
+    const ids = new Set(p.itemIds)
+    let got = 0
+    for (const d of week) {
+      if (d > today) continue
+      for (const id of doneByDay.get(d) ?? []) if (ids.has(id)) got++
+    }
+    planned += target
+    done += Math.min(got, target)
   }
   return { done, planned, percent: planned > 0 ? Math.round((done / planned) * 100) : null, days }
 }

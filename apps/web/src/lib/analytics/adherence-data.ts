@@ -35,7 +35,7 @@ export async function loadPatientAdherence(
   const { data: programs, error } = await supabase
     .from("patient_programs")
     .select(`
-      id, name, status, start_date, end_date, updated_at,
+      id, name, status, start_date, end_date, updated_at, sessions_per_week,
       patient_program_items(id, order, exercise_id, sets, reps, duration_seconds, exercises(name))
     `)
     .eq("patient_id", patientId)
@@ -52,6 +52,7 @@ export async function loadPatientAdherence(
     endDate: p.end_date,
     // Brak osobnego pola „wstrzymano od” — najlepsze przybliżenie to ostatnia zmiana programu.
     pausedSince: p.status === "paused" ? p.updated_at : null,
+    sessionsPerWeek: (p as { sessions_per_week?: number | null }).sessions_per_week ?? null,
     items: [...(p.patient_program_items ?? [])]
       .sort((a, b) => a.order - b.order)
       .map((it) => {

@@ -160,6 +160,7 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
           </h1>
           <p className="text-[20px] tracking-[-0.4px] text-[#8a8a8a]">
             {items.length} {plural(items.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")} • {minutes} min
+            {program.sessions_per_week ? ` • ${program.sessions_per_week}× w tygodniu` : " • codziennie"}
           </p>
 
           {items.length > 0 ? (

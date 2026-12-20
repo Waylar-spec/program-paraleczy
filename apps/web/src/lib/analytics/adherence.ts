@@ -59,7 +59,18 @@ export interface AdherenceProgramInput {
   endDate: string | null
   /** Dla `paused`: od kiedy wstrzymany (jeśli wiadomo). */
   pausedSince?: string | null
+  /** Ile dni w tygodniu pacjent ma ćwiczyć (1–7); null/brak = codziennie. */
+  sessionsPerWeek?: number | null
   items: AdherenceItemInput[]
+}
+
+/**
+ * Udział dnia w planie: przy 3× w tygodniu każdy dzień „waży” 3/7 dnia ćwiczeń.
+ * Okno tygodniowe ma więc w planie dokładnie 3 dni; wykonanie liczymy względem tego (max 100%).
+ */
+function dayShare(p: AdherenceProgramInput): number {
+  const f = p.sessionsPerWeek
+  return f && f >= 1 && f <= 7 ? f / 7 : 1
 }
 
 export interface AdherenceLogInput {
@@ -382,7 +393,7 @@ export function computeAdherence(
       let done = 0
       for (const it of p.items) done += creditByItemDay.get(`${it.id}|${d}`) ?? 0
       const evaluated = d < today || (d === today && !!active?.has(d))
-      m.set(d, { planned: p.items.length, done, evaluated })
+      m.set(d, { planned: p.items.length * dayShare(p), done, evaluated })
     }
   }
 
@@ -515,18 +526,21 @@ export function computeAdherence(
   const exercises: ExerciseStat[] = []
   for (const p of programs) {
     const pc = cells.get(p.id)!
+    const share = dayShare(p)
     for (const it of p.items) {
       let plannedDays = 0
       let doneDays = 0
       let planned14 = 0
       let done14 = 0
+      let days14 = 0
       for (const [d, c] of pc) {
         if (!c.evaluated) continue
         const cr = creditByItemDay.get(`${it.id}|${d}`) ?? 0
-        plannedDays++
+        plannedDays += share
         doneDays += cr
-        if (d >= from14) { planned14++; done14 += cr }
+        if (d >= from14) { planned14 += share; done14 += cr; days14++ }
       }
+      plannedDays = round1(plannedDays)
       const itLogs = logsByItem.get(it.id) ?? []
       const pains = itLogs.filter((l) => l.painAfter !== null).map((l) => l.painAfter as number)
       const avgPain = pains.length ? round1(pains.reduce((s, x) => s + x, 0) / pains.length) : null
@@ -535,7 +549,7 @@ export function computeAdherence(
       const flags: ExerciseFlag[] = []
       if (plannedDays > 0 && itLogs.length === 0) flags.push("never")
       else if (itemPct !== null && itemPct < 50) flags.push("low")
-      if (itemPct !== null && itemPct >= 50 && itemPct14 !== null && planned14 >= 7 && itemPct - itemPct14 >= 25) flags.push("dropped")
+      if (itemPct !== null && itemPct >= 50 && itemPct14 !== null && days14 >= 7 && itemPct - itemPct14 >= 25) flags.push("dropped")
       if (avgPain !== null && avgPain >= 5) flags.push("pain")
       exercises.push({
         itemId: it.id,

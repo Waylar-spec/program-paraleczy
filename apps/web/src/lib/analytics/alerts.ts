@@ -73,6 +73,9 @@ export const ALERT_CONFIG = {
 
   /** Nieprzeczytana wiadomość młodsza niż tyle godzin → waga wysoka. */
   unreadFreshHours: 72,
+
+  /** Nieprzeczytane starsze niż tyle dni → waga niska (stare wątki nie zaśmiecają pulpitu). */
+  unreadStaleDays: 30,
 } as const
 
 export type AlertConfig = typeof ALERT_CONFIG
@@ -482,11 +485,13 @@ function painRule(s: PatientSnapshot, ctx: AlertContext): Draft | null {
 
 function unreadRule(s: PatientSnapshot, ctx: AlertContext): Draft | null {
   if (!s.unreadCount || !s.unreadNewest) return null
-  const fresh = ctx.now.getTime() - s.unreadNewest.getTime() <= ctx.config.unreadFreshHours * 3_600_000
+  const age = ctx.now.getTime() - s.unreadNewest.getTime()
+  const fresh = age <= ctx.config.unreadFreshHours * 3_600_000
+  const stale = age > ctx.config.unreadStaleDays * 86_400_000
   const n = s.unreadCount
   return {
     type: "unread_messages",
-    severity: fresh ? "high" : "medium",
+    severity: fresh ? "high" : stale ? "low" : "medium",
     reason: `${n} ${plural(n, "nieprzeczytana wiadomość", "nieprzeczytane wiadomości", "nieprzeczytanych wiadomości")}`,
     detail: `ostatnia ${hoursAgo(s.unreadNewest, ctx.now)}`,
     at: s.unreadNewest.toISOString(),

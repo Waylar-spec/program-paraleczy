@@ -1,0 +1,184 @@
+[
+  {
+    "id": "2f126a0b-5d3e-4bb4-a1ed-f72c438c9f04",
+    "name": "Posterior Pelvic Tilt (PPT) — nauka",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Mostek__Glute_Bridge_.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Mostek__Glute_Bridge_.gif",
+    "video_url": null
+  },
+  {
+    "id": "be46ce46-da3a-4257-90f9-9e4813ac07e4",
+    "name": "Wrist Flexion izometryczna",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Wewnetrzna_rotacja__IR__z_guma.gif",
+    "thumbnail_url": "https://media.physitrack.com/exercises/4396739c-e654-4328-84cf-1036cd480d85/en/thumbnail_800x450.jpg",
+    "video_url": null
+  },
+  {
+    "id": "97ff9d53-20ca-42d7-8763-3c7b71423fe6",
+    "name": "Wrist Extension izometryczna",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Zewnetrzna_rotacja__ER__z_guma___przy_ciele.gif",
+    "thumbnail_url": "https://media.physitrack.com/exercises/fa850f0d-5c9d-4214-873f-e0ad61f3ec42/pl/thumbnail_800x450.jpg",
+    "video_url": null
+  },
+  {
+    "id": "c95364c9-206d-44db-8901-da26529191d0",
+    "name": "Eccentric Wrist Flexion (golfista)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Wewnetrzna_rotacja__IR__z_guma.gif",
+    "thumbnail_url": "https://media.physitrack.com/exercises/d2edf3f3-9795-460d-8532-74fe839afd38/pl/thumbnail_800x450.jpg",
+    "video_url": null
+  },
+  {
+    "id": "82266e30-0341-4675-914f-d1acd92aea85",
+    "name": "Eccentric Wrist Extension (Tyler Twist)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Wewnetrzna_rotacja__IR__z_guma.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Wewnetrzna_rotacja__IR__z_guma.gif",
+    "video_url": null
+  },
+  {
+    "id": "ce4e9dd6-df2d-4da7-9380-a3fcfee4f433",
+    "name": "Wrist Extension Stretch (rozciąganie prostowników)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Rozciaganie_lydki_stojac__gastrocnemius_.gif",
+    "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/fc277282-6138-44b1-8166-d2a5a46b27b3/medium_line-drawing-f2fcsxht.jpg",
+    "video_url": null
+  },
+  {
+    "id": "6c166c5d-0f02-486f-a0e6-ae05ec53e313",
+    "name": "Wrist Flexion Stretch (rozciąganie zginaczy)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Rozciaganie_lydki_stojac__gastrocnemius_.gif",
+    "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/9415fa5f-ae29-4c41-9830-552d6ee3c529/medium_line-drawing-hcoq4mrt.jpg",
+    "video_url": null
+  },
+  {
+    "id": "ff13da93-e0d6-4e3b-925e-f1beeb397313",
+    "name": "Psoas Release na wałku (rolowanie)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Foam_Roller___mobilizacja_piersiowa.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Foam_Roller___mobilizacja_piersiowa.gif",
+    "video_url": null
+  },
+  {
+    "id": "e5f33155-ef42-4dc9-a74f-f2487b05cca0",
+    "name": "Chair Stand (siad do stania)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Squat__pelny_.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Squat__pelny_.gif",
+    "video_url": null
+  },
+  {
+    "id": "30808346-7ed5-451e-86e8-0ebc87410bea",
+    "name": "Radial Nerve Mobilization",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/SLR_Neurodynamic_Mobilization__rwa_kulszowa_.gif",
+    "thumbnail_url": "https://media.physitrack.com/exercises/7fb2fb61-277e-44e8-9ed5-935efbe8dc64/en/thumbnail_800x450.jpg",
+    "video_url": null
+  },
+  {
+    "id": "c1097552-ddbe-4a07-b2ab-f6cebbf2604e",
+    "name": "Copenhagen Plank (adduktory)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Side_Plank.gif",
+    "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/8879e90f-063a-4199-b487-38f289a490f5/medium_line-drawing-k1apamzn.jpg",
+    "video_url": null
+  },
+  {
+    "id": "28cdbce4-21c0-47f0-817c-98105b75fa69",
+    "name": "Forearm Pronation/Supination z obciążeniem",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Wewnetrzna_rotacja__IR__z_guma.gif",
+    "thumbnail_url": "https://media.physitrack.com/exercises/c2b18ff5-02b8-4e70-80c0-d2436dbc04b8/en/thumbnail_800x450.jpg",
+    "video_url": null
+  },
+  {
+    "id": "dd37a3a5-a580-4afc-bcc2-d6ea44b0d2b2",
+    "name": "Neural mobilization — Radial Nerve (neurodynamika)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/SLR_Neurodynamic_Mobilization__rwa_kulszowa_.gif",
+    "thumbnail_url": "https://media.physitrack.com/exercises/7fb2fb61-277e-44e8-9ed5-935efbe8dc64/en/thumbnail_800x450.jpg",
+    "video_url": null
+  },
+  {
+    "id": "2a262762-16f1-48bf-8d31-dd73602853d2",
+    "name": "Ulnar Nerve Slider",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/SLR_Neurodynamic_Mobilization__rwa_kulszowa_.gif",
+    "thumbnail_url": "https://media.physitrack.com/exercises/68d0f2e3-d0bd-4501-ae54-71890d3e6a64/en/thumbnail_800x450.jpg",
+    "video_url": null
+  },
+  {
+    "id": "f5fc68c1-71be-4e73-810d-1e6a99794261",
+    "name": "Femoral Nerve Slider (rwa udowa)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/SLR_Neurodynamic_Mobilization__rwa_kulszowa_.gif",
+    "thumbnail_url": "https://media.physitrack.com/exercises/dd65d9fc-ca31-45a1-8867-279c10302f11/en/thumbnail_800x450.jpg",
+    "video_url": null
+  },
+  {
+    "id": "2e6a6dc8-256e-4b34-a634-646d42c83ef3",
+    "name": "Radial Nerve Mobilization (łokieć)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/SLR_Neurodynamic_Mobilization__rwa_kulszowa_.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/SLR_Neurodynamic_Mobilization__rwa_kulszowa_.gif",
+    "video_url": null
+  },
+  {
+    "id": "d4e4b87e-a1f2-4f8e-acce-eb094d765e48",
+    "name": "Elbow Flexion/Extension ROM",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Cwiczenie__W___aktywacja_srodkowego_trapeza_.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Cwiczenie__W___aktywacja_srodkowego_trapeza_.gif",
+    "video_url": null
+  },
+  {
+    "id": "cec3a5bf-68df-4917-bea0-5a62a3d13098",
+    "name": "Elbow Flexion/Extension (bez obciążenia — ROM)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Cwiczenie__W___aktywacja_srodkowego_trapeza_.gif",
+    "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/54c590a9-095a-40f5-b78f-59d1d93c94cf/medium_line-drawing-uzfdpgdg.jpg",
+    "video_url": null
+  },
+  {
+    "id": "6a0060fa-c636-44e8-a7b5-90e9778283de",
+    "name": "Finger Extension z gumką",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Towel_Scrunching__palce_.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Towel_Scrunching__palce_.gif",
+    "video_url": null
+  },
+  {
+    "id": "32bd43a5-d1df-49fe-9e4d-f5f11ad39b5c",
+    "name": "Hamstring Curl w leżeniu (bierne zginanie)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Heel_Slide__slizg_piety_.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Heel_Slide__slizg_piety_.gif",
+    "video_url": null
+  },
+  {
+    "id": "106e358f-aac5-4595-8be3-0672870088e5",
+    "name": "Short Arc Quad (SAQ — zakres 0-30°)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Terminal_Knee_Extension__TKE__z_guma.gif",
+    "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/952432b2-1e8a-4ecf-84d3-4230e00824e4/medium_line-drawing-nsupr89p.jpg",
+    "video_url": null
+  },
+  {
+    "id": "a8dfef06-1098-4107-a9b7-ed35ea42e99d",
+    "name": "Muscular Cylinder (wydłużanie osiowe — stanie)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Plank__przodem_.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Plank__przodem_.gif",
+    "video_url": null
+  },
+  {
+    "id": "2f7466b0-56e0-4f59-9a38-d8f48c85c44f",
+    "name": "Muscular Cylinder (wydłużanie osiowe)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Plank__przodem_.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Plank__przodem_.gif",
+    "video_url": null
+  },
+  {
+    "id": "2e8df738-07f9-4b85-9755-96fe89cddfde",
+    "name": "Passive Correction w leżeniu na boku",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Side_Plank.gif",
+    "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Side_Plank.gif",
+    "video_url": null
+  },
+  {
+    "id": "61ae7646-661d-498b-9794-dd84999e65b4",
+    "name": "Water walking / pływanie (jeśli dostępne)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Stanie_na_jednej_nodze__rownowaznia_.gif",
+    "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/fd821ab1-eb8d-40fe-a627-b2960acde052/medium_line-drawing-adt1twby.jpg",
+    "video_url": null
+  },
+  {
+    "id": "6f0175f6-a0cc-47ca-9974-80ba6c997ebb",
+    "name": "Asymetryczne rozciąganie (strona wklęsła)",
+    "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Pochylenie_boczne_szyji.gif",
+    "thumbnail_url": "https://media.physitrack.com/exercises/b63722f9-a1df-4b3d-bb5f-a8bff4b1bd08/en/thumbnail_800x450.jpg",
+    "video_url": null
+  }
+]

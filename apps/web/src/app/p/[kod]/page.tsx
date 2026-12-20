@@ -87,6 +87,7 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
     startDate: p.start_date,
     endDate: p.end_date,
     itemIds: (p.patient_program_items ?? []).map((i) => i.id),
+    sessionsPerWeek: (p as { sessions_per_week?: number | null }).sessions_per_week ?? null,
   }))
 
   const activeDays = activeDaySet(logs)

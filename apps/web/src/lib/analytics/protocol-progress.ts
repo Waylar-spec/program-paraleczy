@@ -817,3 +817,88 @@ export function summarizeProgress(p: ProtocolProgress): ProtocolProgressSummary 
     nextPhaseName: p.next?.name ?? null,
   }
 }
+
+// ─── Zadania na pulpicie „Dziś”: przejścia faz ───────────────────────────────
+
+/** Ile dni bez ćwiczeń, żeby uznać protokół za porzucony (do zakończenia zbiorczego). */
+export const STALE_PROTOCOL_DAYS = 30
+
+export type PhaseTask = ReadyForNextPhaseSignal & {
+  /** Powód na liście: czas fazy minął albo dane wskazują gotowość. */
+  reason: "ready" | "time"
+  nextPhaseName: string | null
+  lastActivity: string | null
+}
+
+export type StaleProtocol = {
+  patientId: string
+  patientProtocolId: string
+  protocolName: string
+  phaseName: string | null
+  lastActivity: string | null
+}
+
+/**
+ * Lista „do kliknięcia” dla klinicysty: pacjenci, którym skończył się planowany czas fazy
+ * (albo dane pokazują gotowość) i którzy ćwiczyli w ostatnich 30 dniach. Fazy nie przechodzą same —
+ * klinicysta zatwierdza każde przejście. Protokoły bez ćwiczeń od 30 dni trafiają osobno (do zakończenia).
+ */
+export async function getPhaseTasks(practitionerId: string): Promise<{ due: PhaseTask[]; stale: StaleProtocol[] }> {
+  const sb = createServiceClient()
+  const rows = await fetchAllPages<PpRow>((from, to) =>
+    sb.from("patient_protocols")
+      .select(PP_SELECT)
+      .eq("practitioner_id", practitionerId)
+      .eq("status", "active")
+      .order("created_at", { ascending: true })
+      .range(from, to) as unknown as PromiseLike<{ data: PpRow[] | null; error: unknown }>,
+  )
+  const progress = await loadForRows(sb, rows.map(toRawPp), { logsSinceDays: READINESS_WINDOW_DAYS })
+
+  // Ostatnia aktywność pacjenta (dowolny program) w oknie 30 dni.
+  const patientIds = [...new Set(progress.map((p) => p.patientId))]
+  const since = new Date(Date.now() - STALE_PROTOCOL_DAYS * 86400000).toISOString().slice(0, 19)
+  const last = new Map<string, string>()
+  for (const ids of chunk(patientIds, 100)) {
+    const logs = await fetchAllPages<{ patient_id: string; logged_at: string }>((from, to) =>
+      sb.from("patient_exercise_logs").select("patient_id, logged_at").in("patient_id", ids).gte("logged_at", since)
+        .range(from, to) as unknown as PromiseLike<{ data: { patient_id: string; logged_at: string }[] | null; error: unknown }>,
+    )
+    for (const l of logs) if (!last.has(l.patient_id) || last.get(l.patient_id)! < l.logged_at) last.set(l.patient_id, l.logged_at)
+  }
+
+  const due: PhaseTask[] = []
+  const stale: StaleProtocol[] = []
+  for (const p of progress) {
+    const lastActivity = last.get(p.patientId) ?? null
+    const name = p.customName || p.protocolName
+    if (!lastActivity) {
+      stale.push({ patientId: p.patientId, patientProtocolId: p.patientProtocolId, protocolName: name, phaseName: p.current?.phase.name ?? null, lastActivity })
+      continue
+    }
+    if (!p.current) continue
+    const isReady = p.readiness.level === "ready"
+    const timeUp = p.current.day >= p.current.plannedDays
+    if (!isReady && !timeUp) continue
+    due.push({
+      patientId: p.patientId,
+      patientProtocolId: p.patientProtocolId,
+      protocolName: name,
+      phaseName: p.current.phase.name,
+      phaseIndex: p.currentIndex,
+      totalPhases: p.phases.length,
+      isFinalPhase: p.readiness.isFinalPhase,
+      level: p.readiness.level,
+      label: p.readiness.label,
+      day: p.current.day,
+      plannedDays: p.current.plannedDays,
+      adherence7: p.current.adherence7,
+      painAvg7: p.current.pain7.avg,
+      reason: isReady ? "ready" : "time",
+      nextPhaseName: p.phases[p.currentIndex + 1]?.name ?? null,
+      lastActivity,
+    })
+  }
+  due.sort((a, b) => (a.reason === b.reason ? b.day - b.plannedDays - (a.day - a.plannedDays) : a.reason === "ready" ? -1 : 1))
+  return { due, stale }
+}

@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation"
 import { getDashboardData } from "@/lib/analytics/dashboard"
 import { loadExtraAlerts } from "@/lib/analytics/extra-alerts"
+import { loadTodo } from "@/lib/analytics/todo"
+import { TodoPanel } from "@/components/dashboard/TodoPanel"
 import { getAuthUser } from "@/lib/supabase/server"
 import { KpiRow } from "@/components/dashboard/KpiRow"
 import { AlertList } from "@/components/dashboard/AlertList"
@@ -13,10 +15,10 @@ export default async function DzisPage() {
   const now = new Date()
   const user = await getAuthUser()
   if (!user) redirect("/login")
-  const [data, extra] = await Promise.all([getDashboardData(now), loadExtraAlerts(user.id)])
+  const [data, extra, todo] = await Promise.all([getDashboardData(now), loadExtraAlerts(user.id), loadTodo(user.id)])
   if (!data) redirect("/login")
   const order = { high: 0, medium: 1, low: 2 } as const
-  const alerts = [...data.alerts, ...extra].sort((a, b) => order[a.severity] - order[b.severity])
+  const alerts = [...data.alerts, ...extra.filter((a) => a.type !== "phase_ready")].sort((a, b) => order[a.severity] - order[b.severity])
 
   const dateLabel = now.toLocaleDateString("pl-PL", {
     weekday: "long",
@@ -35,7 +37,8 @@ export default async function DzisPage() {
       <KpiRow kpis={data.kpis} sessionsPerWeek={data.config.expectedSessionsPerWeek} />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 space-y-6 min-w-0">
+          <TodoPanel phases={todo.phases} stale={todo.stale} expired={todo.expired} />
           <AlertList alerts={alerts} />
         </div>
         <div className="space-y-6">

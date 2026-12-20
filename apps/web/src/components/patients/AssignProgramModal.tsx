@@ -63,6 +63,7 @@ export function AssignProgramModal({ patientId, templates }: Props) {
   const [editingName, setEditingName] = useState(false)
   const [startDate, setStartDate] = useState(new Date().toISOString().split("T")[0])
   const [durationWeeks, setDurationWeeks] = useState("4")
+  const [frequency, setFrequency] = useState("template")
   const [search, setSearch] = useState("")
   const [bodyPart, setBodyPart] = useState<string | null>(null)
 
@@ -123,6 +124,7 @@ export function AssignProgramModal({ patientId, templates }: Props) {
         startDate,
         endDate: calcEndDate(durationWeeks),
         name: programName || undefined,
+        sessionsPerWeek: frequency === "template" ? undefined : frequency === "7" ? null : Number(frequency),
       })
       toast.success(`Program "${programName}" został przypisany`)
       handleClose()
@@ -354,6 +356,23 @@ export function AssignProgramModal({ patientId, templates }: Props) {
                     <p className="text-xs text-gray-400">Koniec: {endLabel(durationWeeks)}</p>
                   )}
                 </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="ap-freq">Jak często ćwiczyć</Label>
+                <select
+                  id="ap-freq"
+                  value={frequency}
+                  onChange={(e) => setFrequency(e.target.value)}
+                  className="w-full h-9 px-3 text-sm border border-input rounded-md bg-background focus:outline-none focus:ring-1 focus:ring-ring"
+                >
+                  <option value="template">Jak w szablonie</option>
+                  <option value="7">Codziennie</option>
+                  {[6, 5, 4, 3, 2, 1].map((n) => (
+                    <option key={n} value={String(n)}>{n}× w tygodniu</option>
+                  ))}
+                </select>
+                <p className="text-xs text-gray-400">Od tego liczy się procent wykonania u Ciebie i u pacjenta.</p>
               </div>
             </div>
 

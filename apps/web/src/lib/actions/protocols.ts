@@ -304,7 +304,7 @@ async function _createPatientProgramFromPhase(
   const sb = createServiceClient()
   const { data: template } = await sb
     .from("program_templates")
-    .select("name, program_template_items(id, exercise_id, order, sets, reps, duration_seconds, rest_seconds, notes), program_template_content(content_id, order)")
+    .select("name, sessions_per_week, program_template_items(id, exercise_id, order, sets, reps, duration_seconds, rest_seconds, notes), program_template_content(content_id, order)")
     .eq("id", phase.template_id)
     .single()
 
@@ -324,6 +324,7 @@ async function _createPatientProgramFromPhase(
       status: "active",
       start_date: params.startDate,
       end_date: endDate,
+      sessions_per_week: (template as { sessions_per_week?: number | null }).sessions_per_week ?? null,
     })
     .select("id")
     .single()
@@ -354,6 +355,21 @@ async function _createPatientProgramFromPhase(
 
 // Historia zmian faz (patient_protocol_phase_events) — zapis „best effort”:
 // jeśli tabela jeszcze nie istnieje, zmiana fazy działa dokładnie jak wcześniej.
+/** Ends the patient's active program(s) created from a phase's template, so phases don't overlap. */
+async function _closePhasePrograms(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  patientId: string,
+  templateId: string | null | undefined,
+) {
+  if (!templateId) return
+  await supabase
+    .from("patient_programs")
+    .update({ status: "completed", updated_at: new Date().toISOString() })
+    .eq("patient_id", patientId)
+    .eq("template_id", templateId)
+    .eq("status", "active")
+}
+
 async function _recordPhaseEvent(event: {
   patientProtocolId: string
   phaseId: string | null
@@ -495,6 +511,9 @@ export async function advancePhase(patientProtocolId: string, patientId: string)
   const currentOrder = currentPhase?.order ?? -1
   const nextPhase = phases.find((p) => p.order > currentOrder) ?? null
 
+  // Moving on (or finishing) ends the current phase's program.
+  await _closePhasePrograms(supabase, patientId, currentPhase?.template_id)
+
   if (!nextPhase) {
     await supabase
       .from("patient_protocols")
@@ -546,6 +565,15 @@ export async function setPatientPhase(patientProtocolId: string, patientId: stri
     .eq("id", patientProtocolId)
     .eq("practitioner_id", user.id)
     .single()
+
+  if (before?.current_phase_id && before.current_phase_id !== phaseId) {
+    const { data: prev } = await supabase
+      .from("protocol_phases")
+      .select("template_id")
+      .eq("id", before.current_phase_id)
+      .single()
+    await _closePhasePrograms(supabase, patientId, prev?.template_id)
+  }
 
   const { error } = await supabase
     .from("patient_protocols")

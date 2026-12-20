@@ -10,6 +10,8 @@ export async function assignTemplateToPatient(patientId: string, templateId: str
   name?: string
   notes?: string
   contentIds?: string[]
+  /** Ile dni w tygodniu (1–7); brak = z szablonu, a jeśli i tam brak — codziennie. */
+  sessionsPerWeek?: number | null
 }) {
   const supabase = await createClient()
   const user = await getAuthUser()
@@ -20,11 +22,12 @@ export async function assignTemplateToPatient(patientId: string, templateId: str
   // Bez automatycznego maila do pacjenta — link wysyła się ręcznie przyciskiem przy kodzie dostępu
   const { data: template } = await sb
     .from("program_templates")
-    .select("name, program_template_items(id, exercise_id, order, sets, reps, duration_seconds, rest_seconds, notes), program_template_content(content_id, order)")
+    .select("name, sessions_per_week, program_template_items(id, exercise_id, order, sets, reps, duration_seconds, rest_seconds, notes), program_template_content(content_id, order)")
     .eq("id", templateId)
     .single()
 
   if (!template) throw new Error("Szablon nie istnieje")
+  const spw = params.sessionsPerWeek === undefined ? (template as { sessions_per_week?: number | null }).sessions_per_week ?? null : params.sessionsPerWeek
 
   // Fetch template surveys separately — table may not exist yet
   let templateSurveys: { survey_id: string; schedule: string }[] = []
@@ -59,6 +62,7 @@ export async function assignTemplateToPatient(patientId: string, templateId: str
       status: "active",
       start_date: params.startDate,
       end_date: params.endDate || null,
+      sessions_per_week: spw && spw >= 1 && spw <= 7 ? spw : null,
     })
     .select()
     .single()
@@ -489,6 +493,21 @@ export async function updatePatientProgramName(programId: string, patientId: str
     .eq("id", programId)
     .eq("practitioner_id", user.id)
 
+  if (error) throw new Error(error.message)
+  revalidatePath(`/pacjenci/${patientId}`)
+}
+
+/** Zmiana częstotliwości programu (ile dni w tygodniu; null = codziennie). */
+export async function updatePatientProgramFrequency(programId: string, patientId: string, sessionsPerWeek: number | null) {
+  const supabase = await createClient()
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
+  const v = sessionsPerWeek && sessionsPerWeek >= 1 && sessionsPerWeek <= 7 ? Math.round(sessionsPerWeek) : null
+  const { error } = await supabase
+    .from("patient_programs")
+    .update({ sessions_per_week: v })
+    .eq("id", programId)
+    .eq("practitioner_id", user.id)
   if (error) throw new Error(error.message)
   revalidatePath(`/pacjenci/${patientId}`)
 }
