@@ -105,7 +105,7 @@ export function SessionFeedbackForm({
                 Jak poszedł trening?
               </h3>
               <p className="text-[13px] mt-1" style={{ color: FB.text2 }}>
-                Dwa dotknięcia — pomoże nam dobrać obciążenie.
+                Dwa dotknięcia — Twój fizjoterapeuta to zobaczy i w razie potrzeby zmieni program.
               </p>
             </div>
             {onSkip && variant === "sheet" && (
