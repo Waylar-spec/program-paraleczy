@@ -3,6 +3,7 @@
 import type { ReactNode } from "react"
 import { Clock, Dumbbell, Loader2, Play, Volume2, X } from "lucide-react"
 import { Backdrop } from "./Backdrop"
+import { BrandSplash } from "./BrandSplash"
 import { exercisesWord } from "./format"
 import { P } from "./theme"
 
@@ -26,6 +27,7 @@ export function PlayerIntro({
   return (
     <div className="fixed inset-0 z-[60] bg-black text-white flex flex-col">
       <Backdrop glow={0.13} />
+      <BrandSplash />
 
       <div className="relative flex-1 overflow-y-auto overscroll-contain">
         <div className="max-w-md mx-auto w-full px-5 pb-36" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>
@@ -54,7 +56,7 @@ export function PlayerIntro({
           </div>
 
           <div className="mt-5 rounded-[18px] p-4 flex gap-3.5" style={{ background: P.card }}>
-            <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(216,50,60,0.18)" }}>
+            <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(45,106,224,0.18)" }}>
               <Volume2 size={18} style={{ color: P.accent }} />
             </div>
             <div className="min-w-0">

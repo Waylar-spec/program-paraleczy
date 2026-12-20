@@ -8,14 +8,14 @@ import Link from "next/link"
 import { ChevronDown, ChevronLeft, type LucideIcon } from "lucide-react"
 
 export const C = {
-  bg: "#150d0c",
-  card: "#1A1A1A",
-  cardAlt: "#161616",
-  chip: "#242424",
+  bg: "#0d0f1a",
+  card: "#171a2b",
+  cardAlt: "#141727",
+  chip: "#222639",
   text2: "#888888",
   text3: "#6a6a6a",
   sep: "rgba(255,255,255,0.09)",
-  accent: "#D8323C",
+  accent: "#2d6ae0",
   success: "#4ADE80",
 } as const
 
@@ -122,8 +122,8 @@ export function PillButton({
     variant === "white"
       ? "bg-white text-black"
       : variant === "accent"
-        ? "bg-[#D8323C] text-white"
-        : "bg-[#242424] text-white"
+        ? "bg-[#2d6ae0] text-white"
+        : "bg-[#222639] text-white"
   return (
     <button
       type="button"
@@ -178,14 +178,14 @@ export function Collapsible({
 }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
-    <div className="rounded-[14px] bg-[#1A1A1A] overflow-hidden">
+    <div className="rounded-[14px] bg-[#171a2b] overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         className="w-full flex items-center gap-3 px-4 py-3.5 text-left"
       >
-        <span className="w-8 h-8 rounded-full bg-[#242424] flex items-center justify-center shrink-0">
+        <span className="w-8 h-8 rounded-full bg-[#222639] flex items-center justify-center shrink-0">
           <Icon size={15} style={{ color: iconColor }} />
         </span>
         <span className="flex-1 min-w-0">

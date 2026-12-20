@@ -244,7 +244,7 @@ function MethodCard() {
       className="flex items-center gap-3 rounded-[22px] p-4 transition-colors hover:bg-white/[0.04]"
       style={{ background: HOME.card }}
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(216,50,60,0.15)" }}>
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(45,106,224,0.15)" }}>
         <Brain size={18} color={HOME.accent} />
       </span>
       <span className="min-w-0 flex-1">

@@ -72,7 +72,7 @@ export function PrimaryPill({ children, onClick, disabled }: { children: ReactNo
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="w-full h-[54px] rounded-full bg-white text-[#0b0b0c] text-[15.5px] font-semibold flex items-center justify-center gap-2 transition active:scale-[0.98] disabled:opacity-35 disabled:active:scale-100"
+      className="w-full h-[54px] rounded-full bg-white text-[#1a1a2e] text-[15.5px] font-semibold flex items-center justify-center gap-2 transition active:scale-[0.98] disabled:opacity-35 disabled:active:scale-100"
     >
       {children}
     </button>

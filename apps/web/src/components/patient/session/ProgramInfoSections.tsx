@@ -12,7 +12,7 @@ export function AreaChips({ areas }: { areas: string[] }) {
       <SectionTitle title="Obszary, które poprawisz" />
       <div className="flex flex-wrap gap-[9px] px-5 mt-4">
         {areas.map((a) => (
-          <span key={a} className="rounded-full bg-[#1A1A1A] px-[15px] py-[10px] text-[13.5px] font-medium text-white">
+          <span key={a} className="rounded-full bg-[#171a2b] px-[15px] py-[10px] text-[13.5px] font-medium text-white">
             {a}
           </span>
         ))}
@@ -53,7 +53,7 @@ export function PhaseSections({ phase }: { phase: NonNullable<PhaseInfo> }) {
           </Collapsible>
         ) : null}
         {phase.rules ? (
-          <Collapsible icon={ShieldCheck} title="Zasady" iconColor="#D8323C">
+          <Collapsible icon={ShieldCheck} title="Zasady" iconColor="#2d6ae0">
             <Prose>{phase.rules}</Prose>
           </Collapsible>
         ) : null}
@@ -85,7 +85,7 @@ export function MaterialsSection({ content }: { content?: ContentItem[] }) {
               rel="noopener noreferrer"
               className="flex items-center gap-3.5 py-[11px] active:opacity-70 transition-opacity"
             >
-              <span className="w-[66px] h-[46px] rounded-[7px] bg-[#1A1A1A] flex items-center justify-center shrink-0">
+              <span className="w-[66px] h-[46px] rounded-[7px] bg-[#171a2b] flex items-center justify-center shrink-0">
                 {isLink ? <ExternalLink size={17} className="text-[#888]" /> : <FileText size={17} className="text-[#888]" />}
               </span>
               <span className="flex-1 min-w-0">

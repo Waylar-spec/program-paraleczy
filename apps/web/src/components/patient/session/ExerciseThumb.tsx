@@ -54,7 +54,7 @@ export function ExerciseThumb({
   const textOnly = !ex?.thumbnail_url && !ex?.video_url && !gif
   const Icon = textOnly ? ListChecks : Dumbbell
   return (
-    <div className="w-full h-full flex items-center justify-center bg-[#242424]">
+    <div className="w-full h-full flex items-center justify-center bg-[#222639]">
       <Icon size={iconSize} className="text-[#6a6a6a]" />
     </div>
   )
@@ -69,7 +69,7 @@ function SpecialTile({ ex, iconSize }: { ex: ExerciseData | null; iconSize: numb
   return (
     <div
       className="w-full h-full flex items-center justify-center"
-      style={{ background: `radial-gradient(circle at 50% 55%, ${glow}55, ${glow}14 70%), #1A1A1A` }}
+      style={{ background: `radial-gradient(circle at 50% 55%, ${glow}55, ${glow}14 70%), #171a2b` }}
     >
       <Icon size={iconSize} style={{ color: glow }} />
     </div>

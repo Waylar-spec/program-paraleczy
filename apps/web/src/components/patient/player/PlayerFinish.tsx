@@ -42,8 +42,12 @@ export function PlayerFinish({
       </button>
 
       <div className="relative flex-1 overflow-y-auto flex flex-col items-center justify-center px-8 py-16 text-center">
-        <div className={`${step} w-16 h-16 rounded-full flex items-center justify-center`} style={{ background: P.accent }}>
-          <Check size={28} strokeWidth={3} className="text-black" />
+        <div className="relative flex items-center justify-center">
+          <span className="pl-ring absolute w-16 h-16 rounded-full border-2" style={{ borderColor: P.accent }} />
+          <span className="pl-ring absolute w-16 h-16 rounded-full border" style={{ borderColor: P.accent, animationDelay: ".3s" }} />
+          <div className="pl-logo-in relative w-16 h-16 rounded-full flex items-center justify-center" style={{ background: P.accent }}>
+            <Check size={28} strokeWidth={3} className="text-white" />
+          </div>
         </div>
 
         <div className={`${step} delay-200 mt-7`}>
@@ -64,6 +68,16 @@ export function PlayerFinish({
         <div className={`${step} delay-[600ms] w-full max-w-sm mt-10`}>
           <PrimaryPill onClick={onClose}>Wróć do programu</PrimaryPill>
         </div>
+      </div>
+
+      <div
+        className={`${step} delay-[900ms] pointer-events-none absolute inset-x-0 flex items-center justify-center gap-2 opacity-70`}
+        style={{ bottom: "max(20px, env(safe-area-inset-bottom))" }}
+        aria-hidden
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo-white.png" alt="" className="pl-float h-6 w-6" />
+        <span className="font-brand text-[13px] font-semibold text-white">Para Leczy</span>
       </div>
 
       {children}

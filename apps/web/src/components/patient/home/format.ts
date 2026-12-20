@@ -2,10 +2,10 @@ import { PATIENT_TIME_ZONE, type DayKey } from "@/lib/analytics/patient-progress
 
 /** Kolory ekranu startowego — te same co w aplikacji Fizjofy (lib/theme.ts). */
 export const HOME = {
-  bg: "#150d0c",
-  card: "#1A1A1A",
-  cardSoft: "#212121",
-  accent: "#D8323C",
+  bg: "#0d0f1a",
+  card: "#171a2b",
+  cardSoft: "#1e2235",
+  accent: "#2d6ae0",
   text2: "#888888",
   text3: "#6a6a6a",
   success: "#4ADE80",

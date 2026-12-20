@@ -19,7 +19,7 @@ export function StreakCard({ streak, weeks }: { streak: Streak; weeks: CalendarC
       <div className="flex items-center gap-3">
         <span
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
-          style={{ background: streak.current > 0 ? "rgba(216,50,60,0.18)" : HOME.cardSoft }}
+          style={{ background: streak.current > 0 ? "rgba(45,106,224,0.18)" : HOME.cardSoft }}
         >
           <Flame
             size={20}

@@ -88,7 +88,7 @@ export function ExerciseSession({
         <div className="relative mx-auto max-w-[480px] pb-10">
           <div className="relative h-[220px] overflow-hidden">
             <ExerciseThumb ex={ex} iconSize={40} />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#150d0c]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0d0f1a]" />
           </div>
           <div className="px-5 pt-2">
             <p className="text-[13px] text-[#9a9a9a]">Ćwiczenie {index + 1} z {total}</p>
@@ -145,7 +145,7 @@ export function ExerciseSession({
     ) : (
       <div
         className="w-full h-full flex items-center justify-center"
-        style={{ background: "radial-gradient(circle at 50% 60%, rgba(216,50,60,0.18), transparent 60%), #161616" }}
+        style={{ background: "radial-gradient(circle at 50% 60%, rgba(45,106,224,0.18), transparent 60%), #141727" }}
       >
         <span className="w-16 h-16 rounded-full bg-white/[0.06] flex items-center justify-center">
           <ListChecks size={26} className="text-white/60" />
@@ -191,7 +191,7 @@ export function ExerciseSession({
         <div className={`relative w-full h-[300px] overflow-hidden ${hasMedia ? "bg-black" : ""}`}>
           {media}
           {hasMedia && <Watermark />}
-          {!hasMedia ? <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#150d0c] pointer-events-none" /> : null}
+          {!hasMedia ? <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0d0f1a] pointer-events-none" /> : null}
         </div>
 
         <div className="px-5 pt-5">
@@ -209,7 +209,7 @@ export function ExerciseSession({
           {stats.length > 0 ? (
             <div className="mt-6 flex gap-2.5">
               {stats.map((s) => (
-                <div key={s.label} className="flex-1 rounded-[14px] bg-[#1A1A1A] px-3 py-3.5 text-center">
+                <div key={s.label} className="flex-1 rounded-[14px] bg-[#171a2b] px-3 py-3.5 text-center">
                   <p className={`text-[26px] leading-none font-semibold tabular-nums tracking-[-0.5px] ${s.live ? "text-[#4ADE80]" : "text-white"}`}>
                     {s.value}
                   </p>
@@ -221,7 +221,7 @@ export function ExerciseSession({
 
           <div className="mt-3 flex flex-col gap-2.5">
             {ex && voiceUrlOf(ex) ? (
-              <div className="[&_button]:h-[46px] [&_button]:rounded-full [&_button]:bg-[#242424] [&_button]:text-white [&_button:hover]:bg-[#2c2c2c]">
+              <div className="[&_button]:h-[46px] [&_button]:rounded-full [&_button]:bg-[#222639] [&_button]:text-white [&_button:hover]:bg-[#2c2c2c]">
                 <VoiceCueButton url={voiceUrlOf(ex)!} />
               </div>
             ) : null}
@@ -253,7 +253,7 @@ export function ExerciseSession({
         ) : null}
 
         {item.notes ? (
-          <div className="mx-5 mt-7 rounded-[14px] bg-[#1A1A1A] border-l-2 border-[#D8323C] px-4 py-3.5">
+          <div className="mx-5 mt-7 rounded-[14px] bg-[#171a2b] border-l-2 border-[#2d6ae0] px-4 py-3.5">
             <p className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#888]">Wskazówka od fizjoterapeuty</p>
             <p className="mt-1.5 text-[14.5px] leading-[21px] text-white/90 whitespace-pre-line">{item.notes}</p>
           </div>
@@ -267,7 +267,7 @@ export function ExerciseSession({
               </Collapsible>
             ) : null}
             {phaseInfo.rules ? (
-              <Collapsible icon={ShieldCheck} title="Zasady fazy" iconColor="#D8323C">
+              <Collapsible icon={ShieldCheck} title="Zasady fazy" iconColor="#2d6ae0">
                 <Prose>{phaseInfo.rules}</Prose>
               </Collapsible>
             ) : null}

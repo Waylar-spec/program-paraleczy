@@ -41,7 +41,7 @@ export function DescriptionFormatter({ text }: { text: string }) {
     if (num) {
       nodes.push(
         <div key={k++} className="flex items-start gap-3">
-          <span className="w-[22px] h-[22px] rounded-full bg-[#242424] flex items-center justify-center shrink-0 mt-px">
+          <span className="w-[22px] h-[22px] rounded-full bg-[#222639] flex items-center justify-center shrink-0 mt-px">
             <span className="text-[11px] font-semibold text-white tabular-nums">{num[1]}</span>
           </span>
           <p className="text-[14.5px] leading-[22px] text-[#d4d4d4] flex-1">{num[2]}</p>
@@ -52,7 +52,7 @@ export function DescriptionFormatter({ text }: { text: string }) {
 
     if (/^(Wskazówka|Zasada|WAŻNE|Uwaga)[:\s]/i.test(line)) {
       nodes.push(
-        <div key={k++} className="rounded-[12px] bg-[#1A1A1A] border-l-2 border-[#D8323C] px-3.5 py-2.5">
+        <div key={k++} className="rounded-[12px] bg-[#171a2b] border-l-2 border-[#2d6ae0] px-3.5 py-2.5">
           <p className="text-[13.5px] leading-[20px] text-[#d4d4d4]">{line}</p>
         </div>,
       )

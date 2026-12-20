@@ -2,7 +2,7 @@
 
 import { useParams, usePathname } from "next/navigation"
 
-const DARK_BG = "#150d0c"
+const DARK_BG = "#0d0f1a"
 
 /**
  * Tło portalu pacjenta. Ekran startowy i ekran programu są ciemne (Fizjofy),

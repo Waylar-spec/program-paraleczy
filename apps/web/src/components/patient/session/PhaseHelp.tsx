@@ -52,7 +52,7 @@ export function PhaseHelp({ phase }: { phase: NonNullable<PhaseInfo> }) {
           >
             <div className="sticky top-0 z-10 flex items-start gap-3 bg-[#1c1c1e] px-5 pt-5 pb-3">
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D8323C]">Po co ta faza?</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d6ae0]">Po co ta faza?</p>
                 <h3 className="mt-1.5 text-[20px] font-semibold leading-tight tracking-[-0.02em]">{phase.name}</h3>
                 <p className="mt-1 text-[13px] text-[#8a8a8a]">
                   {[phase.protocolName, weeks ? `${weeks} ${plural(weeks, "tydzień", "tygodnie", "tygodni")}` : null].filter(Boolean).join(" · ")}
@@ -81,7 +81,7 @@ export function PhaseHelp({ phase }: { phase: NonNullable<PhaseInfo> }) {
                   </p>
                 </Block>
               ) : null}
-              {rules ? <Block icon={ShieldCheck} title="Zasady" color="#D8323C"><Prose>{rules}</Prose></Block> : null}
+              {rules ? <Block icon={ShieldCheck} title="Zasady" color="#2d6ae0"><Prose>{rules}</Prose></Block> : null}
             </div>
           </div>
         </div>

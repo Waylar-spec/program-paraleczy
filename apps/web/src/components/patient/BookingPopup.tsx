@@ -45,8 +45,8 @@ export function BookingPopup({ isOpen, onClose }: Props) {
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#e05c2a]/10 flex items-center justify-center shrink-0">
-              <CalendarDays size={18} className="text-[#e05c2a]" />
+            <div className="w-9 h-9 rounded-xl bg-[#2d6ae0]/10 flex items-center justify-center shrink-0">
+              <CalendarDays size={18} className="text-[#2d6ae0]" />
             </div>
             <div>
               <p className="text-sm font-semibold text-gray-900 leading-tight">Zarezerwuj wizytę</p>
@@ -60,7 +60,7 @@ export function BookingPopup({ isOpen, onClose }: Props) {
         <div className="relative flex-1 min-h-0">
           {!loaded && (
             <div className="absolute inset-0 flex items-center justify-center bg-white z-10">
-              <Loader2 size={28} className="text-[#e05c2a] animate-spin" />
+              <Loader2 size={28} className="text-[#2d6ae0] animate-spin" />
             </div>
           )}
           <iframe src={BOOKING_URL} allow="payment" className="w-full h-full border-0" onLoad={() => setLoaded(true)} />
@@ -77,7 +77,7 @@ export function BookingButton({ label = "Zarezerwuj wizytę" }: { label?: string
     <>
       <button
         onClick={() => setOpen(true)}
-        className="w-full h-12 rounded-2xl border-2 border-[#e05c2a] text-[#e05c2a] font-semibold text-sm flex items-center justify-center gap-2"
+        className="w-full h-12 rounded-2xl border-2 border-[#2d6ae0] text-[#2d6ae0] font-semibold text-sm flex items-center justify-center gap-2"
       >
         <CalendarDays size={17} />
         {label}

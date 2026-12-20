@@ -16,7 +16,7 @@ export function BookingNavItem() {
       href={href}
       prefetch={false}
       className={`flex-1 flex flex-col items-center justify-center gap-0.5 transition-colors ${
-        isActive ? "text-[#e05c2a]" : "text-[#e05c2a] hover:bg-orange-50"
+        isActive ? "text-[#2d6ae0]" : "text-[#2d6ae0] hover:bg-orange-50"
       }`}
     >
       <CalendarDays size={20} />

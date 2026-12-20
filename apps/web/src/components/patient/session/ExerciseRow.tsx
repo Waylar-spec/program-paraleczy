@@ -28,7 +28,7 @@ export function ExerciseRow({
       onClick={onClick}
       className="w-full flex items-center gap-3.5 py-[11px] text-left active:opacity-70 transition-opacity"
     >
-      <span className="relative w-[66px] h-[46px] rounded-[7px] overflow-hidden bg-[#1A1A1A] shrink-0">
+      <span className="relative w-[66px] h-[46px] rounded-[7px] overflow-hidden bg-[#171a2b] shrink-0">
         <ExerciseThumb ex={ex} iconSize={17} />
         {done ? <span className="absolute inset-0 bg-black/45" /> : null}
       </span>
@@ -43,7 +43,7 @@ export function ExerciseRow({
         ) : null}
       </span>
       {count > 1 ? (
-        <span className="rounded-full bg-[#242424] px-[9px] py-[3px] text-[12px] font-semibold text-[#888] shrink-0">
+        <span className="rounded-full bg-[#222639] px-[9px] py-[3px] text-[12px] font-semibold text-[#888] shrink-0">
           ×{count}
         </span>
       ) : null}

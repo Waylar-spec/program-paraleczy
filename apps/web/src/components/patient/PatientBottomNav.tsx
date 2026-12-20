@@ -5,7 +5,7 @@ import { useParams, usePathname } from "next/navigation"
 import Link from "next/link"
 
 const PHONE = "665064377"
-const ACCENT = "#D8323C"
+const ACCENT = "#2d6ae0"
 
 /**
  * Ciemny pasek jak w Fizjofy (ekran startowy i program są ciemne).
@@ -26,7 +26,7 @@ export function PatientBottomNav() {
   return (
     <nav
       aria-label="Nawigacja pacjenta"
-      className="fixed bottom-0 left-0 right-0 z-30 flex h-14 border-t border-white/[0.08] bg-[#150d0c]/95 backdrop-blur-md lg:top-0 lg:right-auto lg:h-screen lg:w-60 lg:flex-col lg:gap-1 lg:border-r lg:border-t-0 lg:px-3 lg:py-6"
+      className="fixed bottom-0 left-0 right-0 z-30 flex h-14 border-t border-white/[0.08] bg-[#0d0f1a]/95 backdrop-blur-md lg:top-0 lg:right-auto lg:h-screen lg:w-60 lg:flex-col lg:gap-1 lg:border-r lg:border-t-0 lg:px-3 lg:py-6"
     >
       <div className="mb-6 hidden px-3 lg:block">
         <p className="text-[17px] font-semibold tracking-[-0.02em] text-white">

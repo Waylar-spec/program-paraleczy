@@ -14,7 +14,7 @@ export function Backdrop({ grid = 0.045, glow = 0.1 }: { grid?: number; glow?: n
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"
-        style={{ background: `linear-gradient(to bottom, rgba(216,50,60,${glow}), transparent 55%)` }}
+        style={{ background: `linear-gradient(to bottom, rgba(45,106,224,${glow}), transparent 55%)` }}
       />
     </>
   )

@@ -140,17 +140,17 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
 
       <div className={`relative mx-auto max-w-[480px] lg:max-w-[720px] lg:pt-6 ${hasBar ? "pb-[104px]" : "pb-8"}`}>
         {/* Hero */}
-        <div className="relative h-[330px] overflow-hidden bg-[#141414]">
+        <div className="relative h-[330px] overflow-hidden bg-[#121524]">
           {heroEx ? (
             <ExerciseThumb ex={heroEx} iconSize={40} />
           ) : (
             <div
               className="w-full h-full"
-              style={{ background: `radial-gradient(120% 80% at 70% 20%, rgba(216,50,60,0.28), transparent 60%), ${C.cardAlt}` }}
+              style={{ background: `radial-gradient(120% 80% at 70% 20%, rgba(45,106,224,0.28), transparent 60%), ${C.cardAlt}` }}
             />
           )}
           <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/45 to-transparent pointer-events-none" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#150d0c] pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#0d0f1a] pointer-events-none" />
         </div>
 
         {/* Head */}

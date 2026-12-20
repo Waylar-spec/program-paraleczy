@@ -5,8 +5,8 @@ import { days, daysBetween, fmtDayLong, weeks } from "@/components/protocols/pro
 
 // Widok pacjenta: gdzie jestem w rehabilitacji (faza N z M, tydzień X), co robię teraz,
 // kiedy przejdę dalej i co mnie czeka. Komponent serwerowy — rozwijane sekcje to <details>.
-// Ciemny styl jak strona główna pacjenta (Fizjofy): tło #150d0c, karty #1A1A1A/#161616,
-// tekst #fff/#888, akcent #D8323C, sukces #4ADE80.
+// Ciemny styl jak strona główna pacjenta (Fizjofy): tło #0d0f1a, karty #171a2b/#141727,
+// tekst #fff/#888, akcent #2d6ae0, sukces #4ADE80.
 
 type Phase = {
   id: string
@@ -87,7 +87,7 @@ function JourneyCard({ pp, progress, kod }: { pp: PatientProtocol; progress: Pro
   const criteria = phase ? phaseCriteria(phase) : null
 
   return (
-    <div className="bg-[#1A1A1A] rounded-[18px] border border-white/[0.06] overflow-hidden text-white">
+    <div className="bg-[#171a2b] rounded-[18px] border border-white/[0.06] overflow-hidden text-white">
       <div className="px-5 pt-5 pb-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -99,7 +99,7 @@ function JourneyCard({ pp, progress, kod }: { pp: PatientProtocol; progress: Pro
               <Sparkles size={12} /> Ukończony
             </span>
           ) : (
-            <span className="shrink-0 text-[11px] font-semibold text-[#D8323C] bg-[#D8323C]/12 px-2.5 py-1 rounded-full">
+            <span className="shrink-0 text-[11px] font-semibold text-[#2d6ae0] bg-[#2d6ae0]/12 px-2.5 py-1 rounded-full">
               Faza {idx + 1}/{total}
             </span>
           )}
@@ -111,7 +111,7 @@ function JourneyCard({ pp, progress, kod }: { pp: PatientProtocol; progress: Pro
             const fill = isCompleted || i < idx ? 1 : i === idx ? (notStarted ? 0 : Math.max(0.06, phaseFill)) : 0
             return (
               <div key={ph.id} className="h-1.5 rounded-full bg-white/10 overflow-hidden" style={{ flexGrow: ph.duration_weeks, flexBasis: 0 }}>
-                <div className={`h-full rounded-full ${isCompleted ? "bg-[#4ADE80]" : "bg-[#D8323C]"}`} style={{ width: `${Math.round(fill * 100)}%` }} />
+                <div className={`h-full rounded-full ${isCompleted ? "bg-[#4ADE80]" : "bg-[#2d6ae0]"}`} style={{ width: `${Math.round(fill * 100)}%` }} />
               </div>
             )
           })}
@@ -141,8 +141,8 @@ function JourneyCard({ pp, progress, kod }: { pp: PatientProtocol; progress: Pro
           </p>
         </div>
       ) : phase ? (
-        <div className="mx-3 mb-3 rounded-[14px] bg-[#161616] border border-white/[0.04] px-4 py-4">
-          <p className="text-[11px] font-semibold text-[#D8323C] uppercase tracking-wider">
+        <div className="mx-3 mb-3 rounded-[14px] bg-[#141727] border border-white/[0.04] px-4 py-4">
+          <p className="text-[11px] font-semibold text-[#2d6ae0] uppercase tracking-wider">
             {notStarted ? `Zaczynasz za ${days(daysToStart)}` : "Teraz"}
           </p>
           <h3 className="text-base font-semibold text-white mt-0.5 leading-snug">{phase.name}</h3>
@@ -159,7 +159,7 @@ function JourneyCard({ pp, progress, kod }: { pp: PatientProtocol; progress: Pro
             <Link
               href={`/p/${kod}/program/${programId}`}
               prefetch={false}
-              className="mt-3 flex items-center justify-between w-full h-12 px-4 rounded-[14px] bg-[#D8323C] hover:bg-[#c02a33] text-white text-sm font-semibold transition-colors"
+              className="mt-3 flex items-center justify-between w-full h-12 px-4 rounded-[14px] bg-[#2d6ae0] hover:bg-[#c02a33] text-white text-sm font-semibold transition-colors"
             >
               <span className="inline-flex items-center gap-2">
                 <Play size={14} className="fill-white" />
@@ -242,7 +242,7 @@ function JourneyCard({ pp, progress, kod }: { pp: PatientProtocol; progress: Pro
                   <div className="flex flex-col items-center">
                     <span
                       className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0 ${
-                        done ? "bg-[#4ADE80]/15 text-[#4ADE80]" : current ? "bg-[#D8323C] text-white" : "bg-white/[0.06] text-[#888]"
+                        done ? "bg-[#4ADE80]/15 text-[#4ADE80]" : current ? "bg-[#2d6ae0] text-white" : "bg-white/[0.06] text-[#888]"
                       }`}
                     >
                       {done ? <Check size={12} strokeWidth={3} /> : i + 1}
@@ -275,7 +275,7 @@ function ExpandableText({ text }: { text: string }) {
     <details className="group mt-2">
       <summary className="list-none cursor-pointer">
         <p className="text-sm text-white/75 leading-relaxed line-clamp-3 group-open:hidden">{text}</p>
-        <span className="text-xs font-medium text-[#D8323C] group-open:hidden">Czytaj więcej</span>
+        <span className="text-xs font-medium text-[#2d6ae0] group-open:hidden">Czytaj więcej</span>
       </summary>
       <p className="text-sm text-white/75 leading-relaxed whitespace-pre-line">{text}</p>
     </details>
