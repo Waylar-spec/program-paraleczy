@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { ShoppingCart, ExternalLink, Trash2 } from "lucide-react"
-import { removePatientSupplement } from "@/lib/actions/supplements"
+import { ShoppingCart, ExternalLink, Trash2, Link2, Check } from "lucide-react"
+import { removePatientSupplement, getPatientSupplementsCart } from "@/lib/actions/supplements"
 import { toast } from "sonner"
 import type { PatientSupplement } from "@/lib/actions/supplements"
 
@@ -16,6 +16,23 @@ interface Props {
 
 export function PatientSupplementsSection({ supplements, patientId }: Props) {
   const router = useRouter()
+  const [cartState, setCartState] = useState<"idle" | "busy" | "copied">("idle")
+
+  // Jeden link: wszystkie suplementy w koszyku Formeds + rabat -20% + polecenie (lib/formeds.ts)
+  async function copyCart() {
+    setCartState("busy")
+    try {
+      const cart = await getPatientSupplementsCart(patientId)
+      if (!cart) throw new Error()
+      await navigator.clipboard.writeText(cart.url)
+      setCartState("copied")
+      toast.success(`Skopiowano link do koszyka (${cart.count} szt.) — wyślij go pacjentowi`)
+      setTimeout(() => setCartState("idle"), 2500)
+    } catch {
+      setCartState("idle")
+      toast.error("Nie udało się przygotować koszyka w Formeds")
+    }
+  }
 
   async function handleRemove(id: string, name: string) {
     if (!confirm(`Usunąć "${name}" z listy przepisanych suplementów?`)) return
@@ -38,6 +55,24 @@ export function PatientSupplementsSection({ supplements, patientId }: Props) {
 
   return (
     <div className="space-y-2">
+      {supplements.length > 1 && (
+        <button
+          type="button"
+          onClick={copyCart}
+          disabled={cartState === "busy"}
+          className="w-full flex items-center gap-2.5 p-3 rounded-xl border border-dashed border-navy-200 bg-navy-50/60 text-left hover:bg-navy-50 transition-colors disabled:opacity-60"
+        >
+          <span className="w-8 h-8 rounded-lg bg-navy-500 text-white flex items-center justify-center shrink-0">
+            {cartState === "copied" ? <Check size={15} /> : <Link2 size={15} />}
+          </span>
+          <span className="min-w-0">
+            <span className="block text-sm font-medium text-gray-900">
+              {cartState === "busy" ? "Przygotowuję koszyk…" : cartState === "copied" ? "Skopiowano!" : "Kopiuj link „Kup wszystko”"}
+            </span>
+            <span className="block text-xs text-gray-500">Cała lista w koszyku Formeds z rabatem -20%. Pacjent ma też ten przycisk w aplikacji.</span>
+          </span>
+        </button>
+      )}
       {supplements.map((ps) => {
         const s = ps.supplements
         return (

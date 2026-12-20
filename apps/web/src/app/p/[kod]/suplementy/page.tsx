@@ -3,13 +3,17 @@ import { getPatientByCode } from "@/lib/actions/patient-portal"
 import { getPatientSupplementsForPortal } from "@/lib/actions/supplements"
 import { SupplementsPortalSection } from "@/components/supplements/SupplementsPortalSection"
 import { Pill } from "lucide-react"
+import { patientSupplementsCart } from "@/lib/formeds"
 
 export default async function SupplementsPage({ params }: { params: Promise<{ kod: string }> }) {
   const { kod } = await params
   const patient = await getPatientByCode(kod)
   if (!patient) notFound()
 
-  const supplements = await getPatientSupplementsForPortal(patient.id)
+  const [supplements, cart] = await Promise.all([
+    getPatientSupplementsForPortal(patient.id),
+    patientSupplementsCart(patient.id),
+  ])
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6 space-y-4">
@@ -30,7 +34,7 @@ export default async function SupplementsPage({ params }: { params: Promise<{ ko
           <p className="text-xs text-gray-300 mt-1">Fizjoterapeuta wkrótce doda rekomendacje</p>
         </div>
       ) : (
-        <SupplementsPortalSection supplements={supplements} />
+        <SupplementsPortalSection supplements={supplements} cart={cart} />
       )}
     </div>
   )

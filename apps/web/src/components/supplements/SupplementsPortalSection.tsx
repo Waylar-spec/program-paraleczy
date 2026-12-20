@@ -15,6 +15,8 @@ type PortalSupplement = {
 
 interface Props {
   supplements: PortalSupplement[]
+  /** Link do koszyka Formeds ze wszystkimi produktami i rabatem (lib/formeds.ts). */
+  cart?: { url: string; count: number } | null
 }
 
 const CODES = [
@@ -67,12 +69,35 @@ function CouponCard({ code, label, description, color }: typeof CODES[0]) {
   )
 }
 
-export function SupplementsPortalSection({ supplements }: Props) {
+export function SupplementsPortalSection({ supplements, cart }: Props) {
+  const total = supplements.reduce((sum, s) => sum + (s.price ?? 0), 0)
   return (
     <div className="space-y-3">
       <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
         Przepisane suplementy
       </h2>
+
+      {/* Wszystko naraz do koszyka */}
+      {cart && supplements.length > 1 && (
+        <a
+          href={cart.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-3 rounded-2xl bg-navy-500 hover:bg-navy-600 text-white p-4 transition-colors shadow-sm"
+        >
+          <span className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+            <ShoppingCart size={20} />
+          </span>
+          <span className="flex-1 min-w-0">
+            <span className="block text-[15px] font-semibold">Kup wszystko jednym kliknięciem</span>
+            <span className="block text-xs text-white/80">
+              {cart.count} {cart.count < 5 ? "produkty" : "produktów"} w koszyku Formeds, rabat -20% już naliczony
+              {total > 0 && ` · ok. ${(total * 0.8).toFixed(2).replace(".", ",")} zł`}
+            </span>
+          </span>
+          <ExternalLink size={16} className="shrink-0 opacity-80" />
+        </a>
+      )}
 
       {/* Supplement list */}
       <div className="bg-white rounded-2xl border border-gray-200 divide-y divide-gray-50 overflow-hidden">

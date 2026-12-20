@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { patientSupplementsCart } from "@/lib/formeds"
 
 const AFFILIATE_SUFFIX = "?sca_ref=11220768.wIBh3GWahK"
 
@@ -134,4 +135,15 @@ export async function removePatientSupplement(patientSupplementId: string, patie
 
   if (error) throw new Error(error.message)
   revalidatePath(`/pacjenci/${patientId}`)
+}
+
+// ── Koszyk Formeds: wszystkie przepisane suplementy jednym linkiem ──────────────
+
+/** Panel klinicysty: link do skopiowania i wysłania pacjentowi (SMS, czat). */
+export async function getPatientSupplementsCart(patientId: string) {
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
+  const sb = createServiceClient()
+  if (!(await ownsPatient(sb, patientId, user.id))) throw new Error("Brak uprawnień")
+  return patientSupplementsCart(patientId)
 }
