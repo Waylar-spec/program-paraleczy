@@ -122,6 +122,9 @@ export function ChatWindow({ patientId, patientName, initialMessages, embedded =
     }
   }
 
+  // „Wyświetlono” pod ostatnią własną wiadomością, gdy pacjent ją przeczytał
+  const lastMineId = [...messages].reverse().find((m) => m.sender_type === "practitioner" && !m.deleted_at)?.id
+
   return (
     <div
       className={
@@ -175,6 +178,7 @@ export function ChatWindow({ patientId, patientName, initialMessages, embedded =
               msg={msg}
               mine={isMe}
               highlighted={editingId === msg.id}
+              showRead={msg.id === lastMineId}
               actions={
                 isMe ? (
                   <>

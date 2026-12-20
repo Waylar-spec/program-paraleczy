@@ -54,3 +54,29 @@ export async function sendPatientMessage(kod: string, content: string) {
   if (error) throw new Error(error.message)
   return data
 }
+
+/** Dymek czatu pacjenta: ile odpowiedzi fizjoterapeuty jeszcze nie widział. */
+export async function getPatientUnread(kod: string): Promise<number> {
+  const patient = await patientByCode(kod)
+  if (!patient) return 0
+  const { count } = await createServiceClient()
+    .from("messages")
+    .select("id", { count: "exact", head: true })
+    .eq("patient_id", patient.id)
+    .eq("sender_type", "practitioner")
+    .is("read_at", null)
+    .is("deleted_at", null)
+  return count ?? 0
+}
+
+/** Pacjent otworzył rozmowę — odpowiedzi fizjoterapeuty są przeczytane („Wyświetlono” u terapeuty). */
+export async function markPatientMessagesRead(kod: string): Promise<void> {
+  const patient = await patientByCode(kod)
+  if (!patient) return
+  await createServiceClient()
+    .from("messages")
+    .update({ read_at: new Date().toISOString() })
+    .eq("patient_id", patient.id)
+    .eq("sender_type", "practitioner")
+    .is("read_at", null)
+}

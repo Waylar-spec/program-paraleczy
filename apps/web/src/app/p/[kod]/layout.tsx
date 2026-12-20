@@ -1,5 +1,6 @@
 import { PatientBottomNav } from "@/components/patient/PatientBottomNav"
 import { PatientShell } from "@/components/patient/home/PatientShell"
+import { PatientChatHead } from "@/components/patient/PatientChatHead"
 
 export default async function KodLayout({
   children,
@@ -11,6 +12,7 @@ export default async function KodLayout({
     <>
       <PatientShell>{children}</PatientShell>
       <PatientBottomNav />
+      <PatientChatHead />
     </>
   )
 }

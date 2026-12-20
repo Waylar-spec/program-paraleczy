@@ -2,21 +2,28 @@
 
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
-import { sendPatientMessage, getPatientMessages } from "@/lib/actions/patient-chat"
+import { ArrowLeft, X } from "lucide-react"
+import { sendPatientMessage, getPatientMessages, markPatientMessagesRead } from "@/lib/actions/patient-chat"
 import { useLiveMessages } from "@/lib/hooks/useLiveMessages"
 import { MessageComposer, type ComposerHandle } from "@/components/chat/MessageComposer"
 import { ChatBubble, type ChatMessage as Message } from "@/components/chat/ChatBubble"
+import { TherapistAvatar } from "@/components/chat/TherapistAvatar"
+import { THERAPIST } from "@/lib/therapist"
 import { toast } from "sonner"
 
 interface Props {
-  patientId: string
-  patientName: string
+  patientId?: string
+  patientName?: string
   kod: string
   initialMessages: Message[]
+  /** W dymku (PatientChatHead): wypełnia okienko, wiadomości dociąga sam, krzyżyk zamyka. */
+  embedded?: boolean
+  onClose?: () => void
 }
 
-export function PatientChatWindow({ kod, initialMessages }: Props) {
+const hasUnread = (list: Message[]) => list.some((m) => m.sender_type === "practitioner" && !m.read_at && !m.deleted_at)
+
+export function PatientChatWindow({ kod, initialMessages, embedded = false, onClose }: Props) {
   const [messages, setMessages] = useState<Message[]>(initialMessages)
   const [text, setText] = useState("")
   const [sending, setSending] = useState(false)
@@ -25,8 +32,8 @@ export function PatientChatWindow({ kod, initialMessages }: Props) {
 
   const count = messages.length
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [count])
+    bottomRef.current?.scrollIntoView({ behavior: embedded ? "auto" : "smooth" })
+  }, [count, embedded])
 
   function upsert(msg: Message) {
     setMessages((prev) =>
@@ -34,8 +41,29 @@ export function PatientChatWindow({ kod, initialMessages }: Props) {
     )
   }
 
+  // Otwarcie rozmowy = odpowiedzi fizjoterapeuty przeczytane; w dymku pobieramy wiadomości od razu
+  useEffect(() => {
+    let cancelled = false
+    if (embedded) {
+      getPatientMessages(kod).then((list) => {
+        if (cancelled) return
+        setMessages(list)
+        if (hasUnread(list)) markPatientMessagesRead(kod)
+      })
+    } else if (hasUnread(initialMessages)) {
+      markPatientMessagesRead(kod)
+    }
+    return () => { cancelled = true }
+  }, [embedded, kod, initialMessages])
+
   // Odpowiedzi fizjoterapeuty i zmiany — odpytywanie co 5 s przez kod dostępu (patrz useLiveMessages)
-  useLiveMessages(() => getPatientMessages(kod), setMessages)
+  useLiveMessages(
+    () => getPatientMessages(kod),
+    (list) => {
+      setMessages(list)
+      if (hasUnread(list)) markPatientMessagesRead(kod)
+    }
+  )
 
   async function handleSend() {
     const trimmed = text.trim()
@@ -53,31 +81,54 @@ export function PatientChatWindow({ kod, initialMessages }: Props) {
     }
   }
 
+  // „Wyświetlono” tylko pod ostatnią własną wiadomością (jak w Messengerze)
+  const lastMineId = [...messages].reverse().find((m) => m.sender_type === "patient" && !m.deleted_at)?.id
+
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)] lg:h-screen max-w-2xl mx-auto">
+    <div className={embedded ? "flex flex-col h-full min-h-0 bg-gray-50" : "flex flex-col h-[calc(100vh-3.5rem)] lg:h-screen max-w-2xl mx-auto"}>
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-4 bg-white border-b border-gray-200 shrink-0">
-        <Link href={`/p/${kod}`} prefetch={false} className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500">
-          <ArrowLeft size={16} />
-        </Link>
-        <div className="w-9 h-9 rounded-full bg-navy-100 flex items-center justify-center shrink-0">
-          <span className="text-navy-700 font-semibold text-sm">FT</span>
+      <div className="flex items-center gap-3 px-4 py-3 bg-white border-b border-gray-200 shrink-0">
+        {!embedded && (
+          <Link href={`/p/${kod}`} prefetch={false} aria-label="Wróć" className="p-1.5 -ml-1.5 rounded-lg hover:bg-gray-100 text-gray-500">
+            <ArrowLeft size={16} />
+          </Link>
+        )}
+        <TherapistAvatar size={40} />
+        <div className="min-w-0 flex-1">
+          <p className="text-[15px] font-semibold text-gray-900 truncate">{THERAPIST.name}</p>
+          <p className="text-xs text-gray-500">{THERAPIST.role}</p>
         </div>
-        <div>
-          <p className="text-sm font-semibold text-gray-900">Fizjoterapeuta</p>
-          <p className="text-xs text-gray-400">Wiadomości</p>
-        </div>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Zamknij czat"
+            className="w-9 h-9 -mr-1.5 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100"
+          >
+            <X size={18} />
+          </button>
+        )}
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50">
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-2.5 bg-gray-50">
         {messages.length === 0 && (
-          <div className="text-center py-12 text-gray-400 text-sm">
-            Możesz napisać wiadomość do swojego fizjoterapeuty.
+          <div className="flex flex-col items-center text-center pt-8 pb-4 px-6">
+            <TherapistAvatar size={72} />
+            <p className="mt-3 text-[15px] font-semibold text-gray-900">{THERAPIST.name}</p>
+            <p className="mt-1 text-sm text-gray-500">
+              Napisz, jeśli coś boli, ćwiczenie jest niejasne albo chcesz o coś zapytać.
+            </p>
           </div>
         )}
         {messages.map((msg) => (
-          <ChatBubble key={msg.id} msg={msg} mine={msg.sender_type === "patient"} />
+          <ChatBubble
+            key={msg.id}
+            msg={msg}
+            mine={msg.sender_type === "patient"}
+            avatar={<TherapistAvatar size={28} />}
+            showRead={msg.id === lastMineId}
+          />
         ))}
         <div ref={bottomRef} />
       </div>
@@ -89,7 +140,7 @@ export function PatientChatWindow({ kod, initialMessages }: Props) {
         onChange={setText}
         onSubmit={handleSend}
         disabled={sending}
-        inset="px-4"
+        inset="px-3"
         placeholder="Napisz wiadomość..."
       />
     </div>

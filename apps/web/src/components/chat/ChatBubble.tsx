@@ -25,17 +25,24 @@ export function ChatBubble({
   mine,
   actions,
   highlighted,
+  avatar,
+  showRead,
 }: {
   msg: ChatMessage
   mine: boolean
   /** Przyciski (edytuj/usuń) pokazywane obok dymka po najechaniu. */
   actions?: ReactNode
   highlighted?: boolean
+  /** Jak w Messengerze: zdjęcie nadawcy obok przychodzącej wiadomości. */
+  avatar?: ReactNode
+  /** Pod własną wiadomością „Wyświetlono”, gdy druga strona ją przeczytała. */
+  showRead?: boolean
 }) {
   const deleted = Boolean(msg.deleted_at)
 
   return (
-    <div className={`group flex ${mine ? "justify-end" : "justify-start"}`}>
+    <div className={`group flex items-end gap-2 ${mine ? "justify-end" : "justify-start"}`}>
+      {!mine && avatar && <div className="mb-6 shrink-0">{avatar}</div>}
       <div className={`flex items-center gap-1.5 max-w-[85%] lg:max-w-xl ${mine ? "flex-row" : "flex-row-reverse"}`}>
         {actions && !deleted && (
           <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
@@ -61,6 +68,7 @@ export function ChatBubble({
           <span className="text-xs text-gray-400 px-1">
             {formatChatTime(msg.created_at)}
             {msg.edited_at && !deleted && <span className="ml-1">· edytowano</span>}
+            {showRead && mine && msg.read_at && !deleted && <span className="ml-1">· wyświetlono</span>}
           </span>
         </div>
       </div>
