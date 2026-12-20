@@ -34,7 +34,7 @@ export function stillOf(ex: MediaSource | null): string | null {
  *
  * The footage sits in a band shaped to its own aspect ratio, centred in the
  * free space — never cropped, never blown up past what fits. */
-export function LoopMedia({ ex, playing }: { ex: MediaSource | null; playing: boolean }) {
+export function LoopMedia({ ex, playing, mark = true }: { ex: MediaSource | null; playing: boolean; mark?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [failed, setFailed] = useState<string[]>([])
   const [aspect, setAspect] = useState<number | null>(null)
@@ -115,7 +115,7 @@ export function LoopMedia({ ex, playing }: { ex: MediaSource | null; playing: bo
             onError={onError}
           />
         )}
-        <Watermark />
+        {mark && <Watermark />}
       </div>
     </div>
   )

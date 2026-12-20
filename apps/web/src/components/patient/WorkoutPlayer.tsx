@@ -196,26 +196,37 @@ function useSounds() {
     return ref.current
   }
 
+  /** Elements whose silent unlock play hasn't finished yet. They stay muted
+   * until it does — unmuting them early (on a slow phone the 1.5 s cap runs out
+   * first) let every system sound blurt out over the welcome. */
+  const unlocking = useRef(new Set<HTMLAudioElement>())
+  /** A real play wins over a pending unlock: unmute it and don't pause it later. */
+  const claim = (a: HTMLAudioElement) => {
+    if (unlocking.current.delete(a)) a.muted = false
+  }
+
   const unlock = async () => {
     const { sys, cue } = get()
     cue.src = "/audio/system/chime.mp3"
     const all = [...Object.values(sys), cue]
     await Promise.race([
       Promise.all(all.map(async (a) => {
+        unlocking.current.add(a)
         a.muted = true
         try { await a.play() } catch { /* unlock is best-effort */ }
+        if (!unlocking.current.delete(a)) return // already claimed by a real play
         a.pause()
         a.currentTime = 0
         a.muted = false
       })),
       new Promise((r) => setTimeout(r, 1500)),
     ])
-    for (const a of all) a.muted = false
   }
 
   const play = (name: SystemSound) => {
     if (!enabledRef.current) return
     const a = get().sys[name]
+    claim(a)
     try {
       a.currentTime = 0
       a.play().catch(() => {})
@@ -228,6 +239,7 @@ function useSounds() {
     cueWasPlaying.current = false
     cuePending.current = false
     if (!url || !enabledRef.current) return
+    claim(cue)
     try {
       if (cue.src !== url) cue.src = url
       cue.currentTime = 0
@@ -847,7 +859,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
 
         {/* Footage, centred in whatever height is left */}
         <div className="relative flex-1 min-h-0 my-2" onClick={togglePlay}>
-          <LoopMedia key={step.ex} ex={ex} playing={playing} />
+          <LoopMedia key={step.ex} ex={ex} playing={playing} mark={step.kind !== "talk"} />
 
           {step.kind === "prep" && (
             <div className="absolute top-2 inset-x-0 flex justify-center pointer-events-none">
