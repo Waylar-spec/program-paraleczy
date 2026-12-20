@@ -2,6 +2,7 @@
 
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { getVasFirstQuestions } from "@/lib/survey-meta"
+import { warsawDate, warsawDateOfUtcTimestamp } from "@/lib/dates"
 
 export async function getPatientAdherence(patientId: string) {
   const supabase = await createClient()
@@ -56,22 +57,26 @@ export async function getPatientAdherence(patientId: string) {
       : null
 
     // Daily activity last 7 days
+    // Dni liczone wg czasu polskiego (logged_at to UTC bez strefy, serwer działa w UTC)
+    const logsByDay = new Map<string, number>()
+    for (const l of progLogs) {
+      const day = warsawDateOfUtcTimestamp(l.logged_at)
+      logsByDay.set(day, (logsByDay.get(day) ?? 0) + 1)
+    }
+    const dayAgo = (i: number) => warsawDate(new Date(Date.now() - i * 86400_000))
+
     const last7: { date: string; done: number }[] = []
     for (let i = 6; i >= 0; i--) {
-      const d = new Date()
-      d.setDate(d.getDate() - i)
-      const dateStr = d.toISOString().split("T")[0]
-      const done = progLogs.filter((l) => l.logged_at.startsWith(dateStr)).length
+      const dateStr = dayAgo(i)
+      const done = logsByDay.get(dateStr) ?? 0
       last7.push({ date: dateStr, done })
     }
 
     // Daily activity last 30 days
     const last30: { date: string; done: number; expected: number }[] = []
     for (let i = 29; i >= 0; i--) {
-      const d = new Date()
-      d.setDate(d.getDate() - i)
-      const dateStr = d.toISOString().split("T")[0]
-      const done = progLogs.filter((l) => l.logged_at.startsWith(dateStr)).length
+      const dateStr = dayAgo(i)
+      const done = logsByDay.get(dateStr) ?? 0
       last30.push({ date: dateStr, done, expected: totalItems })
     }
 
@@ -122,7 +127,7 @@ export async function getPatientVasData(patientId: string): Promise<VasPoint[]> 
   ])
 
   const byDay = new Map<string, { sum: number; n: number; survey?: number }>()
-  const day = (ts: string) => ts.slice(0, 10)
+  const day = warsawDateOfUtcTimestamp
 
   for (const l of logs ?? []) {
     if (l.pain_after === null) continue
