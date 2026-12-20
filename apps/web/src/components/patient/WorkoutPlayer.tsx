@@ -171,10 +171,14 @@ type SystemSound = (typeof SYSTEM)[number]
 
 /** Plain <audio> elements rather than Web Audio: they ignore the iPhone's
  * silent switch the same way a video does, and need no CORS for the cue CDN.
- * iOS only lets an element play from code once it has played inside a tap,
- * so every element is "unlocked" by the Start button before the session. */
+ * iOS only lets an element play from code once it has played inside a tap, so
+ * the Start button "unlocks" both players — with a clip of silence, so a slow
+ * phone can never blurt out a real sound over the welcome. One player for the
+ * short system sounds, one for the spoken instructions. */
+const SILENCE = "/audio/system/cisza.mp3"
+
 function useSounds() {
-  const ref = useRef<{ sys: Record<string, HTMLAudioElement>; cue: HTMLAudioElement } | null>(null)
+  const ref = useRef<{ sfx: HTMLAudioElement; cue: HTMLAudioElement; cache: HTMLAudioElement[] } | null>(null)
   const enabledRef = useRef(true)
   const cueWasPlaying = useRef(false)
   /** True from the moment a cue is requested until it ends or fails, so the
@@ -183,41 +187,26 @@ function useSounds() {
 
   const get = () => {
     if (!ref.current) {
-      const sys: Record<string, HTMLAudioElement> = {}
-      for (const name of SYSTEM) {
+      // Never played — only warms the HTTP cache so the sounds start instantly.
+      const cache = SYSTEM.map((name) => {
         const a = new Audio(`/audio/system/${name}.mp3`)
         a.preload = "auto"
-        sys[name] = a
-      }
+        return a
+      })
+      const sfx = new Audio()
       const cue = new Audio()
-      cue.preload = "auto"
-      ref.current = { sys, cue }
+      sfx.preload = cue.preload = "auto"
+      ref.current = { sfx, cue, cache }
     }
     return ref.current
   }
 
-  /** Elements whose silent unlock play hasn't finished yet. They stay muted
-   * until it does — unmuting them early (on a slow phone the 1.5 s cap runs out
-   * first) let every system sound blurt out over the welcome. */
-  const unlocking = useRef(new Set<HTMLAudioElement>())
-  /** A real play wins over a pending unlock: unmute it and don't pause it later. */
-  const claim = (a: HTMLAudioElement) => {
-    if (unlocking.current.delete(a)) a.muted = false
-  }
-
   const unlock = async () => {
-    const { sys, cue } = get()
-    cue.src = "/audio/system/chime.mp3"
-    const all = [...Object.values(sys), cue]
+    const { sfx, cue } = get()
     await Promise.race([
-      Promise.all(all.map(async (a) => {
-        unlocking.current.add(a)
-        a.muted = true
+      Promise.all([sfx, cue].map(async (a) => {
+        a.src = SILENCE
         try { await a.play() } catch { /* unlock is best-effort */ }
-        if (!unlocking.current.delete(a)) return // already claimed by a real play
-        a.pause()
-        a.currentTime = 0
-        a.muted = false
       })),
       new Promise((r) => setTimeout(r, 1500)),
     ])
@@ -225,11 +214,12 @@ function useSounds() {
 
   const play = (name: SystemSound) => {
     if (!enabledRef.current) return
-    const a = get().sys[name]
-    claim(a)
+    const { sfx } = get()
     try {
-      a.currentTime = 0
-      a.play().catch(() => {})
+      sfx.pause()
+      sfx.src = `/audio/system/${name}.mp3`
+      sfx.currentTime = 0
+      sfx.play().catch(() => {})
     } catch { /* a missed sound must never stop the session */ }
   }
 
@@ -239,7 +229,6 @@ function useSounds() {
     cueWasPlaying.current = false
     cuePending.current = false
     if (!url || !enabledRef.current) return
-    claim(cue)
     try {
       if (cue.src !== url) cue.src = url
       cue.currentTime = 0
@@ -271,10 +260,10 @@ function useSounds() {
 
   /** Pausing mid-sentence has to stop the voice; resuming finishes it. */
   const pause = () => {
-    const { sys, cue } = get()
+    const { sfx, cue } = get()
     cueWasPlaying.current = !cue.paused && !cue.ended
     cue.pause()
-    for (const a of Object.values(sys)) a.pause()
+    sfx.pause()
   }
   const resume = () => {
     if (cueWasPlaying.current && enabledRef.current) get().cue.play().catch(() => {})
@@ -284,17 +273,17 @@ function useSounds() {
   const setEnabled = (on: boolean) => {
     enabledRef.current = on
     if (!on) {
-      const { sys, cue } = get()
+      const { sfx, cue } = get()
       cuePending.current = false
       cue.pause()
-      for (const a of Object.values(sys)) a.pause()
+      sfx.pause()
     }
   }
 
   useEffect(() => () => {
     if (!ref.current) return
     ref.current.cue.pause()
-    for (const a of Object.values(ref.current.sys)) a.pause()
+    ref.current.sfx.pause()
   }, [])
 
   return { unlock, play, playCue, stopCue, pause, resume, setEnabled, cueLeft, expectCue }
