@@ -21,6 +21,7 @@ import { AssignSurveyModal } from "@/components/surveys/AssignSurveyModal"
 import { PatientSurveysSection } from "@/components/surveys/PatientSurveysSection"
 import { PatientSupplementsSection } from "@/components/supplements/PatientSupplementsSection"
 import { PrescribeSupplementModal } from "@/components/supplements/PrescribeSupplementModal"
+import { PatientFeedbackSection } from "@/components/feedback/PatientFeedbackSection"
 
 export default async function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -135,6 +136,9 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
             <h2 className="font-semibold text-gray-900 mb-4">Ból w czasie (VAS)</h2>
             <VasChart data={vasData} />
           </div>
+
+          {/* Informacja zwrotna po sesjach */}
+          <PatientFeedbackSection patientId={id} />
 
           {/* Kwestionariusze */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
