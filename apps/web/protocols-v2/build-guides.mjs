@@ -45,27 +45,31 @@ function promLabel(prom) {
   return s ? s.name : prom
 }
 
+const LOGO = "data:image/png;base64," + fs.readFileSync(new URL("../edukacja/assets/logo.png", import.meta.url)).toString("base64")
+const FONTS = '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700&display=block" rel="stylesheet">'
+
 function html(p, g) {
   const region = REGION[g.region]
   const proms = [promLabel(g.prom), promLabel(g.extraProm)].filter(Boolean)
   const totalWeeks = p.phases.reduce((a, f) => a + (f.duration_weeks ?? 0), 0)
-  return `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>${esc(p.name)}</title>
+  return `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>${esc(p.name)}</title>${FONTS}
 <style>
 @page { size: A4; margin: 14mm 15mm 16mm; }
 * { box-sizing: border-box; }
-body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1f2933; font-size: 10.2pt; line-height: 1.45; margin: 0; }
-.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #1e3a5f; padding-bottom: 6px; margin-bottom: 14px; }
-.brand { font-weight: 700; color: #1e3a5f; letter-spacing: .02em; font-size: 9pt; text-transform: uppercase; }
+body { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; color: #1a1a2e; font-size: 10.2pt; line-height: 1.45; margin: 0; }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #2d6ae0; padding-bottom: 6px; margin-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 7px; font-family: "Outfit", sans-serif; font-weight: 600; color: #1a1a2e; font-size: 12.5pt; } .brand img { width: 26px; height: 26px; }
 .kind { color: #6b7785; font-size: 9pt; }
-h1 { font-size: 20pt; line-height: 1.15; margin: 0 0 4px; color: #102a43; }
+h1, h2 { font-family: "Outfit", "Segoe UI", sans-serif; }
+h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 4px; color: #1a1a2e; font-weight: 700; }
 .sub { color: #52606d; margin: 0 0 14px; font-size: 10pt; }
-h2 { font-size: 11.5pt; color: #1e3a5f; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .03em; }
+h2 { font-size: 11.5pt; color: #2d6ae0; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .03em; }
 p { margin: 0 0 8px; }
-.facts { background: #f0f4f8; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+.facts { background: #eef3fd; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
 .facts li { margin: 3px 0; }
 ul { margin: 0; padding-left: 18px; }
-.phase { border-left: 3px solid #9fb3c8; padding: 4px 0 4px 12px; margin: 0 0 10px; break-inside: avoid; }
-.phase .h { font-weight: 700; color: #102a43; }
+.phase { border-left: 3px solid #2d6ae0; padding: 4px 0 4px 12px; margin: 0 0 10px; break-inside: avoid; }
+.phase .h { font-weight: 700; color: #1a1a2e; }
 .phase .m { color: #6b7785; font-size: 9pt; margin-left: 6px; font-weight: 400; }
 .phase p { margin: 3px 0 0; }
 .lights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 4px; break-inside: avoid; }
@@ -76,15 +80,19 @@ ul { margin: 0; padding-left: 18px; }
 .box { border: 1px solid #d9e2ec; border-radius: 8px; padding: 10px 12px; }
 .alert { border: 1.5px solid #e12d39; border-radius: 8px; padding: 10px 12px; break-inside: avoid; margin-top: 12px; }
 .alert h2 { color: #c81d25; margin-top: 0; }
+.neuro { background: #1a1a2e; color: #fff; border-radius: 10px; padding: 11px 14px; margin: 12px 0; break-inside: avoid; }
+.neuro b { font-family: "Outfit", sans-serif; display: block; color: #8fb2ff; margin-bottom: 3px; font-size: 10.5pt; }
 .foot { margin-top: 16px; color: #829ab1; font-size: 8pt; border-top: 1px solid #d9e2ec; padding-top: 6px; }
 </style></head><body>
-<div class="top"><span class="brand">Para Leczy · fizjoterapia</span><span class="kind">Przewodnik pacjenta</span></div>
+<div class="top"><span class="brand"><img src="${LOGO}" alt="">Para Leczy</span><span class="kind">Przewodnik pacjenta</span></div>
 <h1>${esc(p.name)}</h1>
 <p class="sub">Program ćwiczeń domowych · ${p.phases.length} ${p.phases.length < 5 ? "fazy" : "faz"} · ok. ${weeks(totalWeeks)}</p>
 
 <h2>Co się dzieje?</h2>
 <p>${esc(g.about)}</p>
 <div class="facts"><ul>${g.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
+
+<div class="neuro"><b>Dlaczego praca z układem nerwowym + ćwiczenia</b>Ból i ograniczony ruch to nie tylko stan tkanek — to także decyzja układu nerwowego, który włącza ochronę: napina jedne mięśnie, wyłącza inne. Bywa, że trzyma ją dłużej, niż trzeba, np. przez stary uraz, bliznę albo przeciążenie w zupełnie innym miejscu. Na wizytach pracuję metodą P-DTR: szukam tych źródeł i wyłączam niepotrzebną ochronę. Ćwiczenia z programu utrwalają zmianę — przecierają nową, prawidłową drogę ruchu. Dlatego regularność jest ważniejsza niż intensywność.</div>
 
 <h2>Jak przebiega program</h2>
 ${p.phases
@@ -115,7 +123,7 @@ ${p.phases
 
 <div class="alert"><h2>Skontaktuj się pilnie, jeśli wystąpi</h2><ul>${region.redFlags.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
 
-<p class="foot">Materiał edukacyjny do programu ćwiczeń prowadzonego przez fizjoterapeutę. Nie zastępuje konsultacji lekarskiej. W razie wątpliwości napisz do fizjoterapeuty przez czat w aplikacji.</p>
+<p class="foot">Para Leczy — Gabinet Fizjoterapii i Rehabilitacji · mgr Wojciech Dymek · ul. Wyszyńskiego 2/5, Łomża · tel. 665 064 377 · paraleczy.pl<br>Materiał edukacyjny do programu ćwiczeń prowadzonego przez fizjoterapeutę. Nie zastępuje konsultacji lekarskiej. W razie wątpliwości napisz do fizjoterapeuty przez czat w aplikacji.</p>
 </body></html>`
 }
 
@@ -149,7 +157,7 @@ async function main() {
     const htmlPath = path.join(OUT, `${slug}.html`)
     const pdfPath = path.join(OUT, `${slug}.pdf`)
     fs.writeFileSync(htmlPath, html(p, g))
-    execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${pdfPath}`, `file://${htmlPath}`], { stdio: "ignore" })
+    execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", `--print-to-pdf=${pdfPath}`, `file://${htmlPath}`], { stdio: "ignore" })
     manifest.push({ protocol: p.name, slug, file: pdfPath })
     console.log("✓", slug)
   }
