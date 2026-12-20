@@ -28,5 +28,20 @@
   "id": "77e51e97-cb6b-4267-a7f3-e2a335e71ec9",
   "name": "Dieta Przeciwzapalna",
   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Dieta_przeciwzapalna.pdf"
+ },
+ {
+  "id": "c76a0a03-5fd9-419a-a890-aef9e29025d0",
+  "name": "Rwa Kulszowa",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Rwa_kulszowa.pdf"
+ },
+ {
+  "id": "2811ac83-e16d-4193-a357-f3584ae20d46",
+  "name": "Lokiec Golfisty",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Lokiec_golfisty.pdf"
+ },
+ {
+  "id": "add399da-572d-49e4-b585-0057c48f0af3",
+  "name": "Dieta Tendinopatia Regeneracja",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Dieta_tendinopatia_regeneracja.pdf"
  }
 ]
