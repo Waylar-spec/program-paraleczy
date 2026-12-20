@@ -1,0 +1,127 @@
+"use client"
+
+import type { ReactNode } from "react"
+import { Clock, Dumbbell, Loader2, Play, Volume2, X } from "lucide-react"
+import { Backdrop } from "./Backdrop"
+import { exercisesWord } from "./format"
+import { P } from "./theme"
+
+export type IntroRow = { id: string; name: string; still: string | null; dose: string }
+
+/** Before the start: what's coming, how long it takes, one big start button.
+ * The start tap also unlocks audio on iOS, hence the brief "starting" state. */
+export function PlayerIntro({
+  rows,
+  minutes,
+  prepSec,
+  starting,
+  onStart,
+  onClose,
+}: {
+  rows: IntroRow[]
+  minutes: number
+  prepSec: number
+  starting: boolean
+  onStart: () => void
+  onClose: () => void
+}) {
+  return (
+    <div className="fixed inset-0 z-[60] bg-black text-white flex flex-col">
+      <Backdrop glow={0.13} />
+
+      <div className="relative flex-1 overflow-y-auto overscroll-contain">
+        <div className="max-w-md mx-auto w-full px-5 pb-36" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>
+          <div className="flex items-center justify-between h-[62px]">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Zamknij"
+              className="w-[38px] h-[38px] rounded-full flex items-center justify-center active:opacity-70"
+              style={{ background: P.glass }}
+            >
+              <X size={16} strokeWidth={2.4} />
+            </button>
+          </div>
+
+          <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: P.text2 }}>
+            Trening z prowadzeniem
+          </p>
+          <h1 className="mt-2 text-[30px] font-semibold tracking-[-0.03em] leading-[1.1]">
+            Gotowy na dzisiejszą sesję?
+          </h1>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Chip><Clock size={14} /> ok. {minutes} min</Chip>
+            <Chip><Dumbbell size={14} /> {rows.length} {exercisesWord(rows.length)}</Chip>
+          </div>
+
+          <div className="mt-5 rounded-[18px] p-4 flex gap-3.5" style={{ background: P.card }}>
+            <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(216,50,60,0.18)" }}>
+              <Volume2 size={18} style={{ color: P.accent }} />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[15px] font-semibold">Włącz dźwięk w telefonie</p>
+              <p className="text-[13.5px] leading-[1.45] mt-1" style={{ color: P.text2 }}>
+                Przed każdym ćwiczeniem masz {prepSec} s na ustawienie się. Czas serii i przerw leci sam,
+                a przy powtórzeniach ćwiczysz we własnym tempie i klikasz {"„Seria zrobiona”"}.
+              </p>
+            </div>
+          </div>
+
+          <h2 className="mt-8 mb-3 text-[17px] font-semibold tracking-[-0.02em]">Plan treningu</h2>
+          <ol className="space-y-2">
+            {rows.map((r, i) => (
+              <li key={r.id} className="flex items-center gap-3.5 rounded-[18px] p-3 pr-4" style={{ background: P.card }}>
+                <div className="relative w-[52px] h-[52px] rounded-[11px] overflow-hidden shrink-0 flex items-center justify-center" style={{ background: P.thumb }}>
+                  {r.still ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={r.still} alt="" loading="lazy" className="w-full h-full object-cover" />
+                  ) : (
+                    <Dumbbell size={20} className="text-white/25" />
+                  )}
+                  <span className="absolute left-1 top-1 min-w-[18px] h-[18px] px-1 rounded-full bg-black/70 text-[10.5px] font-semibold tabular-nums flex items-center justify-center">
+                    {i + 1}
+                  </span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[11px] font-semibold tracking-[0.04em]" style={{ color: P.text2 }}>
+                    {r.dose}
+                  </p>
+                  <p className="mt-1 text-[15.5px] font-semibold tracking-[-0.02em] leading-snug line-clamp-2">{r.name}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div
+        className="absolute inset-x-0 bottom-0 px-5 pt-10"
+        style={{
+          paddingBottom: "max(20px, env(safe-area-inset-bottom))",
+          background: "linear-gradient(to top, #000 55%, rgba(0,0,0,0))",
+        }}
+      >
+        <div className="max-w-md mx-auto">
+          <button
+            type="button"
+            onClick={onStart}
+            disabled={starting}
+            className="w-full h-[56px] rounded-full bg-white text-[#0b0b0c] text-[16px] font-semibold flex items-center justify-center gap-2 transition active:scale-[0.98] disabled:opacity-80"
+          >
+            {starting ? <Loader2 size={18} className="animate-spin" /> : <Play size={17} className="fill-current" />}
+            Rozpocznij
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Chip({ children }: { children: ReactNode }) {
+  return (
+    <span className="h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 text-[13.5px] font-medium" style={{ background: P.chip }}>
+      {children}
+    </span>
+  )
+}
