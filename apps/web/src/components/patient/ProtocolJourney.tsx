@@ -1,7 +1,12 @@
-"use client"
-
 import Link from "next/link"
-import { CheckCircle2, Lock, Play, ChevronRight, Activity } from "lucide-react"
+import { Check, ChevronDown, ChevronRight, Flag, Lock, Play, Sparkles } from "lucide-react"
+import { loadProtocolProgress, phaseCriteria, type ProtocolProgress } from "@/lib/analytics/protocol-progress"
+import { days, daysBetween, fmtDayLong, weeks } from "@/components/protocols/progress-format"
+
+// Widok pacjenta: gdzie jestem w rehabilitacji (faza N z M, tydzień X), co robię teraz,
+// kiedy przejdę dalej i co mnie czeka. Komponent serwerowy — rozwijane sekcje to <details>.
+// Ciemny styl jak strona główna pacjenta (Fizjofy): tło #150d0c, karty #1A1A1A/#161616,
+// tekst #fff/#888, akcent #D8323C, sukces #4ADE80.
 
 type Phase = {
   id: string
@@ -15,10 +20,7 @@ type Phase = {
   template_id: string | null
 }
 
-type LinkedProgram = {
-  id: string
-  name: string
-} | null
+type LinkedProgram = { id: string; name: string } | null
 
 type PatientProtocol = {
   id: string
@@ -41,170 +43,241 @@ interface Props {
   kod: string
 }
 
-export function ProtocolJourney({ protocols, kod }: Props) {
+export async function ProtocolJourney({ protocols, kod }: Props) {
   if (protocols.length === 0) return null
+
+  let progressById = new Map<string, ProtocolProgress>()
+  try {
+    const progress = await loadProtocolProgress(protocols.map((p) => p.id))
+    progressById = new Map(progress.map((p) => [p.patientProtocolId, p]))
+  } catch { /* bez dat rzeczywistych pokazujemy sam plan */ }
 
   return (
     <div className="space-y-4">
       {protocols.map((pp) => (
-        <ProtocolCard key={pp.id} pp={pp} kod={kod} />
+        <JourneyCard key={pp.id} pp={pp} progress={progressById.get(pp.id) ?? null} kod={kod} />
       ))}
     </div>
   )
 }
 
-function ProtocolCard({ pp, kod }: { pp: PatientProtocol; kod: string }) {
-  const { protocol, phases, currentPhaseIdx, linkedProgram, status } = pp
-  if (!protocol) return null
+function JourneyCard({ pp, progress, kod }: { pp: PatientProtocol; progress: ProtocolProgress | null; kod: string }) {
+  const { protocol, phases, currentPhaseIdx, status } = pp
+  if (!protocol || phases.length === 0) return null
 
-  const totalPhases = phases.length
-  const completedCount = currentPhaseIdx >= 0 ? currentPhaseIdx : 0
+  const total = phases.length
   const isCompleted = status === "completed"
-  const progress = totalPhases > 0
-    ? isCompleted ? 100 : Math.round((completedCount / totalPhases) * 100)
-    : 0
+  const idx = isCompleted ? total - 1 : currentPhaseIdx
+  const phase = idx >= 0 ? phases[idx] : null
+  const next = !isCompleted && idx >= 0 && idx + 1 < total ? phases[idx + 1] : null
+
+  const cur = progress?.current ?? null
+  const today = progress?.today ?? new Date().toISOString().slice(0, 10)
+  const startDate = pp.start_date.slice(0, 10)
+  const daysToStart = daysBetween(today, startDate)
+  const notStarted = !isCompleted && daysToStart > 0
+
+  const plannedDays = (phase?.duration_weeks ?? 0) * 7
+  const day = cur?.day ?? null
+  const phaseFill = day && plannedDays ? Math.min(1, day / plannedDays) : 0
+  const programId = cur?.phase.programId ?? pp.linkedProgram?.id ?? null
+  const nextForecast = progress?.next?.forecastStart ?? null
+  const overdue = (cur?.overdueDays ?? 0) > 0
+
+  const criteria = phase ? phaseCriteria(phase) : null
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-      {/* Header */}
-      <div className="bg-navy-700 px-5 py-4">
-        <div className="flex items-start gap-3">
-          <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
-            <Activity size={16} className="text-white" />
+    <div className="bg-[#1A1A1A] rounded-[18px] border border-white/[0.06] overflow-hidden text-white">
+      <div className="px-5 pt-5 pb-4">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-[17px] font-semibold text-white leading-snug">{pp.custom_name || protocol.name}</h2>
+            {protocol.body_part && <p className="text-xs text-[#888] mt-0.5">{protocol.body_part}</p>}
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-xs text-white/70 font-medium uppercase tracking-wide mb-0.5">
-              Protokół rehabilitacyjny
-            </p>
-            <h2 className="text-base font-bold text-white leading-tight">{pp.custom_name || protocol.name}</h2>
-            {protocol.body_part && (
-              <p className="text-xs text-white/75 mt-0.5">{protocol.body_part}</p>
-            )}
-          </div>
-          {isCompleted && (
-            <span className="shrink-0 text-xs bg-green-500 text-white font-semibold px-2.5 py-1 rounded-full">
-              Ukończony
+          {isCompleted ? (
+            <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-[#4ADE80] bg-[#4ADE80]/10 px-2.5 py-1 rounded-full">
+              <Sparkles size={12} /> Ukończony
+            </span>
+          ) : (
+            <span className="shrink-0 text-[11px] font-semibold text-[#D8323C] bg-[#D8323C]/12 px-2.5 py-1 rounded-full">
+              Faza {idx + 1}/{total}
             </span>
           )}
         </div>
 
-        {/* Progress bar */}
-        {totalPhases > 0 && (
-          <div className="mt-4">
-            <div className="flex justify-between items-center mb-1.5">
-              <span className="text-xs text-white/75">
-                {isCompleted
-                  ? "Wszystkie fazy ukończone"
-                  : currentPhaseIdx >= 0
-                  ? `Faza ${currentPhaseIdx + 1} z ${totalPhases}`
-                  : "Oczekuje na start"}
+        {/* Pasek drogi: segment na każdą fazę */}
+        <div className="flex gap-1 mt-4" aria-hidden>
+          {phases.map((ph, i) => {
+            const fill = isCompleted || i < idx ? 1 : i === idx ? (notStarted ? 0 : Math.max(0.06, phaseFill)) : 0
+            return (
+              <div key={ph.id} className="h-1.5 rounded-full bg-white/10 overflow-hidden" style={{ flexGrow: ph.duration_weeks, flexBasis: 0 }}>
+                <div className={`h-full rounded-full ${isCompleted ? "bg-[#4ADE80]" : "bg-[#D8323C]"}`} style={{ width: `${Math.round(fill * 100)}%` }} />
+              </div>
+            )
+          })}
+        </div>
+        <div className="flex justify-between mt-1.5 text-[11px] text-[#888]">
+          <span>
+            {isCompleted
+              ? "Wszystkie fazy ukończone"
+              : notStarted
+              ? `Start ${fmtDayLong(startDate)}`
+              : cur
+              ? `Tydzień ${cur.week} z ${phase?.duration_weeks} tej fazy`
+              : `Faza ${idx + 1} z ${total}`}
+          </span>
+          {progress && progress.totalWeeks > 0 && !isCompleted && !notStarted && (
+            <span>Tydzień {Math.min(progress.protocolWeek, progress.totalWeeks)} z {progress.totalWeeks}</span>
+          )}
+        </div>
+      </div>
+
+      {/* Teraz */}
+      {isCompleted ? (
+        <div className="mx-3 mb-3 rounded-[14px] bg-[#4ADE80]/10 px-4 py-4">
+          <p className="text-sm font-semibold text-[#4ADE80]">Brawo — cała droga za Tobą!</p>
+          <p className="text-xs text-[#888] mt-1 leading-relaxed">
+            Utrzymuj nawyki z ostatniej fazy. Jeśli coś się zmieni, napisz do fizjoterapeuty.
+          </p>
+        </div>
+      ) : phase ? (
+        <div className="mx-3 mb-3 rounded-[14px] bg-[#161616] border border-white/[0.04] px-4 py-4">
+          <p className="text-[11px] font-semibold text-[#D8323C] uppercase tracking-wider">
+            {notStarted ? `Zaczynasz za ${days(daysToStart)}` : "Teraz"}
+          </p>
+          <h3 className="text-base font-semibold text-white mt-0.5 leading-snug">{phase.name}</h3>
+          {day !== null && !notStarted && (
+            <p className="text-xs text-[#888] mt-0.5">
+              Dzień {day} z {plannedDays}
+              {overdue ? " · pracujemy dalej, aż będziesz gotowy" : ""}
+            </p>
+          )}
+
+          {phase.patient_intro && <ExpandableText text={phase.patient_intro} />}
+
+          {programId && (
+            <Link
+              href={`/p/${kod}/program/${programId}`}
+              prefetch={false}
+              className="mt-3 flex items-center justify-between w-full h-12 px-4 rounded-[14px] bg-[#D8323C] hover:bg-[#c02a33] text-white text-sm font-semibold transition-colors"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Play size={14} className="fill-white" />
+                Ćwiczenia tej fazy
               </span>
-              <span className="text-xs font-semibold text-white">{progress}%</span>
+              <ChevronRight size={18} />
+            </Link>
+          )}
+        </div>
+      ) : null}
+
+      <div className="px-5 pb-2 divide-y divide-white/[0.06]">
+        {/* Kiedy przejdę dalej */}
+        {!isCompleted && criteria && criteria.criteria.length > 0 && (
+          <details className="group py-3" open>
+            <summary className="list-none cursor-pointer flex items-center justify-between">
+              <span className="text-sm font-semibold text-white">{next ? "Kiedy przejdziesz dalej" : "Kiedy zakończysz"}</span>
+              <ChevronDown size={16} className="text-[#888] transition-transform group-open:rotate-180" />
+            </summary>
+            <ul className="mt-2.5 space-y-2">
+              {criteria.criteria.map((c, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-sm text-white/85 leading-snug">
+                  <span className="mt-0.5 w-4 h-4 rounded-full border-2 border-white/20 shrink-0" aria-hidden />
+                  {c.text}
+                </li>
+              ))}
+            </ul>
+            <p className="text-[11px] text-[#888] mt-2.5">O przejściu do kolejnej fazy decyduje Twój fizjoterapeuta.</p>
+          </details>
+        )}
+
+        {/* Zasady fazy */}
+        {!isCompleted && criteria?.rules && (
+          <details className="group py-3">
+            <summary className="list-none cursor-pointer flex items-center justify-between">
+              <span className="text-sm font-semibold text-white">Zasady tej fazy</span>
+              <ChevronDown size={16} className="text-[#888] transition-transform group-open:rotate-180" />
+            </summary>
+            <p className="mt-2 text-sm text-white/75 whitespace-pre-line leading-relaxed">{criteria.rules}</p>
+          </details>
+        )}
+
+        {/* Co dalej */}
+        {next && (
+          <div className="py-3 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-[12px] bg-white/[0.05] flex items-center justify-center shrink-0">
+              <Lock size={14} className="text-[#888]" />
             </div>
-            <div className="h-1.5 bg-white/20 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-white rounded-full transition-all"
-                style={{ width: `${progress}%` }}
-              />
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] text-[#888] uppercase tracking-wider font-semibold">Co dalej</p>
+              <p className="text-sm font-medium text-white truncate">{next.name}</p>
+              <p className="text-xs text-[#888]">
+                {weeks(next.duration_weeks)}
+                {nextForecast && !overdue && daysBetween(today, nextForecast) > 0 ? ` · ok. ${fmtDayLong(nextForecast)}` : overdue ? " · po ocenie fizjoterapeuty" : ""}
+              </p>
             </div>
           </div>
         )}
-      </div>
+        {!isCompleted && !next && phase && (
+          <div className="py-3 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-[12px] bg-white/[0.05] flex items-center justify-center shrink-0">
+              <Flag size={14} className="text-[#888]" />
+            </div>
+            <p className="text-sm text-white/75">To ostatnia faza — meta jest blisko.</p>
+          </div>
+        )}
 
-
-      {/* Phase timeline */}
-      <div className="px-4 py-3 space-y-1">
-        {phases.map((phase, idx) => {
-          const isCurrent = idx === currentPhaseIdx && !isCompleted
-          const isDone = isCompleted ? true : idx < currentPhaseIdx
-
-          return (
-            <PhaseRow
-              key={phase.id}
-              phase={phase}
-              isCurrent={isCurrent}
-              isDone={isDone}
-              isLast={idx === phases.length - 1}
-              linkedProgram={isCurrent ? linkedProgram : null}
-              kod={kod}
-            />
-          )
-        })}
+        {/* Cała droga */}
+        <details className="group py-3">
+          <summary className="list-none cursor-pointer flex items-center justify-between">
+            <span className="text-sm font-semibold text-white">Cała droga · {total} {total === 1 ? "faza" : total < 5 ? "fazy" : "faz"}</span>
+            <ChevronDown size={16} className="text-[#888] transition-transform group-open:rotate-180" />
+          </summary>
+          <ol className="mt-3">
+            {phases.map((ph, i) => {
+              const done = isCompleted || i < idx
+              const current = !isCompleted && i === idx
+              return (
+                <li key={ph.id} className="flex gap-3">
+                  <div className="flex flex-col items-center">
+                    <span
+                      className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0 ${
+                        done ? "bg-[#4ADE80]/15 text-[#4ADE80]" : current ? "bg-[#D8323C] text-white" : "bg-white/[0.06] text-[#888]"
+                      }`}
+                    >
+                      {done ? <Check size={12} strokeWidth={3} /> : i + 1}
+                    </span>
+                    {i < total - 1 && <span className={`w-0.5 flex-1 min-h-4 ${done ? "bg-[#4ADE80]/25" : "bg-white/[0.06]"}`} />}
+                  </div>
+                  <div className="pb-3 min-w-0">
+                    <p className={`text-sm leading-snug ${current ? "font-semibold text-white" : done ? "text-white/60" : "text-[#888]"}`}>
+                      {ph.name}
+                    </p>
+                    <p className="text-[11px] text-[#666] mt-0.5">
+                      {weeks(ph.duration_weeks)}
+                      {current ? " · jesteś tutaj" : done ? " · ukończona" : ""}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+        </details>
       </div>
     </div>
   )
 }
 
-function PhaseRow({
-  phase,
-  isCurrent,
-  isDone,
-  isLast,
-  linkedProgram,
-  kod,
-}: {
-  phase: Phase
-  isCurrent: boolean
-  isDone: boolean
-  isLast: boolean
-  linkedProgram: LinkedProgram
-  kod: string
-}) {
-  const inner = (
-    <div
-      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors ${
-        isCurrent
-          ? linkedProgram
-            ? "bg-navy-50 hover:bg-navy-100 cursor-pointer"
-            : "bg-navy-50/50"
-          : isDone
-          ? "opacity-50"
-          : "opacity-30"
-      }`}
-    >
-      {/* Icon */}
-      <div className="relative shrink-0">
-        {isDone ? (
-          <div className="w-7 h-7 rounded-full bg-green-100 flex items-center justify-center">
-            <CheckCircle2 size={14} className="text-green-600" />
-          </div>
-        ) : isCurrent ? (
-          <div className="w-7 h-7 rounded-full bg-navy-600 flex items-center justify-center">
-            <Play size={11} className="text-white fill-white ml-0.5" />
-          </div>
-        ) : (
-          <div className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center">
-            <Lock size={11} className="text-gray-400" />
-          </div>
-        )}
-        {!isLast && (
-          <div className={`absolute left-1/2 -translate-x-1/2 top-7 w-0.5 h-3 ${isDone ? "bg-green-200" : "bg-gray-100"}`} />
-        )}
-      </div>
-
-      {/* Text */}
-      <div className="flex-1 min-w-0">
-        <p className={`text-sm font-medium leading-tight ${isCurrent ? "text-navy-800" : isDone ? "text-gray-500" : "text-gray-400"}`}>
-          {phase.name}
-        </p>
-        <p className="text-xs text-gray-400 mt-0.5">
-          {phase.duration_weeks} {phase.duration_weeks === 1 ? "tydzień" : phase.duration_weeks < 5 ? "tygodnie" : "tygodni"}
-        </p>
-      </div>
-
-      {isCurrent && linkedProgram && (
-        <ChevronRight size={15} className="text-navy-400 shrink-0" />
-      )}
-      {isCurrent && !linkedProgram && (
-        <span className="shrink-0 text-[10px] bg-navy-600 text-white font-medium px-1.5 py-0.5 rounded-full leading-none">
-          Aktywna
-        </span>
-      )}
-    </div>
+function ExpandableText({ text }: { text: string }) {
+  const short = text.length <= 180
+  if (short) return <p className="text-sm text-white/75 mt-2 leading-relaxed whitespace-pre-line">{text}</p>
+  return (
+    <details className="group mt-2">
+      <summary className="list-none cursor-pointer">
+        <p className="text-sm text-white/75 leading-relaxed line-clamp-3 group-open:hidden">{text}</p>
+        <span className="text-xs font-medium text-[#D8323C] group-open:hidden">Czytaj więcej</span>
+      </summary>
+      <p className="text-sm text-white/75 leading-relaxed whitespace-pre-line">{text}</p>
+    </details>
   )
-
-  if (isCurrent && linkedProgram) {
-    return <Link href={`/p/${kod}/program/${linkedProgram.id}`} prefetch={false}>{inner}</Link>
-  }
-  return inner
 }

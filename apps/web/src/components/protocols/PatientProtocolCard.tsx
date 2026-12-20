@@ -1,10 +1,20 @@
 "use client"
 
 import { useRef, useState } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronRight, Clock, CheckCircle2, Circle, MoreVertical, Trash2, Pencil, Check, X } from "lucide-react"
+import { ChevronRight, Clock, CheckCircle2, Circle, MoreVertical, Trash2, Pencil, Check, X, LineChart } from "lucide-react"
 import { advancePhase, setPatientPhase, removePatientProtocol, updatePatientProtocol } from "@/lib/actions/protocols"
+import type { ProtocolProgressSummary, ReadinessLevel } from "@/lib/analytics/protocol-progress"
 import { toast } from "sonner"
+
+const READINESS_BADGE: Record<ReadinessLevel, string> = {
+  ready: "bg-green-50 text-green-700",
+  almost: "bg-amber-50 text-amber-700",
+  not_ready: "bg-gray-100 text-gray-500",
+  not_started: "bg-gray-100 text-gray-500",
+  completed: "bg-gray-100 text-gray-500",
+}
 
 type PatientProtocol = {
   id: string
@@ -19,6 +29,7 @@ type PatientProtocol = {
     protocol_phases: { id: string; order: number; name: string; duration_weeks: number }[]
   } | null
   current_phase: { id: string; order: number; name: string; duration_weeks: number } | null
+  progress?: ProtocolProgressSummary | null
 }
 
 interface Props {
@@ -255,6 +266,28 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId }: Props) {
         </div>
       </div>
 
+      {/* Postęp bieżącej fazy */}
+      {pp.progress && !isCompleted && pp.progress.phaseDay !== null && (
+        <div className="px-3 pt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+          <span>
+            Faza {pp.progress.currentIndex + 1}/{pp.progress.totalPhases} · dzień {pp.progress.phaseDay} z {(pp.progress.phaseWeeks ?? 0) * 7}
+            {pp.progress.overdueDays > 0 && <span className="text-amber-600"> (+{pp.progress.overdueDays})</span>}
+          </span>
+          <span>
+            Ćwiczenia 7 dni:{" "}
+            <span className={pp.progress.adherence7 === null ? "" : pp.progress.adherence7 >= 70 ? "text-green-700 font-medium" : pp.progress.adherence7 >= 50 ? "text-amber-600 font-medium" : "text-red-600 font-medium"}>
+              {pp.progress.adherence7 !== null ? `${pp.progress.adherence7}%` : "—"}
+            </span>
+          </span>
+          <span>Ból: {pp.progress.painAvg7 !== null ? `${pp.progress.painAvg7}/10` : "—"}</span>
+          {(pp.progress.readinessLevel === "ready" || pp.progress.readinessLevel === "almost") && (
+            <span className={`px-2 py-0.5 rounded-full font-medium ${READINESS_BADGE[pp.progress.readinessLevel]}`}>
+              {pp.progress.readinessLabel}
+            </span>
+          )}
+        </div>
+      )}
+
       {/* Phase timeline */}
       {phases.length > 0 && (
         <div className="px-3 py-2.5 flex items-center gap-1.5 overflow-x-auto rounded-b-lg">
@@ -293,6 +326,18 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId }: Props) {
           })}
         </div>
       )}
+
+      <div className="px-3 pb-2.5 pt-0.5">
+        <Link
+          href={`/pacjenci/${patientId}/protokol/${pp.id}`}
+          prefetch={false}
+          className="inline-flex items-center gap-1 text-xs font-medium text-navy-600 hover:text-navy-700"
+        >
+          <LineChart size={12} />
+          Postęp, kryteria przejścia i notatki
+          <ChevronRight size={12} />
+        </Link>
+      </div>
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { loadProtocolProgress, summarizeProgress, type ProtocolProgressSummary } from "@/lib/analytics/protocol-progress"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -347,6 +348,26 @@ async function _createPatientProgramFromPhase(
   return program
 }
 
+// Historia zmian faz (patient_protocol_phase_events) — zapis „best effort”:
+// jeśli tabela jeszcze nie istnieje, zmiana fazy działa dokładnie jak wcześniej.
+async function _recordPhaseEvent(event: {
+  patientProtocolId: string
+  phaseId: string | null
+  fromPhaseId: string | null
+  type: "assigned" | "advanced" | "moved" | "completed"
+  practitionerId: string
+}) {
+  try {
+    await createServiceClient().from("patient_protocol_phase_events").insert({
+      patient_protocol_id: event.patientProtocolId,
+      phase_id: event.phaseId,
+      from_phase_id: event.fromPhaseId,
+      event_type: event.type,
+      practitioner_id: event.practitionerId,
+    })
+  } catch { /* skip */ }
+}
+
 // ─── Patient protocol assignment ──────────────────────────────────────────────
 
 export async function assignProtocolToPatient(patientId: string, protocolId: string, startDate: string, startWeek?: number, customName?: string) {
@@ -391,7 +412,7 @@ export async function assignProtocolToPatient(patientId: string, protocolId: str
 
   const firstPhase = startingPhase as (typeof phases[0] & { template_id?: string | null; name?: string }) | null
 
-  const { error } = await supabase
+  const { data: inserted, error } = await supabase
     .from("patient_protocols")
     .insert({
       patient_id: patientId,
@@ -402,8 +423,20 @@ export async function assignProtocolToPatient(patientId: string, protocolId: str
       status: "active",
       ...(customName?.trim() ? { custom_name: customName.trim() } : {}),
     })
+    .select("id")
+    .single()
 
   if (error) throw new Error(error.message)
+
+  if (inserted?.id) {
+    await _recordPhaseEvent({
+      patientProtocolId: inserted.id,
+      phaseId: firstPhase?.id ?? null,
+      fromPhaseId: null,
+      type: "assigned",
+      practitionerId: user.id,
+    })
+  }
 
   // Auto-create a patient_program for the starting phase so the patient can access exercises immediately
   if (firstPhase?.template_id) {
@@ -463,11 +496,25 @@ export async function advancePhase(patientProtocolId: string, patientId: string)
       .from("patient_protocols")
       .update({ status: "completed" })
       .eq("id", patientProtocolId)
+    await _recordPhaseEvent({
+      patientProtocolId,
+      phaseId: null,
+      fromPhaseId: currentPhase?.id ?? null,
+      type: "completed",
+      practitionerId: user.id,
+    })
   } else {
     await supabase
       .from("patient_protocols")
       .update({ current_phase_id: nextPhase.id })
       .eq("id", patientProtocolId)
+    await _recordPhaseEvent({
+      patientProtocolId,
+      phaseId: nextPhase.id,
+      fromPhaseId: currentPhase?.id ?? null,
+      type: "advanced",
+      practitionerId: user.id,
+    })
 
     // Auto-assign the phase's exercise template to the patient
     if (nextPhase.template_id) {
@@ -489,6 +536,13 @@ export async function setPatientPhase(patientProtocolId: string, patientId: stri
   const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
+  const { data: before } = await supabase
+    .from("patient_protocols")
+    .select("current_phase_id")
+    .eq("id", patientProtocolId)
+    .eq("practitioner_id", user.id)
+    .single()
+
   const { error } = await supabase
     .from("patient_protocols")
     .update({ current_phase_id: phaseId, status: "active" })
@@ -496,6 +550,14 @@ export async function setPatientPhase(patientProtocolId: string, patientId: stri
     .eq("practitioner_id", user.id)
 
   if (error) throw new Error(error.message)
+
+  await _recordPhaseEvent({
+    patientProtocolId,
+    phaseId,
+    fromPhaseId: before?.current_phase_id ?? null,
+    type: "moved",
+    practitionerId: user.id,
+  })
 
   // Auto-assign the target phase's exercise template, same as advancePhase does
   const { data: targetPhase } = await supabase
@@ -577,7 +639,7 @@ export async function getPatientProtocols(patientId: string) {
 
   // Resolve current_phase from the protocol's phases list
   // rehabilitation_protocols comes as array from PostgREST but is always a single object (FK)
-  return data.map((pp) => {
+  const rows = data.map((pp) => {
     const proto = Array.isArray(pp.rehabilitation_protocols)
       ? pp.rehabilitation_protocols[0]
       : pp.rehabilitation_protocols
@@ -585,4 +647,13 @@ export async function getPatientProtocols(patientId: string) {
     const currentPhase = phases.find((ph) => ph.id === pp.current_phase_id) ?? null
     return { ...pp, rehabilitation_protocols: proto, current_phase: currentPhase }
   })
+
+  // Podsumowanie postępu (dzień/tydzień fazy, adherence, ból, gotowość) dla karty protokołu
+  let progressById = new Map<string, ProtocolProgressSummary>()
+  try {
+    const progress = await loadProtocolProgress(rows.map((r) => r.id))
+    progressById = new Map(progress.map((p) => [p.patientProtocolId, summarizeProgress(p)]))
+  } catch { /* karta działa też bez podsumowania */ }
+
+  return rows.map((r) => ({ ...r, progress: progressById.get(r.id) ?? null }))
 }
