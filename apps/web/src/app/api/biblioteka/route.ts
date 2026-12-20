@@ -19,7 +19,7 @@ export async function GET() {
       .order("name", { ascending: true }),
     sb
       .from("rehabilitation_protocols")
-      .select("name, body_part, total_weeks, protocol_phases(name, duration_weeks, template_id)")
+      .select("name, body_part, total_weeks, protocol_phases(order, name, duration_weeks, template_id)")
       .order("name", { ascending: true }),
   ])
 
@@ -72,7 +72,7 @@ export async function GET() {
     const weeks = p.total_weeks ? ` ${p.total_weeks} tyg.` : ""
     const part = p.body_part ? ` [${p.body_part}]` : ""
     lines.push(`### ${p.name}${part}${weeks}`)
-    for (const ph of [...phases].sort((a: any, b: any) => 0)) {
+    for (const ph of [...phases].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))) {
       const linked = ph.template_id ? " ✓szablon" : " (brak szablonu)"
       lines.push(`  - ${ph.name} — ${ph.duration_weeks} tyg.${linked}`)
     }
