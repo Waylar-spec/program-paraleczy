@@ -1,4 +1,5 @@
 import { PatientBottomNav } from "@/components/patient/PatientBottomNav"
+import { PatientShell } from "@/components/patient/home/PatientShell"
 
 export default async function KodLayout({
   children,
@@ -7,9 +8,9 @@ export default async function KodLayout({
   params: Promise<{ kod: string }>
 }) {
   return (
-    <div className="min-h-screen bg-gray-50 pb-16">
-      {children}
+    <>
+      <PatientShell>{children}</PatientShell>
       <PatientBottomNav />
-    </div>
+    </>
   )
 }
