@@ -55,10 +55,10 @@ export function AdherenceKpis({ report }: { report: AdherenceReport }) {
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
-      <Tile label="Adherencja 7 dni" value={formatPct(last7.pct)} valueClass={pctTextClass(last7.pct)}>
+      <Tile label="Zaangażowanie 7 dni" value={formatPct(last7.pct)} valueClass={pctTextClass(last7.pct)}>
         {last7.pct !== null ? (
           <>
-            {formatUnits(last7.done)} z {last7.planned} ćwiczeń
+            {formatUnits(last7.done)} z {formatUnits(last7.planned)} dni treningowych
             <br />
             <Trend trend={report.trend} />
           </>
@@ -67,8 +67,8 @@ export function AdherenceKpis({ report }: { report: AdherenceReport }) {
         )}
       </Tile>
 
-      <Tile label="Adherencja 30 dni" value={formatPct(last30.pct)} valueClass={pctTextClass(last30.pct)}>
-        {last30.pct !== null ? `${formatUnits(last30.done)} z ${last30.planned} ćwiczeń` : "brak planu w tym okresie"}
+      <Tile label="Zaangażowanie 30 dni" value={formatPct(last30.pct)} valueClass={pctTextClass(last30.pct)}>
+        {last30.pct !== null ? `${formatUnits(last30.done)} z ${formatUnits(last30.planned)} dni treningowych` : "brak planu w tym okresie"}
       </Tile>
 
       <Tile

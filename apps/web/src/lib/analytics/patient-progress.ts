@@ -1,3 +1,5 @@
+import { patientEngagement } from "./engagement"
+
 /**
  * Postęp pacjenta na ekranie startowym portalu (/p/[kod]).
  *
@@ -225,36 +227,25 @@ export function weeklyAdherence(
   const week = Array.from({ length: 7 }, (_, i) => addDays(monday, i))
   const days = dayPlans(programs, logs, week, timeZone)
 
-  // Programy „codziennie” (bez częstotliwości): jak dotąd, dzień po dniu do dziś.
-  const daily = programs.filter((p) => !p.sessionsPerWeek)
-  const dailyDays = daily.length === programs.length ? days : dayPlans(daily, logs, week, timeZone)
-  let done = 0
-  let planned = 0
-  for (const d of dailyDays) {
-    if (d.day > today) continue
-    if (d.day === today && d.done === 0) continue
-    done += d.done
-    planned += d.planned
-  }
-
-  // Programy z częstotliwością (np. 3× w tygodniu): cel na cały tydzień = ćwiczenia × min(f, dni programu w tym tygodniu).
-  // Wynik rośnie z każdą sesją, a nie spada w dni wolne od ćwiczeń.
-  const doneByDay = itemsDoneByDay(logs, timeZone)
-  for (const p of programs) {
-    if (!p.sessionsPerWeek) continue
-    const plannedDays = week.filter((d) => isProgramPlannedOn(p, d)).length
-    const target = p.itemIds.length * Math.min(p.sessionsPerWeek, plannedDays)
-    if (target === 0) continue
-    const ids = new Set(p.itemIds)
-    let got = 0
-    for (const d of week) {
-      if (d > today) continue
-      for (const id of doneByDay.get(d) ?? []) if (ids.has(id)) got++
-    }
-    planned += target
-    done += Math.min(got, target)
-  }
-  return { done, planned, percent: planned > 0 ? Math.round((done / planned) * 100) : null, days }
+  // Wynik pacjenta — dni treningowe, wszystkie programy razem (lib/analytics/engagement.ts):
+  // drugi program nie obniża wyniku, a 3× w tygodniu = 3 sesje to 100%.
+  const e = patientEngagement(
+    programs
+      .filter((p) => p.status === "active")
+      .map((p) => ({
+        id: p.id,
+        startDay: p.startDate ? dbValueToDayKey(p.startDate) : monday,
+        endDay: p.endDate ? dbValueToDayKey(p.endDate) : null,
+        itemCount: p.itemIds.length,
+        itemIds: p.itemIds,
+        sessionsPerWeek: p.sessionsPerWeek ?? null,
+      })),
+    logs.map((l) => ({ programId: l.programId, itemId: l.programItemId, day: toDayKey(parseDbTimestamp(l.loggedAt), timeZone) })),
+    monday,
+    today,
+    today,
+  )
+  return { done: e.done, planned: e.planned, percent: e.pct, days }
 }
 
 // ─── Kalendarz ───────────────────────────────────────────────────────────────

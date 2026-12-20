@@ -137,7 +137,7 @@ export async function loadDashboard(supabase: Db, practitionerId: string, now: D
       supabase
         .from("patient_programs")
         .select(
-          "id, patient_id, name, status, start_date, end_date, created_at, patient_program_items(count), patient_program_surveys(id, survey_id, schedule, custom_interval_days)",
+          "id, patient_id, name, status, start_date, end_date, created_at, updated_at, sessions_per_week, patient_program_items(count), patient_program_surveys(id, survey_id, schedule, custom_interval_days)",
           withCount ? { count: "exact" } : undefined
         )
         .eq("practitioner_id", user.id)

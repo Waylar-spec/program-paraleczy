@@ -16,7 +16,7 @@ function weekLabel(w: WeekStat): string {
 
 function describe(w: WeekStat): string {
   const parts = [weekLabel(w) + (w.isCurrent ? " (trwa)" : "")]
-  parts.push(w.pct !== null ? `${formatPct(w.pct)} planu (${formatUnits(w.done)} z ${w.planned})` : "brak planu")
+  parts.push(w.pct !== null ? `${formatPct(w.pct)} planu (${formatUnits(w.done)} z ${formatUnits(w.planned)} dni treningowych)` : "brak planu")
   parts.push(`${w.sessions} ${plural(w.sessions, "sesja", "sesje", "sesji")}, ${w.activeDays} ${plural(w.activeDays, "dzień", "dni", "dni")} aktywnych`)
   return parts.join(" · ")
 }
@@ -33,12 +33,12 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
 
   return (
     <div className="min-w-0">
-      <p className="text-xs text-gray-400 mb-2">Adherencja tygodniowa</p>
+      <p className="text-xs text-gray-400 mb-2">Zaangażowanie tygodniowe</p>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto max-h-[180px]"
         role="img"
-        aria-label="Adherencja w kolejnych tygodniach"
+        aria-label="Zaangażowanie w kolejnych tygodniach"
         onMouseLeave={() => setHover(null)}
       >
         {[0, 50, 100].map((g) => (
@@ -105,11 +105,11 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
         )}
       </p>
       <table className="sr-only">
-        <caption>Adherencja tygodniowa</caption>
+        <caption>Zaangażowanie tygodniowe</caption>
         <thead>
           <tr>
             <th>Tydzień</th>
-            <th>Adherencja</th>
+            <th>Zaangażowanie</th>
             <th>Sesje</th>
           </tr>
         </thead>

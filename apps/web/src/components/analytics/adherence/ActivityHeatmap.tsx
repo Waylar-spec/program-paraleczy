@@ -30,7 +30,7 @@ function describe(c: DayCell): string {
   if (c.isFuture) return `${date}: przyszłość`
   const parts = [date]
   if (c.planned > 0) {
-    if (c.pct !== null) parts.push(`${formatPct(c.pct)} planu (${formatUnits(c.done)} z ${c.planned})`)
+    if (c.pct !== null) parts.push(`${formatPct(c.pct)} sesji (${formatUnits(c.done)} ćwiczeń)`)
     else parts.push(`zaplanowano ${c.planned}, dzień jeszcze trwa`)
   } else {
     parts.push("brak planu")

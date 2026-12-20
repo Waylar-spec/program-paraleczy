@@ -46,7 +46,7 @@ export function StatsStrip({
         label="Ten tydzień"
         value={adherence.percent === null ? "—" : `${adherence.percent}`}
         unit={adherence.percent === null ? "" : "%"}
-        hint={adherence.planned ? `${adherence.done} z ${adherence.planned} ćwiczeń` : "plan startuje"}
+        hint={adherence.planned ? `${fmtDays(adherence.done)} z ${fmtDays(adherence.planned)} dni treningowych` : "plan startuje"}
         bar={adherence.percent}
       />
       <Tile
@@ -122,4 +122,9 @@ function Tile({
       </p>
     </div>
   )
+}
+
+/** 2,5 zamiast 2.5; całe liczby bez przecinka. */
+export function fmtDays(n: number) {
+  return Number.isInteger(n) ? String(n) : n.toLocaleString("pl-PL", { maximumFractionDigits: 1 })
 }

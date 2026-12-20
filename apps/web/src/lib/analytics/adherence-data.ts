@@ -52,6 +52,7 @@ export async function loadPatientAdherence(
     endDate: p.end_date,
     // Brak osobnego pola „wstrzymano od” — najlepsze przybliżenie to ostatnia zmiana programu.
     pausedSince: p.status === "paused" ? p.updated_at : null,
+    closedAt: p.status === "completed" ? p.updated_at : null,
     sessionsPerWeek: (p as { sessions_per_week?: number | null }).sessions_per_week ?? null,
     items: [...(p.patient_program_items ?? [])]
       .sort((a, b) => a.order - b.order)

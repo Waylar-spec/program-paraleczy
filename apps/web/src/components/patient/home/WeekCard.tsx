@@ -1,7 +1,8 @@
+import { fmtDays } from "./StatsStrip"
 import { Check } from "lucide-react"
 import type { DayKey, WeekAdherence } from "@/lib/analytics/patient-progress"
 import { Ring } from "./Ring"
-import { HOME, WEEKDAYS_SHORT, exercisesWord } from "./format"
+import { HOME, WEEKDAYS_SHORT } from "./format"
 
 function weekMessage(percent: number | null, anyPlanned: boolean) {
   if (!anyPlanned) return "W tym tygodniu nie masz zaplanowanych ćwiczeń."
@@ -33,7 +34,7 @@ export function WeekCard({ adherence, today }: { adherence: WeekAdherence; today
               <span className="text-[18px]" style={{ color: HOME.text2 }}>%</span>
             </p>
             <p className="mt-1.5 text-[11.5px] tabular-nums" style={{ color: HOME.text3 }}>
-              {adherence.done} z {adherence.planned} {exercisesWord(adherence.planned)}
+              {fmtDays(adherence.done)} z {fmtDays(adherence.planned)} dni treningowych
             </p>
           </div>
         )}

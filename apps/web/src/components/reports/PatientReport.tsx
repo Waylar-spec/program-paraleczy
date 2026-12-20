@@ -120,7 +120,7 @@ export function PatientReport({ report }: { report: Report }) {
           <Tile
             label="Zaangażowanie"
             value={<Pct value={summary.adherencePct} />}
-            hint={summary.expected ? `${summary.done} z ${summary.expected} ćwiczeń` : "brak zaplanowanych ćwiczeń"}
+            hint={summary.expected ? `${String(summary.done).replace(".", ",")} z ${String(summary.expected).replace(".", ",")} dni treningowych` : "brak zaplanowanych ćwiczeń"}
           />
           <Tile label="Dni z ćwiczeniami" value={`${summary.activeDays} / ${period.dayCount}`} hint="w okresie raportu" />
           <Tile label="Ból" value={painChange} hint={painHint} />

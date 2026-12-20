@@ -97,9 +97,9 @@ export type LowEngagementRow = {
   patientName: string
   programNames: string
   adherencePct: number
-  /** Wykonane ćwiczenia (ćwiczenie × dzień) w oknie */
+  /** Zrobione dni treningowe w oknie (z częściowym zaliczeniem) */
   done: number
-  /** Zaplanowane ćwiczenia (ćwiczenie × dzień) w oknie */
+  /** Dni treningowe w planie (ważone częstotliwością) */
   expected: number
   activeDays: number
   windowDays: number
@@ -155,7 +155,7 @@ export const ENGAGEMENT_COLUMNS: Column<LowEngagementRow>[] = [
   { key: "pacjent", label: "Pacjent", sort: (r) => r.patientName, csv: (r) => r.patientName },
   { key: "program", label: "Program", sort: (r) => r.programNames, csv: (r) => r.programNames },
   { key: "zaangazowanie", label: "Zaangażowanie %", sort: (r) => r.adherencePct, csv: (r) => r.adherencePct, numeric: true },
-  { key: "wykonane", label: "Wykonane / zaplanowane", sort: (r) => r.done, csv: (r) => `${r.done}/${r.expected}`, numeric: true },
+  { key: "wykonane", label: "Dni zrobione / w planie", sort: (r) => r.done, csv: (r) => `${r.done}/${r.expected}`, numeric: true },
   { key: "dni", label: "Dni z ćwiczeniami", sort: (r) => r.activeDays, csv: (r) => r.activeDays, numeric: true },
   { key: "aktywnosc", label: "Ostatnia aktywność", sort: (r) => r.lastActivityAt, csv: (r) => dateTimeCsv(r.lastActivityAt) },
 ]

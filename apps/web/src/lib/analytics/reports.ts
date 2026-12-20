@@ -11,6 +11,7 @@
  *   Dni liczą się od startu do końca programu, w obrębie okna. Strefa czasowa: Europe/Warsaw.
  * - Ból = pain_after z dziennika ćwiczeń (0–10) + pierwsze pytanie kwestionariusza VAS.
  */
+import { patientEngagement, type EngagementLog, type EngagementProgram } from "./engagement"
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { isSurveyDue, type SurveySchedule } from "@/lib/survey-due"
 import { getVasFirstQuestions } from "@/lib/survey-meta"
@@ -100,6 +101,18 @@ type ProgramRow = {
   start_date: string
   end_date: string | null
   patient_program_items: { id: string }[] | null
+}
+
+type EngProgramRow = {
+  id: string
+  patient_id: string
+  name: string
+  status: string
+  start_date: string
+  end_date: string | null
+  updated_at: string | null
+  sessions_per_week: number | null
+  patient_program_items: { count: number }[] | null
 }
 
 type LogRow = {
@@ -230,7 +243,7 @@ export async function buildClinicReport(
   // Programy, które mogły trwać w oknie albo niedawno się skończyły (kwestionariusz „na końcu”)
   const programsFrom = [windowFirst, shiftDay(today, -14)].sort()[0]
 
-  const [patients, programs, logs, assignments, vas] = await Promise.all([
+  const [patients, programs, logs, assignments, vas, engRows] = await Promise.all([
     fetchAll<{ id: string; first_name: string; last_name: string }>((f, t) =>
       sb
         .from("patients")
@@ -268,6 +281,17 @@ export async function buildClinicReport(
         .range(f, t)
     ),
     vasResponses(sb, practitionerId, sinceIso),
+    // Zaangażowanie liczymy po pacjencie: także programy zamknięte w trakcie okna (poprzednia faza)
+    fetchAll<EngProgramRow>((f, t) =>
+      sb
+        .from("patient_programs")
+        .select("id, patient_id, name, status, start_date, end_date, updated_at, sessions_per_week, patient_program_items(count)")
+        .eq("practitioner_id", practitionerId)
+        .in("status", ["active", "completed"])
+        .or(`end_date.is.null,end_date.gte.${windowFirst}`)
+        .order("id")
+        .range(f, t)
+    ),
   ])
 
   for (const l of logs) l.logged_at = isoUtc(l.logged_at)
@@ -282,28 +306,40 @@ export async function buildClinicReport(
     logsByProgram.set(l.program_id, arr)
   }
 
-  // ── Niskie zaangażowanie ────────────────────────────────────────────────────
-  const engagementAgg = new Map<string, { done: number; expected: number; days: Set<string>; names: string[] }>()
-  for (const p of programs) {
+  // ── Niskie zaangażowanie (na pacjenta, wspólna definicja: engagement.ts) ─────
+  const yesterday = windowDays[windowDays.length - 1]
+  const engByPatient = new Map<string, { programs: EngagementProgram[]; running: string[] }>()
+  for (const p of engRows) {
     if (!patientById.has(p.patient_id)) continue
-    const itemIds = (p.patient_program_items ?? []).map((i) => i.id)
-    if (!itemIds.length) continue // np. „Kwestionariusze” — program bez ćwiczeń
-    if (p.end_date && dayKey(p.end_date) < today) continue // tylko programy trwające dziś
-    const days = programDays(p, windowDays)
-    if (days.length < 2) continue // program dopiero ruszył — dajemy pacjentowi czas
-    const r = programAdherence(itemIds, days, logsByProgram.get(p.id) ?? [])
-    const agg = engagementAgg.get(p.patient_id) ?? { done: 0, expected: 0, days: new Set<string>(), names: [] }
-    agg.done += r.done
-    agg.expected += r.expected
-    r.activeDays.forEach((d) => agg.days.add(d))
-    agg.names.push(p.name)
-    engagementAgg.set(p.patient_id, agg)
+    const itemCount = p.patient_program_items?.[0]?.count ?? 0
+    if (!itemCount) continue // np. „Kwestionariusze” — program bez ćwiczeń
+    const startDay = dayKey(p.start_date)
+    let endDay = p.end_date ? dayKey(p.end_date) : null
+    if (p.status === "completed" && p.updated_at) {
+      const closed = dayKey(isoUtc(p.updated_at))
+      endDay = endDay && endDay < closed ? endDay : closed
+    }
+    const agg = engByPatient.get(p.patient_id) ?? { programs: [], running: [] }
+    agg.programs.push({ id: p.id, startDay, endDay, itemCount, sessionsPerWeek: p.sessions_per_week ?? null })
+    if (p.status === "active" && startDay <= today && (!endDay || endDay >= today)) agg.running.push(p.name)
+    engByPatient.set(p.patient_id, agg)
+  }
+  const engagementAgg = new Map<string, { done: number; expected: number; activeDays: number; names: string[] }>()
+  for (const [patientId, a] of engByPatient) {
+    if (!a.running.length) continue // tylko pacjenci w trakcie terapii
+    const engLogs: EngagementLog[] = []
+    for (const p of a.programs) {
+      for (const l of logsByProgram.get(p.id) ?? []) engLogs.push({ programId: p.id, itemId: l.program_item_id ?? `log:${l.logged_at}`, day: dayKey(l.logged_at) })
+    }
+    const e = patientEngagement(a.programs, engLogs, windowFirst, yesterday, today)
+    if (e.planned < 2 || e.pct === null) continue // program dopiero ruszył — dajemy pacjentowi czas
+    engagementAgg.set(patientId, { done: e.done, expected: e.planned, activeDays: e.activeDays, names: a.running })
   }
 
   const lowIds: string[] = []
   const engagementDraft: LowEngagementRow[] = []
   for (const [patientId, a] of engagementAgg) {
-    const pct = a.expected ? Math.round((a.done / a.expected) * 100) : 0
+    const pct = a.expected ? Math.round(Math.min(1, a.done / a.expected) * 100) : 0
     if (pct >= params.adherenceThreshold) continue
     lowIds.push(patientId)
     engagementDraft.push({
@@ -313,7 +349,7 @@ export async function buildClinicReport(
       adherencePct: pct,
       done: a.done,
       expected: a.expected,
-      activeDays: a.days.size,
+      activeDays: a.activeDays,
       windowDays: windowDays.length,
       lastActivityAt: null,
     })
@@ -642,7 +678,7 @@ export async function buildPatientReport(
     sb
       .from("patient_programs")
       .select(`
-        id, patient_id, name, status, start_date, end_date, created_at,
+        id, patient_id, name, status, start_date, end_date, created_at, updated_at, sessions_per_week,
         patient_program_items(id, order, sets, reps, duration_seconds, side, notes,
           exercises(name, body_part, default_sets, default_reps, default_duration_seconds))
       `)
@@ -724,8 +760,6 @@ export async function buildPatientReport(
   }
 
   // ── Programy i ćwiczenia ────────────────────────────────────────────────────
-  let totalDone = 0
-  let totalExpected = 0
   const programReports: ProgramReport[] = []
   for (const p of programs) {
     const items = [...(p.patient_program_items ?? [])].sort((a, b) => a.order - b.order)
@@ -735,10 +769,6 @@ export async function buildPatientReport(
     const pDays = programDays(p, adherenceDays)
     const progLogs = logsByProgram.get(p.id) ?? []
     const r = programAdherence(items.map((i) => i.id), pDays, progLogs)
-    if (items.length) {
-      totalDone += r.done
-      totalExpected += r.expected
-    }
 
     const exercises: ExerciseReport[] = items.map((i) => {
       const ex = one(i.exercises)
@@ -773,6 +803,26 @@ export async function buildPatientReport(
     })
   }
   programReports.sort((a, b) => Number(b.running) - Number(a.running) || b.startDate.localeCompare(a.startDate))
+
+  // Wynik pacjenta w okresie — dni treningowe, wszystkie programy razem (engagement.ts)
+  const engPrograms: EngagementProgram[] = []
+  for (const p of programs as (typeof programs[number] & { updated_at?: string | null; sessions_per_week?: number | null })[]) {
+    const itemCount = (p.patient_program_items ?? []).length
+    if (!itemCount || p.status === "paused") continue
+    let endDay = p.end_date ? dayKey(p.end_date) : null
+    if (p.status === "completed" && p.updated_at) {
+      const closed = dayKey(isoUtc(p.updated_at))
+      endDay = endDay && endDay < closed ? endDay : closed
+    }
+    engPrograms.push({ id: p.id, startDay: dayKey(p.start_date), endDay, itemCount, itemIds: (p.patient_program_items ?? []).map((i) => i.id), sessionsPerWeek: p.sessions_per_week ?? null })
+  }
+  const engSummary = patientEngagement(
+    engPrograms,
+    inPeriod.map((l) => ({ programId: l.program_id, itemId: l.program_item_id, day: dayKey(l.logged_at) })),
+    periodDays[0],
+    today,
+    today,
+  )
 
   // ── Protokoły ───────────────────────────────────────────────────────────────
   type ProtoRow = {
@@ -933,9 +983,9 @@ export async function buildPatientReport(
     practitioner: practitioner ?? null,
     period: { days, from, to: today, dayCount: periodDays.length },
     summary: {
-      adherencePct: totalExpected ? Math.round((totalDone / totalExpected) * 100) : null,
-      done: totalDone,
-      expected: totalExpected,
+      adherencePct: engSummary.pct,
+      done: engSummary.done,
+      expected: engSummary.planned,
       activeDays: activeDays.size,
       lastActivityAt: lastLog,
       painRatings: allPain.length,

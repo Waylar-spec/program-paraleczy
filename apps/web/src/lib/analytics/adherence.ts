@@ -31,6 +31,8 @@
  *    zmiana < 5 pp to „bez zmian”.
  */
 
+import { engagementDays, patientEngagement, type EngagementLog, type EngagementProgram } from "./engagement"
+
 export const ADHERENCE_TZ = "Europe/Warsaw"
 export const DEFAULT_SESSION_GAP_MINUTES = 90
 export const TREND_FLAT_THRESHOLD_PTS = 5
@@ -61,6 +63,9 @@ export interface AdherenceProgramInput {
   pausedSince?: string | null
   /** Ile dni w tygodniu pacjent ma ćwiczyć (1–7); null/brak = codziennie. */
   sessionsPerWeek?: number | null
+  /** Dla `completed`: kiedy zamknięto (updated_at). Program zamknięty przy zmianie fazy
+   * ma często end_date w przyszłości — bez tego wisiałby w planie obok nowej fazy. */
+  closedAt?: string | null
   items: AdherenceItemInput[]
 }
 
@@ -286,6 +291,10 @@ interface PlanWindow {
 export function planWindow(p: AdherenceProgramInput, today: DayKey): PlanWindow {
   const start = calendarDay(p.startDate)
   let endPlanned = p.endDate ? calendarDay(p.endDate) : null
+  if (p.status === "completed" && p.closedAt) {
+    const closed = toDayKey(parseUtc(p.closedAt))
+    endPlanned = endPlanned ? minDay(endPlanned, closed) : closed
+  }
   if (p.status === "paused" && p.pausedSince) {
     const pauseEnd = addDays(calendarDay(p.pausedSince), -1)
     endPlanned = endPlanned ? minDay(endPlanned, pauseEnd) : pauseEnd
@@ -397,7 +406,22 @@ export function computeAdherence(
     }
   }
 
+  // Wynik PACJENTA (wszystkie programy razem) — dni treningowe, patrz engagement.ts.
+  const engPrograms: EngagementProgram[] = programs.map((p) => {
+    const w = windows.get(p.id)!
+    return { id: p.id, startDay: w.start, endDay: w.endPlanned, itemCount: p.items.length, itemIds: p.items.map((i) => i.id), sessionsPerWeek: p.sessionsPerWeek ?? null }
+  })
+  const engLogs: EngagementLog[] = parsed.map((l) => ({ programId: l.programId, itemId: l.itemId, day: l.day, credit: l.credit }))
+  const engDayPct = new Map<DayKey, number | null>()
+  for (const d of engagementDays(engPrograms, engLogs, addDays(today, -7 * Math.max(heatmapWeeks, weeklyWeeks) - 7), today, today)) {
+    engDayPct.set(d.day, d.evaluated && d.share > 0 ? Math.round(d.credit * 100) : null)
+  }
+
   const rate = (from: DayKey, to: DayKey, programIds?: string[]): RateWindow => {
+    if (!programIds) {
+      const e = patientEngagement(engPrograms, engLogs, from, to, today)
+      return { from, to, planned: e.planned, done: e.done, pct: e.pct }
+    }
     let planned = 0
     let done = 0
     for (const id of programIds ?? programs.map((p) => p.id)) {
@@ -497,7 +521,7 @@ export function computeAdherence(
       date: d,
       planned,
       done: round1(done),
-      pct: pct(evDone, evPlanned),
+      pct: engDayPct.has(d) ? (engDayPct.get(d) ?? null) : pct(evDone, evPlanned),
       logs: logsByDay.get(d) ?? 0,
       offPlanLogs: offByDay.get(d) ?? 0,
       isToday: d === today,

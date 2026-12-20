@@ -260,6 +260,7 @@ export type RawProgram = {
   end_date: string | null
   created_at: string
   itemsCount: number
+  sessions_per_week?: number | null
 }
 
 export type RawLog = {
@@ -286,7 +287,8 @@ function painStats(values: number[]): PainStats {
 
 type WindowStats = { adherencePct: number | null; activeDays: number; pain: PainStats }
 
-function windowStats(logs: RawLog[], itemsCount: number, from: string, to: string): WindowStats {
+/** Faza 2 i utrzymanie są 2–3× w tygodniu: plan dnia = częstotliwość / 7 (codziennie = 1). */
+function windowStats(logs: RawLog[], itemsCount: number, from: string, to: string, sessionsPerWeek?: number | null): WindowStats {
   const days = diffDays(to, from) + 1
   if (days <= 0) return { adherencePct: null, activeDays: 0, pain: painStats([]) }
   const inWin = logs.filter((l) => {
@@ -295,7 +297,8 @@ function windowStats(logs: RawLog[], itemsCount: number, from: string, to: strin
   })
   const pairs = new Set(inWin.map((l) => `${l.program_item_id ?? "?"}|${warsawDay(l.logged_at)}`))
   const activeDays = new Set(inWin.map((l) => warsawDay(l.logged_at))).size
-  const adherencePct = itemsCount > 0 ? Math.min(100, Math.round((pairs.size / (itemsCount * days)) * 100)) : null
+  const share = sessionsPerWeek && sessionsPerWeek >= 1 && sessionsPerWeek <= 7 ? sessionsPerWeek / 7 : 1
+  const adherencePct = itemsCount > 0 ? Math.min(100, Math.round((pairs.size / (itemsCount * days * share)) * 100)) : null
   const pains = inWin.map((l) => l.pain_after).filter((v): v is number => v !== null && v !== undefined)
   return { adherencePct, activeDays, pain: painStats(pains) }
 }
@@ -502,7 +505,7 @@ export function computeProtocolProgress(input: {
     const windowEnd = status === "current" ? today : actualEnd
     const prog = status === "done" || status === "current" ? programForPhase(ph) : null
     const stats = actualStart && windowEnd && windowEnd >= actualStart && prog
-      ? windowStats(input.logs.filter((l) => l.program_id === prog.id), prog.itemsCount, actualStart, windowEnd)
+      ? windowStats(input.logs.filter((l) => l.program_id === prog.id), prog.itemsCount, actualStart, windowEnd, prog.sessions_per_week)
       : { adherencePct: null, activeDays: 0, pain: painStats([]) }
 
     const plannedStart = plannedStarts[i]
@@ -539,7 +542,7 @@ export function computeProtocolProgress(input: {
     const winFrom = [addDays(today, -(READINESS_WINDOW_DAYS - 1)), start].sort().at(-1) as string
     const prog = currentPhase.programId ? programs.find((pr) => pr.id === currentPhase.programId) : null
     const w = prog && today >= start
-      ? windowStats(input.logs.filter((l) => l.program_id === prog.id), prog.itemsCount, winFrom, today)
+      ? windowStats(input.logs.filter((l) => l.program_id === prog.id), prog.itemsCount, winFrom, today, prog.sessions_per_week)
       : { adherencePct: null, activeDays: 0, pain: painStats([]) }
     current = {
       phase: currentPhase,
@@ -658,7 +661,7 @@ async function loadForRows(sb: ServiceClient, rows: RawPatientProtocol[], opts: 
       created_at: string; patient_program_items: { id: string }[] | null
     }>((from, to) =>
       sb.from("patient_programs")
-        .select("id, patient_id, template_id, start_date, end_date, created_at, patient_program_items(id)")
+        .select("id, patient_id, template_id, start_date, end_date, created_at, sessions_per_week, patient_program_items(id)")
         .in("patient_id", ids)
         .order("created_at", { ascending: true })
         .range(from, to),

@@ -27,6 +27,7 @@
  * `start_date` / `end_date` programu to daty kalendarzowe — bierzemy z nich tylko „RRRR-MM-DD”.
  */
 
+import { patientEngagement, type EngagementLog, type EngagementProgram } from "./engagement"
 import { isSurveyDue, type SurveySchedule } from "@/lib/survey-due"
 
 // ─── Konfiguracja ───────────────────────────────────────────────────────────────
@@ -160,6 +161,10 @@ export type ProgramRow = {
   start_date: string
   end_date: string | null
   created_at: string
+  /** Ostatnia zmiana — dla zamkniętych programów = dzień zamknięcia. */
+  updated_at?: string | null
+  /** 1–7 albo null = codziennie. */
+  sessions_per_week?: number | null
   /** Liczba pozycji (ćwiczeń) w programie. */
   item_count: number
   surveys: ProgramSurveyRow[]
@@ -417,29 +422,31 @@ export function buildSnapshots(input: AlertInput, ctx: AlertContext): Map<string
     }
     s.pain = [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day))
 
-    // Wykonanie planu z ostatnich N dni (tylko trwające programy).
-    let done = 0
-    let expected = 0
-    const activeDays = new Set<string>()
-    for (const pr of s.running) {
-      if (pr.item_count <= 0) continue
-      const from = pr.startDay > windowFirstDay ? pr.startDay : windowFirstDay
-      const windowDays = diffDays(today, from) + 1
-      const expectedSessions = (config.expectedSessionsPerWeek * windowDays) / 7
-      if (expectedSessions < config.minExpectedSessions) continue
-      expected += pr.item_count * expectedSessions
-      for (let d = from; d <= today; d = addDays(d, 1)) {
-        const items = itemsByProgramDay.get(`${pr.id}|${d}`)
-        if (!items) continue
-        done += Math.min(items.size, pr.item_count)
-        activeDays.add(d)
+    // Zaangażowanie pacjenta z ostatnich N dni — wspólna definicja (engagement.ts):
+    // dni treningowe, wszystkie programy razem (także zamknięte w trakcie okna).
+    const engPrograms: EngagementProgram[] = s.programs
+      .filter((pr) => pr.status !== "paused" && pr.item_count > 0)
+      .map((pr) => {
+        let endDay = pr.endDay
+        if (pr.status === "completed" && pr.updated_at) {
+          const closed = dayKey(parseDbTs(pr.updated_at), tz)
+          endDay = endDay && endDay < closed ? endDay : closed
+        }
+        return { id: pr.id, startDay: pr.startDay, endDay, itemCount: pr.item_count, sessionsPerWeek: pr.sessions_per_week ?? null }
+      })
+    const engLogs: EngagementLog[] = []
+    for (const pr of engPrograms) {
+      for (let d = windowFirstDay; d <= today; d = addDays(d, 1)) {
+        for (const item of itemsByProgramDay.get(`${pr.id}|${d}`) ?? []) engLogs.push({ programId: pr.id, itemId: item, day: d })
       }
     }
+    const e = patientEngagement(engPrograms, engLogs, windowFirstDay, today, today)
     s.adherence = {
-      done,
-      expected: Math.round(expected * 10) / 10,
-      pct: expected > 0 ? Math.round(Math.min(1, done / expected) * 100) : null,
-      activeDays: activeDays.size,
+      done: e.done,
+      expected: e.planned,
+      // Za mało planu w oknie (program dopiero ruszył) — jeszcze nie oceniamy.
+      pct: e.planned >= config.minExpectedSessions ? e.pct : null,
+      activeDays: [...s.logDays].filter((d) => d >= windowFirstDay).length,
     }
   }
 
@@ -559,8 +566,8 @@ function engagementRule(s: PatientSnapshot, ctx: AlertContext): Draft | null {
     return {
       type: "low_adherence",
       severity: "low",
-      reason: `Wykonanie planu ${a.pct}% w ${config.adherenceWindowDays} dni`,
-      detail: `${a.activeDays} ${plural(a.activeDays, "dzień", "dni", "dni")} z ćwiczeniami · cel ${config.expectedSessionsPerWeek}× w tygodniu`,
+      reason: `Zaangażowanie ${a.pct}% w ${config.adherenceWindowDays} dni`,
+      detail: `${a.activeDays} ${plural(a.activeDays, "dzień", "dni", "dni")} z ćwiczeniami · ${String(a.done).replace(".", ",")} z ${String(a.expected).replace(".", ",")} dni treningowych w planie`,
       at: s.lastLogAt?.toISOString(),
     }
   }

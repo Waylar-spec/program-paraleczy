@@ -143,7 +143,7 @@ export function ClinicReportTabs({ report, initialTab }: Props) {
             pacjent: (r) => <PatientLink id={r.patientId} name={r.patientName} />,
             program: (r) => <span className="text-gray-600">{r.programNames}</span>,
             zaangazowanie: (r) => <span className={pctClass(r.adherencePct)}>{r.adherencePct}%</span>,
-            wykonane: (r) => `${r.done} / ${r.expected}`,
+            wykonane: (r) => `${String(r.done).replace(".", ",")} / ${String(r.expected).replace(".", ",")}`,
             dni: (r) => `${r.activeDays} / ${r.windowDays}`,
             aktywnosc: (r) => (r.lastActivityAt ? datePl(r.lastActivityAt) : <span className="text-gray-400">brak</span>),
           }}
