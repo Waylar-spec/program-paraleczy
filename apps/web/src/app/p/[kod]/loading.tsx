@@ -1,23 +1,18 @@
-// Szkielet panelu pacjenta — ciemny jak ekran startowy i programu (Fizjofy),
-// żeby przy wolnym internecie nie mignął jasny ekran.
+// Ekran ładowania portalu pacjenta: logo Para Leczy z pulsującymi pierścieniami.
+// Pokazuje się tylko, gdy strona naprawdę czeka na dane (Next.js loading state) —
+// nic nie jest sztucznie spowalniane. Wchodzi z opóźnieniem 0,2 s, więc przy
+// szybkim łączu w ogóle nie mignie. Ciemne tło, żeby nie błysnął jasny ekran.
 export default function PatientPortalLoading() {
   return (
-    <div className="fixed inset-0 z-20 bg-[#0d0f1a]" aria-busy="true" aria-label="Wczytywanie">
-      <div className="max-w-[480px] mx-auto px-5 pt-8 space-y-6 animate-pulse">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-white/[0.06]" />
-          <div className="flex-1 space-y-2">
-            <div className="h-5 w-40 rounded bg-white/[0.08]" />
-            <div className="h-3 w-28 rounded bg-white/[0.05]" />
-          </div>
+    <div className="fixed inset-0 z-20 flex items-center justify-center bg-[#0d0f1a]" aria-busy="true" aria-label="Wczytywanie">
+      <div className="pl-loader-in flex flex-col items-center">
+        <div className="relative flex h-24 w-24 items-center justify-center">
+          <span className="pl-ring-loop absolute h-20 w-20 rounded-full border-2 border-[#2d6ae0]" />
+          <span className="pl-ring-loop absolute h-20 w-20 rounded-full border border-[#2d6ae0]/60" style={{ animationDelay: ".7s" }} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="" className="pl-breathe relative h-16 w-16" />
         </div>
-        <div className="h-40 rounded-[18px] bg-[#171a2b]" />
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="rounded-[14px] bg-[#141727] p-4 space-y-3">
-            <div className="h-4 w-2/3 rounded bg-white/[0.08]" />
-            <div className="h-3 w-1/3 rounded bg-white/[0.05]" />
-          </div>
-        ))}
+        <p className="font-brand mt-4 text-[17px] font-semibold text-white/90">Para Leczy</p>
       </div>
     </div>
   )

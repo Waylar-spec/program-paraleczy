@@ -3,5 +3,30 @@
   "id": "7d29b3f6-ba02-4558-af75-ff694cf0fb3e",
   "name": "Bol Przewlekly",
   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Bol_przewlekly.pdf"
+ },
+ {
+  "id": "3a5aad56-2622-4783-801d-65b76ed1b294",
+  "name": "Stan Ostry Tkanek Miekkich",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Stan_ostry_tkanek_miekkich.pdf"
+ },
+ {
+  "id": "949ad496-d268-4068-b94c-1d19812f4ca9",
+  "name": "LBP",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/LBP.pdf"
+ },
+ {
+  "id": "53a8eccc-7a0c-4650-af03-2a59de6d41d3",
+  "name": "HRV I Regeneracja",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/HRV_i_regeneracja.pdf"
+ },
+ {
+  "id": "03494983-7940-42b8-905a-5a5dc8730888",
+  "name": "Sen A Bol",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Sen_a_bol.pdf"
+ },
+ {
+  "id": "77e51e97-cb6b-4267-a7f3-e2a335e71ec9",
+  "name": "Dieta Przeciwzapalna",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Dieta_przeciwzapalna.pdf"
  }
 ]
