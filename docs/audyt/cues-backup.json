@@ -1,0 +1,407 @@
+[
+ {
+  "id": "09cb3953-f273-4ea0-be7a-8fc72c8887bd",
+  "name": "90/90 Pozycja odciążająca",
+  "audio_cue_url": null
+ },
+ {
+  "id": "16334d52-4739-4f4e-9b00-6118f873ee46",
+  "name": "Korekta ustawienia stopy w staniu (Tripod Standing)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "7f219536-afc7-4dfe-8c90-9c02eab59925",
+  "name": "Hip Flexor Stretch pogłębiony (klęk)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "d9ff188f-4ce7-46de-8bef-f59bfea0092d",
+  "name": "Hip Flexor Stretch (wykrok klęczny, pogłębiony)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "225317c0-f21c-4191-8f80-b05d2dafdd3d",
+  "name": "Posterior Pelvic Tilt (leżenie, spłaszczanie LS)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "aae89535-6e44-4de9-b00c-86662fa0a1f6",
+  "name": "Mini Squat (ostrożnie — zakres do granicy bólu)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "070069f6-1965-44b1-a7ce-b50fd407edbf",
+  "name": "Single leg Balance",
+  "audio_cue_url": null
+ },
+ {
+  "id": "00658d93-7967-4de6-8736-84bd76cb04c3",
+  "name": "Chodzenie na zewnętrznych krawędziach stóp",
+  "audio_cue_url": null
+ },
+ {
+  "id": "e9cf0282-7cb5-4c28-ab4c-93adb08377d0",
+  "name": "Heel prop",
+  "audio_cue_url": null
+ },
+ {
+  "id": "3ccd06ae-10c2-42db-9c4f-9ab5a49e3de7",
+  "name": "Heel slides z calf raise",
+  "audio_cue_url": null
+ },
+ {
+  "id": "42445779-aacf-4811-866d-88ceb0a3b294",
+  "name": "Quad Set (izometria czworogłowego)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "62b44dee-bfbf-4388-b9eb-77714757ab9a",
+  "name": "Skoki obunóż z kontrolowanym lądowaniem",
+  "audio_cue_url": null
+ },
+ {
+  "id": "17cad867-08d8-40eb-ab44-5fa0c1a57139",
+  "name": "Spacer farmera (Farmer's Carry)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "3685c568-de84-40f1-8342-ed3ef9428759",
+  "name": "Step Up (10cm, bez bólu)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "e7b4357b-576a-4e68-b70e-46cffe91b0ce",
+  "name": "Step Up 10cm (niski stopień)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "6f0175f6-a0cc-47ca-9974-80ba6c997ebb",
+  "name": "Asymetryczne rozciąganie (strona wklęsła)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "171c8dcc-19d1-4591-9465-a7b8dfc790cd",
+  "name": "Auto-elongacja w siedzeniu",
+  "audio_cue_url": null
+ },
+ {
+  "id": "f7fc6863-7b4f-4b93-b76f-30c64c042e95",
+  "name": "Auto-elongacja w staniu",
+  "audio_cue_url": null
+ },
+ {
+  "id": "ca784f02-dc1f-4e2c-9b17-e9c454c16c1e",
+  "name": "Bird-Dog asymetryczny (Schroth)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "03e5fe03-d7a8-4e89-b3dd-a4f70afc705c",
+  "name": "Bird-Dog asymetryczny (strona wklęsła górna)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "0c12a5cd-4d23-4807-8506-7aac45a3e504",
+  "name": "Cat-Cow z derotacją",
+  "audio_cue_url": null
+ },
+ {
+  "id": "5b3f8f31-e949-45ee-a03a-38c3171cf630",
+  "name": "Cat-Cow z rotacją (derotacja)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "e5f33155-ef42-4dc9-a74f-f2487b05cca0",
+  "name": "Chair Stand (siad do stania)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "3ec2c08a-0a13-4a3c-934d-28819a78c596",
+  "name": "Chair Stand (sit-to-stand)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "c1097552-ddbe-4a07-b2ab-f6cebbf2604e",
+  "name": "Copenhagen Plank (adduktory)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "1ddca40b-c9a4-4463-8d41-8f2483fdb93d",
+  "name": "Diagonal PNF D1 (z gumą)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "c57664e8-0381-4c91-93b7-580332c42846",
+  "name": "Diagonal PNF D2 (z gumą)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "cf4bb768-be1e-49ae-a250-bb0ae06bb6ad",
+  "name": "Eccentric Calf Lower na schodku",
+  "audio_cue_url": null
+ },
+ {
+  "id": "4e539492-07b2-4fb0-a8d0-6e4cb85b63db",
+  "name": "Eccentric Wrist Extension (Tyler Twist / Therabar)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "82266e30-0341-4675-914f-d1acd92aea85",
+  "name": "Eccentric Wrist Extension (Tyler Twist)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "cec3a5bf-68df-4917-bea0-5a62a3d13098",
+  "name": "Elbow Flexion/Extension (bez obciążenia — ROM)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "d4e4b87e-a1f2-4f8e-acce-eb094d765e48",
+  "name": "Elbow Flexion/Extension ROM",
+  "audio_cue_url": null
+ },
+ {
+  "id": "73f1582a-ba32-4db6-9ea7-005827885050",
+  "name": "ER ekscentryczna z gumą (slow lowering)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "bc17c36e-27bc-4a55-827f-b39f3457bfd2",
+  "name": "ER izometryczna (ściana, 0°)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "59b73857-4496-46ff-8569-9f74f0d8779b",
+  "name": "ER izometryczna przy ścianie (0°)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "74cfad68-70f9-40cf-a6b1-bed7095d18e9",
+  "name": "IR izometryczna przy ścianie",
+  "audio_cue_url": null
+ },
+ {
+  "id": "f5fc68c1-71be-4e73-810d-1e6a99794261",
+  "name": "Femoral Nerve Slider (rwa udowa)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "e163feab-2b59-4db0-807d-315b38f761d9",
+  "name": "Finger Extension (gumka na palcach)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "6a0060fa-c636-44e8-a7b5-90e9778283de",
+  "name": "Finger Extension z gumką",
+  "audio_cue_url": null
+ },
+ {
+  "id": "28cdbce4-21c0-47f0-817c-98105b75fa69",
+  "name": "Forearm Pronation/Supination z obciążeniem",
+  "audio_cue_url": null
+ },
+ {
+  "id": "0198dabf-d766-48c3-892a-07e55b8b8c49",
+  "name": "Frog Jump (Skoki żaby)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "27ecbf09-3e21-44ae-a832-932de4f942b6",
+  "name": "Full Can (pełna puszka — 30° elewacja)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "32bd43a5-d1df-49fe-9e4d-f5f11ad39b5c",
+  "name": "Hamstring Curl w leżeniu (bierne zginanie)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "36d2b839-9dd0-4e57-ad98-618df2728cc5",
+  "name": "Hip Abduction stojąc (odciążenie kolana)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "2cc1a43c-d5d3-4699-bb13-923a2df7cdee",
+  "name": "Intrinsic foot strengthening (theraband palce)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "78278953-eddb-4d41-9c76-3020290e816a",
+  "name": "Leg press",
+  "audio_cue_url": null
+ },
+ {
+  "id": "ad9a69a3-3fd5-4bc6-bf8c-0a0bc5bcedf6",
+  "name": "Mobilizacja kciuka — zakres ruchu",
+  "audio_cue_url": null
+ },
+ {
+  "id": "a8dfef06-1098-4107-a9b7-ed35ea42e99d",
+  "name": "Muscular Cylinder (wydłużanie osiowe — stanie)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "2f7466b0-56e0-4f59-9a38-d8f48c85c44f",
+  "name": "Muscular Cylinder (wydłużanie osiowe)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "dd37a3a5-a580-4afc-bcc2-d6ea44b0d2b2",
+  "name": "Neural mobilization — Radial Nerve (neurodynamika)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "30808346-7ed5-451e-86e8-0ebc87410bea",
+  "name": "Radial Nerve Mobilization",
+  "audio_cue_url": null
+ },
+ {
+  "id": "2e6a6dc8-256e-4b34-a634-646d42c83ef3",
+  "name": "Radial Nerve Mobilization (łokieć)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "2087406f-9286-4b81-896f-fbc25a4c47a5",
+  "name": "Oddech rotacyjny Schroth (Rotational Breathing)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "2e8df738-07f9-4b85-9755-96fe89cddfde",
+  "name": "Passive Correction w leżeniu na boku",
+  "audio_cue_url": null
+ },
+ {
+  "id": "986dd3c2-b9ca-4b05-b0d3-5496c76d352b",
+  "name": "Passive Correction w leżeniu na boku (strona wypukła)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "7a465d35-3b81-4fc3-a21c-e256d4829a3f",
+  "name": "Plantar Fascia Stretch — palce cofnięte (stojąc)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "531f90eb-c422-45e0-8a33-98a302e7fb04",
+  "name": "Plantar Fascia Stretch — przez butelkę z lodem",
+  "audio_cue_url": null
+ },
+ {
+  "id": "02679017-b209-478c-9f49-54dcf99008c8",
+  "name": "Plantar Fascia Stretch przez butelkę z lodem",
+  "audio_cue_url": null
+ },
+ {
+  "id": "ddb92b8b-05f0-430d-b709-016a904f71c5",
+  "name": "Pompowanie stawu skokowego (Ankle Pumps)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "c18b6d24-56fd-41b2-adc8-8838c172ae76",
+  "name": "Prone Row z ER (bent-over)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "b0802919-3888-4d21-969f-c5b590287ac7",
+  "name": "Psoas Release na wałku (pasywne rolowanie)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "ff13da93-e0d6-4e3b-925e-f1beeb397313",
+  "name": "Psoas Release na wałku (rolowanie)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "c3c185e2-d626-4586-8831-d2dfb280550a",
+  "name": "Rotational Angular Breathing (RAB)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "c2f81e04-5d6e-4875-9305-a47d9dcef72e",
+  "name": "Rozciąganie ścięgien kciuka (Finkelstein Stretch)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "e72b329c-515b-4dfa-b23d-c0ed94789e0e",
+  "name": "Scapular Stabilization (wpływ na łokieć)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "b1cfabb6-acff-4c2c-a6a4-2b38facaeec4",
+  "name": "Scapular stabilization (wpływa na łokieć)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "22e10221-51f3-4ce5-929d-18f740647048",
+  "name": "Seated elongation (siedzenie z elongacją)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "106e358f-aac5-4595-8be3-0672870088e5",
+  "name": "Short Arc Quad (SAQ — zakres 0-30°)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "be8c1243-df35-4ee0-bfb6-20a2b3e119e0",
+  "name": "Short Foot Exercise (skrócenie stopy)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "c90a0f17-58c4-4fd5-aa80-f0cca8dea974",
+  "name": "Side Plank — po stronie wklęsłej (dłużej)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "458c3e67-c8d1-41ef-b94d-98c72e8ebd21",
+  "name": "Side Plank asymetryczny (Schroth)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "d408aba7-66f0-45d9-9ce2-b6736139fc33",
+  "name": "Side-lying ER z obciążeniem (progresja)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "709cf1f1-ea3a-4584-b395-7972208818fc",
+  "name": "Single-leg Calf Raise progresja",
+  "audio_cue_url": null
+ },
+ {
+  "id": "3de35fcb-c940-4562-9cc9-6f2daf00c348",
+  "name": "SLR z obciążeniem (progresja)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "faba5ede-64b4-4ee0-aefd-c3a3ac92e02e",
+  "name": "Stabilizacja w staniu przy ścianie",
+  "audio_cue_url": null
+ },
+ {
+  "id": "24f36b4c-e78f-4630-8a93-29f3274585b7",
+  "name": "Standing Hip Flexor Stretch (aktywny)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "e7c580c6-1c01-41f7-b8bd-1868320f970d",
+  "name": "Toe Curl — zwijanie palców ręcznikiem",
+  "audio_cue_url": null
+ },
+ {
+  "id": "9fc169f3-d676-4014-ab1d-7716c34242ba",
+  "name": "Toe Curl (zwijanie palców — ręcznik)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "2a262762-16f1-48bf-8d31-dd73602853d2",
+  "name": "Ulnar Nerve Slider",
+  "audio_cue_url": null
+ },
+ {
+  "id": "3c04bc49-3aba-45cf-aa40-c00a79d21947",
+  "name": "Wall Squat z PPT (plecy przy ścianie)",
+  "audio_cue_url": null
+ },
+ {
+  "id": "d2dcc6a6-a311-42dc-bef0-712d078662ef",
+  "name": "Wall Squat z PPT (przy ścianie)",
+  "audio_cue_url": null
+ }
+]
