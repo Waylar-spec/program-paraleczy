@@ -21,6 +21,7 @@ import { PatientSurveysSection } from "@/components/surveys/PatientSurveysSectio
 import { PatientSupplementsSection } from "@/components/supplements/PatientSupplementsSection"
 import { PrescribeSupplementModal } from "@/components/supplements/PrescribeSupplementModal"
 import { PatientFeedbackSection } from "@/components/feedback/PatientFeedbackSection"
+import { PatientReportMenu } from "@/components/reports/PatientReportMenu"
 
 export default async function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -81,6 +82,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
             <MessageCircle size={16} />
             <span className="hidden sm:inline">Wiadomość</span>
           </Link>
+          <PatientReportMenu patientId={id} />
           <AssignProgramModal patientId={id} templates={templates} />
           <EditPatientModal patient={patient} />
           <PatientArchiveButton patientId={id} />
