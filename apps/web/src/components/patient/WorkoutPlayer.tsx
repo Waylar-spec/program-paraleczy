@@ -438,11 +438,13 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
   }, [])
 
   /** `completed` = the step ran out or the patient confirmed the set, as
-   * opposed to skipping ahead. Only completed exercises are logged. */
+   * opposed to skipping ahead. Only completed exercises are logged — the last
+   * set of an exercise counts once the player moves on to anything that isn't
+   * this exercise (next one's prep or first set, or the wrap-up). */
   const goTo = useCallback((i: number, completed: boolean) => {
     const cur = steps[stepIdxRef.current]
     const next = steps[i]
-    if (completed && cur?.kind === "work" && cur.set === cur.sets && (!next || next.kind === "prep" || next.kind === "talk")) {
+    if (completed && cur?.kind === "work" && cur.set === cur.sets && (!next || next.kind === "talk" || next.ex !== cur.ex)) {
       const id = items[cur.ex].id
       if (cur.ex === items.length - 1) { pendingFinalRef.current = id; setHasPendingFinal(true) }
       else logItem(id, null)
