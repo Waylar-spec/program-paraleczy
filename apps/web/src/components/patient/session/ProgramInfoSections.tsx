@@ -1,8 +1,8 @@
 "use client"
 
-import { BookOpen, ExternalLink, FileText, Info, ShieldCheck, Target } from "lucide-react"
-import { Collapsible, Prose, SectionTitle } from "./primitives"
-import { contentOf, plural, type ContentItem, type PhaseInfo } from "./model"
+import { ExternalLink, FileText } from "lucide-react"
+import { SectionTitle } from "./primitives"
+import { contentOf, type ContentItem } from "./model"
 
 /** Body areas the routine works on, as chips (Fizjofy "Obszary"). */
 export function AreaChips({ areas }: { areas: string[] }) {
@@ -16,47 +16,6 @@ export function AreaChips({ areas }: { areas: string[] }) {
             {a}
           </span>
         ))}
-      </div>
-    </section>
-  )
-}
-
-/** The protocol phase this program belongs to, folded into cards. */
-export function PhaseSections({ phase }: { phase: NonNullable<PhaseInfo> }) {
-  const hasAny = phase.description || phase.goals || phase.patient_intro || phase.rules
-  if (!hasAny) return null
-  const weeks = phase.duration_weeks
-  return (
-    <section className="mt-9">
-      <SectionTitle
-        title="Twoja faza"
-        aside={weeks ? `${weeks} ${plural(weeks, "tydzień", "tygodnie", "tygodni")}` : undefined}
-      />
-      <p className="px-5 mt-1 text-[13px] leading-[19px] text-[#888]">
-        {phase.name}
-        {phase.protocolName ? ` · ${phase.protocolName}` : ""}
-      </p>
-      <div className="px-5 mt-4 space-y-2.5">
-        {phase.description ? (
-          <Collapsible icon={Info} title="O tej fazie">
-            <Prose>{phase.description}</Prose>
-          </Collapsible>
-        ) : null}
-        {phase.goals ? (
-          <Collapsible icon={Target} title="Cele fazy">
-            <Prose>{phase.goals}</Prose>
-          </Collapsible>
-        ) : null}
-        {phase.patient_intro ? (
-          <Collapsible icon={BookOpen} title="Co cię czeka">
-            <Prose>{phase.patient_intro}</Prose>
-          </Collapsible>
-        ) : null}
-        {phase.rules ? (
-          <Collapsible icon={ShieldCheck} title="Zasady" iconColor="#2d6ae0">
-            <Prose>{phase.rules}</Prose>
-          </Collapsible>
-        ) : null}
       </div>
     </section>
   )

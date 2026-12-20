@@ -14,7 +14,7 @@ import { PhaseHelp } from "./session/PhaseHelp"
 import { ExerciseSession } from "./session/ExerciseSession"
 import { ExerciseRow } from "./session/ExerciseRow"
 import { ExerciseThumb } from "./session/ExerciseThumb"
-import { AreaChips, MaterialsSection, PhaseSections } from "./session/ProgramInfoSections"
+import { AreaChips, MaterialsSection } from "./session/ProgramInfoSections"
 import { BottomActionBar, C, DarkBackdrop, PillButton, TopBar, useScrolledPast } from "./session/primitives"
 import {
   estimateMinutes, exOf, groupConsecutive, plural, specialKind,
@@ -155,10 +155,8 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
 
         {/* Head */}
         <div className="px-5 pt-[18px]">
-          <div className="flex items-center gap-2 min-w-0">
-            <p className="text-[13px] text-[#9a9a9a] truncate">{kicker}</p>
-            {phaseInfo ? <PhaseHelp phase={phaseInfo} /> : null}
-          </div>
+          <p className="text-[13px] text-[#9a9a9a] truncate">{kicker}</p>
+          {phaseInfo ? <div className="mt-3"><PhaseHelp phase={phaseInfo} /></div> : null}
           <h1 className="mt-3 mb-2.5 text-[33px] leading-[36px] font-medium tracking-[-1.2px] text-white">
             {program.name}
           </h1>
@@ -212,7 +210,6 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
         </div>
 
         <AreaChips areas={areas} />
-        {phaseInfo ? <PhaseSections phase={phaseInfo} /> : null}
         <MaterialsSection content={program.patient_program_content} />
       </div>
 
