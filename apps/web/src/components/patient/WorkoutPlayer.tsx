@@ -1,11 +1,19 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react"
 import {
-  X, Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Info, Check, Dumbbell, CheckCircle2,
+  X, Play, Pause, SkipBack, SkipForward, Info, Check, ChevronsRight, Volume2, VolumeX,
 } from "lucide-react"
 import { VasPainModal } from "./VasPainModal"
 import { hasMatchingVoiceCue } from "./VoiceCueButton"
+import { LoopMedia, stillOf } from "./player/LoopMedia"
+import { ExerciseCarousel, type ActiveCardView, type CarouselItem } from "./player/ExerciseCarousel"
+import { PlayerIntro } from "./player/PlayerIntro"
+import { PlayerFinish } from "./player/PlayerFinish"
+import { Backdrop } from "./player/Backdrop"
+import { GhostAction, PrimaryPill, Sheet, SheetClose } from "./player/Sheet"
+import { fmt, setsWord } from "./player/format"
+import { P } from "./player/theme"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -99,9 +107,36 @@ function estimateTotalSec(steps: Step[]) {
   }, 0)
 }
 
-const fmt = (sec: number) => {
-  const s = Math.max(0, Math.ceil(sec))
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
+/** "3 serie · 10 powt." — what the clinician prescribed, in words. */
+function doseOf(item: PlayerItem) {
+  const sets = Math.max(1, item.sets ?? 1)
+  const reps = item.reps && item.reps > 0 ? item.reps : null
+  const hold = item.duration_seconds && item.duration_seconds > 0 ? item.duration_seconds : null
+  const work = reps && hold && reps > 1 ? `${reps} × ${hold} s` : hold ? `${hold} s` : reps ? `${reps} powt.` : null
+  return [`${sets} ${setsWord(sets)}`, work].filter(Boolean).join(" · ")
+}
+
+/** The short figure inside an idle card's ring. */
+function ringFigureOf(item: PlayerItem) {
+  const reps = item.reps && item.reps > 0 ? item.reps : null
+  const hold = item.duration_seconds && item.duration_seconds > 0 ? item.duration_seconds : null
+  if (reps && (!hold || reps > 1)) return `${reps}×`
+  if (hold) return fmt(hold)
+  return "–"
+}
+
+/** Phones on their side have too little height for the stacked layout. */
+const LANDSCAPE_QUERY = "(orientation: landscape) and (max-height: 560px)"
+function useIsLandscape() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(LANDSCAPE_QUERY)
+      mq.addEventListener("change", cb)
+      return () => mq.removeEventListener("change", cb)
+    },
+    () => window.matchMedia(LANDSCAPE_QUERY).matches,
+    () => false,
+  )
 }
 
 // ─── Sounds ───────────────────────────────────────────────────────────────────
@@ -249,77 +284,6 @@ function useWakeLock(active: boolean) {
   }, [active])
 }
 
-// ─── Media ────────────────────────────────────────────────────────────────────
-
-function embedUrl(url: string): string | null {
-  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)
-  if (yt) return `https://www.youtube.com/embed/${yt[1]}?autoplay=1&mute=1&loop=1&playlist=${yt[1]}&controls=0&playsinline=1&rel=0&modestbranding=1`
-  const vi = url.match(/vimeo\.com\/(?:video\/)?(\d+)/)
-  if (vi) return `https://player.vimeo.com/video/${vi[1]}?background=1&dnt=1`
-  return null
-}
-
-const isVideoFile = (u: string) => /\.(mp4|webm|mov)(\?|$)/i.test(u)
-
-/** Short loop first (it reads better on repeat than a full demo video),
- * then the full video, then a still. Always muted: the voice is the cue. */
-function LoopMedia({ ex, playing }: { ex: PlayerExercise | null; playing: boolean }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [failed, setFailed] = useState<string[]>([])
-
-  const candidates = useMemo(() => {
-    const list: { type: "video" | "img" | "embed"; src: string }[] = []
-    if (!ex) return list
-    const gif = ex.animated_gif_url
-    if (gif) list.push({ type: isVideoFile(gif) ? "video" : "img", src: gif })
-    if (ex.video_url) {
-      const emb = embedUrl(ex.video_url)
-      if (emb) list.push({ type: "embed", src: emb })
-      else if (isVideoFile(ex.video_url)) list.push({ type: "video", src: ex.video_url })
-    }
-    if (ex.thumbnail_url) list.push({ type: "img", src: ex.thumbnail_url })
-    return list
-  }, [ex])
-  const media = candidates.find((c) => !failed.includes(c.src))
-
-  useEffect(() => {
-    const v = videoRef.current
-    if (!v) return
-    v.muted = true
-    if (playing) v.play().catch(() => {})
-    else v.pause()
-  }, [playing, media?.src])
-
-  const onError = () => media && setFailed((f) => [...f, media.src])
-
-  if (!media) {
-    return (
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center">
-          <Dumbbell size={30} className="text-white/30" />
-        </div>
-      </div>
-    )
-  }
-  if (media.type === "embed") {
-    return <iframe src={media.src} className="absolute inset-0 w-full h-full pointer-events-none" allow="autoplay; encrypted-media" />
-  }
-  if (media.type === "video") {
-    return (
-      <video
-        ref={videoRef}
-        key={media.src}
-        src={media.src}
-        className="absolute inset-0 w-full h-full object-contain"
-        muted loop playsInline autoPlay preload="auto"
-        onError={onError}
-      />
-    )
-  }
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img key={media.src} src={media.src} alt={ex?.name ?? ""} className="absolute inset-0 w-full h-full object-contain" onError={onError} />
-}
-
 // ─── Player ───────────────────────────────────────────────────────────────────
 
 interface Props {
@@ -351,6 +315,16 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
   const [showVas, setShowVas] = useState(false)
   /** Mirrors pendingFinalRef for rendering. */
   const [hasPendingFinal, setHasPendingFinal] = useState(false)
+  /** Audio unlock on the start tap can take up to 1.5 s. */
+  const [starting, setStarting] = useState(false)
+  /** The pain answer, echoed on the summary once given. */
+  const [painGiven, setPainGiven] = useState<number | null>(null)
+  /** Seconds actually spent training (pauses excluded), for the summary. */
+  const activeSecRef = useRef(0)
+  const [sessionSec, setSessionSec] = useState(0)
+  /** A sheet paused the session; closing it resumes only if it was playing. */
+  const resumeAfterSheetRef = useRef(false)
+  const landscape = useIsLandscape()
 
   // The clock lives in refs so the 200 ms tick never has to re-subscribe.
   const stepIdxRef = useRef(0)
@@ -421,7 +395,11 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
     playingRef.current = false
     sounds.stopCue()
     sounds.play("koniec-sesji")
-    if (pendingFinalRef.current) setShowVas(true)
+    setSessionSec(activeSecRef.current)
+    setExitOpen(false)
+    setInfoOpen(false)
+    // Let the summary land before the pain question slides over it.
+    if (pendingFinalRef.current) setTimeout(() => setShowVas(true), 1200)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -454,6 +432,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
       const delta = (now - lastTickRef.current) / 1000
       lastTickRef.current = now
       if (!playingRef.current) return
+      activeSecRef.current += delta
 
       const s = steps[stepIdxRef.current]
       let e = elapsedRef.current + delta
@@ -502,6 +481,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
 
   // ── Controls ──
   const start = async () => {
+    if (starting) return
+    setStarting(true)
     await sounds.unlock()
     setPhase("running")
     playingRef.current = true
@@ -542,19 +523,47 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
   }
   const advance = () => goTo(stepIdxRef.current + 1, true)
 
+  /** Sheets pause the session underneath and give it back as they found it. */
+  const pauseForSheet = () => {
+    resumeAfterSheetRef.current = playingRef.current
+    if (playingRef.current) togglePlay()
+  }
+  const resumeFromSheet = () => {
+    if (resumeAfterSheetRef.current && !playingRef.current) togglePlay()
+    resumeAfterSheetRef.current = false
+  }
+
   const requestClose = () => {
     if (phase !== "running") { onClose(); return }
-    if (playingRef.current) togglePlay()
+    pauseForSheet()
     setExitOpen(true)
+  }
+  const closeExit = () => { setExitOpen(false); resumeFromSheet() }
+  const openInfo = () => { pauseForSheet(); setInfoOpen(true) }
+  const closeInfo = () => { setInfoOpen(false); resumeFromSheet() }
+
+  const closeFinished = () => {
+    // Closing without rating still counts the last exercise.
+    const id = pendingFinalRef.current
+    pendingFinalRef.current = null
+    setHasPendingFinal(false)
+    if (id) logItem(id, null)
+    onClose()
   }
 
   // ── Derived display ──
   const exCount = items.length
-  /** How far through the current exercise's sets, for the top segments. */
-  const exerciseProgress =
-    !step || step.kind === "prep" ? 0
-    : step.kind === "work" ? (step.set - 1 + (stepDur(step) ? Math.min(1, elapsed / stepDur(step)!) : 0.5)) / step.sets
-    : (step.nextSet - 1) / step.sets
+  const carouselItems = useMemo<CarouselItem[]>(() => items.map((it) => {
+    const e = exOf(it)
+    return {
+      id: it.id,
+      name: e?.name ?? "Ćwiczenie",
+      still: stillOf(e),
+      idleLabel: doseOf(it),
+      idleRing: ringFigureOf(it),
+      sets: Math.max(1, it.sets ?? 1),
+    }
+  }), [items])
   const baseDur = step ? stepDur(step) : null
   const dur = baseDur !== null && step?.kind === "prep" && prepDur?.step === stepIdx ? Math.max(baseDur, prepDur.dur) : baseDur
   const left = dur !== null ? Math.max(0, dur - elapsed) : 0
@@ -569,53 +578,33 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
     holdInfo = { rep: k + 1, holding, left: holding ? step.hold - into : cycle - into }
   }
 
+
+  const doneCount = doneIds.length + (hasPendingFinal ? 1 : 0)
+
   // ═══ Intro ═══
   if (phase === "intro") {
-    const minutes = Math.max(1, Math.round(totalEstimate / 60))
     return (
-      <div className="fixed inset-0 z-[60] bg-neutral-950 text-white flex flex-col">
-        <div className="flex justify-end p-4">
-          <button onClick={onClose} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center" aria-label="Zamknij">
-            <X size={18} />
-          </button>
-        </div>
-        <div className="flex-1 overflow-y-auto px-6 pb-6 max-w-md mx-auto w-full">
-          <p className="text-xs uppercase tracking-widest text-white/40 mb-2">Trening z prowadzeniem</p>
-          <h1 className="text-2xl font-bold leading-tight">
-            {exCount} {exCount === 1 ? "ćwiczenie" : exCount < 5 ? "ćwiczenia" : "ćwiczeń"} · ok. {minutes} min
-          </h1>
-          <p className="text-sm text-white/50 mt-2 leading-relaxed">
-            Włącz dźwięk w telefonie. Przed każdym ćwiczeniem masz {PREP_SEC} sekund na ustawienie się,
-            czas serii i przerw leci sam. Przy powtórzeniach ćwiczysz we własnym tempie i klikasz {"„Seria zrobiona”"}.
-          </p>
-          <ol className="mt-6 space-y-2">
-            {items.map((it, i) => {
-              const e = exOf(it)
-              return (
-                <li key={it.id} className="flex items-center gap-3 bg-white/5 rounded-xl px-3 py-2.5">
-                  <span className="w-6 h-6 rounded-full bg-white/10 text-xs flex items-center justify-center shrink-0">{i + 1}</span>
-                  <span className="text-sm flex-1 min-w-0 truncate">{e?.name}</span>
-                  <span className="text-xs text-white/40 shrink-0">
-                    {[it.sets && `${it.sets}×`, it.reps && `${it.reps}`, it.duration_seconds && `${it.duration_seconds}s`].filter(Boolean).join(" ")}
-                  </span>
-                </li>
-              )
-            })}
-          </ol>
-        </div>
-        <div className="p-5 max-w-md mx-auto w-full">
-          <button onClick={start} className="w-full h-14 rounded-2xl bg-green-500 hover:bg-green-600 text-white font-bold text-base flex items-center justify-center gap-2">
-            <Play size={18} className="fill-white" /> Rozpocznij
-          </button>
-        </div>
-      </div>
+      <PlayerIntro
+        rows={carouselItems.map((c) => ({ id: c.id, name: c.name, still: c.still, dose: c.idleLabel }))}
+        minutes={Math.max(1, Math.round(totalEstimate / 60))}
+        prepSec={PREP_SEC}
+        starting={starting}
+        onStart={start}
+        onClose={onClose}
+      />
     )
   }
 
   // ═══ Finished ═══
   if (phase === "finished") {
     return (
-      <div className="fixed inset-0 z-[60] bg-neutral-950 text-white flex flex-col items-center justify-center px-6 text-center">
+      <PlayerFinish
+        doneCount={doneCount}
+        total={exCount}
+        minutes={Math.round(sessionSec / 60)}
+        pain={painGiven}
+        onClose={closeFinished}
+      >
         {showVas && (
           <VasPainModal
             onSubmit={(pain) => {
@@ -623,31 +612,12 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
               const id = pendingFinalRef.current
               pendingFinalRef.current = null
               setHasPendingFinal(false)
+              setPainGiven(pain)
               if (id) logItem(id, pain)
             }}
           />
         )}
-        <div className="w-20 h-20 rounded-full bg-green-500/15 flex items-center justify-center mb-5">
-          <CheckCircle2 size={40} className="text-green-400" />
-        </div>
-        <h1 className="text-2xl font-bold">Trening zakończony</h1>
-        <p className="text-white/50 mt-2">
-          Zaliczone ćwiczenia: {doneIds.length + (hasPendingFinal ? 1 : 0)} z {exCount}
-        </p>
-        <button
-          onClick={() => {
-            // Closing without rating still counts the last exercise.
-            const id = pendingFinalRef.current
-            pendingFinalRef.current = null
-            setHasPendingFinal(false)
-            if (id) logItem(id, null)
-            onClose()
-          }}
-          className="mt-8 w-full max-w-xs h-12 rounded-2xl bg-white text-neutral-900 font-semibold"
-        >
-          Wróć do programu
-        </button>
-      </div>
+      </PlayerFinish>
     )
   }
 
@@ -655,159 +625,243 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
 
   // ═══ Running ═══
 
-  return (
-    <div className="fixed inset-0 z-[60] bg-black text-white flex flex-col select-none">
-      {exitOpen && (
-        <div className="absolute inset-0 z-20 bg-black/70 flex items-end sm:items-center justify-center p-4">
-          <div className="bg-neutral-900 rounded-2xl p-5 w-full max-w-sm">
-            <p className="font-semibold">Zakończyć trening?</p>
-            <p className="text-sm text-white/50 mt-1">Ukończone ćwiczenia zostały już zapisane.</p>
-            <div className="flex gap-2 mt-5">
-              <button onClick={() => { setExitOpen(false); togglePlay() }} className="flex-1 h-11 rounded-xl bg-white/10 text-sm">
-                Ćwiczę dalej
-              </button>
-              <button onClick={onClose} className="flex-1 h-11 rounded-xl bg-red-500 text-sm font-semibold">
-                Zakończ
-              </button>
-            </div>
-          </div>
+  const setLabel = (s: WorkStep) => (s.sets > 1 ? `Seria ${s.set} z ${s.sets}` : "Aktualna pozycja")
+  let view: ActiveCardView
+  if (step.kind === "prep") {
+    view = {
+      label: "Przygotuj się",
+      labelColor: P.accent,
+      ringProgress: frac,
+      ringColor: "#fff",
+      ringContent: <span className="text-[16px]">{Math.ceil(left)}</span>,
+    }
+  } else if (step.kind === "rest") {
+    view = {
+      label: `Przerwa · dalej seria ${step.nextSet}`,
+      labelColor: P.success,
+      ringProgress: frac,
+      ringColor: P.success,
+      ringContent: fmt(left),
+    }
+  } else if (step.mode === "hold" && holdInfo) {
+    const phaseLen = holdInfo.holding ? step.hold : step.relax
+    view = {
+      label: `${setLabel(step)} · ${holdInfo.rep}/${step.reps}`,
+      labelColor: P.accent,
+      ringProgress: 1 - holdInfo.left / phaseLen,
+      ringColor: holdInfo.holding ? P.accent : P.success,
+      ringContent: <span className="text-[16px]">{Math.ceil(holdInfo.left)}</span>,
+    }
+  } else if (step.mode === "reps") {
+    view = {
+      label: setLabel(step),
+      labelColor: P.accent,
+      ringProgress: step.set / step.sets,
+      ringColor: P.accent,
+      ringContent: step.reps ? `${step.reps}×` : fmt(elapsed),
+      segments: step.sets > 1 ? Array.from({ length: step.sets - 1 }, (_, i) => (i + 1) / step.sets) : undefined,
+    }
+  } else {
+    view = { label: setLabel(step), labelColor: P.accent, ringProgress: frac, ringColor: P.accent, ringContent: fmt(left) }
+  }
+
+  const trackFrac = dur !== null ? frac : step.kind === "work" ? (step.set - 1) / step.sets : 0
+
+  let action: ReactNode
+  if (step.kind === "work" && step.mode === "reps") {
+    action = (
+      <button type="button" onClick={advance} className="w-full h-12 rounded-full bg-white text-[#0b0b0c] text-[15px] font-semibold flex items-center justify-center gap-2 transition active:scale-[0.97]">
+        <Check size={18} strokeWidth={2.8} /> Seria zrobiona
+      </button>
+    )
+  } else if (step.kind === "prep") {
+    action = (
+      <button type="button" onClick={advance} className="w-full h-12 rounded-full text-[14.5px] font-semibold flex items-center justify-center gap-1.5 active:opacity-75" style={{ background: P.chip }}>
+        Jestem gotowy <ChevronsRight size={17} />
+      </button>
+    )
+  } else if (step.kind === "rest") {
+    action = (
+      <button type="button" onClick={advance} className="w-full h-12 rounded-full text-[14.5px] font-semibold flex items-center justify-center gap-1.5 active:opacity-75" style={{ background: "rgba(74,222,128,0.14)", color: P.success }}>
+        Pomiń przerwę <ChevronsRight size={17} />
+      </button>
+    )
+  } else if (step.mode === "hold" && holdInfo) {
+    action = (
+      <p className="text-center text-[17px] font-semibold tracking-[-0.01em]" style={{ color: holdInfo.holding ? "#fff" : P.success }} aria-live="polite">
+        {holdInfo.holding ? "Trzymaj" : "Rozluźnij"}
+      </p>
+    )
+  } else {
+    action = (
+      <p className="text-center text-[13.5px] font-medium" style={{ color: P.text2 }}>
+        Ćwiczenie {step.ex + 1} z {exCount}
+      </p>
+    )
+  }
+
+  const iconBtn = "w-11 h-11 rounded-full flex items-center justify-center shrink-0 active:bg-white/10 transition-colors"
+
+  const cluster = (
+    <>
+      <ExerciseCarousel
+        items={carouselItems}
+        active={step.ex}
+        view={view}
+        doneIds={doneIds}
+        onSelect={(i) => goTo(firstStepOf(i), false)}
+      />
+
+      <div className="max-w-xl mx-auto w-full px-8 mt-5">
+        <div className="h-1 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.18)" }}>
+          <div className="h-full rounded-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${Math.round(trackFrac * 1000) / 10}%` }} />
         </div>
+        <div className="flex justify-between mt-2.5 text-[12.5px] tabular-nums" style={{ color: "#9a9a9a" }}>
+          <span>{fmt(elapsed)}</span>
+          <span>{dur !== null ? fmt(dur) : "we własnym tempie"}</span>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center gap-11 mt-3">
+        <button type="button" onClick={prevExercise} className={iconBtn} aria-label="Poprzednie ćwiczenie">
+          <SkipBack size={24} className="fill-white" />
+        </button>
+        <button
+          type="button"
+          onClick={togglePlay}
+          className="w-[62px] h-[62px] rounded-full flex items-center justify-center transition active:scale-95"
+          style={{ background: "rgba(255,255,255,0.1)" }}
+          aria-label={playing ? "Pauza" : "Wznów"}
+        >
+          {playing ? <Pause size={26} className="fill-white" strokeWidth={0} /> : <Play size={26} className="fill-white ml-1" strokeWidth={0} />}
+        </button>
+        <button type="button" onClick={nextExercise} className={iconBtn} aria-label="Następne ćwiczenie">
+          <SkipForward size={24} className="fill-white" />
+        </button>
+      </div>
+
+      <div className="max-w-xl mx-auto w-full px-4 mt-3 flex items-center gap-3">
+        <button type="button" onClick={toggleVoice} className={iconBtn} aria-label={voiceOn ? "Wycisz lektora" : "Włącz lektora"} aria-pressed={voiceOn}>
+          {voiceOn ? <Volume2 size={21} /> : <VolumeX size={21} style={{ color: P.text2 }} />}
+        </button>
+        <div className="flex-1 min-w-0 h-12 flex items-center justify-center">{action}</div>
+        <button type="button" onClick={openInfo} className={iconBtn} aria-label="Jak wykonać ćwiczenie">
+          <Info size={21} />
+        </button>
+      </div>
+    </>
+  )
+
+  const still = stillOf(ex)
+
+  return (
+    <div className={`fixed inset-0 z-[60] bg-black text-white flex select-none ${landscape ? "flex-row" : "flex-col"}`}>
+      <Backdrop />
+
+      <div className="relative flex-1 min-h-0 min-w-0 flex flex-col">
+        {/* Top bar */}
+        <div className="relative z-10 flex items-center justify-between gap-3 px-5 shrink-0" style={{ paddingTop: "max(12px, env(safe-area-inset-top))" }}>
+          <div className="h-[50px] flex items-center">
+            <button type="button" onClick={requestClose} className="w-[38px] h-[38px] rounded-full flex items-center justify-center active:opacity-70" style={{ background: P.glass }} aria-label="Zamknij trening">
+              <X size={16} strokeWidth={2.4} />
+            </button>
+          </div>
+          <span className="text-[13px] font-semibold tabular-nums" style={{ color: P.text2 }}>
+            {step.ex + 1} / {exCount}
+          </span>
+          <button type="button" onClick={requestClose} className="h-[38px] px-[18px] rounded-full text-[13.5px] font-semibold active:opacity-70" style={{ background: P.glass }}>
+            Zakończ trening
+          </button>
+        </div>
+
+        {/* Footage, centred in whatever height is left */}
+        <div className="relative flex-1 min-h-0 my-2" onClick={togglePlay}>
+          <LoopMedia key={step.ex} ex={ex} playing={playing} />
+
+          {step.kind === "prep" && (
+            <div className="absolute top-2 inset-x-0 flex justify-center pointer-events-none">
+              <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur text-[11px] font-semibold uppercase tracking-[0.12em]">
+                Przygotuj się · <span className="tabular-nums">{Math.ceil(left)}</span>
+              </span>
+            </div>
+          )}
+
+          {step.kind === "rest" && (
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-[3px] flex flex-col items-center justify-center text-center pointer-events-none animate-in fade-in duration-300">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: P.success }}>Przerwa</p>
+              <p className="text-[64px] font-semibold tabular-nums leading-none mt-3 tracking-[-0.03em]">{fmt(left)}</p>
+              <p className="text-[15px] mt-3" style={{ color: P.text2 }}>Następnie seria {step.nextSet} z {step.sets}</p>
+            </div>
+          )}
+
+          {!playing && !exitOpen && !infoOpen && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-16 h-16 rounded-full bg-black/60 backdrop-blur flex items-center justify-center">
+                <Play size={26} className="fill-white ml-1" strokeWidth={0} />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div
+        className={landscape ? "relative shrink-0 flex flex-col justify-center py-3" : "relative shrink-0"}
+        style={landscape
+          ? { width: "min(400px, 48%)", paddingRight: "env(safe-area-inset-right)" }
+          : { paddingBottom: "max(16px, env(safe-area-inset-bottom))" }}
+      >
+        {cluster}
+      </div>
+
+      {infoOpen && (
+        <Sheet label="Jak wykonać" onClose={closeInfo} bg={P.cardAlt} radius={24}>
+          <div className="px-5 pt-3">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-[19px] font-semibold tracking-[-0.02em]">Jak wykonać</h3>
+              <SheetClose onClick={closeInfo} />
+            </div>
+            {still && (
+              <div className="w-full aspect-video rounded-[14px] overflow-hidden" style={{ background: P.card }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={still} alt="" className="w-full h-full object-cover" />
+              </div>
+            )}
+            <p className="mt-4 text-[18px] font-semibold tracking-[-0.02em] leading-snug">{ex?.name}</p>
+            <p className="mt-1 text-[13px]" style={{ color: P.text2 }}>{doseOf(item)}</p>
+            {item.notes && (
+              <div className="mt-4 rounded-[14px] p-3.5" style={{ background: P.card }}>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: P.accent }}>Wskazówka od fizjoterapeuty</p>
+                <p className="mt-1.5 text-[14.5px] leading-[1.45] text-white/90 whitespace-pre-line">{item.notes}</p>
+              </div>
+            )}
+            <p className="mt-3 text-[14.5px] leading-[1.45] whitespace-pre-line" style={{ color: P.text2 }}>
+              {ex?.description?.trim() || "Opis tego ćwiczenia pojawi się wkrótce. Na razie kieruj się nagraniem i przerwij, jeśli poczujesz ostry ból."}
+            </p>
+          </div>
+        </Sheet>
       )}
 
-      {/* Top bar */}
-      <div className="flex items-center gap-3 px-4 pt-4 pb-3 z-10">
-        <button onClick={requestClose} className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0" aria-label="Zakończ">
-          <X size={17} />
-        </button>
-        <div className="flex-1 flex gap-1">
-          {items.map((it, i) => (
-            <div key={it.id} className="h-1 flex-1 rounded-full bg-white/15 overflow-hidden">
-              <div
-                className="h-full bg-white transition-all"
-                style={{ width: `${i < step.ex ? 100 : i > step.ex ? 0 : Math.round(exerciseProgress * 100)}%` }}
-              />
+      {exitOpen && (
+        <Sheet label="Zakończyć trening?" onClose={closeExit} grabber={false}>
+          <div className="px-6 pt-6">
+            <h3 className="text-[22px] font-semibold tracking-[-0.03em]">Zakończyć trening?</h3>
+            <p className="mt-2.5 text-[14.5px] leading-[1.45]" style={{ color: P.text2 }}>
+              {doneCount > 0
+                ? `Masz za sobą ${doneCount} z ${exCount} ćwiczeń. Ukończone ćwiczenia są już zapisane.`
+                : "Nie ukończono jeszcze żadnego ćwiczenia w tej sesji."}
+            </p>
+            <div className="mt-[22px]">
+              <PrimaryPill onClick={closeExit}>Wróć do treningu</PrimaryPill>
             </div>
-          ))}
-        </div>
-        <button onClick={toggleVoice} className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0" aria-label={voiceOn ? "Wycisz głos" : "Włącz głos"}>
-          {voiceOn ? <Volume2 size={17} /> : <VolumeX size={17} className="text-white/50" />}
-        </button>
-      </div>
-
-      {/* Media */}
-      <div className="relative flex-1 min-h-0" onClick={togglePlay}>
-        <LoopMedia key={step.ex} ex={ex} playing={playing} />
-        {/* Prep keeps the clip fully visible — that's when the patient watches
-            how to get into position. The countdown itself is in the panel. */}
-        {step.kind === "prep" && (
-          <div className="absolute top-3 inset-x-0 flex justify-center pointer-events-none">
-            <span className="px-3 py-1.5 rounded-full bg-black/60 backdrop-blur text-xs font-semibold uppercase tracking-wider">
-              Przygotuj się · {Math.ceil(left)}
-            </span>
-          </div>
-        )}
-        {step.kind === "rest" && (
-          <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-center pointer-events-none">
-            <p className="text-sm uppercase tracking-widest text-white/60">Przerwa</p>
-            <p className="text-lg font-semibold mt-1">Następnie seria {step.nextSet} z {step.sets}</p>
-          </div>
-        )}
-        {!playing && !exitOpen && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-16 h-16 rounded-full bg-black/60 flex items-center justify-center">
-              <Pause size={28} />
+            <div className="mt-1">
+              {doneCount > 0 && <GhostAction onClick={finish}>Zakończ i zobacz podsumowanie</GhostAction>}
+              <GhostAction muted={doneCount > 0} onClick={onClose}>
+                {doneCount > 0 ? "Wyjdź bez podsumowania" : "Wyjdź z treningu"}
+              </GhostAction>
             </div>
           </div>
-        )}
-      </div>
-
-      {/* Bottom panel */}
-      <div className="bg-neutral-900 rounded-t-3xl px-5 pt-4 pb-6 z-10">
-        <div className="max-w-xl mx-auto">
-          <div className="flex items-start gap-2">
-            <div className="flex-1 min-w-0">
-              <p className="text-[11px] text-white/40">Ćwiczenie {step.ex + 1} z {exCount}</p>
-              <h2 className="text-lg font-bold leading-tight line-clamp-2">{ex?.name}</h2>
-            </div>
-            {(ex?.description || item.notes) && (
-              <button onClick={() => setInfoOpen((v) => !v)} className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${infoOpen ? "bg-white text-neutral-900" : "bg-white/10"}`} aria-label="Instrukcja">
-                <Info size={17} />
-              </button>
-            )}
-          </div>
-
-          {infoOpen && (
-            <div className="mt-3 max-h-40 overflow-y-auto rounded-xl bg-white/5 px-3.5 py-3 space-y-2">
-              {item.notes && <p className="text-sm text-amber-300 leading-relaxed">{item.notes}</p>}
-              {ex?.description && <p className="text-sm text-white/70 leading-relaxed whitespace-pre-line">{ex.description}</p>}
-            </div>
-          )}
-
-          {/* Main readout */}
-          <div className="mt-4 flex items-end justify-between gap-4">
-            <div>
-              {step.kind === "work" ? (
-                <p className="text-xs text-white/50">
-                  Seria {step.set} z {step.sets}
-                  {step.mode === "hold" && holdInfo && ` · powtórzenie ${holdInfo.rep} z ${step.reps}`}
-                </p>
-              ) : step.kind === "rest" ? (
-                <p className="text-xs text-white/50">Odpocznij</p>
-              ) : (
-                <p className="text-xs text-white/50">
-                  {[item.sets && `${item.sets} ${item.sets === 1 ? "seria" : item.sets < 5 ? "serie" : "serii"}`, item.reps && `${item.reps} powt.`, item.duration_seconds && `${item.duration_seconds} s`].filter(Boolean).join(" · ")}
-                </p>
-              )}
-              <p className="text-5xl font-bold tabular-nums leading-none mt-1.5">
-                {step.kind === "work" && step.mode === "reps"
-                  ? (step.reps ? `${step.reps}×` : fmt(elapsed))
-                  : step.kind === "work" && step.mode === "hold" && holdInfo
-                    ? Math.ceil(holdInfo.left)
-                    : fmt(left)}
-              </p>
-              <p className="text-xs text-white/40 mt-1.5 h-4">
-                {step.kind === "work" && step.mode === "reps" && (step.reps ? `powtórzeń · ${fmt(elapsed)}` : "we własnym tempie")}
-                {step.kind === "work" && step.mode === "hold" && holdInfo && (holdInfo.holding ? "Trzymaj" : "Rozluźnij")}
-                {step.kind === "work" && step.mode === "time" && "pozostało"}
-              </p>
-            </div>
-          </div>
-
-          {dur !== null && (
-            <div className="h-1.5 bg-white/10 rounded-full overflow-hidden mt-3">
-              <div className="h-full bg-green-400 rounded-full" style={{ width: `${frac * 100}%` }} />
-            </div>
-          )}
-
-          {/* Primary action */}
-          <div className="mt-4">
-            {step.kind === "work" && step.mode === "reps" ? (
-              <button onClick={advance} className="w-full h-12 rounded-2xl bg-green-500 hover:bg-green-600 font-semibold flex items-center justify-center gap-2">
-                <Check size={18} /> Seria zrobiona
-              </button>
-            ) : step.kind === "rest" ? (
-              <button onClick={advance} className="w-full h-12 rounded-2xl bg-white/10 font-semibold">Pomiń przerwę</button>
-            ) : step.kind === "prep" ? (
-              <button onClick={advance} className="w-full h-12 rounded-2xl bg-white/10 font-semibold">Jestem gotowy — start</button>
-            ) : (
-              <div className="h-12" />
-            )}
-          </div>
-
-          {/* Transport */}
-          <div className="flex items-center justify-center gap-8 mt-3">
-            <button onClick={prevExercise} className="w-11 h-11 rounded-full flex items-center justify-center text-white/70" aria-label="Poprzednie ćwiczenie">
-              <SkipBack size={22} />
-            </button>
-            <button onClick={togglePlay} className="w-14 h-14 rounded-full bg-white text-neutral-900 flex items-center justify-center" aria-label={playing ? "Pauza" : "Wznów"}>
-              {playing ? <Pause size={24} className="fill-neutral-900" /> : <Play size={24} className="fill-neutral-900 ml-0.5" />}
-            </button>
-            <button onClick={nextExercise} className="w-11 h-11 rounded-full flex items-center justify-center text-white/70" aria-label="Następne ćwiczenie">
-              <SkipForward size={22} />
-            </button>
-          </div>
-        </div>
-      </div>
+        </Sheet>
+      )}
     </div>
   )
 }
