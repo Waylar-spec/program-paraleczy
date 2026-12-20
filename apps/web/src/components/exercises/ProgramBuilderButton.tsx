@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from "react"
 import { Dumbbell } from "lucide-react"
 import { useProgramBuilder } from "@/store/programBuilder"
-import { ProgramBuilderPanel } from "./ProgramBuilderPanel"
 
 /** `block` = full-width button in the sidebar, preview opens to the right. */
 export function ProgramBuilderButton({ block = false }: { block?: boolean }) {
@@ -94,7 +93,6 @@ export function ProgramBuilderButton({ block = false }: { block?: boolean }) {
         </div>
       )}
 
-      <ProgramBuilderPanel />
     </div>
   )
 }

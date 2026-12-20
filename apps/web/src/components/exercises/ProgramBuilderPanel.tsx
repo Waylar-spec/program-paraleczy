@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from "react"
 import { useRouter } from "next/navigation"
+import { createPortal } from "react-dom"
 import {
   X, Trash2, Dumbbell, ChevronDown, ChevronUp, Send, FileText, ExternalLink,
   BookOpen, Search, Plus, ClipboardList, ArrowLeft, Save, Printer, Eye,
@@ -383,7 +384,8 @@ export function ProgramBuilderPanel() {
     }
   }
 
-  return (
+  // Portal to <body>: the sidebar uses backdrop-blur, which would trap a `fixed` overlay inside it.
+  return createPortal(
     <>
       <div className="fixed inset-0 z-[60] bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div className="bg-gray-50 w-full sm:max-w-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-screen sm:max-h-[90vh]">
@@ -1006,6 +1008,7 @@ export function ProgramBuilderPanel() {
       {previewItem && (
         <ExercisePreviewModal item={previewItem} onClose={() => setPreviewItem(null)} />
       )}
-    </>
+    </>,
+    document.body,
   )
 }

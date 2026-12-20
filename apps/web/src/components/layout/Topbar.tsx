@@ -15,6 +15,7 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import { ProgramBuilderButton } from "@/components/exercises/ProgramBuilderButton"
+import { ProgramBuilderPanel } from "@/components/exercises/ProgramBuilderPanel"
 
 const ACCENT = "#D8323C"
 
@@ -70,6 +71,9 @@ export function Topbar({ userName }: TopbarProps) {
 
   return (
     <>
+      {/* Rendered once for both layouts; portals itself to <body> */}
+      <ProgramBuilderPanel />
+
       {/* Desktop / tablet: sidebar */}
       <aside
         aria-label="Nawigacja"
