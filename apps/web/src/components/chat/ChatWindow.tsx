@@ -11,12 +11,15 @@ import { toast } from "sonner"
 
 interface Props {
   patientId: string
-  practitionerId: string
+  practitionerId?: string
   patientName: string
   initialMessages: Message[]
+  /** W dymku czatu (ChatDock): wypełnia okienko, wiadomości dociąga sam, „wstecz” wraca do listy. */
+  embedded?: boolean
+  onBack?: () => void
 }
 
-export function ChatWindow({ patientId, practitionerId, patientName, initialMessages }: Props) {
+export function ChatWindow({ patientId, patientName, initialMessages, embedded = false, onBack }: Props) {
   const [messages, setMessages] = useState<Message[]>(initialMessages)
   const [text, setText] = useState("")
   const [sending, setSending] = useState(false)
@@ -37,6 +40,18 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
       prev.some((m) => m.id === msg.id) ? prev.map((m) => (m.id === msg.id ? { ...m, ...msg } : m)) : [...prev, msg]
     )
   }
+
+  // W dymku nie ma danych z serwera — pobieramy od razu po otwarciu
+  useEffect(() => {
+    if (!embedded) return
+    let cancelled = false
+    getMessages(patientId).then((list) => {
+      if (cancelled) return
+      setMessages(list)
+      if (list.some((m) => m.sender_type === "patient" && !m.read_at)) markMessagesRead(patientId)
+    })
+    return () => { cancelled = true }
+  }, [embedded, patientId])
 
   // Nowe wiadomości od pacjenta i zmiany — odpytywanie co 5 s (patrz useLiveMessages)
   useLiveMessages(
@@ -108,12 +123,24 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
   }
 
   return (
-    <div className="flex flex-col bg-gray-50 fixed inset-x-0 top-14 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 md:static md:z-auto md:h-[calc(100vh-3.5rem)]">
+    <div
+      className={
+        embedded
+          ? "flex flex-col h-full min-h-0 bg-gray-50"
+          : "flex flex-col bg-gray-50 fixed inset-x-0 top-14 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 md:static md:z-auto md:h-[calc(100vh-3.5rem)]"
+      }
+    >
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 md:px-6 py-3 md:py-4 bg-white border-b border-gray-200 shrink-0">
-        <Link href="/komunikacja" prefetch={false} className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors">
-          <ArrowLeft size={16} />
-        </Link>
+      <div className={`flex items-center gap-3 bg-white border-b border-gray-200 shrink-0 ${embedded ? "px-3 py-2.5" : "px-4 md:px-6 py-3 md:py-4"}`}>
+        {onBack ? (
+          <button type="button" onClick={onBack} aria-label="Wróć do listy rozmów" className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors">
+            <ArrowLeft size={16} />
+          </button>
+        ) : (
+          <Link href="/komunikacja" prefetch={false} className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors">
+            <ArrowLeft size={16} />
+          </Link>
+        )}
         <div className="w-9 h-9 rounded-full bg-navy-100 flex items-center justify-center shrink-0">
           <span className="text-navy-700 font-semibold text-sm">
             {patientName.split(" ").map((n) => n[0]).join("").slice(0, 2)}
@@ -128,12 +155,12 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
           prefetch={false}
           className="ml-auto text-xs text-navy-600 hover:underline"
         >
-          Profil pacjenta →
+          {embedded ? "Profil →" : "Profil pacjenta →"}
         </Link>
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-4 md:px-6 py-4 space-y-3 bg-gray-50">
+      <div className={`flex-1 overflow-y-auto space-y-3 bg-gray-50 ${embedded ? "px-3 py-3" : "px-4 md:px-6 py-4"}`}>
         {messages.length === 0 && (
           <div className="text-center py-12 text-gray-400 text-sm">
             Brak wiadomości. Napisz pierwszą wiadomość.
@@ -186,7 +213,8 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
         disabled={sending}
         editing={editingId !== null}
         onCancelEdit={cancelEdit}
-        toolbar
+        toolbar={!embedded}
+        inset={embedded ? "px-3" : undefined}
         placeholder={`Wiadomość do ${patientName.split(" ")[0]}...`}
       />
     </div>

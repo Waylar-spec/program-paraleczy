@@ -404,3 +404,32 @@ export async function deleteConversation(patientId: string) {
   const { revalidatePath } = await import("next/cache")
   revalidatePath("/komunikacja")
 }
+
+/** Dymek czatu: łączna liczba nieprzeczytanych (lekko — tylko licznik). */
+export async function getUnreadTotal(): Promise<number> {
+  const supabase = await createClient()
+  const user = await getAuthUser()
+  if (!user) return 0
+  const { count } = await supabase
+    .from("messages")
+    .select("id", { count: "exact", head: true })
+    .eq("practitioner_id", user.id)
+    .eq("sender_type", "patient")
+    .is("read_at", null)
+    .is("deleted_at", null)
+  return count ?? 0
+}
+
+/** Dymek czatu na profilu pacjenta: imię i nazwisko do nagłówka okna. */
+export async function getChatTarget(patientId: string): Promise<{ id: string; name: string } | null> {
+  const supabase = await createClient()
+  const user = await getAuthUser()
+  if (!user) return null
+  const { data } = await supabase
+    .from("patients")
+    .select("id, first_name, last_name")
+    .eq("id", patientId)
+    .eq("practitioner_id", user.id)
+    .maybeSingle()
+  return data ? { id: data.id, name: `${data.first_name} ${data.last_name}`.trim() } : null
+}

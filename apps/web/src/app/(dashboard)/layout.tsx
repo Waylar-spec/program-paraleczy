@@ -2,6 +2,7 @@ import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { Topbar } from "@/components/layout/Topbar"
 import { NotesWidget } from "@/components/layout/NotesWidget"
+import { ChatDock } from "@/components/chat/ChatDock"
 import { Toaster } from "@/components/ui/sonner"
 
 export default async function DashboardLayout({
@@ -25,6 +26,7 @@ export default async function DashboardLayout({
       </main>
       <Toaster richColors position="top-right" />
       <NotesWidget />
+      <ChatDock />
     </div>
   )
 }
