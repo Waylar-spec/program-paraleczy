@@ -82,7 +82,7 @@ export function StepImagesUploader({ value, onChange, max = 4 }: Props) {
           — <ClipboardPaste size={11} /> Ctrl+V wkleja do następnego wolnego slotu
         </span>
       </label>
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
         {slots.map((url, i) => (
           <div key={i} className="relative aspect-square">
             {url ? (

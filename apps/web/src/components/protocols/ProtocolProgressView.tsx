@@ -211,7 +211,7 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
                       </div>
                     </div>
 
-                    <dl className="grid grid-cols-4 gap-4 text-xs shrink-0">
+                    <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2 text-xs shrink-0">
                       <div className="w-24">
                         <dt className="text-gray-400">Plan</dt>
                         <dd className="text-gray-700">{ph.plannedStart ? fmtRange(ph.plannedStart, ph.plannedEnd) : "—"}</dd>

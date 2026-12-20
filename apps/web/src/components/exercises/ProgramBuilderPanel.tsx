@@ -126,7 +126,7 @@ function ExercisePreviewModal({ item, onClose }: { item: BuilderExercise; onClos
   const isVideo = item.animatedGifUrl?.endsWith(".mp4") || item.animatedGifUrl?.endsWith(".webm")
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[70] bg-black/70 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
@@ -385,7 +385,7 @@ export function ProgramBuilderPanel() {
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="fixed inset-0 z-[60] bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div className="bg-gray-50 w-full sm:max-w-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-screen sm:max-h-[90vh]">
 
           {/* ── EDITOR VIEW ──────────────────────────────────────── */}
@@ -454,7 +454,7 @@ export function ProgramBuilderPanel() {
                   <>
                     {/* Exercise grid */}
                     {exercises.length > 0 && (
-                      <div className="grid grid-cols-3 gap-3">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         {exercises.map((item) => (
                           <BuilderCard key={item.itemId} item={item} onPreview={setPreviewItem} />
                         ))}

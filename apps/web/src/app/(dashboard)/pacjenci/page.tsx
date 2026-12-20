@@ -21,7 +21,7 @@ export default async function PacjenciPage({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-gray-900">Pacjenci</h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -34,7 +34,7 @@ export default async function PacjenciPage({
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 border-b border-gray-200">
+      <div className="flex gap-1 border-b border-gray-200 overflow-x-auto">
         {([
           { key: "all", href: "/pacjenci", label: "Wszyscy" },
           { key: "inactive", href: "/pacjenci?nieaktywni=1", label: `Nieaktywni ${INACTIVE_MONTHS}+ mies.` },
@@ -44,7 +44,7 @@ export default async function PacjenciPage({
             key={tab.key}
             href={tab.href}
             prefetch={false}
-            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
+            className={`px-3 sm:px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap ${
               view === tab.key
                 ? "border-navy-500 text-navy-600"
                 : "border-transparent text-gray-500 hover:text-gray-700"

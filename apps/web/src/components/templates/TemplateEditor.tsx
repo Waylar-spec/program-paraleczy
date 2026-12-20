@@ -230,9 +230,9 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
   const alreadyAdded = new Set(items.map((item) => item.exercises?.id).filter(Boolean))
 
   return (
-    <div className="grid grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
       {/* Left: current items */}
-      <div className="col-span-2 space-y-3">
+      <div className="lg:col-span-2 space-y-3 min-w-0">
         <div className="flex items-center justify-between">
           <h2 className="font-semibold text-gray-900">
             Ćwiczenia w programie
@@ -633,7 +633,7 @@ function ExerciseItem({
 
       {expanded && (
         <div className="border-t border-gray-100 px-4 pb-4 pt-3 space-y-3">
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {[
               { label: "Serie", key: "sets" as const, placeholder: "3" },
               { label: "Powt.", key: "reps" as const, placeholder: "12" },

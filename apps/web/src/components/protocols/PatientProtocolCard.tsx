@@ -136,7 +136,7 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId }: Props) {
   return (
     <div className="rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
       {/* Header */}
-      <div className="flex items-center justify-between p-3 bg-gray-50/50 rounded-t-lg">
+      <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-gray-50/50 rounded-t-lg">
         <div className="min-w-0 flex-1">
           {editingName ? (
             <div className="flex items-center gap-1.5">

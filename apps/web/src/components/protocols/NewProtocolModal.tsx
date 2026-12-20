@@ -95,7 +95,7 @@ export function NewProtocolModal() {
               placeholder="np. Rekonstrukcja więzadła krzyżowego"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="np-part">Okolica ciała</Label>
               <select

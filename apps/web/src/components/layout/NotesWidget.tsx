@@ -113,11 +113,11 @@ export function NotesWidget() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50">
       {open && (
         <div
           ref={panelRef}
-          className="absolute bottom-full right-0 mb-3 w-80 sm:w-96 bg-white rounded-2xl border border-gray-200 shadow-xl overflow-hidden flex flex-col max-h-[32rem]"
+          className="absolute bottom-full right-0 mb-3 w-[calc(100vw-2rem)] max-w-96 sm:w-96 bg-white rounded-2xl border border-gray-200 shadow-xl overflow-hidden flex flex-col max-h-[32rem]"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 shrink-0">

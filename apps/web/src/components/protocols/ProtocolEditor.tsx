@@ -245,7 +245,7 @@ function PhaseCard({
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5 col-span-2">
                   <Label className="text-xs">Nazwa fazy</Label>
                   <Input value={form.name} onChange={(e) => update("name", e.target.value)} className="h-8 text-sm" />
@@ -379,7 +379,7 @@ function AddPhaseForm({
     <div className="bg-white rounded-xl border-2 border-dashed border-navy-100 p-4">
       <p className="text-sm font-semibold text-gray-900 mb-3">Nowa faza</p>
       <form onSubmit={handleSubmit} className="space-y-3">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1.5 col-span-2">
             <Label className="text-xs">Nazwa fazy *</Label>
             <Input value={form.name} onChange={(e) => update("name", e.target.value)} className="h-8 text-sm" required />

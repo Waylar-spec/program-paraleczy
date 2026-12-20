@@ -17,7 +17,7 @@ export function LibraryTabs() {
 
   return (
     <div className="border-b border-gray-200">
-      <nav className="flex gap-6">
+      <nav className="flex gap-5 sm:gap-6 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0 [scrollbar-width:none]">
         {TABS.map((tab) => {
           const isActive = pathname === tab.href
           return (

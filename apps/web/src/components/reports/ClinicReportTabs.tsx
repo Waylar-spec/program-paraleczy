@@ -80,13 +80,13 @@ export function ClinicReportTabs({ report, initialTab }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-1 border-b border-gray-200">
+      <div className="flex gap-1 border-b border-gray-200 overflow-x-auto">
         {TABS.map((t) => (
           <button
             key={t.key}
             type="button"
             onClick={() => selectTab(t.key)}
-            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors inline-flex items-center gap-2 ${
+            className={`px-3 sm:px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors inline-flex items-center gap-2 whitespace-nowrap ${
               tab === t.key ? "border-navy-500 text-navy-600" : "border-transparent text-gray-500 hover:text-gray-700"
             }`}
           >
@@ -102,7 +102,7 @@ export function ClinicReportTabs({ report, initialTab }: Props) {
         ))}
       </div>
 
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
         <p className="text-sm text-gray-500 max-w-3xl">{description[tab]}</p>
         <a
           href={csvHref}

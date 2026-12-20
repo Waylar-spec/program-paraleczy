@@ -51,7 +51,7 @@ export default async function MigracjaPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-white rounded-xl border border-gray-200 p-4">
           <p className="text-2xl font-semibold text-gray-900">{plan.replace.length}</p>
           <p className="text-sm text-gray-500">ćwiczeń dostaje Twoje wideo i głos</p>

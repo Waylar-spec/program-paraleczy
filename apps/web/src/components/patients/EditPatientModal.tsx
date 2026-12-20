@@ -71,10 +71,10 @@ export function EditPatientModal({ patient }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4"
       onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}
     >
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
           <h2 className="font-semibold text-gray-900">Edytuj dane pacjenta</h2>
           <button onClick={() => setOpen(false)} className="p-1.5 rounded-lg hover:bg-gray-100">
@@ -83,7 +83,7 @@ export function EditPatientModal({ patient }: Props) {
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 space-y-3">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-xs font-medium text-gray-700">Imię *</label>
               <input value={form.firstName} onChange={(e) => set("firstName", e.target.value)} required
@@ -96,7 +96,7 @@ export function EditPatientModal({ patient }: Props) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-xs font-medium text-gray-700">E-mail</label>
               <input type="email" value={form.email} onChange={(e) => set("email", e.target.value)}

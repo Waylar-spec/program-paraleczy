@@ -449,7 +449,7 @@ function EditMode({ exercise, onClose, onSaved }: {
           <textarea value={form.description} onChange={e => update("description", e.target.value)} rows={3} placeholder="Opis wykonania ćwiczenia..." className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 resize-none" />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-gray-700">Okolica ciała</label>
             <select className={selectCls} value={form.bodyPart} onChange={e => update("bodyPart", e.target.value)}>
@@ -478,7 +478,7 @@ function EditMode({ exercise, onClose, onSaved }: {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1.5"><label className="text-xs font-medium text-gray-700">Serie</label><input type="number" min="1" className={inputCls} value={form.defaultSets} onChange={e => update("defaultSets", e.target.value)} placeholder="3" /></div>
           <div className="space-y-1.5"><label className="text-xs font-medium text-gray-700">Powtórzenia</label><input type="number" min="1" className={inputCls} value={form.defaultReps} onChange={e => update("defaultReps", e.target.value)} placeholder="12" /></div>
           <div className="space-y-1.5"><label className="text-xs font-medium text-gray-700">Czas (s)</label><input type="number" min="1" className={inputCls} value={form.defaultDuration} onChange={e => update("defaultDuration", e.target.value)} placeholder="30" /></div>
@@ -604,7 +604,7 @@ export function ExerciseDetailModal({ exercise: initialExercise, onClose }: Prop
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-xl overflow-hidden flex flex-col max-h-[90vh]">

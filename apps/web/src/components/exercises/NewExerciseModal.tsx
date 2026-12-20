@@ -186,7 +186,7 @@ export function NewExerciseModal() {
             <Textarea id="ex-desc" value={form.description} onChange={e => update("description", e.target.value)} placeholder="Opis wykonania ćwiczenia..." rows={3} />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label>Okolica ciała</Label>
               <select value={form.bodyPart} onChange={e => update("bodyPart", e.target.value)} className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50">
@@ -215,7 +215,7 @@ export function NewExerciseModal() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5"><Label>Serie</Label><Input type="number" min="1" max="20" value={form.defaultSets} onChange={e => update("defaultSets", e.target.value)} placeholder="3" /></div>
             <div className="space-y-1.5"><Label>Powtórzenia</Label><Input type="number" min="1" max="100" value={form.defaultReps} onChange={e => update("defaultReps", e.target.value)} placeholder="12" /></div>
             <div className="space-y-1.5"><Label>Czas (s)</Label><Input type="number" min="1" value={form.defaultDuration} onChange={e => update("defaultDuration", e.target.value)} placeholder="30" /></div>

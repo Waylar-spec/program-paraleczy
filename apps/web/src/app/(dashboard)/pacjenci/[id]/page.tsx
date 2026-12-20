@@ -54,7 +54,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
       </Link>
 
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-gray-900">
             {fullName}
@@ -72,7 +72,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <Link
             href={`/komunikacja/${id}`}
             prefetch={false}
@@ -89,9 +89,9 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
         {/* Main */}
-        <div className="col-span-2 space-y-4">
+        <div className="lg:col-span-2 space-y-4 min-w-0">
           {/* Protokoły rehabilitacyjne */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
             <div className="flex items-center justify-between mb-4">

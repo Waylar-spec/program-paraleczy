@@ -41,6 +41,8 @@ const PAGE_SIZE = 40
 
 export function ExerciseLibrary({ exercises }: Props) {
   const [search, setSearch] = useState("")
+  // Phones: the filter sidebar folds away behind a "Filtry" button.
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [onlyOwn, setOnlyOwn] = useState(false)
   const [onlyPublic, setOnlyPublic] = useState(false)
   const [onlyStaged, setOnlyStaged] = useState(false)
@@ -167,9 +169,9 @@ export function ExerciseLibrary({ exercises }: Props) {
   }, [bodyPartCounts, bodyPartSearch, showAllBodyParts])
 
   return (
-    <div className="flex gap-6">
+    <div className="flex flex-col md:flex-row gap-4 md:gap-6">
       {/* ── Sidebar ──────────────────────────────────────────── */}
-      <aside className="w-56 shrink-0 space-y-5">
+      <aside className={`${filtersOpen ? "block" : "hidden"} md:block md:w-56 shrink-0 space-y-5 bg-white md:bg-transparent rounded-xl border border-gray-200 md:border-0 p-4 md:p-0`}>
         {/* Filter header */}
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">
@@ -332,7 +334,7 @@ export function ExerciseLibrary({ exercises }: Props) {
       {/* ── Main grid ─────────────────────────────────────────── */}
       <div className="flex-1 min-w-0 space-y-4">
         {/* Search + count */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <div className="relative flex-1 max-w-md">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
@@ -347,7 +349,16 @@ export function ExerciseLibrary({ exercises }: Props) {
               </button>
             )}
           </div>
-          <span className="text-xs text-gray-400 shrink-0">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((v) => !v)}
+            className={`md:hidden inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border text-sm shrink-0 ${
+              filtersOpen || hasActiveFilters ? "border-navy-300 bg-navy-50 text-navy-700" : "border-gray-200 bg-white text-gray-600"
+            }`}
+          >
+            <Filter size={14} /> Filtry
+          </button>
+          <span className="text-xs text-gray-400 shrink-0 hidden sm:inline">
             {filtered.length} {filtered.length === 1 ? "ćwiczenie" : filtered.length < 5 ? "ćwiczenia" : "ćwiczeń"}
           </span>
         </div>
@@ -396,7 +407,7 @@ export function ExerciseLibrary({ exercises }: Props) {
         {/* Grid */}
         {filtered.length > 0 ? (
           <>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
               {filtered.slice(0, visibleCount).map((exercise) => (
                 <ExerciseCard key={exercise.id} exercise={exercise} />
               ))}

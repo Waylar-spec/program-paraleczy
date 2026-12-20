@@ -75,7 +75,7 @@ export function OutcomesSectionSkeleton() {
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4 animate-pulse">
       <div className="h-4 w-32 bg-gray-100 rounded" />
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="h-16 bg-gray-50 rounded-lg" />
         ))}

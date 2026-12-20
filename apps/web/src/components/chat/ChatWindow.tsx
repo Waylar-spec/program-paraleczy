@@ -108,9 +108,9 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
   }
 
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)]">
+    <div className="flex flex-col bg-gray-50 fixed inset-x-0 top-14 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 md:static md:z-auto md:h-[calc(100vh-3.5rem)]">
       {/* Header */}
-      <div className="flex items-center gap-3 px-6 py-4 bg-white border-b border-gray-200 shrink-0">
+      <div className="flex items-center gap-3 px-4 md:px-6 py-3 md:py-4 bg-white border-b border-gray-200 shrink-0">
         <Link href="/komunikacja" prefetch={false} className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors">
           <ArrowLeft size={16} />
         </Link>
@@ -133,7 +133,7 @@ export function ChatWindow({ patientId, practitionerId, patientName, initialMess
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3 bg-gray-50">
+      <div className="flex-1 overflow-y-auto px-4 md:px-6 py-4 space-y-3 bg-gray-50">
         {messages.length === 0 && (
           <div className="text-center py-12 text-gray-400 text-sm">
             Brak wiadomości. Napisz pierwszą wiadomość.

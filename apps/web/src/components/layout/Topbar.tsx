@@ -17,13 +17,16 @@ import { cn } from "@/lib/utils"
 import { ProgramBuilderButton } from "@/components/exercises/ProgramBuilderButton"
 
 const navItems = [
-  { href: "/dzis", label: "Dziś", icon: LayoutDashboard },
-  { href: "/biblioteka", label: "Biblioteka", icon: BookOpen },
-  { href: "/pacjenci", label: "Pacjenci", icon: Users },
-  { href: "/komunikacja", label: "Komunikacja", icon: MessageCircle },
-  { href: "/raporty", label: "Raporty", icon: FileBarChart },
-  { href: "/ustawienia", label: "Ustawienia", icon: SlidersHorizontal },
+  { href: "/dzis", label: "Dziś", short: "Dziś", icon: LayoutDashboard },
+  { href: "/biblioteka", label: "Biblioteka", short: "Biblioteka", icon: BookOpen },
+  { href: "/pacjenci", label: "Pacjenci", short: "Pacjenci", icon: Users },
+  { href: "/komunikacja", label: "Komunikacja", short: "Czat", icon: MessageCircle },
+  { href: "/raporty", label: "Raporty", short: "Raporty", icon: FileBarChart },
+  { href: "/ustawienia", label: "Ustawienia", short: "Ustawienia", icon: SlidersHorizontal },
 ]
+
+/** On phones the menu moves to a bottom tab bar; settings stay in the avatar menu. */
+const mobileNav = navItems.filter((i) => i.href !== "/ustawienia")
 
 interface TopbarProps {
   userName?: string
@@ -45,15 +48,16 @@ export function Topbar({ userName }: TopbarProps) {
   }
 
   return (
-    <header className="h-14 border-b border-gray-200 bg-white flex items-center px-6 gap-8 sticky top-0 z-50">
+    <>
+    <header className="h-14 border-b border-gray-200 bg-white flex items-center px-4 md:px-6 gap-4 lg:gap-8 sticky top-0 z-50">
       {/* Logo */}
       <Link href="/dzis" prefetch={false} className="flex items-center gap-2 shrink-0">
         <Image src="/logo.png" alt="Para Leczy" width={28} height={28} className="rounded-md" />
-        <span className="font-semibold text-gray-900 text-sm">Para Leczy</span>
+        <span className="font-semibold text-gray-900 text-sm hidden min-[380px]:inline md:hidden lg:inline">Para Leczy</span>
       </Link>
 
       {/* Nav */}
-      <nav className="flex items-center gap-1">
+      <nav className="hidden md:flex items-center gap-1 min-w-0">
         {navItems.map(({ href, label, icon: Icon }) => {
           const active = pathname.startsWith(href)
           return (
@@ -62,7 +66,7 @@ export function Topbar({ userName }: TopbarProps) {
               href={href}
               prefetch={false}
               className={cn(
-                "flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                "flex items-center gap-2 px-2.5 lg:px-3 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap",
                 active
                   ? "text-navy-600 bg-navy-50"
                   : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
@@ -88,7 +92,7 @@ export function Topbar({ userName }: TopbarProps) {
                 {initials}
               </AvatarFallback>
             </Avatar>
-            <span className="hidden sm:inline font-medium">{userName}</span>
+            <span className="hidden xl:inline font-medium">{userName}</span>
             <ChevronDown size={14} className="text-gray-400" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
@@ -108,5 +112,30 @@ export function Topbar({ userName }: TopbarProps) {
         </DropdownMenu>
       </div>
     </header>
+
+    {/* Mobile bottom tab bar */}
+    <nav
+      className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 flex"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    >
+      {mobileNav.map(({ href, short, icon: Icon }) => {
+        const active = pathname.startsWith(href)
+        return (
+          <Link
+            key={href}
+            href={href}
+            prefetch={false}
+            className={cn(
+              "flex-1 h-14 flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium",
+              active ? "text-navy-600" : "text-gray-500"
+            )}
+          >
+            <Icon size={20} strokeWidth={active ? 2.2 : 1.8} />
+            {short}
+          </Link>
+        )
+      })}
+    </nav>
+    </>
   )
 }

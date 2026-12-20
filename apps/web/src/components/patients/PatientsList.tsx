@@ -342,8 +342,8 @@ export function PatientsList({
       >
         {/* Table header */}
         <div
-          className={`grid gap-4 px-5 py-3 border-b border-gray-100 text-xs font-medium text-gray-500 uppercase tracking-wide ${
-            isArchived ? "grid-cols-[40px_1fr_120px_auto]" : "grid-cols-[40px_1fr_120px_1fr]"
+          className={`grid gap-x-3 sm:gap-4 px-4 sm:px-5 py-3 border-b border-gray-100 text-xs font-medium text-gray-500 uppercase tracking-wide ${
+            isArchived ? "grid-cols-[28px_1fr_auto] sm:grid-cols-[40px_1fr_120px_auto]" : "grid-cols-[28px_1fr] sm:grid-cols-[40px_1fr_120px_1fr]"
           }`}
         >
           <div className="flex justify-center">
@@ -356,8 +356,8 @@ export function PatientsList({
             />
           </div>
           <div>Pacjent</div>
-          <div>Rok ur.</div>
-          <div>{isArchived ? "Akcje" : "Aktywny program"}</div>
+          <div className="hidden sm:block">Rok ur.</div>
+          <div className={isArchived ? "" : "hidden sm:block"}>{isArchived ? "Akcje" : "Aktywny program"}</div>
         </div>
 
         {/* Rows */}
@@ -410,7 +410,7 @@ export function PatientsList({
                   ) : null}
                 </div>
 
-                <div className="text-sm text-gray-600">{patient.birth_year ?? "—"}</div>
+                <div className="hidden sm:block text-sm text-gray-600">{patient.birth_year ?? "—"}</div>
               </>
             )
 
@@ -418,7 +418,7 @@ export function PatientsList({
               return (
                 <div
                   key={patient.id}
-                  className={`grid grid-cols-[40px_1fr_120px_auto] gap-4 px-5 py-3.5 border-b border-gray-50 items-center last:border-0 transition-colors ${
+                  className={`grid grid-cols-[28px_1fr_auto] sm:grid-cols-[40px_1fr_120px_auto] gap-x-3 sm:gap-4 px-4 sm:px-5 py-3.5 border-b border-gray-50 items-center last:border-0 transition-colors ${
                     isConfirming ? "bg-red-50" : selected.has(patient.id) ? "bg-navy-50/50" : ""
                   }`}
                 >
@@ -470,13 +470,13 @@ export function PatientsList({
                 key={patient.id}
                 href={`/pacjenci/${patient.id}`}
                 prefetch={false}
-                className={`grid grid-cols-[40px_1fr_120px_1fr] gap-4 px-5 py-3.5 border-b border-gray-50 hover:bg-gray-50 transition-colors items-center last:border-0 ${
+                className={`grid grid-cols-[28px_1fr] sm:grid-cols-[40px_1fr_120px_1fr] gap-x-3 gap-y-1 sm:gap-4 px-4 sm:px-5 py-3.5 border-b border-gray-50 hover:bg-gray-50 transition-colors items-center last:border-0 ${
                   selected.has(patient.id) ? "bg-navy-50/50" : ""
                 }`}
               >
                 {rowContent}
 
-                <div>
+                <div className="col-start-2 sm:col-start-auto min-w-0">
                   {activeProgram ? (
                     <div>
                       <p className="text-sm text-navy-600 font-medium leading-tight">

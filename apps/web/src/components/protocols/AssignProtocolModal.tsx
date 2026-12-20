@@ -227,7 +227,7 @@ export function AssignProtocolModal({ patientId, protocols }: Props) {
               <p className="text-xs text-gray-400">Pacjent zobaczy tę nazwę zamiast domyślnej nazwy protokołu</p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label htmlFor="ap-start">Data rozpoczęcia *</Label>
                 <Input

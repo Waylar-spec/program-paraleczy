@@ -16,8 +16,8 @@ export default function PatientLoading() {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2 space-y-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
+        <div className="lg:col-span-2 space-y-4">
           {[28, 20, 44].map((h, i) => (
             <div key={i} className="bg-white rounded-xl border border-gray-200 p-5">
               <div className="h-5 w-48 rounded bg-gray-200 mb-4" />
