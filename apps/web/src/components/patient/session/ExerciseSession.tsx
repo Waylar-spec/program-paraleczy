@@ -7,6 +7,7 @@ import { BreathingPlayer } from "../BreathingPlayer"
 import { TimedSessionCard } from "../TimedSessionCard"
 import { VoiceCueButton, hasMatchingVoiceCue } from "../VoiceCueButton"
 import { VasPainModal } from "../VasPainModal"
+import { ExerciseFlagButton } from "@/components/feedback/ExerciseFlagButton"
 import { DescriptionFormatter } from "./DescriptionFormatter"
 import { ExerciseRow } from "./ExerciseRow"
 import { ExerciseThumb } from "./ExerciseThumb"
@@ -27,6 +28,8 @@ interface Props {
   showVasOnComplete: boolean
   phaseInfo?: PhaseInfo
   onStartGuided?: () => void
+  /** Patient access code: enables the "Zgłoś" flag button (bolesne / za trudne / …). */
+  kod?: string
 }
 
 function getEmbedUrl(url: string): string | null {
@@ -40,7 +43,7 @@ function getEmbedUrl(url: string): string | null {
 const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`
 
 export function ExerciseSession({
-  item, index, total, isDone, onMark, onClose, onNext, nextItem, nextDone, showVasOnComplete, phaseInfo, onStartGuided,
+  item, index, total, isDone, onMark, onClose, onNext, nextItem, nextDone, showVasOnComplete, phaseInfo, onStartGuided, kod,
 }: Props) {
   const [timerActive, setTimerActive] = useState(false)
   const [timeLeft, setTimeLeft] = useState(item.duration_seconds ?? 0)
@@ -227,6 +230,11 @@ export function ExerciseSession({
               <PillButton variant="dark" height={46} onClick={onStartGuided} className="text-[14px] font-medium">
                 <Play size={14} className="fill-white" /> Ćwicz z prowadzeniem
               </PillButton>
+            ) : null}
+            {kod && ex ? (
+              <div className="flex justify-center pt-1">
+                <ExerciseFlagButton kod={kod} programItemId={item.id} exerciseName={ex.name} appearance="pill" />
+              </div>
             ) : null}
           </div>
         </div>

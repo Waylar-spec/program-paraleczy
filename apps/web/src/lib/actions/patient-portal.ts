@@ -2,6 +2,7 @@
 
 import { createServiceClient } from "@/lib/supabase/service"
 import { withMigratedMedia } from "@/lib/media-migration"
+import { dbValueToDayKey, toDayKey } from "@/lib/analytics/patient-progress"
 
 export async function getPatientByCode(code: string) {
   const supabase = createServiceClient()
@@ -134,14 +135,19 @@ export async function getPatientProtocolsForPortal(patientId: string) {
 
 export async function getTodayLogs(patientId: string, programId: string) {
   const supabase = createServiceClient()
-  const today = new Date().toISOString().split("T")[0]
+  // "Today" is the patient's day in Poland, not the UTC day (logged_at is stored as UTC
+  // without a zone). Fetch a 36 h window, then keep logs whose Warsaw day is today.
+  const since = new Date(Date.now() - 36 * 3600 * 1000).toISOString().slice(0, 19)
+  const today = toDayKey(new Date())
 
   const { data } = await supabase
     .from("patient_exercise_logs")
-    .select("program_item_id")
+    .select("program_item_id, logged_at")
     .eq("patient_id", patientId)
     .eq("program_id", programId)
-    .gte("logged_at", `${today}T00:00:00`)
+    .gte("logged_at", since)
 
-  return (data ?? []).map((l) => l.program_item_id as string)
+  return (data ?? [])
+    .filter((l) => l.logged_at && dbValueToDayKey(l.logged_at as string) === today)
+    .map((l) => l.program_item_id as string)
 }

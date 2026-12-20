@@ -91,6 +91,8 @@ export type AlertType =
   | "low_adherence"
   | "program_ending"
   | "program_ended"
+  | "patient_feedback"
+  | "phase_ready"
 
 export type PatientAlert = {
   /** Stabilny klucz: `${type}:${patientId}` (+ id ankiety dla survey_overdue). */
@@ -127,6 +129,8 @@ export const ALERT_TYPE_LABEL: Record<AlertType, string> = {
   low_adherence: "Niskie wykonanie",
   program_ending: "Koniec programu",
   program_ended: "Program zakończony",
+  patient_feedback: "Opinia pacjenta",
+  phase_ready: "Gotowy do kolejnej fazy",
 }
 
 /** Surowe wiersze z bazy (kształt jak z Supabase). */
@@ -668,6 +672,8 @@ const TYPE_ORDER: Record<AlertType, number> = {
   low_adherence: 6,
   program_ending: 7,
   program_ended: 8,
+  patient_feedback: 9,
+  phase_ready: 10,
 }
 
 /** Wszystkie alerty, posortowane: waga → typ → najnowsze zdarzenie. */

@@ -91,6 +91,8 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
           if (it) return handleMark(it, pain, true)
         }}
         onClose={() => setGuided(null)}
+        kod={kod}
+        programId={program.id}
       />
     )
   }
@@ -114,6 +116,7 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
         showVasOnComplete={isLastUndone}
         phaseInfo={phaseInfo}
         onStartGuided={isGuidedExercise(active) ? () => startGuided([active]) : undefined}
+        kod={kod}
       />
     )
   }

@@ -10,6 +10,7 @@ import { LoopMedia, stillOf } from "./player/LoopMedia"
 import { ExerciseCarousel, type ActiveCardView, type CarouselItem } from "./player/ExerciseCarousel"
 import { PlayerIntro } from "./player/PlayerIntro"
 import { PlayerFinish } from "./player/PlayerFinish"
+import { SessionFeedbackForm } from "@/components/feedback/SessionFeedbackForm"
 import { Backdrop } from "./player/Backdrop"
 import { GhostAction, PrimaryPill, Sheet, SheetClose } from "./player/Sheet"
 import { fmt, setsWord } from "./player/format"
@@ -291,11 +292,14 @@ interface Props {
   /** Called when the last set of an exercise is finished. */
   onExerciseDone: (itemId: string, pain: number | null) => Promise<void> | void
   onClose: () => void
+  /** Patient access code + program id: enable the session feedback form after the pain rating. */
+  kod?: string
+  programId?: string
 }
 
 type Phase = "intro" | "running" | "finished"
 
-export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
+export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }: Props) {
   const steps = useMemo(() => buildSteps(items), [items])
   const totalEstimate = useMemo(() => estimateTotalSec(steps), [steps])
   const sounds = useSounds()
@@ -313,6 +317,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
   const [exitOpen, setExitOpen] = useState(false)
   const [doneIds, setDoneIds] = useState<string[]>([])
   const [showVas, setShowVas] = useState(false)
+  const [showFeedback, setShowFeedback] = useState(false)
   /** Mirrors pendingFinalRef for rendering. */
   const [hasPendingFinal, setHasPendingFinal] = useState(false)
   /** Audio unlock on the start tap can take up to 1.5 s. */
@@ -614,7 +619,16 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose }: Props) {
               setHasPendingFinal(false)
               setPainGiven(pain)
               if (id) logItem(id, pain)
+              if (kod && programId) setShowFeedback(true)
             }}
+          />
+        )}
+        {showFeedback && kod && programId && (
+          <SessionFeedbackForm
+            kod={kod}
+            programId={programId}
+            onDone={() => setShowFeedback(false)}
+            onSkip={() => setShowFeedback(false)}
           />
         )}
       </PlayerFinish>

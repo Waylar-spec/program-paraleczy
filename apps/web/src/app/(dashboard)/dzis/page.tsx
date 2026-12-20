@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation"
 import { getDashboardData } from "@/lib/analytics/dashboard"
+import { loadExtraAlerts } from "@/lib/analytics/extra-alerts"
+import { getAuthUser } from "@/lib/supabase/server"
 import { KpiRow } from "@/components/dashboard/KpiRow"
 import { AlertList } from "@/components/dashboard/AlertList"
 import { ActivityFeed } from "@/components/dashboard/ActivityFeed"
@@ -9,8 +11,12 @@ export const metadata = { title: "Dziś — Para Leczy" }
 
 export default async function DzisPage() {
   const now = new Date()
-  const data = await getDashboardData(now)
+  const user = await getAuthUser()
+  if (!user) redirect("/login")
+  const [data, extra] = await Promise.all([getDashboardData(now), loadExtraAlerts(user.id)])
   if (!data) redirect("/login")
+  const order = { high: 0, medium: 1, low: 2 } as const
+  const alerts = [...data.alerts, ...extra].sort((a, b) => order[a.severity] - order[b.severity])
 
   const dateLabel = now.toLocaleDateString("pl-PL", {
     weekday: "long",
@@ -30,7 +36,7 @@ export default async function DzisPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <div className="lg:col-span-2">
-          <AlertList alerts={data.alerts} />
+          <AlertList alerts={alerts} />
         </div>
         <div className="space-y-6">
           <EndingPrograms programs={data.endingSoon} days={data.config.endingSoonDays} />

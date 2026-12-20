@@ -11,8 +11,7 @@ import {
   SmartphoneNfc,
   TrendingDown,
   UserX,
-  CheckCircle2,
-} from "lucide-react"
+  CheckCircle2, MessageSquareWarning, ArrowUpRight } from "lucide-react"
 import {
   ALERT_TYPE_LABEL,
   SEVERITY_LABEL,
@@ -32,6 +31,8 @@ const TYPE_ICON: Record<AlertType, typeof Flame> = {
   low_adherence: TrendingDown,
   program_ending: CalendarClock,
   program_ended: CalendarX,
+  patient_feedback: MessageSquareWarning,
+  phase_ready: ArrowUpRight,
 }
 
 const SEVERITY_STYLE: Record<AlertSeverity, { dot: string; icon: string; badge: string }> = {
