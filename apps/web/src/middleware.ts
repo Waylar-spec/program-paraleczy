@@ -33,6 +33,7 @@ export async function middleware(request: NextRequest) {
 // Tight matcher — only runs on actual app pages, not on API/static/assets
 export const config = {
   matcher: [
+    "/dzis/:path*",
     "/biblioteka/:path*",
     "/pacjenci/:path*",
     "/ustawienia/:path*",
