@@ -5,7 +5,7 @@ import {
   X, Play, Pause, SkipBack, SkipForward, Info, Check, ChevronsRight, Volume2, VolumeX,
 } from "lucide-react"
 import { VasPainModal } from "./VasPainModal"
-import { hasMatchingVoiceCue } from "./VoiceCueButton"
+import { voiceUrlOf } from "./VoiceCueButton"
 import { LoopMedia, stillOf } from "./player/LoopMedia"
 import { ExerciseCarousel, type ActiveCardView, type CarouselItem } from "./player/ExerciseCarousel"
 import { PlayerIntro } from "./player/PlayerIntro"
@@ -85,7 +85,7 @@ function stepDur(s: Step): number | null {
 
 function hasCue(item: PlayerItem) {
   const ex = exOf(item)
-  return !!ex && hasMatchingVoiceCue(ex)
+  return !!ex && !!voiceUrlOf(ex)
 }
 
 /** The first set of an exercise that starts without a prep step: its voice
@@ -389,7 +389,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
       sounds.playCue(TALK[s.talk].url)
     } else if (s.kind === "prep" || opensWithCue(steps, i)) {
       const cueEx = exOf(items[s.ex])
-      const cue = cueEx && hasMatchingVoiceCue(cueEx) ? cueEx.audio_cue_url : null
+      const cue = cueEx ? voiceUrlOf(cueEx) : null
       const isLast = s.ex === items.length - 1 && items.length > 1
       if (isLast) {
         sounds.stopCue()
@@ -540,7 +540,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
     sounds.setEnabled(next)
     // Switching back on should be audible straight away.
     if (next && step?.kind === "talk" && playingRef.current) sounds.playCue(TALK[step.talk].url)
-    if (next && (step?.kind === "prep" || opensWithCue(steps, stepIdx)) && playingRef.current) sounds.playCue(ex && hasMatchingVoiceCue(ex) ? ex.audio_cue_url : null)
+    if (next && (step?.kind === "prep" || opensWithCue(steps, stepIdx)) && playingRef.current) sounds.playCue(ex ? voiceUrlOf(ex) : null)
   }
 
   const firstStepOf = (exIdx: number) => steps.findIndex((s) => s.ex === exIdx && s.kind !== "talk")

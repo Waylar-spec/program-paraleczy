@@ -17,6 +17,18 @@ export function hasMatchingVoiceCue(ex: { audio_cue_url?: string | null; animate
   return !!slug && ex.animated_gif_url === `${FIZJOFY_CDN}loops/${slug}.mp4`
 }
 
+const PHYSITRACK_VIDEO = /^https:\/\/media\.physitrack\.com\/.+\.mp4(\?|$)/i
+
+/** What the patient should hear for this exercise: our own cue when it matches
+ * the footage; otherwise — until we record one — the Polish narration that
+ * ships with the Physitrack video (played as audio, the footage stays muted). */
+export function voiceUrlOf(ex: { audio_cue_url?: string | null; animated_gif_url?: string | null; video_url?: string | null }): string | null {
+  if (hasMatchingVoiceCue(ex)) return ex.audio_cue_url!
+  if (ex.animated_gif_url && PHYSITRACK_VIDEO.test(ex.animated_gif_url)) return ex.animated_gif_url
+  if (ex.video_url && PHYSITRACK_VIDEO.test(ex.video_url)) return ex.video_url
+  return null
+}
+
 /** Spoken instruction for the exercise. Tries to start on its own when the
  * exercise opens; where the browser blocks that (iPhone), the button does it. */
 export function VoiceCueButton({ url }: { url: string }) {

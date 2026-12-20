@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { Check, ChevronRight, Clock, ListChecks, Play, RotateCcw, ShieldCheck, Target } from "lucide-react"
 import { BreathingPlayer } from "../BreathingPlayer"
 import { TimedSessionCard } from "../TimedSessionCard"
-import { VoiceCueButton, hasMatchingVoiceCue } from "../VoiceCueButton"
+import { VoiceCueButton, voiceUrlOf } from "../VoiceCueButton"
 import { Watermark } from "../player/Watermark"
 import { VasPainModal } from "../VasPainModal"
 import { ExerciseFlagButton } from "@/components/feedback/ExerciseFlagButton"
@@ -220,9 +220,9 @@ export function ExerciseSession({
           ) : null}
 
           <div className="mt-3 flex flex-col gap-2.5">
-            {ex && hasMatchingVoiceCue(ex) ? (
+            {ex && voiceUrlOf(ex) ? (
               <div className="[&_button]:h-[46px] [&_button]:rounded-full [&_button]:bg-[#242424] [&_button]:text-white [&_button:hover]:bg-[#2c2c2c]">
-                <VoiceCueButton url={ex.audio_cue_url!} />
+                <VoiceCueButton url={voiceUrlOf(ex)!} />
               </div>
             ) : null}
             {dur && !timerActive && !isDone ? (
