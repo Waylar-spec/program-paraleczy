@@ -1,0 +1,385 @@
+{
+ "media": [
+  {
+   "id": "415cf07c-9e70-4e52-b70c-e132a942ebf5",
+   "name": "Cat-Cow (kot-krowa)",
+   "animated_gif_url": "https://media.physitrack.com/exercises/02834c20-b334-43d5-a1d7-ba78d2b1cec4/pl/video_1280x720.mp4",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/02834c20-b334-43d5-a1d7-ba78d2b1cec4/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "3e379c61-b740-4187-a01b-c6301878aabe",
+   "name": "Craniocervical Flexion (CCF) — protokół Jull",
+   "animated_gif_url": "https://media.physitrack.com/exercises/ee5c2e59-d939-4ab5-b4ae-330dcf4db115/pl/video_720p.mp4",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/ee5c2e59-d939-4ab5-b4ae-330dcf4db115/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "e9cf0282-7cb5-4c28-ab4c-93adb08377d0",
+   "name": "Heel prop",
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Heel_prop.gif",
+   "video_url": "https://vimeo.com/1183664501",
+   "thumbnail_url": "https://i.vimeocdn.com/video/2146603175-8c432bc945230e3a8e6b1f616a3f4334230ae5232f10ebbda62394915d54bcaf-d_295x166?region=us",
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/heel-prop.mp3"
+  },
+  {
+   "id": "3ccd06ae-10c2-42db-9c4f-9ab5a49e3de7",
+   "name": "Heel slides z calf raise",
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Heel_Slide__slizg_piety_.gif",
+   "video_url": "https://vimeo.com/1184601581",
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Heel_Slide__slizg_piety_.gif",
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/slizg-piety-stopa.mp3"
+  },
+  {
+   "id": "5c9911c4-f4b3-4e1f-8702-ef51a88d1c1f",
+   "name": "McGill Curl-up (flexja bez zgięcia LS)",
+   "animated_gif_url": "https://media.physitrack.com/exercises/6fe22632-a53b-4e52-b161-a41a88e4bd22/pl/video_720p.mp4",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/6fe22632-a53b-4e52-b161-a41a88e4bd22/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "aae89535-6e44-4de9-b00c-86662fa0a1f6",
+   "name": "Mini Squat (ostrożnie — zakres do granicy bólu)",
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Mini_Squat_ostroznie_zakres_do_granicy_bolu_.gif",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/6db365b5-9fa1-4082-a843-e82263573600/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/mini-przysiad.mp3"
+  },
+  {
+   "id": "a9e8a6b5-8f3f-4f27-af96-b11037a696ba",
+   "name": "Mini przysiady",
+   "animated_gif_url": null,
+   "video_url": "https://media.physitrack.com/exercises/ba02fb7d-8e7b-4593-b952-6dc9b9b7df71/pl/video_720p.mp4",
+   "thumbnail_url": "https://media.physitrack.com/exercises/ba02fb7d-8e7b-4593-b952-6dc9b9b7df71/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "b80c502d-3722-48f6-b7f1-ed4e6b1fe6d5",
+   "name": "Pallof Press z gumą",
+   "animated_gif_url": "https://media.physitrack.com/exercises/0054065b-b484-438c-919c-9b3dd5ef3169/pl/video_720p.mp4",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/0054065b-b484-438c-919c-9b3dd5ef3169/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "0a903a6b-c791-4acb-9e1a-95f3c3386ea7",
+   "name": "Patella Mobilization",
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Patella_Mobilization.gif",
+   "video_url": "https://vimeo.com/1187435828",
+   "thumbnail_url": "https://i.vimeocdn.com/video/2151444938-5cf514a3f1d1b272d400c17738c7a7ef0294901ec38dcdaef687d6b4a0ba07ef-d_295x166?region=us",
+   "audio_cue_url": null
+  },
+  {
+   "id": "42445779-aacf-4811-866d-88ceb0a3b294",
+   "name": "Quad Set (izometria czworogłowego)",
+   "animated_gif_url": null,
+   "video_url": "https://vimeo.com/1183669345",
+   "thumbnail_url": null,
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/napiecie-czworoglowego.mp3"
+  },
+  {
+   "id": "f595c903-899b-4053-85d2-42fe4d81a704",
+   "name": "Sciatic Nerve Slider (pozycja siedząca)",
+   "animated_gif_url": "https://media.physitrack.com/exercises/e6366ef0-0438-49e1-8fd9-70cc9be3f0b4/pl/video_720p.mp4",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/e6366ef0-0438-49e1-8fd9-70cc9be3f0b4/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "20b3c690-425c-4e32-a3aa-ca0c18e11bdf",
+   "name": "Short Foot Exercise",
+   "animated_gif_url": null,
+   "video_url": "https://media.physitrack.com/exercises/afabb9d9-2888-4401-bcd9-7be5594c6182/pl/video_720p.mp4",
+   "thumbnail_url": "https://media.physitrack.com/exercises/afabb9d9-2888-4401-bcd9-7be5594c6182/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "be8c1243-df35-4ee0-bfb6-20a2b3e119e0",
+   "name": "Short Foot Exercise (skrócenie stopy)",
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Short_Foot_Exercise_skrocenie_stopy_.gif",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/42a7814e-61b6-49e9-ac9f-a8ab369d8f78/en/thumbnail_x450.jpg",
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/krotka-stopa.mp3"
+  },
+  {
+   "id": "cdd135fc-9528-4fdd-89d9-2fd9494c5d56",
+   "name": "Towel Scrunching (palce)",
+   "animated_gif_url": "https://media.physitrack.com/exercises/b9f07be9-3273-4d6d-abd2-b5070e4eb151/en/video_1280x720.mp4",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/b9f07be9-3273-4d6d-abd2-b5070e4eb151/en/thumbnail_x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "19110c71-0308-48ad-90d4-97c3cc65e806",
+   "name": "Zbieranie chusteczek palcami stopy (Towel Scrunching)",
+   "animated_gif_url": null,
+   "video_url": "https://media.physitrack.com/exercises/afabb9d9-2888-4401-bcd9-7be5594c6182/pl/video_720p.mp4",
+   "thumbnail_url": "https://media.physitrack.com/exercises/afabb9d9-2888-4401-bcd9-7be5594c6182/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "e7c580c6-1c01-41f7-b8bd-1868320f970d",
+   "name": "Toe Curl — zwijanie palców ręcznikiem",
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Towel_Scrunching__palce_.gif",
+   "video_url": null,
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Towel_Scrunching__palce_.gif",
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/zwijanie-recznika-palcami.mp3"
+  },
+  {
+   "id": "9fc169f3-d676-4014-ab1d-7716c34242ba",
+   "name": "Toe Curl (zwijanie palców — ręcznik)",
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Toe_Curl_zwijanie_palcow_recznik_.gif",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/afabb9d9-2888-4401-bcd9-7be5594c6182/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/zwijanie-recznika-palcami.mp3"
+  },
+  {
+   "id": "070069f6-1965-44b1-a7ce-b50fd407edbf",
+   "name": "Single leg Balance",
+   "animated_gif_url": null,
+   "video_url": "https://vimeo.com/1193010211?fl=ml&fe=ec",
+   "thumbnail_url": null,
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/rownowaga-jednonoz.mp3"
+  },
+  {
+   "id": "86448211-58df-4770-a128-5cb330abdc18",
+   "name": "Wspięcie na palce — jednonóż (Single-Leg Calf Raise)",
+   "animated_gif_url": null,
+   "video_url": "https://media.physitrack.com/exercises/dfb45d14-6517-4877-9621-2034f21af2fe/pl/video_720p.mp4",
+   "thumbnail_url": "https://media.physitrack.com/exercises/dfb45d14-6517-4877-9621-2034f21af2fe/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  },
+  {
+   "id": "3685c568-de84-40f1-8342-ed3ef9428759",
+   "name": "Step Up (10cm, bez bólu)",
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Step_Up_10cm_bez_bolu_.gif",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/b1a20197-7b9f-4fb0-ab24-76f5ec261140/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/wejscie-na-stopien.mp3"
+  },
+  {
+   "id": "e7b4357b-576a-4e68-b70e-46cffe91b0ce",
+   "name": "Step Up 10cm (niski stopień)",
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Step_Up_10cm_niski_stopien_.gif",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/90eeac3a-0de7-40db-9ba7-c26c5dc7a2a9/en/thumbnail_800x450.jpg",
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/wejscie-na-stopien.mp3"
+  },
+  {
+   "id": "24ed846b-8bf6-4659-a457-096ab1163093",
+   "name": "Aktywacja TrA (Abdominal Bracing)",
+   "animated_gif_url": "https://media.physitrack.com/exercises/19f84de2-a561-4815-994c-f52d9f3d8081/pl/video_720p.mp4",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/19f84de2-a561-4815-994c-f52d9f3d8081/pl/thumbnail_800x450.jpg",
+   "audio_cue_url": null
+  }
+ ],
+ "squatExercises": [
+  {
+   "id": "822bfdcd-d869-4fd8-84db-75361b01b6f8",
+   "practitioner_id": null,
+   "name": "Squat (przysiad)",
+   "description": null,
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/7c360268-adbf-458a-b004-4eb57bc48f6d/pl/thumbnail_800x450.jpg",
+   "body_part": "Kolano",
+   "category": "Siła",
+   "difficulty": 2,
+   "default_sets": 3,
+   "default_reps": 10,
+   "default_duration_seconds": null,
+   "default_rest_seconds": 60,
+   "is_public": true,
+   "is_favorite": false,
+   "created_at": "2026-05-24T16:42:36.692Z",
+   "step_images": [],
+   "animated_gif_url": "https://media.physitrack.com/exercises/7c360268-adbf-458a-b004-4eb57bc48f6d/pl/video_720p.mp4",
+   "name_en": "Squat",
+   "exercise_type": "standard",
+   "breathing_config": null,
+   "running_config": null,
+   "audio_cue_url": null,
+   "migration_status": null,
+   "source_slug": null
+  },
+  {
+   "id": "c605426c-064a-47ba-a032-b197b0299c9a",
+   "practitioner_id": null,
+   "name": "Squat (pełny)",
+   "description": "Pełny przysiad z obciążeniem ciężarem własnym do końca zakresu ruchu. Wzmacnia czworogłowy, pośladki i stabilizatory stawu biodrowego — ćwiczenie funkcjonalne.",
+   "video_url": null,
+   "thumbnail_url": "https://media.physitrack.com/exercises/7ab2be13-8cfc-4460-ab08-078234f4a93c/pl/thumbnail_800x450.jpg",
+   "body_part": "Biodro",
+   "category": "MSK",
+   "difficulty": 1,
+   "default_sets": 3,
+   "default_reps": 15,
+   "default_duration_seconds": null,
+   "default_rest_seconds": 45,
+   "is_public": true,
+   "is_favorite": false,
+   "created_at": "2026-05-04T17:18:45.327Z",
+   "step_images": [],
+   "animated_gif_url": "https://media.physitrack.com/exercises/7ab2be13-8cfc-4460-ab08-078234f4a93c/pl/video_720p.mp4",
+   "name_en": "Split squat  (full depth)",
+   "exercise_type": "standard",
+   "breathing_config": null,
+   "running_config": null,
+   "audio_cue_url": null,
+   "migration_status": null,
+   "source_slug": null
+  }
+ ],
+ "templateItems": [
+  {
+   "id": "3bff79c1-3485-4dc9-ac41-b798f33301ab",
+   "template_id": "9dcf39db-8c5c-4956-9cf9-0829113e938e",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "34ba5920-c31a-4bb0-8c54-0495584b8303",
+   "template_id": "1031d339-9ee6-4ce7-bd4c-cc220d1a2d46",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "887d9a94-43f4-4e5f-aae9-0866804da79c",
+   "template_id": "8da2e583-2968-46ae-b4a5-d8fdfdf9f2f7",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "aebb5a7d-f6be-4c15-99c4-facea03ef165",
+   "template_id": "a063c93c-cf26-4b62-8240-10daae3aab88",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "af1e750a-0a6a-44bb-9e43-e9280135c4d3",
+   "template_id": "a534863e-7a56-41e5-8191-1d9fd297bbeb",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "3eda878a-b0ba-4b8b-93d9-5b690676125e",
+   "template_id": "bf945e08-3665-492b-85b9-af776c3b8118",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "f0e7d65a-5885-4680-b766-46c1492afe83",
+   "template_id": "6b090984-c8a0-4b2e-b9ab-5d6ab25703bc",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "4e87f4c3-46fa-448e-a486-76620d3ccc4f",
+   "template_id": "e5c71d73-cba9-4536-b3c4-1f8debb8458a",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "cd409927-d43c-4e1a-9327-55539a46ed3e",
+   "template_id": "6ab9b42c-8232-45fa-80d0-6e547fc45977",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "ae91c25b-54d9-46b8-8d8c-013000b78b11",
+   "template_id": "ba1cd163-ab1e-4081-a277-e80f459d461f",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "b597b934-3325-42cb-90c0-bc05b754cd06",
+   "template_id": "9f657c05-2cf4-4246-a9ae-a6a9e0a83869",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "10f98c16-bcfb-4cfc-a064-924179edb547",
+   "template_id": "8e732201-064d-4223-9718-863f91e2d108",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "06337712-b4fc-45ac-941b-3656e26d2753",
+   "template_id": "bed51326-e18e-44b8-922b-6e4667465b3d",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "8554f3c0-f374-48fe-bd7e-5d0a217acf25",
+   "template_id": "1a157967-60fa-4ef0-bc17-15ca8ec01a20",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "b2e15595-70ca-47cb-81aa-fb0daab6ceac",
+   "template_id": "0965372d-abfa-4402-a065-51b64882202e",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "12040660-6cc8-45ad-854c-44e1134e519d",
+   "template_id": "8f5e37f9-d8d3-4d1f-82c3-9c637bff37e6",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "b510f14e-cac4-4abe-8015-404e24d0b825",
+   "template_id": "4972acb5-613f-4abb-82ca-6f157fa5b7d5",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "486956c1-0711-4652-a1f1-16c4ecd3e5d6",
+   "template_id": "eac1f4b1-b911-485a-8b42-2c3029e82b6a",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  }
+ ],
+ "patientItems": [
+  {
+   "id": "c0814f7a-0779-453f-8109-cdf71107545b",
+   "program_id": "3773a217-f161-47a3-a4ab-f10ff9acbc2f",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "b86f1f0a-1359-4de9-80f1-97d605d07196",
+   "program_id": "ddd8d50c-92d3-4678-a29d-2d2c2b26cd3e",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "48032021-ca80-4434-b23b-d55c37f52400",
+   "program_id": "ac4a58fc-2346-42f9-8a65-2360a7f8d046",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "5d324f9b-dda5-4a6f-9880-77c47e7179e7",
+   "program_id": "e7a0ff4d-8839-4913-a3fb-683f3336b098",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "63de4ff2-113f-4a21-83b5-b0788fa7b146",
+   "program_id": "592553f1-0867-4ae5-89b6-05b16433173f",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "ca2c738c-717d-4eb4-ba55-a50bc8185fb9",
+   "program_id": "0d9e2362-75d2-485c-b515-592b829c52c0",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "42cef414-8ae7-4bf9-aac3-16203725cf88",
+   "program_id": "cec304d1-6bce-4271-8d52-e1fc9f6076eb",
+   "exercise_id": "822bfdcd-d869-4fd8-84db-75361b01b6f8"
+  },
+  {
+   "id": "a73ca244-f52b-4410-9a1c-24eef909ab8e",
+   "program_id": "cc76b9b2-dd78-4e47-a118-d2ffa62b478c",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "014c30c5-b894-4ba7-afa4-ee9d5f868b5d",
+   "program_id": "c6dfb22f-1de2-4fa8-8e92-5f72445055c1",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "79fe2b5a-04f2-41f0-ad9d-6c6b88d8e698",
+   "program_id": "35789986-5316-43ae-96a3-12d8cb8b6d75",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  },
+  {
+   "id": "89657498-01b4-4fdb-bf16-a51c1e57e4d1",
+   "program_id": "0fcd7048-c552-408f-b5be-54d470dce7a7",
+   "exercise_id": "c605426c-064a-47ba-a032-b197b0299c9a"
+  }
+ ]
+}
