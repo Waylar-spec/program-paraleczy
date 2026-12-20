@@ -3,7 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
-import { BookOpen, Users, MessageCircle, LogOut, Settings, ChevronDown, SlidersHorizontal } from "lucide-react"
+import { BookOpen, Users, MessageCircle, LogOut, Settings, ChevronDown, SlidersHorizontal, LayoutDashboard } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import {
   DropdownMenu,
@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils"
 import { ProgramBuilderButton } from "@/components/exercises/ProgramBuilderButton"
 
 const navItems = [
+  { href: "/dzis", label: "Dziś", icon: LayoutDashboard },
   { href: "/biblioteka", label: "Biblioteka", icon: BookOpen },
   { href: "/pacjenci", label: "Pacjenci", icon: Users },
   { href: "/komunikacja", label: "Komunikacja", icon: MessageCircle },
@@ -45,7 +46,7 @@ export function Topbar({ userName }: TopbarProps) {
   return (
     <header className="h-14 border-b border-gray-200 bg-white flex items-center px-6 gap-8 sticky top-0 z-50">
       {/* Logo */}
-      <Link href="/pacjenci" prefetch={false} className="flex items-center gap-2 shrink-0">
+      <Link href="/dzis" prefetch={false} className="flex items-center gap-2 shrink-0">
         <Image src="/logo.png" alt="Para Leczy" width={28} height={28} className="rounded-md" />
         <span className="font-semibold text-gray-900 text-sm">Para Leczy</span>
       </Link>

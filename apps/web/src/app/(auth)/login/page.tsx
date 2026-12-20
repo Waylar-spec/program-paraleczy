@@ -31,7 +31,7 @@ export default function LoginPage() {
       return
     }
 
-    router.push("/pacjenci")
+    router.push("/dzis")
     router.refresh()
   }
 
