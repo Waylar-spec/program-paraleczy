@@ -28,9 +28,11 @@ interface Props {
   kod: string
   doneTodayIds: string[]
   phaseInfo?: PhaseInfo
+  /** Prośba o łatwiejszy etap na ekranie końca sesji (program bieżącej fazy protokołu). */
+  easier?: { patientProtocolId: string; firstPhase: boolean; pendingSince: string | null } | null
 }
 
-export function PatientProgramView({ program, patientId, kod, doneTodayIds, phaseInfo }: Props) {
+export function PatientProgramView({ program, patientId, kod, doneTodayIds, phaseInfo, easier }: Props) {
   const [done, setDone] = useState<Set<string>>(new Set(doneTodayIds))
   const [active, setActive] = useState<ExerciseItem | null>(null)
   const [guided, setGuided] = useState<ExerciseItem[] | null>(null)
@@ -94,6 +96,7 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
         onClose={() => setGuided(null)}
         kod={kod}
         programId={program.id}
+        easier={easier ?? null}
       />
     )
   }

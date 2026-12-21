@@ -10,6 +10,7 @@ import { LoopMedia, stillOf } from "./player/LoopMedia"
 import { ExerciseCarousel, type ActiveCardView, type CarouselItem } from "./player/ExerciseCarousel"
 import { PlayerIntro } from "./player/PlayerIntro"
 import { PlayerFinish } from "./player/PlayerFinish"
+import { EasierPhaseRequest } from "./EasierPhaseRequest"
 import { SessionFeedbackForm } from "@/components/feedback/SessionFeedbackForm"
 import { Backdrop } from "./player/Backdrop"
 import { GhostAction, PrimaryPill, Sheet, SheetClose } from "./player/Sheet"
@@ -320,11 +321,13 @@ interface Props {
   /** Patient access code + program id: enable the session feedback form after the pain rating. */
   kod?: string
   programId?: string
+  /** Prośba o łatwiejszy etap pod podsumowaniem sesji. */
+  easier?: { patientProtocolId: string; firstPhase: boolean; pendingSince: string | null } | null
 }
 
 type Phase = "intro" | "running" | "finished"
 
-export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }: Props) {
+export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, easier }: Props) {
   const steps = useMemo(() => buildSteps(items), [items])
   const totalEstimate = useMemo(() => estimateTotalSec(steps), [steps])
   const sounds = useSounds()
@@ -651,6 +654,18 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId }
         minutes={Math.round(sessionSec / 60)}
         pain={painGiven}
         onClose={closeFinished}
+        extra={
+          easier && kod && !showVas && !showFeedback ? (
+            <EasierPhaseRequest
+              kod={kod}
+              patientProtocolId={easier.patientProtocolId}
+              firstPhase={easier.firstPhase}
+              pendingSince={easier.pendingSince}
+              defaultOpen={(painGiven ?? 0) >= 5}
+              className=""
+            />
+          ) : null
+        }
       >
         {showVas && (
           <VasPainModal

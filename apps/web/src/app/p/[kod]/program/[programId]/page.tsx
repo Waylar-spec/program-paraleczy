@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import { getPatientByCode, getPatientPrograms, getTodayLogs, getPatientProtocolsForPortal } from "@/lib/actions/patient-portal"
 import { PatientProgramView } from "@/components/patient/PatientProgramView"
+import { loadPendingEasierRequests } from "@/lib/phase-requests"
 
 export default async function PatientProgramPage({
   params,
@@ -34,10 +35,22 @@ export default async function PatientProgramPage({
     protocolName: string
   } | null = null
 
+  let easier: { patientProtocolId: string; firstPhase: boolean; pendingSince: string | null } | null = null
+
   if (programTemplateId) {
     for (const pp of patientProtocols) {
       const phase = pp.phases.find((ph: any) => ph.template_id === programTemplateId) as any
       if (phase) {
+        const phaseIdx = pp.phases.indexOf(phase)
+        // Prośba o łatwiejszy etap na koniec sesji — tylko dla bieżącej fazy aktywnego protokołu
+        if (pp.status === "active" && phaseIdx === pp.currentPhaseIdx && program.status === "active") {
+          const pending = await loadPendingEasierRequests([patient.id]).catch(() => [])
+          easier = {
+            patientProtocolId: pp.id,
+            firstPhase: phaseIdx === 0,
+            pendingSince: pending.find((r) => r.patientProtocolId === pp.id)?.createdAt ?? null,
+          }
+        }
         phaseInfo = {
           name: phase.name,
           description: phase.description ?? null,
@@ -60,6 +73,7 @@ export default async function PatientProgramPage({
       kod={kod}
       doneTodayIds={doneTodayIds}
       phaseInfo={phaseInfo}
+      easier={easier}
     />
   )
 }

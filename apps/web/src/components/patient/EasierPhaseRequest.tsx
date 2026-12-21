@@ -20,11 +20,14 @@ type Props = {
   patientProtocolId: string
   firstPhase: boolean
   pendingSince: string | null
+  defaultOpen?: boolean
+  /** Ciemne tło karty (domyślnie jak w karcie protokołu). */
+  className?: string
 }
 
-export function EasierPhaseRequest({ kod, patientProtocolId, firstPhase, pendingSince }: Props) {
+export function EasierPhaseRequest({ kod, patientProtocolId, firstPhase, pendingSince, defaultOpen = false, className = "mx-3 mb-3" }: Props) {
   const router = useRouter()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(defaultOpen)
   const [reason, setReason] = useState<string | null>(null)
   const [pain, setPain] = useState(4)
   const [comment, setComment] = useState("")
@@ -34,7 +37,7 @@ export function EasierPhaseRequest({ kod, patientProtocolId, firstPhase, pending
 
   if (sent) {
     return (
-      <div className="mx-3 mb-3 rounded-[14px] bg-amber-400/10 border border-amber-400/20 px-4 py-3 flex gap-2.5">
+      <div className={`${className} rounded-[14px] bg-amber-400/10 border border-amber-400/20 px-4 py-3 flex gap-2.5 text-left`}>
         <Clock size={16} className="text-amber-300 shrink-0 mt-0.5" />
         <div>
           <p className="text-sm font-semibold text-amber-200">Prośba wysłana do fizjoterapeuty</p>
@@ -64,7 +67,7 @@ export function EasierPhaseRequest({ kod, patientProtocolId, firstPhase, pending
   }
 
   return (
-    <div className="mx-3 mb-3 rounded-[14px] bg-[#141727] border border-white/[0.04]">
+    <div className={`${className} rounded-[14px] bg-[#141727] border border-white/[0.04] text-left`}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

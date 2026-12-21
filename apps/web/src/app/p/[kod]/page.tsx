@@ -4,7 +4,7 @@ import { Brain, ChevronRight, ClipboardList } from "lucide-react"
 import { getPatientByCode, getPatientPrograms, getPatientProtocolsForPortal } from "@/lib/actions/patient-portal"
 import { getPatientSurveysForPortal } from "@/lib/actions/surveys"
 import { SurveyPopup } from "@/components/patient/SurveyPopup"
-import { ProtocolJourney } from "@/components/patient/ProtocolJourney"
+import { ProtocolSummary } from "@/components/patient/ProtocolJourney"
 import {
   activeDaySet,
   activityCalendar,
@@ -150,7 +150,7 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
             {patientProtocols.length > 0 && (
               <section className="pt-4 lg:pt-2">
                 <SectionTitle>Twoja droga rehabilitacji</SectionTitle>
-                <ProtocolJourney protocols={patientProtocols} kod={kod} />
+                <ProtocolSummary protocols={patientProtocols} kod={kod} />
               </section>
             )}
 

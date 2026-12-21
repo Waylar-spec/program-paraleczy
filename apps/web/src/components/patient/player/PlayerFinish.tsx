@@ -14,6 +14,7 @@ export function PlayerFinish({
   minutes,
   pain,
   onClose,
+  extra,
   children,
 }: {
   doneCount: number
@@ -22,6 +23,8 @@ export function PlayerFinish({
   /** Pain rated at the end, once the patient has answered. */
   pain: number | null
   onClose: () => void
+  /** Optional block under the main button (e.g. „Za ciężko albo boli?”). */
+  extra?: ReactNode
   /** The pain sheet, layered on top. */
   children?: ReactNode
 }) {
@@ -68,6 +71,7 @@ export function PlayerFinish({
         <div className={`${step} delay-[600ms] w-full max-w-sm mt-10`}>
           <PrimaryPill onClick={onClose}>Wróć do programu</PrimaryPill>
         </div>
+        {extra && <div className={`${step} delay-[700ms] w-full max-w-sm mt-4`}>{extra}</div>}
       </div>
 
       <div
