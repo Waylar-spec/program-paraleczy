@@ -6,19 +6,6 @@ import { createProtocol } from "@/lib/actions/protocols"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
-const BODY_PARTS = [
-  "Bark",
-  "Biodro",
-  "Całe ciało",
-  "Kolano",
-  "Kręgosłup lędźwiowy",
-  "Kręgosłup piersiowy",
-  "Kręgosłup szyjny",
-  "Łokieć",
-  "Ręka / Nadgarstek",
-  "Stopa / Kostka",
-  "Inne",
-]
 import {
   Dialog,
   DialogContent,
@@ -27,6 +14,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { toast } from "sonner"
+import { BODY_PARTS } from "@/lib/exercise-taxonomy"
 
 export function NewProtocolModal() {
   const [open, setOpen] = useState(false)

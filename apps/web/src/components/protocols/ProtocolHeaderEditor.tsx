@@ -8,20 +8,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
+import { BODY_PARTS } from "@/lib/exercise-taxonomy"
 
-const BODY_PARTS = [
-  "Bark",
-  "Biodro",
-  "Całe ciało",
-  "Kolano",
-  "Kręgosłup lędźwiowy",
-  "Kręgosłup piersiowy",
-  "Kręgosłup szyjny",
-  "Łokieć",
-  "Ręka / Nadgarstek",
-  "Stopa / Kostka",
-  "Inne",
-]
 
 interface Props {
   protocolId: string

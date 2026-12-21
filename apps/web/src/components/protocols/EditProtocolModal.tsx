@@ -15,20 +15,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { toast } from "sonner"
+import { BODY_PARTS } from "@/lib/exercise-taxonomy"
 
-const BODY_PARTS = [
-  "Bark",
-  "Biodro",
-  "Całe ciało",
-  "Kolano",
-  "Kręgosłup lędźwiowy",
-  "Kręgosłup piersiowy",
-  "Kręgosłup szyjny",
-  "Łokieć",
-  "Ręka / Nadgarstek",
-  "Stopa / Kostka",
-  "Inne",
-]
 
 interface Props {
   protocol: {
