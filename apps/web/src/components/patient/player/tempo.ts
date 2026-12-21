@@ -6,7 +6,10 @@ type RepExercise = { name?: string | null; description?: string | null } | null 
 /** Both legs/arms/sides are trained within one set. */
 const BOTH_SIDES = /jednostronne|jednonóż|na (każdą |obie |drugą )?(stron[ęy]|nog[ęi]|rękę|ręce)|zmień (stronę|nogę|rękę)/i
 /** Slow lowering, or a contraction held for a few seconds in every repetition. */
-const SLOW = /ekscentr|eccentric|nordic|quad set|bracing|napięcia pośladków|short foot|pseudo-łuk|tripod|mcgill|ptak-pies|retrakcj|izometr/i
+const SLOW = /ekscentr|eccentric|nordic|quad set|bracing|napięcia pośladków|short foot|pseudo-łuk|tripod|mcgill|retrakcj|izometr/i
+/** Big movements: in our own loops one rep of these takes 5.5–6 s, while bridges,
+ * rows and bird-dogs take about 4 s (measured on the footage, 22.12.2026). */
+const BIG_MOVE = /przysiad|squat|martwy ciąg|rdl|hip hinge|wykrok|lunge|step up|step down|cat-cow/i
 /** One calm breath in and out. */
 const BREATH = /oddech|oddychanie/i
 /** "3 s w górę, 2 s pauza, 3 s w dół" */
@@ -16,7 +19,7 @@ export function secondsPerRep(ex: RepExercise, notes?: string | null): number {
   const tempo = notes?.match(TEMPO)
   if (tempo) return Number(tempo[1]) + Number(tempo[2] ?? 0) + Number(tempo[3])
   const name = ex?.name ?? ""
-  return BREATH.test(name) ? 8 : SLOW.test(name) ? 6 : 4
+  return BREATH.test(name) ? 8 : SLOW.test(name) || BIG_MOVE.test(name) ? 6 : 4
 }
 
 export function repSetSeconds(reps: number | null | undefined, ex: RepExercise, notes?: string | null): number {
