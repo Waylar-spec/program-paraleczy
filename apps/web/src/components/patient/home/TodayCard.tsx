@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRef, useState } from "react"
-import { Check, Dumbbell, Play } from "lucide-react"
+import { Check, ChevronLeft, ChevronRight, Dumbbell, Play } from "lucide-react"
 import { Ring } from "./Ring"
 import { HOME, exercisesWord, plural } from "./format"
 
@@ -25,6 +25,7 @@ export function TodayCard({ kod, programs }: { kod: string; programs: TodayProgr
   const firstOpen = Math.max(0, programs.findIndex((p) => p.doneToday < p.total))
   const ordered = programs.length > 1 ? [...programs.slice(firstOpen), ...programs.slice(0, firstOpen)] : programs
   const [active, setActive] = useState(0)
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
 
   if (programs.length === 0) {
     return (
@@ -45,35 +46,109 @@ export function TodayCard({ kod, programs }: { kod: string; programs: TodayProgr
   const total = programs.reduce((s, p) => s + p.total, 0)
   const done = programs.reduce((s, p) => s + Math.min(p.doneToday, p.total), 0)
 
+  // Karty mają ~86% szerokości, więc z boku widać kawałek następnej. Pozycję liczymy po kartach.
+  function slides() {
+    return Array.from(scroller.current?.children ?? []) as HTMLElement[]
+  }
+
   function onScroll() {
     const el = scroller.current
     if (!el) return
-    const idx = Math.round(el.scrollLeft / el.clientWidth)
+    const list = slides()
+    let idx = 0
+    let best = Infinity
+    list.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft - el.offsetLeft - el.scrollLeft)
+      if (d < best) { best = d; idx = i }
+    })
     if (idx !== active) setActive(idx)
   }
 
   function goTo(i: number) {
     const el = scroller.current
-    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" })
+    const target = slides()[Math.max(0, Math.min(ordered.length - 1, i))]
+    if (el && target) el.scrollTo({ left: target.offsetLeft - el.offsetLeft, behavior: "smooth" })
+  }
+
+  // Przeciąganie myszką (na komputerze); dotyk działa natywnie.
+  function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse" || !scroller.current) return
+    drag.current = { x: e.clientX, left: scroller.current.scrollLeft, moved: false }
+  }
+  function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    const d = drag.current
+    const el = scroller.current
+    if (!d || !el) return
+    const dx = e.clientX - d.x
+    if (Math.abs(dx) > 5 && !d.moved) {
+      d.moved = true
+      el.style.scrollSnapType = "none"
+    }
+    if (d.moved) el.scrollLeft = d.left - dx
+  }
+  function onPointerUp(e: React.PointerEvent<HTMLDivElement>) {
+    const d = drag.current
+    const el = scroller.current
+    drag.current = null
+    if (!d || !el || !d.moved) return
+    const dx = e.clientX - d.x
+    el.style.scrollSnapType = ""
+    goTo(Math.abs(dx) > 40 ? active + (dx < 0 ? 1 : -1) : active)
+  }
+  function onClickCapture(e: React.MouseEvent) {
+    // Po przeciągnięciu nie otwieraj programu
+    if (scroller.current?.dataset.dragged === "1") {
+      e.preventDefault()
+      e.stopPropagation()
+      delete scroller.current.dataset.dragged
+    }
   }
 
   return (
     <section aria-label="Ćwiczenia na dziś">
-      <div className="mb-2 flex items-baseline justify-between px-1">
+      <div className="mb-2 flex items-center justify-between gap-2 px-1">
         <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: HOME.text3 }}>
-          Dziś · {programs.length} {plural(programs.length, "program", "programy", "programów")}
+          Dziś · {programs.length} {plural(programs.length, "program", "programy", "programów")} · razem {done}/{total}
         </p>
-        <p className="text-[12px] tabular-nums" style={{ color: HOME.text2 }}>
-          razem {done}/{total}
-        </p>
+        <div className="hidden gap-1.5 [@media(hover:hover)]:flex">
+          <button
+            type="button"
+            onClick={() => goTo(active - 1)}
+            disabled={active === 0}
+            aria-label="Poprzedni program"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-white transition-opacity disabled:opacity-30"
+            style={{ background: HOME.cardSoft }}
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(active + 1)}
+            disabled={active === ordered.length - 1}
+            aria-label="Następny program"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-white transition-opacity disabled:opacity-30"
+            style={{ background: HOME.cardSoft }}
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
       </div>
       <div
         ref={scroller}
         onScroll={onScroll}
-        className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={(e) => {
+          if (drag.current?.moved && scroller.current) scroller.current.dataset.dragged = "1"
+          onPointerUp(e)
+        }}
+        onPointerLeave={(e) => drag.current && onPointerUp(e)}
+        onClickCapture={onClickCapture}
+        onDragStart={(e) => e.preventDefault()}
+        className="flex gap-3 snap-x snap-mandatory overflow-x-auto scroll-px-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(hover:hover)]:cursor-grab select-none"
       >
         {ordered.map((p, i) => (
-          <div key={p.id} className="w-full shrink-0 snap-center px-0.5" aria-roledescription="slajd" aria-label={`${i + 1} z ${ordered.length}`}>
+          <div key={p.id} className="w-[86%] shrink-0 snap-start" aria-roledescription="slajd" aria-label={`${i + 1} z ${ordered.length}`}>
             <ProgramCard kod={kod} p={p} />
           </div>
         ))}
