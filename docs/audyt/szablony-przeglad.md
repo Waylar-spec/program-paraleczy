@@ -59,6 +59,6 @@ Osiem szablonów „faza 4” (NLBP, szyja, discektomia, kręgozmyk, bark, skoli
 ## E. Dawki 3×10 / 3×12 (22.12.2026)
 
 - 15 pozycji izometrycznych dostało czas trzymania, który był już w notatce (`szablony-czasy-z-notatek.mjs`).
-- Do decyzji: 16 pozycji izometrycznych nadal bez czasu (TrA 3, Short Foot 5, Quad Set 2, pośladki 2, McGill, pseudo-łuk, Tripod, skłony boczne głowy). Propozycja: 5 s na powtórzenie.
-- Do decyzji: mobilność i ślizgi nerwów po 3 serie. Propozycja: 2 serie.
+- WDROŻONE (`szablony-serie.mjs`): 16 pozycji izometrycznych bez czasu (TrA 3, Short Foot 5, Quad Set 2, pośladki 2, McGill, pseudo-łuk, Tripod, skłony boczne głowy). Teraz 5 s na powtórzenie.
+- WDROŻONE (`szablony-serie.mjs`): 40 pozycji mobilności i ślizgów nerwów, 2 serie zamiast 3.
 - Siła 3×8–15: bez zmian.
