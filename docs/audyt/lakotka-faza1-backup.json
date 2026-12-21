@@ -1,0 +1,53 @@
+{
+ "templateId": "cc48a1cb-ccda-4c77-bdac-24dcf6231c39",
+ "items": [
+  {
+   "id": "d26a5f3f-33d8-40ee-b8e8-a5b457ccbfbf",
+   "template_id": "cc48a1cb-ccda-4c77-bdac-24dcf6231c39",
+   "exercise_id": "3ccd06ae-10c2-42db-9c4f-9ab5a49e3de7",
+   "order": 2,
+   "sets": 3,
+   "reps": 15,
+   "duration_seconds": null,
+   "rest_seconds": 30,
+   "side": null,
+   "notes": "Leżenie tyłem — powoli przyciągaj piętę do pośladków. Do granicy komfortu, nie forsuj bólu. 2× dziennie."
+  },
+  {
+   "id": "9e8f6cd1-1582-42dd-b6bb-ebd8c8a831a0",
+   "template_id": "cc48a1cb-ccda-4c77-bdac-24dcf6231c39",
+   "exercise_id": "7dec6b12-f0aa-4a06-b9f2-02f2ffc30aa1",
+   "order": 3,
+   "sets": 3,
+   "reps": 12,
+   "duration_seconds": null,
+   "rest_seconds": 60,
+   "side": null,
+   "notes": "Aktywacja pośladków bez obciążenia łąkotki. Codziennie."
+  },
+  {
+   "id": "26507a40-d2b0-4b68-8ff2-6290044f880b",
+   "template_id": "cc48a1cb-ccda-4c77-bdac-24dcf6231c39",
+   "exercise_id": "70c8d7a3-59a9-4260-a69b-3cd2e15af5e5",
+   "order": 3,
+   "sets": 3,
+   "reps": null,
+   "duration_seconds": null,
+   "rest_seconds": 60,
+   "side": null,
+   "notes": null
+  },
+  {
+   "id": "4efb4fa0-bfb1-4ec0-847f-bffb6985fb24",
+   "template_id": "cc48a1cb-ccda-4c77-bdac-24dcf6231c39",
+   "exercise_id": "1b1a8092-98b9-476e-9c9c-86445e79f551",
+   "order": 4,
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null,
+   "rest_seconds": 20,
+   "side": null,
+   "notes": null
+  }
+ ]
+}
