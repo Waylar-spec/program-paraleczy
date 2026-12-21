@@ -377,12 +377,77 @@ async function _closePhasePrograms(
   templateId: string | null | undefined,
 ) {
   if (!templateId) return
-  await supabase
+  const sb = createServiceClient()
+  const { data: active } = await sb
     .from("patient_programs")
-    .update({ status: "completed", updated_at: new Date().toISOString() })
+    .select("id, created_at")
     .eq("patient_id", patientId)
     .eq("template_id", templateId)
     .eq("status", "active")
+  const fresh = Date.now() - 2 * 24 * 3600 * 1000
+  for (const prog of active ?? []) {
+    // Program fazy założony przed chwilą i nieruszony przez pacjenta (np. przypadkowe kliknięcie
+    // w fazę) usuwamy, żeby nie zostawał jako „zakończony” śmieć w historii.
+    if (new Date(prog.created_at as string).getTime() > fresh && (await _programUntouched(prog.id as string))) {
+      await _deleteProgram(prog.id as string)
+      continue
+    }
+    await supabase
+      .from("patient_programs")
+      .update({ status: "completed", updated_at: new Date().toISOString() })
+      .eq("id", prog.id)
+  }
+}
+
+/** Czy pacjent nic w programie nie zrobił (brak wykonanych ćwiczeń i odpowiedzi na ankiety). */
+async function _programUntouched(programId: string) {
+  const sb = createServiceClient()
+  const logs = await sb.from("patient_exercise_logs").select("id", { count: "exact", head: true }).eq("program_id", programId)
+  if (logs.error || (logs.count ?? 0) > 0) return false
+  const resp = await sb.from("patient_survey_responses").select("id", { count: "exact", head: true }).eq("program_id", programId)
+  if (!resp.error && (resp.count ?? 0) > 0) return false
+  return true
+}
+
+async function _deleteProgram(programId: string) {
+  const sb = createServiceClient()
+  await sb.from("patient_program_items").delete().eq("program_id", programId)
+  await sb.from("patient_program_content").delete().eq("program_id", programId)
+  await sb.from("patient_program_surveys").delete().eq("program_id", programId)
+  await sb.from("patient_programs").delete().eq("id", programId)
+}
+
+/**
+ * Przypisuje program fazy. Jeśli pacjent miał już program tej fazy w tym samym protokole
+ * (powrót do fazy), wznawia go zamiast tworzyć drugi taki sam.
+ */
+async function _activatePhaseProgram(
+  phase: { template_id: string; duration_weeks: number },
+  params: { patientId: string; practitionerId: string; startDate: string },
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  sinceIso: string | null,
+) {
+  if (sinceIso) {
+    const { data: prev } = await createServiceClient()
+      .from("patient_programs")
+      .select("id")
+      .eq("patient_id", params.patientId)
+      .eq("template_id", phase.template_id)
+      .gte("created_at", sinceIso)
+      .order("created_at", { ascending: false })
+      .limit(1)
+    if (prev?.[0]) {
+      const endDate = new Date(new Date(params.startDate).getTime() + phase.duration_weeks * 7 * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .split("T")[0]
+      await supabase
+        .from("patient_programs")
+        .update({ status: "active", start_date: params.startDate, end_date: endDate, updated_at: new Date().toISOString() })
+        .eq("id", prev[0].id)
+      return prev[0]
+    }
+  }
+  return _createPatientProgramFromPhase(phase, params, supabase)
 }
 
 async function _recordPhaseEvent(event: {
@@ -505,7 +570,7 @@ export async function advancePhase(patientProtocolId: string, patientId: string)
 
   const { data: pp } = await supabase
     .from("patient_protocols")
-    .select("current_phase_id, protocol_id")
+    .select("current_phase_id, protocol_id, created_at")
     .eq("id", patientProtocolId)
     .single()
 
@@ -557,10 +622,11 @@ export async function advancePhase(patientProtocolId: string, patientId: string)
     // Auto-assign the phase's exercise template to the patient
     if (nextPhase.template_id) {
       const advanceDate = new Date().toISOString().split("T")[0]
-      await _createPatientProgramFromPhase(
+      await _activatePhaseProgram(
         { template_id: nextPhase.template_id, duration_weeks: nextPhase.duration_weeks },
         { patientId, practitionerId: user.id, startDate: advanceDate },
-        supabase
+        supabase,
+        (pp as { created_at?: string }).created_at ?? null,
       )
     }
   }
@@ -576,18 +642,22 @@ export async function setPatientPhase(patientProtocolId: string, patientId: stri
 
   const { data: before } = await supabase
     .from("patient_protocols")
-    .select("current_phase_id")
+    .select("current_phase_id, protocol_id, created_at, status")
     .eq("id", patientProtocolId)
     .eq("practitioner_id", user.id)
     .single()
 
-  if (before?.current_phase_id && before.current_phase_id !== phaseId) {
-    const { data: prev } = await supabase
-      .from("protocol_phases")
-      .select("template_id")
-      .eq("id", before.current_phase_id)
-      .single()
-    await _closePhasePrograms(supabase, patientId, prev?.template_id)
+  if (!before) throw new Error("Nie znaleziono protokołu pacjenta")
+  if (before.current_phase_id === phaseId && before.status === "active") return
+
+  // Zamknij programy wszystkich innych faz tego protokołu (nie tylko poprzedniej),
+  // żeby po kilku zmianach nie zostawały dwa aktywne programy z jednego protokołu.
+  const { data: protoPhases } = await supabase
+    .from("protocol_phases")
+    .select("id, template_id")
+    .eq("protocol_id", before.protocol_id)
+  for (const ph of protoPhases ?? []) {
+    if (ph.id !== phaseId) await _closePhasePrograms(supabase, patientId, ph.template_id)
   }
 
   const { error } = await supabase
@@ -615,10 +685,11 @@ export async function setPatientPhase(patientProtocolId: string, patientId: stri
 
   if (targetPhase?.template_id) {
     const setDate = new Date().toISOString().split("T")[0]
-    await _createPatientProgramFromPhase(
+    await _activatePhaseProgram(
       { template_id: targetPhase.template_id, duration_weeks: targetPhase.duration_weeks },
       { patientId, practitionerId: user.id, startDate: setDate },
-      supabase
+      supabase,
+      (before as { created_at?: string }).created_at ?? null,
     )
   }
 
