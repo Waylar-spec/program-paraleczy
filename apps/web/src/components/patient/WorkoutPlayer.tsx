@@ -65,6 +65,10 @@ const EXTEND_SEC = 15
 /** What is left of a set, at least, once its spoken instruction has ended. */
 const AFTER_CUE_SEC = 15
 const AUTO_KEY = "pp-auto-tempo"
+/** Whether the patient wants the voice; tones always stay. */
+const VOICE_KEY = "pp-lektor"
+/** The welcome and wrap-up are just a card to read when the voice is off. */
+const QUIET_TALK_SEC = 4
 
 type WorkStep =
   | { kind: "work"; ex: number; set: number; sets: number; mode: "time"; dur: number }
@@ -84,7 +88,8 @@ const TALK: Record<TalkKind, { url: string; dur: number }> = {
   outro: { url: "/audio/system/zakonczenie.mp3", dur: 17 },
 }
 
-function stepDur(s: Step): number | null {
+function stepDur(s: Step, voice: boolean): number | null {
+  if (s.kind === "talk" && !voice) return QUIET_TALK_SEC
   return s.dur ?? null
 }
 
@@ -100,7 +105,7 @@ function opensWithCue(steps: Step[], i: number) {
   return s?.kind === "work" && s.set === 1 && steps[i - 1]?.kind !== "prep"
 }
 
-function buildSteps(items: PlayerItem[], auto: boolean): Step[] {
+function buildSteps(items: PlayerItem[], auto: boolean, voice: boolean): Step[] {
   const steps: Step[] = []
   if (items.length) steps.push({ kind: "talk", talk: "welcome", ex: 0, dur: TALK.welcome.dur })
   items.forEach((item, ex) => {
@@ -110,7 +115,9 @@ function buildSteps(items: PlayerItem[], auto: boolean): Step[] {
     // The program's own rest wins over the exercise default; 0 means no rest.
     const rest = Math.min(180, Math.max(0, item.rest_seconds ?? exOf(item)?.default_rest_seconds ?? 30))
 
-    if (!hasCue(item)) steps.push({ kind: "prep", ex, dur: PREP_SEC })
+    // The instruction doubles as time to get into position; without it the
+    // patient gets a short countdown instead.
+    if (!voice || !hasCue(item)) steps.push({ kind: "prep", ex, dur: PREP_SEC })
     for (let set = 1; set <= sets; set++) {
       if (reps && hold && reps > 1) {
         // "10 × 10 s" = ten holds per set with a short release between them.
@@ -131,9 +138,9 @@ function buildSteps(items: PlayerItem[], auto: boolean): Step[] {
   return steps
 }
 
-function estimateTotalSec(steps: Step[]) {
+function estimateTotalSec(steps: Step[], voice: boolean) {
   return steps.reduce((sum, s) => {
-    const d = stepDur(s)
+    const d = stepDur(s, voice)
     if (d !== null) return sum + d
     return sum + (s.kind === "work" && s.mode === "reps" ? s.est : 0)
   }, 0)
@@ -177,6 +184,8 @@ function useIsLandscape() {
 
 const SYSTEM = ["chime", "trzy-dwa-jeden", "ostatnie-dziesiec-sekund", "ostatnia-pozycja", "koniec-sesji", "seria-2", "seria-3", "seria-4", "seria-5"] as const
 type SystemSound = (typeof SYSTEM)[number]
+/** Wordless, so they keep marking starts and ends with the voice off. */
+const TONES: readonly SystemSound[] = ["chime", "koniec-sesji"]
 
 /** Plain <audio> elements rather than Web Audio: they ignore the iPhone's
  * silent switch the same way a video does, and need no CORS for the cue CDN.
@@ -186,9 +195,10 @@ type SystemSound = (typeof SYSTEM)[number]
  * short system sounds, one for the spoken instructions. */
 const SILENCE = "/audio/system/cisza.mp3"
 
-function useSounds() {
+function useSounds(voiceAtMount: boolean) {
   const ref = useRef<{ sfx: HTMLAudioElement; cue: HTMLAudioElement; cache: HTMLAudioElement[] } | null>(null)
-  const enabledRef = useRef(true)
+  /** The voice only. */
+  const enabledRef = useRef(voiceAtMount)
   const cueWasPlaying = useRef(false)
   /** True from the moment a cue is requested until it ends or fails, so the
    * prep countdown can wait for the voice instead of talking over it. */
@@ -222,7 +232,7 @@ function useSounds() {
   }
 
   const play = (name: SystemSound) => {
-    if (!enabledRef.current) return
+    if (!enabledRef.current && !TONES.includes(name)) return
     const { sfx } = get()
     try {
       sfx.pause()
@@ -295,7 +305,9 @@ function useSounds() {
     ref.current.sfx.pause()
   }, [])
 
-  return { unlock, play, playCue, stopCue, pause, resume, setEnabled, cueLeft, expectCue }
+  const voiceOn = () => enabledRef.current
+
+  return { unlock, play, playCue, stopCue, pause, resume, setEnabled, voiceOn, cueLeft, expectCue }
 }
 
 /** Keep the phone's screen on while training. Released automatically when
@@ -345,9 +357,15 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     setAutoTempo(next)
     try { localStorage.setItem(AUTO_KEY, next ? "1" : "0") } catch { /* only a preference */ }
   }
-  const steps = useMemo(() => buildSteps(items, autoTempo), [items, autoTempo])
-  const totalEstimate = useMemo(() => estimateTotalSec(steps), [steps])
-  const sounds = useSounds()
+  const [voiceOn, setVoiceOn] = useState(() => {
+    try { return localStorage.getItem(VOICE_KEY) !== "0" } catch { return true }
+  })
+  /** The voice setting the session started with: switching it mid-session must
+   * not reshuffle the steps under the patient. */
+  const [plannedVoice, setPlannedVoice] = useState(voiceOn)
+  const steps = useMemo(() => buildSteps(items, autoTempo, plannedVoice), [items, autoTempo, plannedVoice])
+  const totalEstimate = useMemo(() => estimateTotalSec(steps, plannedVoice), [steps, plannedVoice])
+  const sounds = useSounds(voiceOn)
   // Read through a ref: the parent passes a fresh callback on every render,
   // and the tick effect would otherwise restart (and drop time) each time.
   const onDoneRef = useRef(onExerciseDone)
@@ -357,7 +375,6 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   const [stepIdx, setStepIdx] = useState(0)
   const [elapsed, setElapsed] = useState(0)
   const [playing, setPlaying] = useState(true)
-  const [voiceOn, setVoiceOn] = useState(true)
   const [infoOpen, setInfoOpen] = useState(false)
   const [exitOpen, setExitOpen] = useState(false)
   const [doneIds, setDoneIds] = useState<string[]>([])
@@ -407,7 +424,10 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
 
   const enterStep = useCallback((i: number) => {
     const s = steps[i]
-    if (s.kind === "talk") {
+    if (!sounds.voiceOn()) {
+      // No voice: one tone when a set starts and one when it ends.
+      if (s.kind === "work" || steps[i - 1]?.kind === "work") sounds.play("chime")
+    } else if (s.kind === "talk") {
       sounds.playCue(TALK[s.talk].url)
     } else if (s.kind === "prep" || opensWithCue(steps, i)) {
       const cueEx = exOf(items[s.ex])
@@ -470,7 +490,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
       if (cur.ex === items.length - 1) { pendingFinalRef.current = id; setHasPendingFinal(true) }
       else logItem(id, null)
     }
-    if (i >= steps.length) { finish(cur?.kind === "talk"); return }
+    if (i >= steps.length) { finish(cur?.kind === "talk" && sounds.voiceOn()); return }
     stepIdxRef.current = i
     delete prepDurRef.current[i]
     elapsedRef.current = 0
@@ -478,6 +498,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     setStepIdx(i)
     setElapsed(0)
     enterStep(i)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [steps, items, enterStep, finish, logItem])
 
   // ── Tick ──
@@ -493,7 +514,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
 
       const s = steps[stepIdxRef.current]
       let e = elapsedRef.current + delta
-      let dur = stepDur(s)
+      let dur = stepDur(s, sounds.voiceOn())
 
       if ((s.kind === "prep" || s.kind === "talk") && dur !== null) {
         const tail = s.kind === "prep" ? COUNTDOWN_SEC : 0.8
@@ -579,9 +600,11 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     const next = !voiceOn
     setVoiceOn(next)
     sounds.setEnabled(next)
+    try { localStorage.setItem(VOICE_KEY, next ? "1" : "0") } catch { /* only a preference */ }
+    if (phase === "intro") { setPlannedVoice(next); return }
     // Switching back on should be audible straight away.
     if (next && step?.kind === "talk" && playingRef.current) sounds.playCue(TALK[step.talk].url)
-    if (next && (step?.kind === "prep" || opensWithCue(steps, stepIdx)) && playingRef.current) sounds.playCue(ex ? voiceUrlOf(ex) : null)
+    if (next && (step?.kind === "prep" || (step?.kind === "work" && step.set === 1)) && playingRef.current) sounds.playCue(ex ? voiceUrlOf(ex) : null)
   }
 
   const firstStepOf = (exIdx: number) => steps.findIndex((s) => s.ex === exIdx && s.kind !== "talk")
@@ -660,7 +683,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     ...exerciseCards,
     { id: "__outro", name: "Podsumowanie", still: null, icon: "finish", idleLabel: "Zakończenie", idleRing: "", sets: 1 },
   ], [exerciseCards])
-  const baseDur = step ? stepDur(step) : null
+  const baseDur = step ? stepDur(step, voiceOn) : null
   const dur = baseDur !== null && (step?.kind === "prep" || step?.kind === "talk" || (step?.kind === "work" && step.mode !== "hold")) && prepDur?.step === stepIdx ? Math.max(baseDur, prepDur.dur) : baseDur
   const left = dur !== null ? Math.max(0, dur - elapsed) : 0
   const frac = dur ? Math.min(1, elapsed / dur) : 0
@@ -686,6 +709,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
         starting={starting}
         autoTempo={autoTempo}
         onToggleAutoTempo={toggleAutoTempo}
+        voiceOn={voiceOn}
+        onToggleVoice={toggleVoice}
         onStart={start}
         onClose={onClose}
       />
@@ -747,7 +772,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   let view: ActiveCardView
   if (step.kind === "talk") {
     view = {
-      label: step.talk === "welcome" ? "Wstęp · posłuchaj" : "Koniec treningu",
+      label: step.talk === "welcome" ? (voiceOn ? "Wstęp · posłuchaj" : "Wstęp") : "Koniec treningu",
       labelColor: step.talk === "welcome" ? P.accent : P.success,
       ringProgress: frac,
       ringColor: step.talk === "welcome" ? "#fff" : P.success,
@@ -897,8 +922,9 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
       </div>
 
       <div className="max-w-xl mx-auto w-full px-4 mt-3 flex items-center gap-3">
-        <button type="button" onClick={toggleVoice} className={iconBtn} aria-label={voiceOn ? "Wycisz lektora" : "Włącz lektora"} aria-pressed={voiceOn}>
-          {voiceOn ? <Volume2 size={21} /> : <VolumeX size={21} style={{ color: P.text2 }} />}
+        <button type="button" role="switch" onClick={toggleVoice} className={`${iconBtn} flex-col gap-0.5`} aria-label="Lektor" aria-checked={voiceOn} style={voiceOn ? undefined : { color: P.text2 }}>
+          {voiceOn ? <Volume2 size={20} /> : <VolumeX size={20} />}
+          <span className="text-[10px] font-medium leading-none">Lektor</span>
         </button>
         <div className="flex-1 min-w-0 h-12 flex items-center justify-center">{action}</div>
         <button type="button" onClick={openInfo} className={iconBtn} aria-label="Jak wykonać ćwiczenie">
@@ -949,7 +975,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: P.accent }}>Wstęp</p>
                   <p className="mt-3 text-[28px] font-semibold tracking-[-0.03em] leading-tight">Witaj w programie</p>
                   <ul className="mt-5 space-y-2.5 text-left text-[15px] leading-[1.4] max-w-sm" style={{ color: "#d4d4d4" }}>
-                    <li>• Przy każdym ćwiczeniu usłyszysz krótką instrukcję — ćwicz razem z nagraniem.</li>
+                    <li>• {voiceOn ? "Przy każdym ćwiczeniu usłyszysz krótką instrukcję — ćwicz razem z nagraniem." : "Ćwicz razem z nagraniem. Gong oznacza początek i koniec serii."}</li>
                     <li>• Ćwicz spokojnie, we własnym tempie, oddychaj swobodnie.</li>
                     <li>• <span className="text-white font-semibold">Ostry lub narastający ból = przerwij</span> i napisz do fizjoterapeuty.</li>
                   </ul>

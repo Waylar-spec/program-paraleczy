@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { Clock, Dumbbell, Loader2, Play, Timer, Volume2, X } from "lucide-react"
+import { Clock, Dumbbell, Loader2, Play, Timer, Volume2, VolumeX, X } from "lucide-react"
 import { Backdrop } from "./Backdrop"
 import { BrandSplash } from "./BrandSplash"
 import { exercisesWord } from "./format"
@@ -17,6 +17,8 @@ export function PlayerIntro({
   starting,
   autoTempo,
   onToggleAutoTempo,
+  voiceOn,
+  onToggleVoice,
   onStart,
   onClose,
 }: {
@@ -26,6 +28,9 @@ export function PlayerIntro({
   /** Sets counted in reps run on the clock and move on by themselves. */
   autoTempo: boolean
   onToggleAutoTempo: () => void
+  /** Spoken instructions; the choice is remembered on the phone. */
+  voiceOn: boolean
+  onToggleVoice: () => void
   onStart: () => void
   onClose: () => void
 }) {
@@ -60,41 +65,26 @@ export function PlayerIntro({
             <Chip><Dumbbell size={14} /> {rows.length} {exercisesWord(rows.length)}</Chip>
           </div>
 
-          <div className="mt-5 rounded-[18px] p-4 flex gap-3.5" style={{ background: P.card }}>
-            <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(45,106,224,0.18)" }}>
-              <Volume2 size={18} style={{ color: P.accent }} />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[15px] font-semibold">Włącz dźwięk w telefonie</p>
-              <p className="text-[13.5px] leading-[1.45] mt-1" style={{ color: P.text2 }}>
-                Lektor podpowie, jak wykonać każde ćwiczenie i kiedy kończy się seria.
-              </p>
-            </div>
+          <div className="mt-5 space-y-2">
+            <SwitchCard
+              icon={voiceOn ? <Volume2 size={18} /> : <VolumeX size={18} />}
+              title="Lektor"
+              text={voiceOn
+                ? "Podpowie, jak wykonać każde ćwiczenie. Włącz dźwięk w telefonie. Znasz już ćwiczenia? Możesz go wyłączyć."
+                : "Bez instrukcji głosowych. Usłyszysz tylko gong na początku i końcu serii."}
+              on={voiceOn}
+              onToggle={onToggleVoice}
+            />
+            <SwitchCard
+              icon={<Timer size={18} />}
+              title="Sam przechodź dalej"
+              text={autoTempo
+                ? "Nie musisz nic klikać. Potrzebujesz więcej czasu? Dodasz 15 sekund albo zatrzymasz."
+                : "Ćwiczysz we własnym tempie i po każdej serii klikasz „Seria zrobiona”."}
+              on={autoTempo}
+              onToggle={onToggleAutoTempo}
+            />
           </div>
-
-          <button
-            type="button"
-            role="switch"
-            aria-checked={autoTempo}
-            onClick={onToggleAutoTempo}
-            className="mt-2 w-full text-left rounded-[18px] p-4 flex items-center gap-3.5 active:opacity-80"
-            style={{ background: P.card }}
-          >
-            <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(45,106,224,0.18)" }}>
-              <Timer size={18} style={{ color: P.accent }} />
-            </span>
-            <span className="flex-1 min-w-0">
-              <span className="block text-[15px] font-semibold">Sam przechodź dalej</span>
-              <span className="block text-[13.5px] leading-[1.45] mt-1" style={{ color: P.text2 }}>
-                {autoTempo
-                  ? "Nie musisz nic klikać. Potrzebujesz więcej czasu? Dodasz 15 sekund albo zatrzymasz."
-                  : "Ćwiczysz we własnym tempie i po każdej serii klikasz „Seria zrobiona”."}
-              </span>
-            </span>
-            <span className="w-[46px] h-[28px] rounded-full p-[3px] shrink-0 transition-colors" style={{ background: autoTempo ? P.accent : "rgba(255,255,255,0.18)" }}>
-              <span className={`block w-[22px] h-[22px] rounded-full bg-white transition-transform ${autoTempo ? "translate-x-[18px]" : ""}`} />
-            </span>
-          </button>
 
           <h2 className="mt-8 mb-3 text-[17px] font-semibold tracking-[-0.02em]">Plan treningu</h2>
           <ol className="space-y-2">
@@ -143,6 +133,30 @@ export function PlayerIntro({
         </div>
       </div>
     </div>
+  )
+}
+
+function SwitchCard({ icon, title, text, on, onToggle }: { icon: ReactNode; title: string; text: string; on: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      onClick={onToggle}
+      className="w-full text-left rounded-[18px] p-4 flex items-center gap-3.5 active:opacity-80"
+      style={{ background: P.card }}
+    >
+      <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: "rgba(45,106,224,0.18)", color: P.accent }}>
+        {icon}
+      </span>
+      <span className="flex-1 min-w-0">
+        <span className="block text-[15px] font-semibold">{title}</span>
+        <span className="block text-[13.5px] leading-[1.45] mt-1" style={{ color: P.text2 }}>{text}</span>
+      </span>
+      <span className="w-[46px] h-[28px] rounded-full p-[3px] shrink-0 transition-colors" style={{ background: on ? P.accent : "rgba(255,255,255,0.18)" }}>
+        <span className={`block w-[22px] h-[22px] rounded-full bg-white transition-transform ${on ? "translate-x-[18px]" : ""}`} />
+      </span>
+    </button>
   )
 }
 
