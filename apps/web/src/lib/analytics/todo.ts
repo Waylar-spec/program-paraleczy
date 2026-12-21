@@ -1,10 +1,12 @@
 import "server-only"
 import { createClient } from "@/lib/supabase/server"
 import { getPhaseTasks } from "@/lib/analytics/protocol-progress"
-import type { TodoExpired, TodoPhase, TodoStale } from "@/components/dashboard/TodoPanel"
+import type { TodoEasier, TodoExpired, TodoPhase, TodoStale } from "@/components/dashboard/TodoPanel"
+import { createServiceClient } from "@/lib/supabase/service"
+import { EASIER_MARKER, loadPendingEasierRequests } from "@/lib/phase-requests"
 
 /** Dane zakładki „Do zrobienia”: przejścia faz, porzucone protokoły, programy po terminie z aktywnością. */
-export async function loadTodo(practitionerId: string): Promise<{ phases: TodoPhase[]; stale: TodoStale[]; expired: TodoExpired[] }> {
+export async function loadTodo(practitionerId: string): Promise<{ phases: TodoPhase[]; stale: TodoStale[]; expired: TodoExpired[]; easier: TodoEasier[] }> {
   const supabase = await createClient()
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" })
   const [tasks, expiredRes] = await Promise.all([
@@ -20,7 +22,34 @@ export async function loadTodo(practitionerId: string): Promise<{ phases: TodoPh
   ])
 
   const expiredRows = expiredRes.data ?? []
-  const ids = [...new Set([...tasks.due.map((t) => t.patientId), ...tasks.stale.map((t) => t.patientId), ...expiredRows.map((e) => e.patient_id as string)])]
+
+  // Prośby pacjentów o łatwiejszy etap (wiadomość-znacznik z ostatnich 21 dni)
+  const easierRows: { req: Awaited<ReturnType<typeof loadPendingEasierRequests>>[number]; prevPhaseName: string | null }[] = []
+  try {
+    const sb = createServiceClient()
+    const since = new Date(Date.now() - 21 * 24 * 3600 * 1000).toISOString()
+    const { data: reqMsgs } = await sb
+      .from("messages")
+      .select("patient_id")
+      .eq("practitioner_id", practitionerId)
+      .eq("sender_type", "patient")
+      .like("content", `${EASIER_MARKER}%`)
+      .gte("created_at", since)
+    const reqPatients = [...new Set((reqMsgs ?? []).map((m) => m.patient_id as string))]
+    const reqs = await loadPendingEasierRequests(reqPatients)
+    if (reqs.length) {
+      const { data: pps } = await sb.from("patient_protocols").select("id, protocol_id, current_phase_id").in("id", reqs.map((r) => r.patientProtocolId))
+      const { data: phs } = await sb.from("protocol_phases").select("id, protocol_id, order, name").in("protocol_id", [...new Set((pps ?? []).map((p) => p.protocol_id as string))])
+      for (const req of reqs) {
+        const pp = (pps ?? []).find((p) => p.id === req.patientProtocolId)
+        const list = (phs ?? []).filter((ph) => ph.protocol_id === pp?.protocol_id).sort((a, b) => (a.order as number) - (b.order as number))
+        const idx = list.findIndex((ph) => ph.id === pp?.current_phase_id)
+        easierRows.push({ req, prevPhaseName: idx > 0 ? (list[idx - 1].name as string) : null })
+      }
+    }
+  } catch { /* bez próśb */ }
+
+  const ids = [...new Set([...tasks.due.map((t) => t.patientId), ...tasks.stale.map((t) => t.patientId), ...expiredRows.map((e) => e.patient_id as string), ...easierRows.map((e) => e.req.patientId)])]
   const names = new Map<string, string>()
   for (let i = 0; i < ids.length; i += 200) {
     const { data } = await supabase.from("patients").select("id, first_name, last_name").in("id", ids.slice(i, i + 200))
@@ -43,6 +72,18 @@ export async function loadTodo(practitionerId: string): Promise<{ phases: TodoPh
       reason: t.reason,
       adherence7: t.adherence7,
       painAvg7: t.painAvg7,
+    })),
+    easier: easierRows.map(({ req, prevPhaseName }) => ({
+      patientProtocolId: req.patientProtocolId,
+      patientId: req.patientId,
+      patientName: nameOf(req.patientId),
+      protocolName: req.protocolName,
+      phaseName: req.phaseName,
+      prevPhaseName,
+      reason: req.reason,
+      pain: req.pain,
+      comment: req.comment,
+      createdAt: req.createdAt,
     })),
     stale: tasks.stale.map((s) => ({ patientProtocolId: s.patientProtocolId, patientId: s.patientId, patientName: nameOf(s.patientId), protocolName: s.protocolName })),
     expired: expiredRows.map((e) => ({

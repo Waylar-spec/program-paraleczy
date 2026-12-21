@@ -2,6 +2,9 @@ import Link from "next/link"
 import { Check, ChevronDown, ChevronRight, Flag, Lock, Play, Sparkles } from "lucide-react"
 import { loadProtocolProgress, phaseCriteria, type ProtocolProgress } from "@/lib/analytics/protocol-progress"
 import { days, daysBetween, fmtDayLong, weeks } from "@/components/protocols/progress-format"
+import { createServiceClient } from "@/lib/supabase/service"
+import { loadPendingEasierRequests } from "@/lib/phase-requests"
+import { EasierPhaseRequest } from "@/components/patient/EasierPhaseRequest"
 
 // Widok pacjenta: gdzie jestem w rehabilitacji (faza N z M, tydzień X), co robię teraz,
 // kiedy przejdę dalej i co mnie czeka. Komponent serwerowy — rozwijane sekcje to <details>.
@@ -52,16 +55,24 @@ export async function ProtocolJourney({ protocols, kod }: Props) {
     progressById = new Map(progress.map((p) => [p.patientProtocolId, p]))
   } catch { /* bez dat rzeczywistych pokazujemy sam plan */ }
 
+  // Oczekujące prośby o łatwiejszy etap (po jednej na protokół)
+  const pendingById = new Map<string, string>()
+  try {
+    const { data: owners } = await createServiceClient().from("patient_protocols").select("patient_id").in("id", protocols.map((p) => p.id))
+    const reqs = await loadPendingEasierRequests([...new Set((owners ?? []).map((o) => o.patient_id as string))])
+    for (const r of reqs) pendingById.set(r.patientProtocolId, r.createdAt)
+  } catch { /* bez prośby pokazujemy sam formularz */ }
+
   return (
     <div className="space-y-4">
       {protocols.map((pp) => (
-        <JourneyCard key={pp.id} pp={pp} progress={progressById.get(pp.id) ?? null} kod={kod} />
+        <JourneyCard key={pp.id} pp={pp} progress={progressById.get(pp.id) ?? null} kod={kod} pendingSince={pendingById.get(pp.id) ?? null} />
       ))}
     </div>
   )
 }
 
-function JourneyCard({ pp, progress, kod }: { pp: PatientProtocol; progress: ProtocolProgress | null; kod: string }) {
+function JourneyCard({ pp, progress, kod, pendingSince }: { pp: PatientProtocol; progress: ProtocolProgress | null; kod: string; pendingSince: string | null }) {
   const { protocol, phases, currentPhaseIdx, status } = pp
   if (!protocol || phases.length === 0) return null
 
@@ -170,6 +181,10 @@ function JourneyCard({ pp, progress, kod }: { pp: PatientProtocol; progress: Pro
           )}
         </div>
       ) : null}
+
+      {!isCompleted && !notStarted && phase && (
+        <EasierPhaseRequest kod={kod} patientProtocolId={pp.id} firstPhase={idx === 0} pendingSince={pendingSince} />
+      )}
 
       <div className="px-5 pb-2 divide-y divide-white/[0.06]">
         {/* Kiedy przejdę dalej */}

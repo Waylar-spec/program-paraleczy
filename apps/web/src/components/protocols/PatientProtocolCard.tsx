@@ -3,7 +3,7 @@
 import { useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronRight, Clock, CheckCircle2, Circle, MoreVertical, Trash2, Pencil, Check, X, LineChart } from "lucide-react"
+import { ChevronRight, Clock, CheckCircle2, Circle, MoreVertical, Trash2, Pencil, Check, X, LineChart, AlertTriangle, MessageCircle, Undo2 } from "lucide-react"
 import { advancePhase, setPatientPhase, removePatientProtocol, updatePatientProtocol } from "@/lib/actions/protocols"
 import type { ProtocolProgressSummary, ReadinessLevel } from "@/lib/analytics/protocol-progress"
 import { toast } from "sonner"
@@ -32,12 +32,15 @@ type PatientProtocol = {
   progress?: ProtocolProgressSummary | null
 }
 
+type EasierRequest = { reason: string; pain: number | null; comment: string | null; createdAt: string }
+
 interface Props {
   patientProtocol: PatientProtocol
   patientId: string
+  easierRequest?: EasierRequest | null
 }
 
-export function PatientProtocolCard({ patientProtocol: pp, patientId }: Props) {
+export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequest }: Props) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [confirmAdvance, setConfirmAdvance] = useState(false)
@@ -278,6 +281,49 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId }: Props) {
           </div>
         </div>
       </div>
+
+      {/* Prośba pacjenta o łatwiejszy etap */}
+      {easierRequest && !isCompleted && (
+        <div className="mx-3 mt-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-800">
+            <AlertTriangle size={13} />
+            Pacjent prosi o łatwiejszy etap
+            <span className="font-normal text-amber-700">
+              · {new Date(easierRequest.createdAt).toLocaleString("pl-PL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+            </span>
+          </p>
+          <p className="text-xs text-amber-900 mt-1">
+            {easierRequest.reason}
+            {easierRequest.pain !== null && (
+              <span className={easierRequest.pain >= 7 ? "font-semibold text-red-700" : ""}> · ból {easierRequest.pain}/10</span>
+            )}
+          </p>
+          {easierRequest.comment && <p className="text-xs text-amber-900/80 mt-0.5 italic">„{easierRequest.comment}”</p>}
+          <div className="flex flex-wrap gap-2 mt-2">
+            {currentPhaseIndex > 0 && (
+              <button
+                type="button"
+                onClick={() => handleTimelineClick(phases[currentPhaseIndex - 1].id, phases[currentPhaseIndex - 1].name)}
+                disabled={loading}
+                className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-lg text-xs font-medium disabled:opacity-50 ${
+                  confirmPhaseId === phases[currentPhaseIndex - 1].id ? "bg-amber-600 text-white" : "bg-white border border-amber-300 text-amber-800 hover:bg-amber-100"
+                }`}
+              >
+                <Undo2 size={12} />
+                {confirmPhaseId === phases[currentPhaseIndex - 1].id ? "Potwierdź" : `Cofnij do: ${phases[currentPhaseIndex - 1].name}`}
+              </button>
+            )}
+            <Link
+              href={`/komunikacja/${patientId}`}
+              prefetch={false}
+              className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-white border border-amber-300 text-xs font-medium text-amber-800 hover:bg-amber-100"
+            >
+              <MessageCircle size={12} />
+              {currentPhaseIndex > 0 ? "Zostaw, odpiszę" : "Odpisz i zmniejsz dawki"}
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Postęp bieżącej fazy */}
       {pp.progress && !isCompleted && pp.progress.phaseDay !== null && (

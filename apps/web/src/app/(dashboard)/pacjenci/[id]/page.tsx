@@ -22,6 +22,7 @@ import { PatientSupplementsSection } from "@/components/supplements/PatientSuppl
 import { PrescribeSupplementModal } from "@/components/supplements/PrescribeSupplementModal"
 import { PatientFeedbackSection } from "@/components/feedback/PatientFeedbackSection"
 import { PatientReportMenu } from "@/components/reports/PatientReportMenu"
+import { loadPendingEasierRequests } from "@/lib/phase-requests"
 
 export default async function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -38,6 +39,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
   ])
 
   if (!patient) notFound()
+  const easierRequests = await loadPendingEasierRequests([id]).catch(() => [])
 
   const fullName = `${patient.first_name} ${patient.last_name}`
 
@@ -101,7 +103,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
             {patientProtocols.length > 0 ? (
               <div className="space-y-3">
                 {patientProtocols.map((pp) => (
-                  <PatientProtocolCard key={pp.id} patientProtocol={pp} patientId={id} />
+                  <PatientProtocolCard key={pp.id} patientProtocol={pp} patientId={id} easierRequest={easierRequests.find((r) => r.patientProtocolId === pp.id) ?? null} />
                 ))}
               </div>
             ) : (

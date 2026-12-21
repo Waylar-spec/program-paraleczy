@@ -3,9 +3,10 @@
 import Link from "next/link"
 import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowRight, CalendarClock, CheckCheck, Archive, Loader2 } from "lucide-react"
+import { ArrowRight, CalendarClock, CheckCheck, Archive, Loader2, AlertTriangle, MessageCircle, Undo2 } from "lucide-react"
 import { toast } from "sonner"
 import { advancePhases, completeProtocols, extendProgram, finishProgram } from "@/lib/actions/dashboard-tasks"
+import { movePatientProtocolPhase } from "@/lib/actions/protocol-progress"
 
 export type TodoPhase = {
   patientProtocolId: string
@@ -23,11 +24,24 @@ export type TodoPhase = {
   painAvg7: number | null
 }
 export type TodoStale = { patientProtocolId: string; patientId: string; patientName: string; protocolName: string }
+export type TodoEasier = {
+  patientProtocolId: string
+  patientId: string
+  patientName: string
+  protocolName: string
+  phaseName: string
+  prevPhaseName: string | null
+  reason: string
+  pain: number | null
+  comment: string | null
+  createdAt: string
+}
 export type TodoExpired = { programId: string; patientId: string; patientName: string; name: string; endDate: string }
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("pl-PL", { day: "numeric", month: "short" })
 
-export function TodoPanel({ phases, stale, expired }: { phases: TodoPhase[]; stale: TodoStale[]; expired: TodoExpired[] }) {
+export function TodoPanel({ phases, stale, expired, easier = [] }: { phases: TodoPhase[]; stale: TodoStale[]; expired: TodoExpired[]; easier?: TodoEasier[] }) {
+  const [confirmBack, setConfirmBack] = useState<string | null>(null)
   const router = useRouter()
   const [pending, start] = useTransition()
   const [busy, setBusy] = useState<string | null>(null)
@@ -48,7 +62,7 @@ export function TodoPanel({ phases, stale, expired }: { phases: TodoPhase[]; sta
     })
   }
 
-  const total = phases.length + expired.length + (stale.length ? 1 : 0)
+  const total = easier.length + phases.length + expired.length + (stale.length ? 1 : 0)
   if (total === 0) {
     return (
       <div className="bg-white rounded-xl border border-gray-200 p-5 text-sm text-gray-500">
@@ -81,6 +95,52 @@ export function TodoPanel({ phases, stale, expired }: { phases: TodoPhase[]; sta
       </div>
 
       <ul className="divide-y divide-gray-50">
+        {easier.map((e) => (
+          <li key={`e-${e.patientProtocolId}`} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 px-4 py-3 bg-amber-50/60">
+            <div className="flex-1 min-w-0">
+              <Link href={`/pacjenci/${e.patientId}`} prefetch={false} className="text-sm font-medium text-gray-900 hover:text-navy-600">
+                {e.patientName}
+              </Link>
+              <p className="text-xs text-amber-800 mt-0.5">
+                <AlertTriangle size={11} className="inline -mt-0.5" /> Prosi o łatwiejszy etap · {e.reason}
+                {e.pain !== null && <span className={e.pain >= 7 ? "font-semibold text-red-700" : ""}> · ból {e.pain}/10</span>}
+              </p>
+              <p className="text-xs text-gray-500 mt-0.5">
+                {e.protocolName} · {e.phaseName}
+                {e.comment && <span className="italic"> · „{e.comment}”</span>}
+              </p>
+            </div>
+            <div className="flex gap-2 shrink-0">
+              {e.prevPhaseName && (
+                <button
+                  type="button"
+                  disabled={pending}
+                  title={`Cofnij do: ${e.prevPhaseName}`}
+                  onClick={() => {
+                    if (confirmBack !== e.patientProtocolId) {
+                      setConfirmBack(e.patientProtocolId)
+                      setTimeout(() => setConfirmBack((c) => (c === e.patientProtocolId ? null : c)), 3000)
+                      return
+                    }
+                    setConfirmBack(null)
+                    run(`e-${e.patientProtocolId}`, () => movePatientProtocolPhase(e.patientProtocolId, "previous"), "Cofnięto do poprzedniej fazy")
+                  }}
+                  className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-sm font-medium disabled:opacity-50 ${
+                    confirmBack === e.patientProtocolId ? "bg-amber-600 text-white" : "border border-amber-300 text-amber-800 hover:bg-amber-100"
+                  }`}
+                >
+                  {busy === `e-${e.patientProtocolId}` ? <Loader2 size={14} className="animate-spin" /> : <Undo2 size={14} />}
+                  {confirmBack === e.patientProtocolId ? "Potwierdź" : "Cofnij fazę"}
+                </button>
+              )}
+              <Link href={`/komunikacja/${e.patientId}`} prefetch={false} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-gray-200 text-sm text-gray-700 hover:bg-gray-50">
+                <MessageCircle size={14} />
+                Odpisz
+              </Link>
+            </div>
+          </li>
+        ))}
+
         {phases.map((p) => (
           <li key={p.patientProtocolId} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 px-4 py-3">
             <div className="flex-1 min-w-0">
