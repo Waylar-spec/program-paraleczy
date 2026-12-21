@@ -21,7 +21,7 @@ Część A wdrożona 21.12.2026 (79 pozycji, `media-migration/szablony-dawki.mjs
 | 40 pozycji: deski, balans, rozciąganie, farmer | powtórzenia zamiast czasu | 20–40 s |
 | 17 pozycji w luźnych szablonach | brak dawki | uzupełnić |
 
-## B. Dobór ćwiczeń (decyzja fizjoterapeuty), po porównaniu z protokołami
+## B. Dobór ćwiczeń, po porównaniu z protokołami — WDROŻONE 22.12.2026
 
 | # | Szablon | Zmiana | Podstawa |
 |---|---|---|---|
@@ -52,6 +52,13 @@ Dawki z części A: CCF 10 × 10 s zgodne z opisami protokołu; McGill 3 × 6 ×
 - Odwodzenie w leżeniu na plecach: TEP F1.
 - Przysiad hiszpański: kolano skoczka, opcjonalnie.
 
-## D. Luźne szablony do ukrycia
+## D. Luźne szablony ukryte 22.12.2026 (cofnięcie: szablony-dobor.mjs --rollback)
 Stare wersje tego, co jest w protokołach, w większości bez pacjentów: ostroga (3), stożek rotatorów (4, jeden był kiedyś użyty), hiperlordoza (3), gonarthroza (2), epicondylitis i łokieć (4), łąkotka (1), skolioza Schroth (3), pusta Cieśnia F1. Razem 21.
 Osiem szablonów „faza 4” (NLBP, szyja, discektomia, kręgozmyk, bark, skolioza, TEP, TKA) nie jest podpiętych do żadnego protokołu. Zostawić jako „powrót do pełnej aktywności” albo ukryć.
+
+## E. Dawki 3×10 / 3×12 (22.12.2026)
+
+- 15 pozycji izometrycznych dostało czas trzymania, który był już w notatce (`szablony-czasy-z-notatek.mjs`).
+- Do decyzji: 16 pozycji izometrycznych nadal bez czasu (TrA 3, Short Foot 5, Quad Set 2, pośladki 2, McGill, pseudo-łuk, Tripod, skłony boczne głowy). Propozycja: 5 s na powtórzenie.
+- Do decyzji: mobilność i ślizgi nerwów po 3 serie. Propozycja: 2 serie.
+- Siła 3×8–15: bez zmian.

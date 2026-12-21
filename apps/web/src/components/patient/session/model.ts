@@ -1,5 +1,7 @@
 // Data shapes and small pure helpers for the patient program screen.
 
+import { repSetSeconds } from "../player/tempo"
+
 export type ExerciseData = {
   id: string
   name: string
@@ -118,7 +120,7 @@ export function formatParams(item: ExerciseItem): string {
  * paces a session so the two screens agree:
  * - 10 s to get into position before each exercise,
  * - per set: reps × hold (+ 2–3 s release between holds) for holds,
- *   the hold time for timed sets, or 4 s per rep (10 reps if unknown),
+ *   the hold time for timed sets, or the time the reps take (player/tempo),
  * - rest between sets: the program's rest, else the exercise default,
  *   else 30 s (capped at 3 min).
  * Breathing and cardio use their configured length (5 min if missing).
@@ -136,7 +138,7 @@ export function estimateItemSeconds(item: ExerciseItem): number {
   let perSet: number
   if (reps && hold && reps > 1) perSet = reps * hold + (reps - 1) * (hold >= 10 ? 3 : 2)
   else if (hold) perSet = hold
-  else perSet = (reps ?? 10) * 4
+  else perSet = repSetSeconds(reps, ex, item.notes)
   return 10 + sets * perSet + (sets - 1) * rest
 }
 

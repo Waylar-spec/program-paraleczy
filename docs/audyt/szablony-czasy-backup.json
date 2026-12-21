@@ -1,0 +1,106 @@
+{
+ "items": [
+  {
+   "id": "f393cd84-86f2-474a-ba5f-f497f27d5798",
+   "sets": 3,
+   "reps": 8,
+   "duration_seconds": null
+  },
+  {
+   "id": "825dcb85-8041-463d-8897-6029b7ad2e71",
+   "sets": 2,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "de7c1a86-b03e-45a8-96fc-3e2780d086da",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "cf6151f2-f000-4fb8-837d-ba6f94064327",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "a9a15746-54ab-442c-9497-2a81a6043d16",
+   "sets": 3,
+   "reps": 15,
+   "duration_seconds": null
+  },
+  {
+   "id": "b0b2eeae-fd18-4eeb-9126-ce16a95a5208",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "39edd57f-058b-4a50-a205-c999c88d7fae",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "9c910383-4058-4d77-bbea-dbf0a7e7e3fe",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "34bd9792-4c6c-43ec-91f4-cb9bd67ac45a",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "55a26a4f-563f-4a14-940b-76001b34f56f",
+   "sets": 3,
+   "reps": 12,
+   "duration_seconds": null
+  },
+  {
+   "id": "6477347f-0635-4bc7-88c4-8ab8df6d2d15",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "f62c3157-4e19-436b-83d7-5e1b6f1cef88",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "a70c0460-d9cf-4ae1-b033-eada1e17b0b9",
+   "sets": 3,
+   "reps": 12,
+   "duration_seconds": null
+  },
+  {
+   "id": "544c78df-9f1e-441b-a2a8-776d0e2fe3c6",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  },
+  {
+   "id": "98cf8bde-1bb4-402f-9b86-fd0963b275bb",
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null
+  }
+ ],
+ "fazy": [
+  {
+   "id": "bcbcfe93-7f08-40a5-b242-3b385cdbd8f0",
+   "patient_intro": "Tendinopatia de Quervain to zapalenie pochewek ścięgnistych dwóch ścięgien kciuka (APL i EPB), które biegną przez wąski kanał po promieniowej stronie nadgarstka. Ból nasila się przy odwodzeniu i zginaniu kciuka — stąd nazwa „kciuk matki\", bo trzymanie niemowlęcia w charakterystyczny sposób bardzo obciąża te ścięgna. W tej fazie zmniejszamy obciążenie i delikatnie mobilizujemy pochewki. Szyna unieruchamiająca kciuk znacznie przyspiesza gojenie.",
+   "rules": "• Szyna kciukowa zalecana przez całą fazę 1 (minimum 8 godzin na dobę, w tym w nocy)\n• Unikaj ruchów prowokujących ból — odwodzenia kciuka pod obciążeniem, otwierania słoików, trzymania niemowlęcia w pozycji prowokującej\n• Jeśli Finkelstein Stretch wywołuje ból >5/10 — zmniejsz zakres odchylenia\n\nKRYTERIA PRZEJŚCIA DO FAZY 2:\n• Ból w spoczynku ≤ 2/10\n• Izometryczne odwodzenie kciuka 5 × 30 s z bólem ≤ 3/10\n• Rozciąganie Finkelsteina z bólem ≤ 4/10"
+  },
+  {
+   "id": "10a4c73c-86a0-49d9-b1a7-3d031279953a",
+   "patient_intro": "Najtrudniejsze za Tobą. Teraz krótki zestaw kluczowych ćwiczeń 2× w tygodniu (ok. 15–20 minut) utrzymuje to, co udało się odbudować. Badania pokazują, że regularne ćwiczenia po zakończeniu terapii wyraźnie zmniejszają ryzyko nawrotu.",
+   "rules": "ZASADY fazy utrzymania:\n• 2 sesje w tygodniu, w dowolne dni, plus codzienna aktywność (spacer, rower, pływanie)\n• Ćwiczenia mają być wymagające — gdy są łatwe, zwiększ opór gumy, liczbę powtórzeń lub dodaj plecak\n• Gorszy tydzień to nie porażka: wróć do ćwiczeń, gdy tylko możesz\n\nKIEDY WRÓCIĆ DO FAZY 2 / NAPISAĆ DO FIZJOTERAPEUTY:\n• Ból > 3/10 utrzymuje się dłużej niż 2 tygodnie\n• Objawy wracają mimo regularnych ćwiczeń\n• Planujesz nową, intensywną aktywność (np. start w zawodach)"
+  }
+ ]
+}

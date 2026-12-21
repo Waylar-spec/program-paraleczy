@@ -1,0 +1,300 @@
+{
+ "items": [
+  {
+   "id": "e8cce1fd-ac21-435c-8751-3e297324e910",
+   "template_id": "09fd4682-6681-4059-af22-d60a21293cae",
+   "exercise_id": "c2f81e04-5d6e-4875-9305-a47d9dcef72e",
+   "order": 2,
+   "sets": 3,
+   "reps": null,
+   "duration_seconds": 30,
+   "rest_seconds": null,
+   "side": null,
+   "notes": "Jeśli ból przekracza 5/10 VAS — zmniejsz zakres odchylenia łokciowego. Wykonuj powoli, bez gwałtownych ruchów."
+  },
+  {
+   "id": "4d49fd7c-b5b5-45a1-a2f3-a798a5a96dae",
+   "template_id": "f3d10d15-842c-43e9-ab97-630425594f46",
+   "exercise_id": "2ee0ca93-0ddd-4c5f-b583-2604dd0d8f24",
+   "order": 3,
+   "sets": 3,
+   "reps": null,
+   "duration_seconds": 30,
+   "rest_seconds": null,
+   "side": null,
+   "notes": "Stopy razem, kolana opadają na boki. Delikatne ciągnięcie — nie wciskaj kolan siłą. 2× dziennie."
+  },
+  {
+   "id": "c8aa7aad-f9b9-4ab1-850a-330b66a86460",
+   "template_id": "85212c62-7b0c-40b0-a77c-a551ded65288",
+   "exercise_id": "66e47e3c-ce9a-4246-bf0c-3b6ed4589ef7",
+   "order": 1,
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null,
+   "rest_seconds": 60,
+   "side": null,
+   "notes": null
+  },
+  {
+   "id": "0c3b28a0-1ed6-44d8-a3de-f94be6e8b5a6",
+   "template_id": "9dcf39db-8c5c-4956-9cf9-0829113e938e",
+   "exercise_id": "4ea3ee54-8a10-43ba-839b-488b32658e65",
+   "order": 1,
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null,
+   "rest_seconds": 60,
+   "side": null,
+   "notes": null
+  },
+  {
+   "id": "564d2609-c8ce-4b32-85fe-a77b328d9264",
+   "template_id": "2ae3fd03-846b-43c7-8a23-7d1ff53f07f3",
+   "exercise_id": "3ccd06ae-10c2-42db-9c4f-9ab5a49e3de7",
+   "order": 8,
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null,
+   "rest_seconds": 60,
+   "side": null,
+   "notes": "Od drugiej połowy fazy (gdy pozostałe ćwiczenia są łatwe)."
+  },
+  {
+   "id": "b2e15595-70ca-47cb-81aa-fb0daab6ceac",
+   "template_id": "0965372d-abfa-4402-a065-51b64882202e",
+   "exercise_id": "71e1b201-8200-4103-b6b2-961e2bcac50b",
+   "order": 6,
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null,
+   "rest_seconds": 60,
+   "side": null,
+   "notes": "Od drugiej połowy fazy (gdy pozostałe ćwiczenia są łatwe). Przysiad funkcjonalny — wstawanie z krzesła siłą nóg bez użycia rąk. Powoli siadaj z powrotem (faza ekscentryczna). Codziennie."
+  },
+  {
+   "id": "c2ea54f5-f67c-4537-b92e-74dfd1eb1d93",
+   "template_id": "04ff9787-1ad0-4bae-b619-fefc15f409b9",
+   "exercise_id": "8537fc8b-6e8a-48a0-b793-6ecf4bfc876d",
+   "order": 1,
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null,
+   "rest_seconds": 60,
+   "side": null,
+   "notes": "10 kroków na każdą stronę. 3× w tygodniu."
+  },
+  {
+   "id": "baf0c537-7c3b-4a4c-9322-ec799043a61b",
+   "template_id": "04ff9787-1ad0-4bae-b619-fefc15f409b9",
+   "exercise_id": "3685c568-de84-40f1-8342-ed3ef9428759",
+   "order": 4,
+   "sets": 3,
+   "reps": 12,
+   "duration_seconds": null,
+   "rest_seconds": 60,
+   "side": null,
+   "notes": "Wejście na stopień z kontrolą kolana — obserwuj w lustrze czy kolano nie zapada się do środka. 12 powtórzeń na każdą nogę."
+  },
+  {
+   "id": "df6580b3-a3d0-401a-811c-0d953aaaf47b",
+   "template_id": "80a16c22-950e-4963-89b1-9e78dcabcf31",
+   "exercise_id": "a413e1c1-3297-41ab-82fe-cd8c468ec7d9",
+   "order": 4,
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null,
+   "rest_seconds": null,
+   "side": null,
+   "notes": "Codziennie. Delikatna mobilizacja LS — zmniejsza sztywność pooperacyjną. Bez bólu > 3/10."
+  },
+  {
+   "id": "cbb13eb6-017c-4635-9614-87cfc6b15797",
+   "template_id": "f393c7af-21fa-4c95-ad98-2ac115825dd5",
+   "exercise_id": "791d1b8b-c48a-4293-8373-3aa613f91ebc",
+   "order": 8,
+   "sets": 3,
+   "reps": 10,
+   "duration_seconds": null,
+   "rest_seconds": null,
+   "side": null,
+   "notes": "Od drugiej połowy fazy (gdy pozostałe ćwiczenia są łatwe). Codziennie — nawyk przy każdym schylaniu. Kij wzdłuż kręgosłupa dla kontroli zakresu."
+  },
+  {
+   "id": "33a96aaf-1d58-4363-9ee1-838b1454a93e",
+   "template_id": "bea5bf85-475a-429a-9cb1-95a98564be85",
+   "exercise_id": "42445779-aacf-4811-866d-88ceb0a3b294",
+   "order": 3,
+   "sets": 3,
+   "reps": 15,
+   "duration_seconds": null,
+   "rest_seconds": null,
+   "side": null,
+   "notes": "Codziennie. Fundament siły chodu."
+  }
+ ],
+ "dodane": [
+  "92ae7467-2742-41f2-a15e-0bc388c5b9b5"
+ ],
+ "templates": [
+  {
+   "id": "7281d054-d9ce-4bea-b649-8908ea57d9a9",
+   "sessions_per_week": 2,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "fd9f393e-0748-49f9-8c2a-138700058a27",
+   "name": "Skolioza — ćwiczenia korekcyjne (Schroth)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "09714da6-5979-4af5-a7a6-90c5f5192c45",
+   "name": "Skolioza łagodna (Cobb <25°) — program domowy",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "7cb08ec2-bd15-416e-9d52-5391e20fcedb",
+   "name": "Skolioza umiarkowana (Cobb 25-45°) — Schroth-based",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "49a9cb4f-d373-4719-9f18-47d5e9a95006",
+   "name": "Stożek rotatorów — rehabilitacja",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "de6c3f59-e028-4bb7-bf70-f048466f48d2",
+   "name": "Hiperlordoza lędźwiowa — korekcja",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "2706d780-67ef-4fbe-92b1-6a476f3bea34",
+   "name": "Ból łokcia — tenisiści i golfiści",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "5cbadef4-d3d7-43c3-a3fc-9edf085418d6",
+   "name": "Gonarthroza — rehabilitacja kolana",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "83763ffb-394e-4022-a92d-3b2035e4b1a0",
+   "name": "Rehabilitacja po urazie łąkotki",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "09c95ee8-03ae-479f-baa2-83d7ec090c68",
+   "name": "Stożek rotatorów — Faza 1 (izometria, stan ostry)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "7092d53d-1df1-4f95-b274-8f569c47b1eb",
+   "name": "Stożek rotatorów — Faza 2 (wzmacnianie ekscentryczne)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "d43aa58b-7eb3-412f-b4f0-d9d844f8e07d",
+   "name": "Stożek rotatorów — Faza 3 (powrót do funkcji)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "453f441f-b25b-458b-b49e-12944fe8fb8c",
+   "name": "Hiperlordoza — korekta postawy (Faza 1)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "3d3a2d38-50e9-47b0-8a6c-701b1c211bd4",
+   "name": "Hiperlordoza — wzmacnianie i stabilizacja (Faza 2)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "1d928e2b-95de-47fb-bd97-7345820fc2d4",
+   "name": "Epicondylitis boczna — tenis (stan ostry/izometria)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "868204ff-1874-403c-843e-70ecd449643b",
+   "name": "Epicondylitis boczna — program ekscentryczny (4-12 tyg.)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "ef659d73-59b1-4a70-b915-dc480ea80ffb",
+   "name": "Epicondylitis przyśrodkowa — golfista",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "90d9a97b-7fc8-4f2c-ab31-8b3948fc96a9",
+   "name": "Gonarthroza — program zachowawczy",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "4aa071ec-24b2-45ce-81c2-a271712ec547",
+   "name": "Cieśnia — F1: Odciążenie i mobilizacja",
+   "sessions_per_week": null,
+   "is_public": false,
+   "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2"
+  },
+  {
+   "id": "8beae953-8d50-4433-9f00-b34e1e5ff2c6",
+   "name": "Ostroga piętowa / Zapalenie rozcięgna",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "0ed3e262-ba3b-4ee1-a762-609c9cd6cbcf",
+   "name": "Ostroga piętowa — stan ostry/subostry (0-6 tyg.)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  },
+  {
+   "id": "c27fd126-c978-4fd4-a7be-382047435fad",
+   "name": "Ostroga piętowa — wzmacnianie (6+ tyg.)",
+   "sessions_per_week": null,
+   "is_public": true,
+   "practitioner_id": null
+  }
+ ],
+ "pacjent": [
+  {
+   "id": "ab039f99-e3cf-49e5-a24c-9a924d32156f",
+   "sets": 3
+  }
+ ]
+}
