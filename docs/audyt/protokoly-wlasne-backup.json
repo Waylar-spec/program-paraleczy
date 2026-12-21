@@ -1,0 +1,110 @@
+{
+ "updated": [
+  {
+   "id": "03dc821e-5fe2-4a14-b656-4e616bfd446c",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "c72cb234-811d-477d-9846-437b8b9d6122",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "2a6f256f-1a87-4dd2-a299-ec6ac77f97d2",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "aa34069d-69a5-44e1-a228-65f2e45bb068",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "91a7efa2-ab46-468e-ab22-76702012cbdb",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "89f7be13-c173-446b-a066-773a782c9d4f",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "31ab20bf-1b21-489c-95cd-d7dd2ac8a514",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "b00c75c9-3f07-4246-ac78-e6ac23447f2b",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "8fbe51a3-3480-408f-9869-6b51d43d4aae",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "3b9b05a4-c82f-41e5-bdf3-91fa67ada0ba",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "5f958461-2b57-47b5-b3a5-08d63866ccd6",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "b98af6d8-bb61-4318-8d4c-15cc9dd0e947",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb"
+  },
+  {
+   "id": "2cdfe471-0d5c-447f-ae68-497997979166",
+   "exercise_id": "1c216c78-b225-427f-9c16-69491a347faf"
+  },
+  {
+   "id": "c31d37b4-79a2-4571-a745-8984a205131b",
+   "exercise_id": "1c216c78-b225-427f-9c16-69491a347faf"
+  },
+  {
+   "id": "ba58d61d-515a-47b7-accf-7e1e4566b449",
+   "exercise_id": "1c216c78-b225-427f-9c16-69491a347faf"
+  },
+  {
+   "id": "de67c84e-824c-4917-9671-228678c566c1",
+   "exercise_id": "209b3999-2c7e-453c-92cb-d7b83291cda2"
+  },
+  {
+   "id": "ce124f74-636e-4b26-b2e8-59d8fac30ddb",
+   "exercise_id": "209b3999-2c7e-453c-92cb-d7b83291cda2"
+  },
+  {
+   "id": "adde5cf4-5024-4aa7-8b14-f47f2afb205d",
+   "exercise_id": "209b3999-2c7e-453c-92cb-d7b83291cda2"
+  },
+  {
+   "id": "0e8f9b78-18e4-47d8-9937-10b26a81fc3a",
+   "exercise_id": "209b3999-2c7e-453c-92cb-d7b83291cda2"
+  }
+ ],
+ "deleted": [
+  {
+   "id": "e0242acf-2002-471e-b756-1dcc982ecd22",
+   "template_id": "0965372d-abfa-4402-a065-51b64882202e",
+   "exercise_id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb",
+   "order": 8,
+   "sets": 1,
+   "reps": null,
+   "duration_seconds": 1800,
+   "rest_seconds": 0,
+   "side": null,
+   "notes": "Od drugiej połowy fazy (gdy pozostałe ćwiczenia są łatwe). 30 minut dziennie. To Twoje lekarstwo — nie pomijaj. Rower statyczny lub pływanie jako alternatywa 3× w tygodniu."
+  },
+  {
+   "id": "5f598704-2f15-455d-adb5-eb7bacc2f2e7",
+   "template_id": "d2d4aa9b-ee98-4c84-9fc0-276d5471d8f1",
+   "exercise_id": "1c216c78-b225-427f-9c16-69491a347faf",
+   "order": 5,
+   "sets": 1,
+   "reps": null,
+   "duration_seconds": 900,
+   "rest_seconds": 60,
+   "side": null,
+   "notes": null
+  }
+ ],
+ "description": {
+  "id": "f14adfeb-464e-474e-96b9-9f65dd21d67c",
+  "text": "niedoceniane, a jedno z najlepszych \"ćwiczeń\" dla NLBP — potwierdzony wpływ na redukcję nawrotów\n\nMinimum 30 minut marszu dziennie\nPływanie, rower, nordic walking — wszystko działa\nCel: aktywność aerobowa 150 min/tydzień jako standard\nCzęstotliwość: codziennie"
+ }
+}
