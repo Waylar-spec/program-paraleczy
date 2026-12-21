@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { useEffect, useRef, useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
 import { AlertTriangle, ChevronDown, Clock, Loader2 } from "lucide-react"
 import { requestEasierPhase } from "@/lib/actions/patient-phase-request"
@@ -34,6 +34,12 @@ export function EasierPhaseRequest({ kod, patientProtocolId, firstPhase, pending
   const [error, setError] = useState<string | null>(null)
   const [sent, setSent] = useState<string | null>(pendingSince)
   const [pending, start] = useTransition()
+  const boxRef = useRef<HTMLDivElement>(null)
+
+  // Wejście z linku „Za ciężko albo boli?” — przewiń do rozwiniętego formularza
+  useEffect(() => {
+    if (defaultOpen && !pendingSince) boxRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
+  }, [defaultOpen, pendingSince])
 
   if (sent) {
     return (
@@ -67,7 +73,7 @@ export function EasierPhaseRequest({ kod, patientProtocolId, firstPhase, pending
   }
 
   return (
-    <div className={`${className} rounded-[14px] bg-[#141727] border border-white/[0.04] text-left`}>
+    <div ref={boxRef} className={`${className} rounded-[14px] bg-[#141727] border border-white/[0.04] text-left`}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
