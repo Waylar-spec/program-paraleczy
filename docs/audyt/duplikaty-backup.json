@@ -1,0 +1,3125 @@
+[
+ {
+  "keeperId": "171c8dcc-19d1-4591-9465-a7b8dfc790cd",
+  "keeperName": "Auto-elongacja w siedzeniu",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "22e10221-51f3-4ce5-929d-18f740647048",
+     "practitioner_id": null,
+     "name": "Seated elongation (siedzenie z elongacją)",
+     "description": "Świadome siedzenie z aktywnym wydłużeniem kręgosłupa i korekcją skoliozy. Uczy prawidłowej postawy siedzących i aktywuje mięśnie posturalne.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/1bb4ec19-53cf-449a-8c61-882c2934c284/pl/thumbnail_800x450.jpg",
+     "body_part": "Kręgosłup piersiowy",
+     "category": "Stabilizacja",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.778286",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Seated_elongation_siedzenie_z_elongacja_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/siedzenie-z-elongacja.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "f649f464-9bd4-4d95-aeb2-119e82f01b91"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "ca784f02-dc1f-4e2c-9b17-e9c454c16c1e",
+  "keeperName": "Bird-Dog asymetryczny (Schroth)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "03e5fe03-d7a8-4e89-b3dd-a4f70afc705c",
+     "practitioner_id": null,
+     "name": "Bird-Dog asymetryczny (strona wklęsła górna)",
+     "description": "Wariant Bird-Dog z wydłużeniem po stronie wklęsłej. Koryguje asymetrię tułowia i aktywuje słabsze mięśnie stabilizujące w skoliozie.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/d10e651b-d132-4663-b431-424b00ea3dd8/pl/thumbnail_800x450.jpg",
+     "body_part": "Kręgosłup piersiowy",
+     "category": "Stabilizacja",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.778286",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Bird_Dog_asymetryczny_strona_wklesla_gorna_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/ptak-pies-schroth.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "cde8bbd5-6e3b-4654-965d-77c7f6bf8b2e"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "2486020d-cec0-4054-821d-194532b458a0",
+  "keeperName": "Calf Raise dwunożny",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "c76501f9-23c5-4149-b88f-b3d95c8f8002",
+     "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+     "name": "Calf Raises",
+     "description": "Stań przodostopiem na stopniu albo kostce do jogi, tak żeby pięty mogły zejść poniżej poziomu. Palce blisko siebie. Przytrzymaj się dla równowagi.\n1. Wyprostuj kolana i trzymaj je proste przez cały ruch\n2. Opuść pięty najniżej, jak się da — pełne rozciągnięcie na dole\n3. Wejdź najwyżej na palce — pełny skurcz na górze\n4. Poziom 1: piłka między nogami, dociskana przez cały czas\n5. Poziom 2: bez piłki, szerzej — na górze przetocz kostki do środka i na zewnątrz\n6. Poziom 3: pełne krążenie — w górę, do środka, na zewnątrz, w dół\nOddech: Wydech przy wspięciu, wdech przy opuszczaniu.\nCo czujesz: Łydka i ścięgno Achillesa na całej długości. Na dole wyraźne rozciągnięcie.\nNAJCZĘSTSZE BŁĘDY\n• Zginanie kolan — wtedy praca ucieka z brzuchatego\n• Krótki zakres, bez schodzenia poniżej poziomu\n• Odbijanie się zamiast kontrolowanego opuszczania\nŁatwiej: Na płaskim podłożu, bez schodzenia poniżej poziomu.\nTrudniej: Na jednej nodze, albo poziom 3 z pełnymi krążeniami.\nUwaga: Ostry ból w ścięgnie Achillesa — przerwij, to nie jest miejsce na przepychanie.",
+     "video_url": null,
+     "thumbnail_url": "https://cdn.fizjofy.pl/posters/calf-raise-and-lowering.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": false,
+     "is_favorite": false,
+     "created_at": "2026-05-02T17:37:00.074231",
+     "step_images": [],
+     "animated_gif_url": "https://cdn.fizjofy.pl/loops/calf-raise-and-lowering.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://cdn.fizjofy.pl/cues/calf-raise-and-lowering.mp3",
+     "migration_status": "migrated",
+     "source_slug": "calf-raise-and-lowering"
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "415cf07c-9e70-4e52-b70c-e132a942ebf5",
+  "keeperName": "Cat-Cow (kot-krowa)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "0c12a5cd-4d23-4807-8506-7aac45a3e504",
+     "practitioner_id": null,
+     "name": "Cat-Cow z derotacją",
+     "description": "Cat-Cow ze świadomą derotacją tułowia. Mobilizacja rotacyjna kręgosłupa w kierunku korekcji. 3×10 powtórzeń, codziennie.",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Cat_Cow__kot_krowa_.gif",
+     "body_part": "Kręgosłup piersiowy",
+     "category": "Mobilność",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Cat_Cow__kot_krowa_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/koci-grzbiet-derotacja.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "f6e7ecd2-5c5a-48b1-a3b9-3ccd4822da65"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   },
+   {
+    "row": {
+     "id": "5b3f8f31-e949-45ee-a03a-38c3171cf630",
+     "practitioner_id": null,
+     "name": "Cat-Cow z rotacją (derotacja)",
+     "description": "Wariant ćwiczenia kot-krowa z elementem rotacji derotacyjnej. Stosowany w skoliozie do mobilizacji kręgosłupa z korekcją rotacji kręgów.",
+     "video_url": null,
+     "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/34d1032c-de40-4f1f-ad84-75a7a6b5155b/medium_line-drawing-67ctjfxu.jpg",
+     "body_part": "Kręgosłup piersiowy",
+     "category": "Mobilność",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.778286",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Cat_Cow_z_rotacja_derotacja_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/koci-grzbiet-derotacja.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "bb428fb9-4ee7-4702-b07e-7e4cda6db728"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "3ec2c08a-0a13-4a3c-934d-28819a78c596",
+  "keeperName": "Chair Stand (sit-to-stand)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "e5f33155-ef42-4dc9-a74f-f2487b05cca0",
+     "practitioner_id": null,
+     "name": "Chair Stand (siad do stania)",
+     "description": "Wstawanie z krzesła — kluczowe ćwiczenie funkcjonalne dla pacjentów z gonartrozą. Minimalna kompresja, wysoka funkcjonalność. 3×10, codziennie.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/53d683fd-81a9-4125-887e-ebbf137a1942/en/thumbnail_x450.jpg",
+     "body_part": "Kolano",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Chair_Stand_sit_to_stand_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/wstawanie-z-krzesla.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "04b9bc46-2732-4866-888f-0bb756bee023",
+      "8a3f0b81-a196-4a9d-a8d5-afa27d7ff8fc"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "8537fc8b-6e8a-48a0-b793-6ecf4bfc876d",
+  "keeperName": "Chód bokiem z gumą",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "7d6e75f4-3fd5-477b-9445-53a13239766d",
+     "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+     "name": "Lateral Band Walk",
+     "description": "Chód boczny z taśmą oporową na kostkach lub kolanach. Aktywacja mięśni odwodzących biodro i stabilizatorów miednicy podczas ruchu funkcjonalnego.",
+     "video_url": "https://vimeo.com/1193010205?fl=ml&fe=ec",
+     "thumbnail_url": null,
+     "body_part": "Biodro",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 15,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-06-01T19:51:10.388986",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "81bd9700-cdc4-46c9-bdae-01cc37568e9a"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "17a10b29-7931-4035-b276-4cbac7c43d51",
+  "keeperName": "Ćwiczenie Y-T-W",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "7b5d2324-b240-429b-8680-4d6ef649c4ff",
+     "practitioner_id": null,
+     "name": "Ćwiczenie \"W\" / \"Y\" / \"T\" (prone)",
+     "description": "Seria ćwiczeń w leżeniu przodem imitujących litery W, Y i T. Wzmacnia mięśnie stabilizujące łopatkę i stożek rotatorów.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/a435506b-494c-4e16-bf61-cd2d146b3e38/pl/thumbnail_800x450.jpg",
+     "body_part": "Bark",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 12,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.327499",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/a435506b-494c-4e16-bf61-cd2d146b3e38/pl/video_720p.mp4",
+     "name_en": "Prone shoulder extension, T, Y W combo with weighted ball",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "86f87a48-1dbd-4539-934b-fe00185a68c8",
+      "7950f292-82f8-4184-adb9-61fbf184b710"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "39530497-33ef-498b-af29-f4e1fae3551f",
+  "keeperName": "Dead Bug z naciskiem na PPT",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "84ea49e1-c158-4ae1-af5a-18c38228b070",
+     "practitioner_id": null,
+     "name": "Dead Bug (nacisk na PPT)",
+     "description": "Leżysz na plecach, biodra i kolana zgięte w kąt prosty, ramiona wyciągnięte w górę nad barkami.\n1. Ustaw podwójne zgięcie: kość ogonowa podwinięta, żebra ściągnięte w dół, pępek wciągnięty\n2. Zamroź to ustawienie\n3. Powoli opuszczaj jedną piętę w stronę podłoża i przeciwną rękę za głowę\n4. Zatrzymaj się dokładnie w momencie, w którym plecy zaczynają się odrywać\n5. Wróć i zmień stronę\nOddech: Wydech przy opuszczaniu kończyn, wdech przy powrocie. Nie puszczaj napięcia brzucha na wdechu.\nCo czujesz: Ciągła praca głębokiego brzucha. Zakres jest mniejszy, niż się spodziewasz, i tak ma być.\nNAJCZĘSTSZE BŁĘDY\n• Łuk w plecach przy opuszczaniu — w tym momencie ćwiczenie traci sens\n• Sięganie kończynami jak najdalej\n• Wstrzymywanie oddechu zamiast utrzymywania napięcia\nŁatwiej: Rusz tylko nogą albo tylko ręką. Druga stopa może zostać na podłożu.\nTrudniej: Pełny zakres obu kończyn naraz, wolniejsze tempo, dłuższe zatrzymanie w dolnej pozycji.\nWskazówka: Wykonuj naprzemiennie na obie strony.\nUwaga: Ból w dolnym odcinku pleców — zmniejsz zakres i sprawdź, czy lędźwie zostają przyklejone.",
+     "video_url": null,
+     "thumbnail_url": "https://cdn.fizjofy.pl/posters/deadbug.jpg",
+     "body_part": "Kręgosłup lędźwiowy",
+     "category": "Stabilizacja",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.778286",
+     "step_images": [],
+     "animated_gif_url": "https://cdn.fizjofy.pl/loops/deadbug.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://cdn.fizjofy.pl/cues/deadbug.mp3",
+     "migration_status": "migrated",
+     "source_slug": "deadbug"
+    },
+    "refs": {
+     "program_template_items": [
+      "1d4480f4-e55b-4807-91b3-5a7d2988e848"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "65d84c8b-c841-47cf-b5d2-67137bb38ac9",
+  "keeperName": "Diagonale PNF z gumą — wzorzec D2 flexion",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "c57664e8-0381-4c91-93b7-580332c42846",
+     "practitioner_id": null,
+     "name": "Diagonal PNF D2 (z gumą)",
+     "description": "Przekątniowy ruch ramienia wg wzorca PNF D2 z gumą oporową. Wzmacnia mięśnie w funkcjonalnych wzorcach ruchowych i poprawia propriocepcję barku.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/2069f06d-cd31-49df-b859-0d2a2510d531/en/thumbnail_800x450.jpg",
+     "body_part": "Bark",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.463835",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Diagonal_PNF_D2_z_guma_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/pnf-d2.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "c042d2c7-41e3-4d19-af35-fed94363d4a6"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "51e39387-2fe5-4140-80b9-8dca7d8134c9",
+  "keeperName": "Eccentric Calf Lower (achilles)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "cf4bb768-be1e-49ae-a250-bb0ae06bb6ad",
+     "practitioner_id": null,
+     "name": "Eccentric Calf Lower na schodku",
+     "description": "Ekscentryczne obniżenie pięty poniżej poziomu schodka. Silnie obciąża ścięgno Achillesa w fazie wydłużania, przywraca jego strukturę i wytrzymałość.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/69b6ac5d-fc81-4685-a3e1-8cc1b159efcd/pl/thumbnail_800x450.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 20,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.463835",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Eccentric_Calf_Lower_na_schodku.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/ekscentryka-lydki-schodek.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "11f8a084-57f5-4486-a91f-85796f8c3c6e",
+      "59dd3f5a-9f2c-4ea6-ad57-6c4e7ce91bfb",
+      "8a754add-18ed-428b-9257-4d92a2a2f7c5",
+      "d6a7ee58-33fa-4aa7-990a-4118242fa231",
+      "ca9845ee-cf64-4239-aacd-35cd8e7b9091"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "82266e30-0341-4675-914f-d1acd92aea85",
+  "keeperName": "Eccentric Wrist Extension (Tyler Twist)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "4e539492-07b2-4fb0-a8d0-6e4cb85b63db",
+     "practitioner_id": null,
+     "name": "Eccentric Wrist Extension (Tyler Twist / Therabar)",
+     "description": "Ekscentryczne prostowanie nadgarstka z obciążeniem (Tyler Twist). Leczy tendinopatię prostowników — łokieć tenisisty — przez przebudowę kolageną ścięgna.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/c2056fce-3ec5-45ee-849f-20daebaab4a4/pl/thumbnail_800x450.jpg",
+     "body_part": "Łokieć",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Eccentric_Wrist_Extension_Tyler_Twist_Therabar_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/tyler-twist.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "7063c455-e091-4991-b642-2a9ba5d08f19"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "dd17d84a-be0c-4a5c-b84e-78cf7d0da55a",
+  "keeperName": "Ekscentryczne przywodzenie (Copenhagen Plank)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "c1097552-ddbe-4a07-b2ab-f6cebbf2604e",
+     "practitioner_id": null,
+     "name": "Copenhagen Plank (adduktory)",
+     "description": "Deska boczna z oparciem nogi na podwyższeniu. Intensywnie wzmacnia mięśnie przywodziciele biodra i stabilizatory tułowia.",
+     "video_url": null,
+     "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/8879e90f-063a-4199-b487-38f289a490f5/medium_line-drawing-k1apamzn.jpg",
+     "body_part": "Biodro",
+     "category": "Siła",
+     "difficulty": 3,
+     "default_sets": 3,
+     "default_reps": null,
+     "default_duration_seconds": 30,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.406482",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": "Copenhagen Adductor Exercise - version 2",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/deska-kopenhaska.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "65246a55-40f7-4d35-8b70-d9f47beeab75",
+      "784eece6-549f-4d5e-ba5f-85be2c92f8b9"
+     ],
+     "patient_program_items": [
+      "f261789b-fe35-464d-b845-f86b5b2bf1b1",
+      "66c2630e-c415-42e7-8e6b-4c498db56251"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "d2ccd1c2-a468-4dcb-baf8-f04671a401a9",
+  "keeperName": "Ekscentryczne zgięcie nadgarstka",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "c95364c9-206d-44db-8901-da26529191d0",
+     "practitioner_id": null,
+     "name": "Eccentric Wrist Flexion (golfista)",
+     "description": "Ekscentryczne zginanie nadgarstka z obciążeniem. Leczy tendinopatię zginaczy — łokieć golfisty — przez stymulację gojenia ścięgna.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/0eb8abd1-8bdc-424f-98ab-ccd990b27136/pl/thumbnail_800x450.jpg",
+     "body_part": "Łokieć",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/0eb8abd1-8bdc-424f-98ab-ccd990b27136/pl/video_720p.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "e5cbecda-7465-4a01-a454-9e63dac867f1",
+      "ed579387-57a7-4e2b-88d7-085479ad5f81"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "d4e4b87e-a1f2-4f8e-acce-eb094d765e48",
+  "keeperName": "Elbow Flexion/Extension ROM",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "cec3a5bf-68df-4917-bea0-5a62a3d13098",
+     "practitioner_id": null,
+     "name": "Elbow Flexion/Extension (bez obciążenia — ROM)",
+     "description": "Czynne zginanie i prostowanie łokcia w pełnym zakresie bez obciążenia. Przywraca ruchomość stawu łokciowego po unieruchomieniu lub zabiegu.",
+     "video_url": null,
+     "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/54c590a9-095a-40f5-b78f-59d1d93c94cf/medium_line-drawing-uzfdpgdg.jpg",
+     "body_part": "Łokieć",
+     "category": "Mobilność",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/lokiec-zakres.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "0327f648-0793-4487-83a2-e12c3548e2b0"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "e163feab-2b59-4db0-807d-315b38f761d9",
+  "keeperName": "Finger Extension (gumka na palcach)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "6a0060fa-c636-44e8-a7b5-90e9778283de",
+     "practitioner_id": null,
+     "name": "Finger Extension z gumką",
+     "description": "Rozciąganie palców z gumką oporową — antagonista ćwiczeń chwytu. Balansuje siłę zginaczy i prostowników. 3×15, codziennie.",
+     "video_url": null,
+     "thumbnail_url": null,
+     "body_part": "Łokieć",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 15,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 20,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/prostowanie-palcow-gumka.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "974ba441-bb2c-495a-8c61-b8fe553c7ce5"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "32bd43a5-d1df-49fe-9e4d-f5f11ad39b5c",
+  "keeperName": "Hamstring Curl w leżeniu (bierne zginanie)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "a935ba1e-573b-4c49-9d01-ccbf264fb196",
+     "practitioner_id": null,
+     "name": "Hamstring Curl (leżenie — bierne zginanie)",
+     "description": "Bierne zginanie kolana w leżeniu na brzuchu z pomocą gravity lub asysty. Przywraca zakres ruchu zginania kolana we wczesnym etapie rehabilitacji.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/dfe938db-e828-4518-adde-147782765b43/en/thumbnail_x450.jpg",
+     "body_part": "Kolano",
+     "category": "Mobilność",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 12,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.939191",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Hamstring_Curl_lezenie_bierne_zginanie_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "7f219536-afc7-4dfe-8c90-9c02eab59925",
+  "keeperName": "Hip Flexor Stretch pogłębiony (klęk)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "d9ff188f-4ce7-46de-8bef-f59bfea0092d",
+     "practitioner_id": null,
+     "name": "Hip Flexor Stretch (wykrok klęczny, pogłębiony)",
+     "description": "Rozciąganie zginaczy biodra w głębokim wykroku klęcznym z pochyleniem tułowia. Intensywnie rozciąga mięsień biodrowo-lędźwiowy — wskazany przy hiperlordozie.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/8b0ac48c-5f61-4a50-9056-24bb05481c00/pl/thumbnail_800x450.jpg",
+     "body_part": "Biodro",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.778286",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Hip_Flexor_Stretch_wykrok_kleczny_poglebiony_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/zginacze-biodra-klek.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "261e6675-ce5c-4d31-83cc-c626c059f31f"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "2cc1a43c-d5d3-4699-bb13-923a2df7cdee",
+  "keeperName": "Intrinsic foot strengthening (theraband palce)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "a1d65d62-dd11-4dae-9df7-4868c6a1d6de",
+     "practitioner_id": null,
+     "name": "Intrinsic Foot Strengthening (theraband palce)",
+     "description": "Opór taśmą podczas zginania palców — wzmacnianie mięśni wewnętrznych stopy. 3×15, co 2 dni.",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Towel_Scrunching__palce_.gif",
+     "body_part": "Stopa / Kostka",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 15,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Towel_Scrunching__palce_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "74cfad68-70f9-40cf-a6b1-bed7095d18e9",
+  "keeperName": "IR izometryczna przy ścianie",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "89d3fe90-b924-46bf-b283-ef4f99f5b553",
+     "practitioner_id": null,
+     "name": "Izometryczne wzmocnienie stożka rotatorów — IR",
+     "description": null,
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/aa0f9e56-1b91-41ef-9937-a87e62b18060/pl/thumbnail_800x450.jpg",
+     "body_part": "Bark",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": 10,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-26T08:59:20.738206",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/aa0f9e56-1b91-41ef-9937-a87e62b18060/pl/video_720p.mp4",
+     "name_en": "Rotator Cuff Isometric Strengthening — IR",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "6505730e-32a0-44a7-ae5e-b03c3a9b2dce"
+     ],
+     "patient_program_items": [
+      "51f0cdfe-d7be-4991-95fc-97aa8ef1763b",
+      "f8101c11-a335-4ec0-9ff4-406f576dfddc",
+      "549d48ee-a915-4a2f-8f4d-1a906ac55a63",
+      "ab5e892f-97f6-43f9-aa16-a0d9cfad1b09",
+      "3c24cced-fe08-4be6-ac0e-f7e702d65c3e"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "b2daf264-07c3-48fe-9c97-4712c9d0a9a7",
+  "keeperName": "Izometria przywodzicieli z piłką (leżenie)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "0b10e042-2641-4141-a86c-3e7e4f02cd60",
+     "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+     "name": "Izometryczne przywodzenie biodra (Adductor Squeeze)",
+     "description": "Ćwiczenie izometryczne wzmacniające mięśnie przywodzące biodro. Bezpieczne obciążenie ścięgna przywodzicieli na początku rehabilitacji.",
+     "video_url": "https://media.physitrack.com/exercises/31d32d8d-bca4-433a-810e-cde61e544be5/pl/video_720p.mp4",
+     "thumbnail_url": "https://media.physitrack.com/exercises/31d32d8d-bca4-433a-810e-cde61e544be5/pl/thumbnail_800x450.jpg",
+     "body_part": "Biodro",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-06-01T19:51:10.604784",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "17c33aef-b785-4319-ad38-51506fbb966a",
+      "9843ea73-47d9-41b8-8d57-838ea1a44303"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "f97638ee-695d-4573-9be6-2c214b6f61d2",
+  "keeperName": "Izometryczne wyprostowanie nadgarstka",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "97ff9d53-20ca-42d7-8763-3c7b71423fe6",
+     "practitioner_id": null,
+     "name": "Wrist Extension izometryczna",
+     "description": "Izometryczne prostowanie nadgarstka z oporem dłoni drugiej ręki. Wzmacnia prostowniki nadgarstka bez ruchu stawu — bezpieczne we wczesnym etapie łokcia tenisisty.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/fa850f0d-5c9d-4214-873f-e0ad61f3ec42/pl/thumbnail_800x450.jpg",
+     "body_part": "Łokieć",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/fa850f0d-5c9d-4214-873f-e0ad61f3ec42/pl/video_720p.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "7d2f744e-4e3d-431e-b7ce-a4a511b624f0",
+      "23c73993-7114-44bd-888b-93da2c819272"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "06af6a0c-fb48-4cdb-903b-095cf22c4662",
+  "keeperName": "Izometryczne zgięcie nadgarstka",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "be46ce46-da3a-4257-90f9-9e4813ac07e4",
+     "practitioner_id": null,
+     "name": "Wrist Flexion izometryczna",
+     "description": "Izometryczne zginanie nadgarstka z oporem dłoni drugiej ręki. Wzmacnia zginacze nadgarstka bez ruchu — wskazane we wczesnym etapie łokcia golfisty.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/8547cc63-6bfb-4872-a802-b576b1298dda/pl/thumbnail_800x450.jpg",
+     "body_part": "Łokieć",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/8547cc63-6bfb-4872-a802-b576b1298dda/pl/video_720p.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "e22a1356-7d86-47e0-864c-3e92e08d8c96",
+      "b07fcc81-d391-44eb-ac19-33b92f665d1c"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "32f717f5-3e59-4cf4-9266-8261a1cbdabb",
+  "keeperName": "Martwy ciąg jednonóż",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "04eb86ae-1083-40f8-bb5b-946a676cfaab",
+     "practitioner_id": null,
+     "name": "Romanian Deadlift jednonóż",
+     "description": "Martwy ciąg na jednej nodze — rozciąga i wzmacnia kulszowo-goleniowe, poprawia kontrolę miednicy i stabilność biodra w pozycji jednonożnej.",
+     "video_url": "https://media.physitrack.com/exercises/e59ac850-61fc-4ecb-ba90-13729c9da718/pl/video_720p.mp4",
+     "thumbnail_url": "https://media.physitrack.com/exercises/e59ac850-61fc-4ecb-ba90-13729c9da718/pl/thumbnail_800x450.jpg",
+     "body_part": "Biodro",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": null,
+     "default_reps": null,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-28T20:56:47.666126",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "8282621a-7960-4762-9d88-dd2b51582c7a",
+  "keeperName": "Masaż rozcięgna podeszwowego piłką",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "557fc3bf-0b50-43f9-b25a-8dcdb01176dd",
+     "practitioner_id": null,
+     "name": "Rolling piłką golfową (masaż rozcięgna)",
+     "description": "Toczenie piłki golfowej pod stopą z uciskiem na rozcięgno. Masuje i rozluźnia napięte struktury podeszwy, zmniejszając ból ostrogi piętowej.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/47e4e292-fb10-4584-87d5-a557a7ec894f/en/thumbnail_x450.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Rolowanie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 20,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.463835",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Rolling_pilka_golfowa_masaz_rozciegna_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "aae89535-6e44-4de9-b00c-86662fa0a1f6",
+  "keeperName": "Mini Squat (ostrożnie — zakres do granicy bólu)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "a9e8a6b5-8f3f-4f27-af96-b11037a696ba",
+     "practitioner_id": null,
+     "name": "Mini przysiady",
+     "description": "Kontrolowany przysiad w ograniczonym zakresie (0–45°). Aktywuje mięsień czworogłowy bez nadmiernego obciążania stawu kolanowego.",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/posters/mini-squat.jpg",
+     "body_part": "Kolano",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": null,
+     "default_reps": null,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-28T20:35:25.37272",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/loops/mini-squat.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/mini-przysiad.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "c0959b54-38d9-4c44-8f70-df9fe36de9f1",
+  "keeperName": "Mobilizacja piersiowa (Thoracic Extension)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "933d27a9-e4c2-42c6-b782-d7c568d5f3ed",
+     "practitioner_id": null,
+     "name": "Thoracic Extension na wałku/krześle",
+     "description": "Przeprost kręgosłupa piersiowego na wałku lub oparciu krzesła. Mobilizuje zablokowany odcinek piersiowy i zmniejsza kompensacje szyjno-lędźwiowe.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/5751cb1c-eb30-4af6-af48-1043495bd032/en/thumbnail_800x450.jpg",
+     "body_part": "Kręgosłup piersiowy",
+     "category": "Mobilność",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.163226",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/5751cb1c-eb30-4af6-af48-1043495bd032/en/video_1280x720.mp4",
+     "name_en": "Thoracic extension using a foam roller",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "df945b3d-1487-4003-af0e-1be7910fd892"
+     ],
+     "patient_program_items": [
+      "1102d4c4-b7a4-41a1-bb29-a84a9549f1af"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "d22cd063-ea21-41bc-9971-77ae28f3bbf0",
+  "keeperName": "Mostek jednonóż",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "ada1d6d2-a990-4172-9f97-7beec4593e49",
+     "practitioner_id": null,
+     "name": "Most jednonożny (Single Leg Bridge)",
+     "description": null,
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/6c5543e0-94d5-423c-ab06-2c01f8083c65/pl/thumbnail_800x450.jpg",
+     "body_part": "Biodro",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 60,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-26T19:41:32.44587",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/6c5543e0-94d5-423c-ab06-2c01f8083c65/pl/video_720p.mp4",
+     "name_en": "Single Leg Bridge",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "d095e726-1cbd-45d1-b012-ad9df55ce0cb",
+      "b6bdbcb4-b213-4eb0-9406-306194d1f86b",
+      "697d234b-8b12-4357-a352-436e258e82b5",
+      "c8052212-fd67-4c15-8a53-5419b58256b4",
+      "46cd5796-581d-42e4-b78f-3d4a5db6fb7e",
+      "5db4ad5d-ff7c-4a01-81a7-885bff9dc6ff",
+      "03aa30b0-0d39-4dc5-bb8f-6283c6ec035b",
+      "aef2404a-11ac-4f53-aad7-52f9a3747873",
+      "2bcb4c94-098b-4f29-9511-048815c9171c",
+      "3a4bffde-0736-47a8-bd91-988eb7db8c52",
+      "bf37c28a-4033-45b2-9191-fad4c6ed0092",
+      "9f611fd7-a2e5-42b1-9aaa-69b7b0477362"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "2f7466b0-56e0-4f59-9a38-d8f48c85c44f",
+  "keeperName": "Muscular Cylinder (wydłużanie osiowe)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "a8dfef06-1098-4107-a9b7-ed35ea42e99d",
+     "practitioner_id": null,
+     "name": "Muscular Cylinder (wydłużanie osiowe — stanie)",
+     "description": "Aktywne wydłużanie kręgosłupa w staniu z napięciem mięśni osiowych. Koryguje postawę w skoliozie przez derotację i elongację tułowia wg Schroth.",
+     "video_url": null,
+     "thumbnail_url": null,
+     "body_part": "Kręgosłup piersiowy",
+     "category": "Stabilizacja",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.778286",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/cylinder-miesniowy.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "24764c53-045e-47c7-87c1-e00092b79acb"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "aa780098-fe59-400e-b5f3-e065d326038e",
+  "keeperName": "Odwodzenie biodra w leżeniu bokiem",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "3945117b-3c95-41f7-82f4-efa7c632876c",
+     "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+     "name": "Side lying hip abduction",
+     "description": "Leżąc na boku, unieś wyprostowaną nogę ku górze na wysokość ok. 30 cm, a następnie powoli opuść.",
+     "video_url": "https://vimeo.com/1187435880",
+     "thumbnail_url": "https://i.vimeocdn.com/video/2151444999-b565000c48c6e44303ac728984d162bebd6f2aaa24b68f9a7d1e26b9f5d2c6e8-d_295x166?region=us",
+     "body_part": "Biodro",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": false,
+     "is_favorite": false,
+     "created_at": "2026-05-02T17:36:59.902284",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "c8094270-070f-4c40-9fbf-b27b45b49715",
+  "keeperName": "Odwodzenie biodra w staniu z gumą",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "9f044020-883f-4e7d-b5f2-68e8140ed571",
+     "practitioner_id": null,
+     "name": "Hip Abduction w staniu z gumą",
+     "description": "Odwodzenie nogi w staniu z gumą oporową. Wzmacnia abduktory biodra i poprawia stabilność miednicy oraz kolana w pozycji stojącej.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/75ad95a0-4c52-4016-838f-2b8c2c0abf63/en/thumbnail_x450.jpg",
+     "body_part": "Biodro",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 15,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.327499",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/75ad95a0-4c52-4016-838f-2b8c2c0abf63/en/video_1280x720.mp4",
+     "name_en": "Standing hip abduction with band",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "b0a53d1c-fb52-441c-9fa1-6e452cb2857c"
+     ],
+     "patient_program_items": [
+      "30f19a09-229e-461f-bad4-f096b8a31b31",
+      "54e72ad7-ba5f-4caf-8e14-a38429860d39",
+      "6f80009c-9ebc-4692-bf05-b2979b5f61c2"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "c6db57fa-9f42-4323-a016-247ada1a9221",
+  "keeperName": "Odwodzenie w leżeniu bokiem — clamshell",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "2dda727b-43ee-43ff-bf4e-d24b2e1c5b72",
+     "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+     "name": "Clamshell (Małż)",
+     "description": "Aktywacja mięśnia pośladkowego średniego i rotatorów zewnętrznych biodra w odciążeniu. Podstawowe ćwiczenie stabilizacji w rehabilitacji stawu biodrowego i kolana.",
+     "video_url": "https://media.physitrack.com/exercises/03478852-6fb5-438b-bbd3-25520309d938/pl/video_1280x720.mp4",
+     "thumbnail_url": "https://media.physitrack.com/exercises/03478852-6fb5-438b-bbd3-25520309d938/pl/thumbnail_800x450.jpg",
+     "body_part": "Biodro",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 15,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-06-01T19:51:10.764793",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "f7ebc87e-6655-49b8-9b12-2505279daf5e",
+      "480e2022-ae52-49ef-958a-8983a4c0773e",
+      "4f5c0011-3c36-4abf-9faf-b8087e02911e"
+     ],
+     "patient_exercise_feedback": []
+    }
+   },
+   {
+    "row": {
+     "id": "9e3192c6-cab6-498b-a308-c4fccafbd590",
+     "practitioner_id": null,
+     "name": "Clamshell (małż) z gumą",
+     "description": "Odwodzenie biodra w leżeniu na boku z gumą oporową. Wzmacnia mięsień pośladkowy średni i stabilizatory biodra, odciążając kolano.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/6dd05844-63d0-479c-a01f-7447db3fbf0d/pl/thumbnail_800x450.jpg",
+     "body_part": "Biodro",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 15,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.327499",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/6dd05844-63d0-479c-a01f-7447db3fbf0d/pl/video_720p.mp4",
+     "name_en": "Hip resistance band routine - Clam, hip abduction, prone leg lifts, bridge",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "92d184f0-921b-43a6-a721-4f9e4d7922f0",
+      "dbd56c77-9f6f-4892-be8f-c7b6fe454c8b",
+      "cb04adfd-0246-4a22-9a47-7eddd381b88a",
+      "4b2e9bf3-b922-4c63-bba0-e8bcf8258707",
+      "99d2f616-31a8-40a6-b2aa-1458b5fa8540",
+      "3ef0bd47-ad16-42f1-9169-1e8938e62d84",
+      "9a274872-1174-4733-990f-d87fa484b55f",
+      "3e603f95-d3ce-44df-88dd-faf8a5e39ed9",
+      "ab48a982-0f11-4bab-889d-ceb817d7de7b",
+      "4297c6d9-69a4-453c-8150-4e35a26349cf",
+      "b8de52a1-e3b6-4e9d-b9cf-fda64c5cd9c5",
+      "9988aa60-7e66-4be7-9199-1080b19a6696",
+      "e0951f19-3ab9-412b-afc3-e7d1cb9ea498",
+      "50455e64-3ae0-42a5-a725-ee75ee857c5a",
+      "de94fc25-4fe9-457e-9416-18958f00cd24",
+      "da9cecb6-90d0-45cf-ba7e-bc176bca01ad",
+      "bcf7dc4d-53ca-4f9b-964f-8041f7505ded",
+      "4f706214-0085-4d80-a387-0cf35227b3f4",
+      "65c34c5a-ade2-420f-9047-a624a1afe9db",
+      "272574e6-bcb7-449d-8ba7-08dd0dad20e8",
+      "c1ff2a09-0950-4414-9229-6a0081b3e38a",
+      "534e3808-7aa5-4002-913e-276cce3d60dd",
+      "0de907e0-03fb-4518-9e2a-88fa63bb773f",
+      "b7a145b6-4e6b-401a-a514-5e510241065b",
+      "c9f41e60-eeba-4557-8498-8f14147c742a",
+      "00cfa1ac-ca18-48e5-b56d-e45ea48f9536",
+      "dded9c19-1e05-4c56-b109-163c4887bf1c",
+      "0064e2d6-e842-4f3b-a3f5-ab3c36f0f87a",
+      "eda9e6ab-b534-4420-b1ad-16506c5157a2",
+      "af19bd86-8116-445a-9b0f-bd843b5c00f1",
+      "3d7d9c66-9c06-4741-b858-1f5d870e85e3",
+      "a58d04ec-07c6-439a-b965-5acdf3e75a66",
+      "e0ba45ef-4f16-4854-b952-065ceaf92434",
+      "e3dbf4d7-80a5-4f98-8347-34c9113fb4e9",
+      "6efc33ce-8366-41d2-a5f6-fcaa9b248775",
+      "5e9a514a-9609-4fad-bc5a-4a3f576df45e",
+      "1d88f774-4104-4ae8-98ab-b9d62d72fafa",
+      "ab245b7b-e658-4aa5-a7d3-e570a38db60e",
+      "0690d698-40a8-45b3-a3c9-67b452b8d7c2",
+      "de56eb48-8a24-45f9-9fba-25421bb6fb21",
+      "4c660c09-3d98-4d2c-89e0-9a78d3f6e079",
+      "06970580-bfbd-41c9-9798-d49858250e7a"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "f5c16fcf-df90-4e78-9864-0e8b57c5f597",
+  "keeperName": "Oporowana rotacja zewnętrzna w odwiedzeniu 90°",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "db80f68c-4fe0-4725-aeaa-101de83f885f",
+     "practitioner_id": null,
+     "name": "Rotacja zewnętrzna w odwiedzeniu",
+     "description": null,
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/29a576a0-ab8f-40c5-a935-1a0438265075/pl/thumbnail_800x450.jpg",
+     "body_part": "Bark",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 15,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 60,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-26T08:59:20.006283",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/29a576a0-ab8f-40c5-a935-1a0438265075/pl/video_720p.mp4",
+     "name_en": "External Rotation in Abduction",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "986dd3c2-b9ca-4b05-b0d3-5496c76d352b",
+  "keeperName": "Passive Correction w leżeniu na boku (strona wypukła)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "2e8df738-07f9-4b85-9755-96fe89cddfde",
+     "practitioner_id": null,
+     "name": "Passive Correction w leżeniu na boku",
+     "description": "Pasywna korekcja krzywizny w leżeniu na boku (strona wypukła). Grawitacja pomaga w korekcji bocznej — 5-10 minut, codziennie.",
+     "video_url": null,
+     "thumbnail_url": null,
+     "body_part": "Kręgosłup piersiowy",
+     "category": "Mobilność",
+     "difficulty": 1,
+     "default_sets": 1,
+     "default_reps": null,
+     "default_duration_seconds": 600,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/korekcja-bierna-bok.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "01100d0d-7c53-4f51-b1fd-395fceb9aacb"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+  "keeperName": "Plank",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "7ffbb4c9-8d2e-47f4-9f3a-25d9eb46caba",
+     "practitioner_id": null,
+     "name": "Plank (przodem)",
+     "description": "Izometryczne utrzymanie pozycji deski przodem. Wzmacnia mięśnie głębokie brzucha, prostowniki grzbietu i stabilizatory miednicy.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/a4a9855b-96b7-4bee-90c3-b1f01a5006b7/pl/thumbnail_800x450.jpg",
+     "body_part": "Kręgosłup lędźwiowy",
+     "category": "Stabilizacja",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.163226",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/a4a9855b-96b7-4bee-90c3-b1f01a5006b7/pl/video_720p.mp4",
+     "name_en": "Plank – prone on a stability ball with repeated shoulder extension",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "077accff-3633-4f74-a1b4-d87275d077d6",
+      "3c3d8aac-303e-4fcf-a7dc-edf75d60758f",
+      "1d448433-eb62-45ba-adf3-e1021423430c",
+      "310463de-1548-4c93-8b4b-52321add299c"
+     ],
+     "patient_program_items": [
+      "702d02ce-ed3c-4fd5-b032-e391dd4f1b18",
+      "4b9e7c6f-1c69-4722-b9e3-8fe07bdfc4f6",
+      "1ad0060f-2189-430d-8bd8-f6f35f370365",
+      "b7344d61-369f-4946-8faf-e55c28ab9a80",
+      "dca46fd2-e6fc-4881-87b8-cc96a141c37c",
+      "988cfe9d-26fc-4ddb-a5ff-5636b6e0a6ed",
+      "bc8ec5b0-da6d-405b-9ba3-cbe7f325ca75",
+      "d9bbbb43-0760-4e00-8d1c-6b18f09e179f",
+      "c515cc71-d996-43a5-a958-a7e2b52949eb",
+      "0de388f6-47e3-4a0b-8866-954ad454259a",
+      "18093400-b73f-4c49-8490-52cab8b94a87",
+      "76e0e55c-f596-4599-8f66-5f1280d8d480",
+      "145523be-bf4a-4ada-88b9-2bc44c95dc31",
+      "85dbde89-6eb3-43b5-8771-6145fe0437fd",
+      "2cfd440d-ead6-4c38-b45a-536fbbb1923d",
+      "dd4d22ba-a23c-4246-9189-e94570a8921a",
+      "5f4817b1-e6d2-46fd-806b-845a303f0deb",
+      "c5ebfe71-ef81-4f06-a64c-f328d84588e8",
+      "80788e1f-f880-420d-ba6a-dc0d4fbfe3c9",
+      "fc3305d2-0512-43aa-9060-44280d24d358"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "02679017-b209-478c-9f49-54dcf99008c8",
+  "keeperName": "Plantar Fascia Stretch przez butelkę z lodem",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "531f90eb-c422-45e0-8a33-98a302e7fb04",
+     "practitioner_id": null,
+     "name": "Plantar Fascia Stretch — przez butelkę z lodem",
+     "description": "Masaż rozcięgna podeszwowego na zimnej butelce. Łączy rozciąganie z kriostymulacją, redukując ból i stan zapalny ostrogi piętowej.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/2db6927b-4048-4a06-afb8-b3f0ce55dab5/en/thumbnail_x450.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Rolowanie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 20,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.463835",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Plantar_Fascia_Stretch_przez_butelke_z_lodem.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/rozciegno-butelka.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "7831fbc1-cab3-4eb9-9a4e-abb717c1db61"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   },
+   {
+    "row": {
+     "id": "98c9bd8b-bae9-4132-a4fa-14c78a292895",
+     "practitioner_id": null,
+     "name": "Plantar Fascia Stretch (przez butelkę)",
+     "description": "Toczenie stopy po butelce lub wałku. Masuje i rozciąga rozcięgno podeszwowe, zmniejszając ból ostrogi piętowej.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/4da3a0cf-c726-4c74-bc84-598cc368b9bd/pl/thumbnail_800x450.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Rolowanie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 20,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.406482",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/4da3a0cf-c726-4c74-bc84-598cc368b9bd/pl/video_720p.mp4",
+     "name_en": "Plantar fascia stretch",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "eca053a6-7649-4d68-89e4-173db5c5c6ca"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "225317c0-f21c-4191-8f80-b05d2dafdd3d",
+  "keeperName": "Posterior Pelvic Tilt (leżenie, spłaszczanie LS)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "2f126a0b-5d3e-4bb4-a1ed-f72c438c9f04",
+     "practitioner_id": null,
+     "name": "Posterior Pelvic Tilt (PPT) — nauka",
+     "description": "Spłaszczanie lordozy lędźwiowej przez tylne pochylenie miednicy w leżeniu. Kluczowe ćwiczenie świadomości miednicy. 3×15, 5s hold, codziennie.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/f64cebc4-4c9f-41ae-ab1c-e274785a2080/en/thumbnail_x450.jpg",
+     "body_part": "Kręgosłup lędźwiowy",
+     "category": "Mobilność",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 15,
+     "default_duration_seconds": 5,
+     "default_rest_seconds": 20,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Posterior_Pelvic_Tilt_lezenie_splaszczanie_LS_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "1255c98f-4eb6-4130-8995-5956380a3ee3",
+  "keeperName": "Pozycja dziecka",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "c7313ed5-64fe-433f-86f5-5e4258b86e02",
+     "practitioner_id": null,
+     "name": "Child Pose (rozciąganie LS)",
+     "description": "Pozycja dziecka — rozciąganie całego kręgosłupa LS i prostowników grzbietu. Relaksacja nadmiernie aktywnych mięśni prostowników. 3×45s, codziennie.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/4f7b6eb2-3e4b-4aad-9b6c-3f3d001925cf/pl/thumbnail_800x450.jpg",
+     "body_part": "Kręgosłup lędźwiowy",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": null,
+     "default_duration_seconds": 45,
+     "default_rest_seconds": 20,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/4f7b6eb2-3e4b-4aad-9b6c-3f3d001925cf/pl/video_720p.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "6eb0a884-ea80-4e1b-bce0-b8eacef72d99",
+      "24829b5a-e735-4869-8b36-af78d7f1542d",
+      "36504efe-d4c1-4f67-945f-0f370dea9ad8",
+      "9648418b-2b59-41bb-b149-94d257cfa5a6",
+      "d6ff1092-9fd8-4ff8-a1a8-c403c3f33e53",
+      "09bdeb11-535e-4fdf-81d0-1e823ad29823",
+      "529272b7-3376-4322-bd8d-d6250adce42e",
+      "4d74c458-5aea-4588-bd0f-1933e975cf6d",
+      "0b448f2d-537b-4c65-a32c-edc16d4ceb3d",
+      "e6a33d13-61c2-4276-85a6-80e9b9f191bc",
+      "8e4fa779-8d1b-4679-b175-a24d72bd597d",
+      "dcd35b19-4878-43bc-94d9-c0200e223e24",
+      "6a86fe21-f928-4a76-b2a3-6f57c7d5b7e4",
+      "fb54737d-96ce-4ba9-ae05-2658738eb63e",
+      "8ae5141e-fe62-4064-ae38-6c4449d02dac",
+      "0a2db941-d09f-425c-9a5f-00be8f6e2638",
+      "4af3f0af-9fcb-48fd-a8ea-094002633955",
+      "becbd44c-e51f-4c34-88d9-a20baadeaeae",
+      "5de1899a-7b7f-4af4-b960-1fc97b31de70",
+      "cf2fb080-7369-43db-8912-90c9983606e0",
+      "af538678-1862-4947-8554-53572c5488a7",
+      "89383982-6e98-4243-9aa0-ecddd2a3a8e8",
+      "0946db6b-de9d-459e-b9e1-c75d51410d0d",
+      "84b32b77-459e-41e5-9dcf-df0259bac69a",
+      "7469ee47-785c-4a54-aceb-a185c367e660",
+      "be0c3078-8184-4c38-a47d-77c2b7beb6bd",
+      "52eb465a-ffce-484a-87c6-cd33a7d3dc67",
+      "89e6ae63-62b1-4d77-8dd6-9d613dc50e74",
+      "c16a8a17-bca0-42f7-8a76-68b9a058e9a7",
+      "a38d9750-9d10-498c-bfee-26f2f128b91d",
+      "2909f38f-78a4-47b3-af8c-cb891eeef057",
+      "0f5ca4d2-b374-4c07-860d-7acec903ad74",
+      "3bc7eb6d-6db4-49eb-b508-fe1b64f59f0c",
+      "6b5da512-7b13-4541-90d0-30e29bfb0889",
+      "8e8c9885-8954-4f07-b27d-fdb161da8d56",
+      "ecabf099-03e3-4a0c-a40b-71c33a40691d",
+      "564e7d96-72a6-4b6f-9cce-0ab52819650b",
+      "6714a29d-93a4-4ab7-82b8-c3ee9aaec8c2",
+      "31775011-d5d9-40d7-bdde-7556903a1fd6",
+      "611bfb29-d8a0-46de-ad84-a315ef519c8d",
+      "ce6b98eb-27af-4ca7-8983-aa9b8b41c3e6",
+      "9a5013bf-99a2-4f9c-b26e-252b84c6f740",
+      "8fb87c89-f5fa-4592-bb0c-4f9232541e44",
+      "3524ff4d-697d-4917-9aae-1d6047913515",
+      "f04b4429-32b3-49db-8231-fbf82cfa3464",
+      "efaf9983-8463-4709-bce0-05136646cd40",
+      "cc3b5504-df34-44d9-84a4-e611a14aeb61",
+      "8490cd2a-9cfc-443b-bb66-73b17c300be5",
+      "1de88935-05ea-4529-8695-3d206c441b2e",
+      "59768ea5-e9bd-458a-ac99-9db0eddea39a",
+      "f7749d4c-d85c-494f-aff2-af958557895b",
+      "8fb7356d-48d3-4343-b439-93bf9eff49c8",
+      "46cd3af3-299a-4370-b675-5027a8364fc9",
+      "4a932c40-d3cf-4d5c-bf63-defd04a1a8e1",
+      "6b7ec4a9-ebc5-43bf-9141-f0075faa5a13",
+      "c154ab24-d52b-495e-8313-64f800229359",
+      "71358158-4d64-436e-a77b-ee7024b9f5f8",
+      "43d04162-9861-42dc-937a-88d37420cadc",
+      "79c8e4c9-4c21-4030-83d7-c8f57f16376e",
+      "1dac91bd-d3b1-4aab-a95c-be414bd312c7",
+      "af357fea-1eef-4aae-8e6a-19482572a453",
+      "fb387e76-e24a-45b7-82bb-a5c10d09c335"
+     ],
+     "patient_exercise_feedback": []
+    }
+   },
+   {
+    "row": {
+     "id": "90b4ccdc-0c0c-4941-a55d-46f61fe1b090",
+     "practitioner_id": null,
+     "name": "Rozciąganie prostownika grzbietu (child pose)",
+     "description": "Pozycja dziecka — siad na piętach z tułowiem wyprostowanym do przodu. Delikatnie rozciąga prostowniki grzbietu i mięśnie lędźwiowe, zmniejszając napięcie.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/9b2d6001-5e46-498e-96c4-b2878d01f6fa/en/thumbnail_x450.jpg",
+     "body_part": "Kręgosłup lędźwiowy",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.778286",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Rozciaganie_prostownika_grzbietu_child_pose_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "c1077e46-43f0-4296-bbce-ce3b9df862af",
+  "keeperName": "Przysiad izometryczny przy ścianie",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "31802108-b625-4738-a12e-a49b077dbd41",
+     "practitioner_id": null,
+     "name": "Wall sit (siedzenie przy ścianie)",
+     "description": "Izometryczne wzmacnianie mięśnia czworogłowego. Utrzymuj pozycję z plecami przy ścianie i kolanami pod kątem 90°.",
+     "video_url": "https://media.physitrack.com/exercises/78c2dfb7-ca1e-4bb4-9c83-aeb2881edb5a/pl/video_720p.mp4",
+     "thumbnail_url": "https://media.physitrack.com/exercises/78c2dfb7-ca1e-4bb4-9c83-aeb2881edb5a/pl/thumbnail_800x450.jpg",
+     "body_part": "Kolano",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": null,
+     "default_reps": null,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-28T20:35:25.474874",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "ec8b23b7-7fb1-42a8-af76-fbcfb0a7f3f9",
+      "f178889e-b669-47f7-8bd5-a43f5600f8d0",
+      "036306d4-43a3-4075-882a-8eb0824a5268",
+      "edf2bcd1-6f6d-4364-8e9d-eef758fac438",
+      "56ec57db-1ce6-482a-9dbc-90a7fb0bd9c0",
+      "680c9b2e-b014-4442-8628-d085cfde1cd3",
+      "ec291947-2860-43ff-819c-48297b6dec43",
+      "97c34336-f3c6-4431-b80f-9b1dc2f840e1",
+      "74e93403-b24e-4343-afc3-4a963aff18a1"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "ff13da93-e0d6-4e3b-925e-f1beeb397313",
+  "keeperName": "Psoas Release na wałku (rolowanie)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "b0802919-3888-4d21-969f-c5b590287ac7",
+     "practitioner_id": null,
+     "name": "Psoas Release na wałku (pasywne rolowanie)",
+     "description": "Pasywny masaż mięśnia biodrowo-lędźwiowego na wałku piankowym. Zmniejsza nadmierne napięcie zginaczy biodra i redukuje ból lędźwiowy.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/6a455fab-063f-4877-88de-9e29f15d7731/pl/thumbnail_800x450.jpg",
+     "body_part": "Biodro",
+     "category": "Rolowanie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.778286",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Psoas_Release_na_walku_pasywne_rolowanie_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/rolowanie-biodra.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "c951e84c-401f-4b1f-a225-89ec58debea1"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "30808346-7ed5-451e-86e8-0ebc87410bea",
+  "keeperName": "Radial Nerve Mobilization",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "dd37a3a5-a580-4afc-bcc2-d6ea44b0d2b2",
+     "practitioner_id": null,
+     "name": "Neural mobilization — Radial Nerve (neurodynamika)",
+     "description": "Neurodynamiczna mobilizacja nerwu promieniowego. Redukuje drażnienie nerwu przy lateralnej epikondylopatii łokcia i neuropatii promieniowej.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/7fb2fb61-277e-44e8-9ed5-935efbe8dc64/en/thumbnail_800x450.jpg",
+     "body_part": "Łokieć",
+     "category": "Neurodynamika",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/slizg-nerwu-promieniowego.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "7ad3ce07-ba12-4a8c-9be6-9ce1e84593b1"
+     ],
+     "patient_program_items": [
+      "3b0a9d8c-e3e2-4cfc-9a6b-d42daed3e31d"
+     ],
+     "patient_exercise_feedback": []
+    }
+   },
+   {
+    "row": {
+     "id": "2e6a6dc8-256e-4b34-a634-646d42c83ef3",
+     "practitioner_id": null,
+     "name": "Radial Nerve Mobilization (łokieć)",
+     "description": "Mobilizacja nerwu promieniowego przy epicondylitis bocznej z komponentem neuropatycznym. 3×10/stronę, codziennie. Stosuj gdy mrowienie do nadgarstka.",
+     "video_url": null,
+     "thumbnail_url": null,
+     "body_part": "Łokieć",
+     "category": "Neurodynamika",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 20,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/slizg-nerwu-promieniowego.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "e9c7a234-3da8-4cba-9000-c907c5b8ddc9"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "fb96b800-fb57-4fa6-bb07-d99acb3220e4",
+  "keeperName": "Retrakcje w leżeniu",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "1cd92154-ffcc-460f-a139-4a1a2bc3ea9c",
+     "practitioner_id": null,
+     "name": "Cervical Retraction w leżeniu",
+     "description": null,
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/84501cae-ad84-45e0-9e43-4db76fe288f0/pl/thumbnail_800x450.jpg",
+     "body_part": "Kręgosłup szyjny",
+     "category": "Mobilność",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-24T19:11:56.113013",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/84501cae-ad84-45e0-9e43-4db76fe288f0/pl/video_720p.mp4",
+     "name_en": "Cervical Retraction in Lying",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "2bbd2e2a-ffbc-4f92-982e-cdbef77cb1e7",
+      "6bf26e15-9ce6-4da1-90a1-a28bf945a473",
+      "dc212abd-daf6-40a0-842b-7de770ed64b0",
+      "8b59eb2e-e071-4973-93bf-1485f23f33a5",
+      "1cb8338d-bf96-4e2c-b155-8744d38d2784",
+      "e7e7f3f5-b806-4d20-92c6-742b06ecb9b2",
+      "e74a661c-9efc-41cb-907e-5c08ac1f1cae",
+      "f01656ed-f5a2-4887-b998-886bdc461f8a",
+      "8b11c65f-deec-45e7-b48a-0af831ba2944",
+      "4f32f4ef-5ca3-49af-a000-61044bd369db",
+      "ede1ae83-d945-40ae-9acf-f567ef048ed0",
+      "5f48a6ac-9cd7-4f64-a3a0-eb9f939c08ae",
+      "bb25ea68-723a-4963-9f1e-1e59d189b9ca",
+      "e1c6f820-3a69-48f4-97ba-b4e6c5a7e5cc",
+      "1a7f10fe-1345-46f4-92a8-9b50781ab88f",
+      "268be655-c3ad-4684-969e-a5df45dd538d",
+      "0d98a632-6153-441d-b586-af1219b78090",
+      "58c47f4f-39ea-48d3-b25a-3d0ed6e635b9",
+      "89464606-b2f3-4afd-a1c7-904b546b8d45",
+      "8fdb51ee-0d70-48ac-873a-ad9a5fdd614c",
+      "6c03d7b9-39cb-4e36-b52b-69688fc073be",
+      "efe8fb3c-ad89-4fbb-ab7a-3b226f4a7af9",
+      "5b7ff06f-1125-4c5d-9238-ced6c8230dc7",
+      "5e4c1baf-98e8-4eb9-b07e-1e450f58e2a3",
+      "8816b97d-47cf-404f-aee7-138098ba9fc0"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "c3c185e2-d626-4586-8831-d2dfb280550a",
+  "keeperName": "Rotational Angular Breathing (RAB)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "2087406f-9286-4b81-896f-fbc25a4c47a5",
+     "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+     "name": "Oddech rotacyjny Schroth (Rotational Breathing)",
+     "description": "Pozycja: leżenie bokiem lub siedząca — ustalona z fizjoterapeutą dla Twojego typu krzywizny\nAuto-elongacja jako punkt startowy\nWdech: kierujesz powietrze do wklęsłej strony klatki — \"rozszerzasz\" ją od środka\nWydech: mięśnie brzucha pracują, klatka nie zapada się całkowicie\nPoczujesz asymetrię oddychania — to normalne i celowe\n3 × 10 oddechów\nCzęstotliwość: 2× dziennie",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/9aa0657a-af0d-4225-af22-9b0610dc00c2/1779823841220-o25ggi4bjr.webp",
+     "body_part": "Kręgosłup piersiowy",
+     "category": "Oddech i relaksacja",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": false,
+     "is_favorite": false,
+     "created_at": "2026-05-26T19:30:46.035306",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/oddech-rotacyjny.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "57a63b90-e0bb-48c6-b87e-fd9eec0eebcd",
+      "cc89066c-4f6f-4bbc-b475-9681474cc294",
+      "4edf1e3d-477a-4412-bc32-a8f13df14c6f"
+     ],
+     "patient_program_items": [
+      "26f743ef-cb4b-4dc3-bad7-8cc46dd2eb27",
+      "f8d83b2e-63e2-4e2b-975b-0dfdf8063931",
+      "db952f12-79c6-4c48-912d-f37d0441d470",
+      "966b828d-7915-4fe4-9bdf-3efd14af604e",
+      "e246e066-49fe-440c-b39a-57eb3e5c0152",
+      "b5610d03-2525-46b7-9cca-557c78fee9a8"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "39f68700-5c49-479b-be31-12b6e44364b5",
+  "keeperName": "Rozciąganie brzuchatego o ścianę",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "88dac39c-2470-4d53-af48-ba06067ec41b",
+     "practitioner_id": null,
+     "name": "Rozciąganie łydki — gastrocnemius przy ścianie",
+     "description": "Stań przodem do ściany, oprzyj dłonie, wysuń jedną nogę do tyłu z wyprostowanym kolanem i piętą przyciśniętą do podłogi. Poczuj rozciąganie w górnej części łydki. Utrzymaj 30 sekund.",
+     "video_url": "https://media.physitrack.com/exercises/762ad736-290e-4c7c-9628-3fc33ad5408f/pl/video_720p.mp4",
+     "thumbnail_url": "https://media.physitrack.com/exercises/762ad736-290e-4c7c-9628-3fc33ad5408f/pl/thumbnail_800x450.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": null,
+     "default_duration_seconds": 30,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-06-01T17:45:46.560155",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": "Calf Stretch — Gastrocnemius at Wall",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "627b1965-3a14-42d8-86b2-5a4498310c76",
+      "282826ae-d461-49a4-829b-f1c9ef019eed",
+      "0b85b6a5-901e-40df-a285-5490b98f118b",
+      "a0cc5cae-d8e3-442d-be6f-26d5f61426c1",
+      "046446ac-5bb6-4013-84f2-b1da49e12f8a",
+      "c2c3f6a4-8d47-43e3-b643-73815faf832d",
+      "d93d4462-88b1-44d4-9737-eff6ac673d74",
+      "65ec24f7-5aa5-42a0-bdc6-a8b2ac88f97d",
+      "e69f2f62-31ec-41f3-987e-3a061627a2dc",
+      "21bb0530-2a04-45ca-836e-c17da9a1d5ba",
+      "24f0cf3c-e6cb-4929-8206-e8e3456732f7",
+      "0e3e72b8-9ece-475d-ba37-1d94b75b4949",
+      "e237890f-5760-4151-8aa0-87751384c18a",
+      "ebb7ccd2-213f-49cc-90d5-92f645ce226d"
+     ],
+     "patient_exercise_feedback": []
+    }
+   },
+   {
+    "row": {
+     "id": "a17e9ffe-3e6b-424a-8e90-8608b5f2f11c",
+     "practitioner_id": null,
+     "name": "Rozciąganie łydki stojąc (gastrocnemius)",
+     "description": "Rozciąganie mięśnia brzuchatego łydki z wyprostowanym kolanem pod ścianą. Zmniejsza napięcie łydki i poprawia elastyczność ścięgna Achillesa.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/9ae08114-8e8a-4e20-a972-d83f80e32498/en/thumbnail_800x450.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 12,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.246716",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/9ae08114-8e8a-4e20-a972-d83f80e32498/en/video_1280x720.mp4",
+     "name_en": "Standing calf stretch (gastrocnemius)",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "e9b0a385-0cba-4966-85b4-17ed34c7bc02",
+  "keeperName": "Rozciąganie górnego trapezu i levator scapulae",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "a997b8d6-a912-4103-a120-1af8e4eae541",
+     "practitioner_id": null,
+     "name": "Rozciąganie górnego trapeza",
+     "description": "Boczne pochylenie i obrót głowy w kierunku rozciągania, z delikatnym asystowaniem dłonią. Zmniejsza napięcie górnej części mięśnia czworobocznego — często przeciążonej przy pracy biurowej.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/aed57970-f2c0-4613-9faf-9100d7340aa4/en/thumbnail_x450.jpg",
+     "body_part": "Kręgosłup szyjny",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 20,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.246716",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/aed57970-f2c0-4613-9faf-9100d7340aa4/en/video_1280x720.mp4",
+     "name_en": "Upper trapezius stretch",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "f4c7fbab-f97a-48f9-8a14-1f3803901e34"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "c11f45f5-5223-4bc6-87a1-09fc458bea47",
+  "keeperName": "Rozciąganie piersiowego większego",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "d869d7da-3414-4308-a0ce-5f978e3d72d3",
+     "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+     "name": "Rozciąganie mięśni piersiowych (Doorway Stretch)",
+     "description": "Rozciąganie mięśni piersiowych większego i mniejszego w pozycji stojącej w drzwiach. Poprawia zakres rotacji zewnętrznej ramienia i koryguje postawę z zaokrąglonymi barkami — kluczowe w rehabilitacji barku i terapii zespołu cieśni podbarkowej.",
+     "video_url": "https://media.physitrack.com/exercises/d9d1ac7c-0e0d-4639-8805-edf2565f7d6e/pl/video_720p.mp4",
+     "thumbnail_url": "https://media.physitrack.com/exercises/d9d1ac7c-0e0d-4639-8805-edf2565f7d6e/pl/thumbnail_800x450.jpg",
+     "body_part": "Bark",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 2,
+     "default_reps": null,
+     "default_duration_seconds": 30,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-06-02T09:53:55.950608",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "1ea9a2cc-1d64-4d23-b0e4-bed8e193562c",
+      "f8738436-7d05-43d9-a49d-3fa3f1fd6543",
+      "b69fe230-e74a-42fe-bd9e-a0cb8c0f9a26",
+      "86f9da4c-2e34-4e7d-8ea1-6c791efc0dc8",
+      "3ee47748-e01d-4e56-8d0c-ad3e088083a8",
+      "80863594-d4d1-4d0d-ac7d-e2e4e6da4236",
+      "28f8332f-0b86-4ffd-b364-907f3a9774d7",
+      "39c8f207-f972-4fda-ad02-728771a0a769",
+      "5d939ede-d929-4525-8090-f3b4ca659ff1",
+      "04e971f9-1990-492f-bd98-bcffd6731f29",
+      "102fb493-c088-46ba-a90e-8b09b80fb6af",
+      "19d3d8ee-036b-4d6f-b9d1-84b3b58ee77f",
+      "d2020c10-e991-411e-95b8-d67eb64ff2e9",
+      "d22b073e-ca35-430f-a9d5-382784c6b526",
+      "9c1d07b9-86ff-4a6d-a8c7-516ad6be5fee",
+      "230c3438-257f-4c02-8e17-a72a161af724",
+      "11393047-0849-437d-aa77-ac80c2bd3330",
+      "cb3f1fcc-3333-4807-b687-226142a49e19",
+      "00040e63-2173-463d-9730-3c8f99e3acb6",
+      "48fbec4a-3ad6-473d-aaa0-810542e44e13",
+      "5694c5a8-519a-4d28-96fd-f6f0eb7099ed",
+      "e0884680-e8b1-4c01-8eec-2708fca3cfa0",
+      "3de15e86-c3a2-4cad-a073-b362e758a13f",
+      "12264add-d8ba-4d0c-938e-b3f7d08b107c",
+      "d9d47206-5424-4944-b928-cdf0705adacd",
+      "5d3785d8-a721-4bbd-a92c-8b112815b1ed",
+      "97774957-d89f-4c99-b2f7-e3f552c96c2b",
+      "ae2947fb-7cc4-4a9b-93c2-8ce8fca6eeba",
+      "49c7085d-0690-4624-a51c-e8ec30a4e6c1",
+      "12d50457-4c96-4963-aa75-06c8fc0cd225",
+      "45f0985e-cf8f-4815-acaa-8de59516b584",
+      "83f90d7a-bde7-40e6-8a26-ab2b955adc77",
+      "0b7b9839-f911-48cc-9bbb-70b48f68f4fe",
+      "f727f917-cd30-476b-99f1-3cfbd6bcaa2d",
+      "2190ff7c-fd91-47c8-99d0-176417b5da1c",
+      "c5725537-d762-467f-aa6f-fadc04981c0f",
+      "5ae2e467-0c9f-4ba2-8532-47ade6d7b5cf",
+      "a84394e1-6d97-42c1-b683-500c820fe485",
+      "05ebcaa6-c6cf-4f99-9c1f-33b3c2357c37",
+      "acaa25bd-a06e-444f-be90-1bfb98b58be8"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "2b59627f-c96f-402e-aad2-d0347e4e3560",
+  "keeperName": "Rozciąganie płaszczkowatego",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "9658db33-8330-4517-a224-aa9c9188477f",
+     "practitioner_id": null,
+     "name": "Rozciąganie łydki — soleus (z ugiętym kolanem)",
+     "description": "Stań przy ścianie, wysuń nogę do tyłu i zegnij kolano, trzymając piętę na podłodze. Rozciąganie skupia się na mięśniu płaszczkowatym (soleus) i tylnej torebce stawu skokowego. Utrzymaj 30 sekund.",
+     "video_url": "https://media.physitrack.com/exercises/9b7e1b4c-5844-43ef-be63-2b3379962dec/pl/video_720p.mp4",
+     "thumbnail_url": "https://media.physitrack.com/exercises/9b7e1b4c-5844-43ef-be63-2b3379962dec/pl/thumbnail_800x450.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": null,
+     "default_duration_seconds": 30,
+     "default_rest_seconds": null,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-06-01T17:45:46.7599",
+     "step_images": [],
+     "animated_gif_url": null,
+     "name_en": "Calf Stretch — Soleus (Bent Knee)",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "86ed0ecf-508e-4d32-9b79-b7bacce94597",
+      "fc4c94d0-37a8-466a-8314-7aee974677a7",
+      "97f9233d-91bc-40c3-a5d0-dfd0a1f37e9a",
+      "ebb95336-2219-4445-9029-374c687fd92b",
+      "429a64df-4816-4378-8be7-aae83603c6b9",
+      "74639d38-155b-4fe5-886b-d35891784cb7",
+      "ff84c2d0-edfa-4ae9-9401-223e4994a977",
+      "e6cc53f2-52af-4545-be9f-338c2ef24e16",
+      "199257d8-7a39-4de3-bbbb-e5d5cd3f1325",
+      "582dec72-4ab7-4efc-a806-77dff04bf1b5",
+      "fa54d578-e3bb-4560-a6ca-b5547b73b972",
+      "358c9918-d909-4e41-a43d-b96c82fc53dd",
+      "2e441a7e-ed0d-4604-ad23-f193c5f8cbf0",
+      "1638570e-20e2-4f29-a133-c6f72edf50ec"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "fa3a893b-a511-4d04-9397-c37c316f59ae",
+  "keeperName": "Rozciąganie prostowników nadgarstka",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "ce4e9dd6-df2d-4da7-9380-a3fcfee4f433",
+     "practitioner_id": null,
+     "name": "Wrist Extension Stretch (rozciąganie prostowników)",
+     "description": "Ręka wyprostowana przed sobą, dłoń w dół, palce w stronę podłogi.\n1. Wyprostuj rękę przed sobą\n2. Zegnij nadgarstek, palce w dół\n3. Drugą ręką dociągaj grzbiet dłoni do siebie\n4. Bark opuszczony, bez wzruszania\n5. W połowie czasu zmień rękę\nOddech: Długi wydech przy dociąganiu.\nCo czujesz: Ciągnięcie po wierzchu przedramienia.\nNAJCZĘSTSZE BŁĘDY\n• Ugięty łokieć\n• Wzruszanie barkiem\nŁatwiej: Łokieć lekko ugięty.\nTrudniej: Dodaj lekki obrót przedramienia do wewnątrz.\nWskazówka: Ćwiczenie jednostronne — wykonaj na obie strony.\nUwaga: Mrowienie albo drętwienie palców — zmniejsz rozciąganie.",
+     "video_url": null,
+     "thumbnail_url": "https://cdn.fizjofy.pl/posters/wrist-extensor-stretch.jpg",
+     "body_part": "Łokieć",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": "https://cdn.fizjofy.pl/loops/wrist-extensor-stretch.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://cdn.fizjofy.pl/cues/wrist-extensor-stretch.mp3",
+     "migration_status": "migrated",
+     "source_slug": "wrist-extensor-stretch"
+    },
+    "refs": {
+     "program_template_items": [
+      "bf768ebf-7a71-48d9-a95d-96159ca452de",
+      "55a981c1-f153-4d0c-badf-40d5d85d1906",
+      "cce9ea5f-f244-4644-84d7-82dcbf445643"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "4038a522-9279-4828-a540-97632bfd8ac1",
+  "keeperName": "Rozciąganie zginaczy biodra (Hip Flexor Stretch)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "05a2d6b5-9e01-4c23-b9ff-103999390ac1",
+     "practitioner_id": null,
+     "name": "Hip Flexor Stretch (wykrok klęczny)",
+     "description": "Klęk na jednym kolanie, kostka do jogi pod tylnym kolanem, żeby wyrównać biodra. Przednia noga trochę za kątem prostym.\n1. Podwiń miednicę pod siebie — to krok krytyczny, bez niego rozciągasz torebkę stawową, nie mięsień\n2. Trzymając podwinięcie, przenieś ciężar do przodu\n3. Sprawdź w lustrze, czy biodra nadal są na równi\n4. Unieś rękę po stronie tylnej nogi i zrób czysty skłon w bok\n5. Bez skrętu tułowia\nOddech: Wydech przy przenoszeniu ciężaru i przy skłonie.\nCo czujesz: Ciągnięcie z przodu biodra tylnej nogi, sięgające aż w lędźwie.\nNAJCZĘSTSZE BŁĘDY\n• Pominięcie podwinięcia miednicy — wtedy ćwiczenie nie działa wcale\n• Skręcanie tułowia zamiast czystego skłonu w bok\n• Biodra ustawione nierówno\nŁatwiej: Bez skłonu bocznego, sam wykrok z podwinięciem.\nTrudniej: Pełna sekwencja z ręką w górze i dłuższym przytrzymaniem. Dobrze wykonane, to jedyne rozciąganie zginaczy, jakiego potrzebujesz.\nWskazówka: Ćwiczenie jednostronne — wykonaj na obie strony.\nUwaga: Kłucie z przodu biodra — zmniejsz wykrok.",
+     "video_url": null,
+     "thumbnail_url": "https://cdn.fizjofy.pl/posters/kneeling-hip-flexor-stretch.jpg",
+     "body_part": "Biodro",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 15,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.327499",
+     "step_images": [],
+     "animated_gif_url": "https://cdn.fizjofy.pl/loops/kneeling-hip-flexor-stretch.mp4",
+     "name_en": "Hip flexor kneeling stretch",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://cdn.fizjofy.pl/cues/kneeling-hip-flexor-stretch.mp3",
+     "migration_status": "migrated",
+     "source_slug": "kneeling-hip-flexor-stretch"
+    },
+    "refs": {
+     "program_template_items": [
+      "36e360d6-a48b-4fca-96eb-82ea741ed51f"
+     ],
+     "patient_program_items": [
+      "4b4e3b88-e687-45ec-9da0-4b0a8ad3cd95",
+      "db47f24c-d6eb-4d82-a3ef-8a940cc322e0"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "7db651d3-e4dd-43f3-a359-1674cccb7fde",
+  "keeperName": "Rozciąganie zginaczy nadgarstka",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "6c166c5d-0f02-486f-a0e6-ae05ec53e313",
+     "practitioner_id": null,
+     "name": "Wrist Flexion Stretch (rozciąganie zginaczy)",
+     "description": "Rozciąganie zginaczy nadgarstka z dłonią odchyloną ku tyłowi. Zmniejsza napięcie na przyczepie wspólnym zginaczy przy łokciu golfisty.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/18f24673-186d-4a1d-8d73-3794e685c856/pl/thumbnail_800x450.jpg",
+     "body_part": "Łokieć",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/18f24673-186d-4a1d-8d73-3794e685c856/pl/video_720p.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "7c6a0c92-67cc-4243-9b77-e69bc7f4b227",
+      "6760f5f2-5214-45e5-a4b4-d9f3b2e50088"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "b7e01c9c-f063-4dd5-891f-5853eaec2566",
+  "keeperName": "Rozciąganie/rozkładanie palców stopy (Toe Spreading)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "166310ef-8c18-474e-ab16-5bbbc6ac54de",
+     "practitioner_id": null,
+     "name": "Toe Splay (rozstawianie palców)",
+     "description": "Aktywne rozstawianie palców stopy. Aktywuje mięśnie wewnętrzne stopy i poprawia propriocepcję — wskazane przy płaskostopiu i ostrogi piętowej.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/5cf51eed-f77c-415f-bf47-29591ac2b5f0/pl/thumbnail_800x450.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 20,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.463835",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Toe_Splay_rozstawianie_palcow_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [
+      "b4ac93b3-f1fa-4616-8ae2-1023f9f51542"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "b17b5528-cd66-4f21-98aa-4f4994bb46b3",
+  "keeperName": "Rysowanie liter stopą (ABC Exercise)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "15ebdbc1-805d-44d8-a3e6-a9b7d8d09bc4",
+     "practitioner_id": null,
+     "name": "Alphabet (pisanie alfabetu stopą)",
+     "description": "Pisanie liter alfabetu stopą w powietrzu. Mobilizuje staw skokowy we wszystkich płaszczyznach i wzmacnia mięśnie stabilizujące kostkę.",
+     "video_url": null,
+     "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/70c2f5a4-467a-48ed-97f2-8dca808920f4/medium_line-drawing-dx1k2qat.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Mobilność",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 20,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.327499",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/47517007-225f-47b8-a097-4384d20f410e/en/video_1280x720.mp4",
+     "name_en": "Alphabet exercise - ankle AROM (version 2)",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "e72b329c-515b-4dfa-b23d-c0ed94789e0e",
+  "keeperName": "Scapular Stabilization (wpływ na łokieć)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "b1cfabb6-acff-4c2c-a6a4-2b38facaeec4",
+     "practitioner_id": null,
+     "name": "Scapular stabilization (wpływa na łokieć)",
+     "description": "Ćwiczenia stabilizujące łopatkę z odciąganiem i unoszeniem ramion. Przez poprawę biomechaniki barku zmniejsza przeciążenie przyczepu wspólnego prostowników przy łokciu.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/f5d09b4a-6716-478c-962d-3de3b598d615/pl/thumbnail_800x450.jpg",
+     "body_part": "Bark",
+     "category": "Stabilizacja",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Scapular_stabilization_wplywa_na_lokiec_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/stabilizacja-lopatki.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "60256e6f-ef2f-489f-8a1a-e7aaee6fe51a"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "20b3c690-425c-4e32-a3aa-ca0c18e11bdf",
+  "keeperName": "Short Foot Exercise",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "be8c1243-df35-4ee0-bfb6-20a2b3e119e0",
+     "practitioner_id": null,
+     "name": "Short Foot Exercise (skrócenie stopy)",
+     "description": "Skracanie stopy przez zbliżenie przodostopia do pięty bez zwijania palców. Aktywuje mięśnie wewnętrzne stopy i buduje dynamiczne podparcie łuku poprzecznego.",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/posters/short-foot.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Siła",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 20,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.463835",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/loops/short-foot.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/short-foot.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "979bd43d-f36f-41a2-8366-ea60c5229299",
+      "122a659c-7df6-4659-b3f7-35b13ccfb452",
+      "3b9ce878-e5e5-48fb-a607-21ed338aaa0b",
+      "6477347f-0635-4bc7-88c4-8ab8df6d2d15"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "458c3e67-c8d1-41ef-b94d-98c72e8ebd21",
+  "keeperName": "Side Plank asymetryczny (Schroth)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "c90a0f17-58c4-4fd5-aa80-f0cca8dea974",
+     "practitioner_id": null,
+     "name": "Side Plank — po stronie wklęsłej (dłużej)",
+     "description": "Deska boczna z dłuższym utrzymaniem po stronie wklęsłej krzywizny. Selektywnie wzmacnia osłabione mięśnie boczne tułowia po stronie wklęsłej w skoliozie.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/0f618659-0ff7-466d-b1dc-787da1418cfa/pl/thumbnail_800x450.jpg",
+     "body_part": "Kręgosłup piersiowy",
+     "category": "Stabilizacja",
+     "difficulty": 2,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.778286",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Side_Plank_po_stronie_wkleslej_dluzej_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/deska-boczna-schroth.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "a600cac5-b055-41b9-be7e-14bdadfb3838"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "3685c568-de84-40f1-8342-ed3ef9428759",
+  "keeperName": "Step Up (10cm, bez bólu)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "e7b4357b-576a-4e68-b70e-46cffe91b0ce",
+     "practitioner_id": null,
+     "name": "Step Up 10cm (niski stopień)",
+     "description": "Wchodzenie na niski stopień 10 cm z kontrolą ustawienia kolana. Stopniowanie obciążenia stawu kolanowego po urazie lub operacji.",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/posters/step-up.jpg",
+     "body_part": "Kolano",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 12,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.859011",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/loops/step-up.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/wejscie-na-stopien.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "3ac7749f-669f-446a-804f-f1c25c90a8f9",
+      "84abff4d-0bb8-4b59-b991-751023f7d2d8",
+      "f511c782-194d-4450-a405-be95a7943d6e",
+      "da0f669a-6efb-4617-aa2f-c6c3b56990b2",
+      "acc4f2c3-6cc4-46db-9d0a-5ed51925a72f",
+      "8488fcbd-3d98-4499-a0bd-59234e3e67ec"
+     ],
+     "patient_program_items": [
+      "19e427e6-48d9-4a5f-9044-e64637e2ecf6"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "4c7f743c-5c3b-42e2-a834-18397d740d1a",
+  "keeperName": "Straight Leg Raise (SLR)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "24b089cf-f5f4-49ce-882f-ce3c41bb298f",
+     "practitioner_id": null,
+     "name": "SLR",
+     "description": "Unoszenie wyprostowanej nogi z leżenia — Straight Leg Raise. Wzmacnia mięsień czworogłowy i biodrowo-lędźwiowy bez obciążenia stawu kolanowego — wskazane bezpośrednio po operacji.",
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/db9b22ef-7cc1-46c6-b9dc-5e57826146a9/pl/thumbnail_800x450.jpg",
+     "body_part": "Kolano",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 12,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.939191",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/SLR.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   },
+   {
+    "row": {
+     "id": "e722fc47-f7b5-4f36-b0c6-d1b6a516ae83",
+     "practitioner_id": "9aa0657a-af0d-4225-af22-9b0610dc00c2",
+     "name": "Straight Leg Raises",
+     "description": "Leżąc na plecach, unieś wyprostowaną nogę na wysokość ok. 30 cm, zatrzymaj na chwilę, a następnie powoli opuść.",
+     "video_url": "https://vimeo.com/1183673418",
+     "thumbnail_url": "https://media.physitrack.com/exercises/e38c7668-aac4-4002-9e21-cf5e3776a1fb/pl/thumbnail_800x450.jpg",
+     "body_part": "Kolano",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": null,
+     "is_public": false,
+     "is_favorite": false,
+     "created_at": "2026-05-02T17:37:01.032392",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/e38c7668-aac4-4002-9e21-cf5e3776a1fb/pl/video_720p.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "91b17afd-9ffc-4d9d-b58a-bf027a845c2f",
+  "keeperName": "Wall Slides (ślizgi po ścianie)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "aea38699-b786-40e8-800c-9b58cbb5391c",
+     "practitioner_id": null,
+     "name": "Ślizganie po ścianie (unoszenie barku)",
+     "description": null,
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/569cafd4-a298-4883-a409-20a99c83f003/pl/thumbnail_800x450.jpg",
+     "body_part": "Bark",
+     "category": "Mobilność",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 10,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-26T08:59:20.444541",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/569cafd4-a298-4883-a409-20a99c83f003/pl/video_720p.mp4",
+     "name_en": "Wall Slide — Shoulder Elevation",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "12f6d90f-dd82-4671-b1c1-ed7b3475a500",
+      "4d8c74f0-409a-4460-85ff-9ffaecc58ed8"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "3c04bc49-3aba-45cf-aa40-c00a79d21947",
+  "keeperName": "Wall Squat z PPT (plecy przy ścianie)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "d2dcc6a6-a311-42dc-bef0-712d078662ef",
+     "practitioner_id": null,
+     "name": "Wall Squat z PPT (przy ścianie)",
+     "description": "Przysiad przy ścianie z aktywnym PPT — utrwala neutralną miednicę w pozycji funkcjonalnej. 3×12, co 2 dni.",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Wall_Squat__isometric_.gif",
+     "body_part": "Kręgosłup lędźwiowy",
+     "category": "Stabilizacja",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 12,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 45,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Wall_Squat__isometric_.gif",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/przysiad-przy-scianie-miednica.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "67359040-4fe8-4f29-b6c2-ca4760d67017"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ },
+ {
+  "keeperId": "19110c71-0308-48ad-90d4-97c3cc65e806",
+  "keeperName": "Zbieranie chusteczek palcami stopy (Towel Scrunching)",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "e7c580c6-1c01-41f7-b8bd-1868320f970d",
+     "practitioner_id": null,
+     "name": "Toe Curl — zwijanie palców ręcznikiem",
+     "description": "Zwijanie ręcznika palcami stóp. Wzmacnia mięśnie drobne podeszwy, poprawia propriocepcję łuku. 3×20 sekund każda stopa, codziennie.",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/posters/short-foot.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": null,
+     "default_duration_seconds": 20,
+     "default_rest_seconds": 20,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T21:29:07.773883",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/loops/short-foot.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/zwijanie-recznika-palcami.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "7c6ebc56-9123-4f82-af5e-2db7a73231d8"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   },
+   {
+    "row": {
+     "id": "9fc169f3-d676-4014-ab1d-7716c34242ba",
+     "practitioner_id": null,
+     "name": "Toe Curl (zwijanie palców — ręcznik)",
+     "description": "Zwijanie ręcznika palcami stopy. Wzmacnia zginacze palców i mięśnie wewnętrzne stopy — wskazane przy ostrogi piętowej i niestabilności łuku.",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/posters/short-foot.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 20,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:24:30.463835",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/loops/short-foot.mp4",
+     "name_en": null,
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/zwijanie-recznika-palcami.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "85843981-22e7-45e9-a599-28d6ed08cac6"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   },
+   {
+    "row": {
+     "id": "cdd135fc-9528-4fdd-89d9-2fd9494c5d56",
+     "practitioner_id": null,
+     "name": "Towel Scrunching (palce)",
+     "description": "Zwijanie ręcznika palcami stopy. Wzmacnia zginacze palców stopy i mięśnie wewnętrzne — poprawia dynamiczne podparcie łuku podłużnego stopy.",
+     "video_url": null,
+     "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/posters/short-foot.jpg",
+     "body_part": "Stopa / Kostka",
+     "category": "Siła",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": 20,
+     "default_duration_seconds": null,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-04T19:18:45.406482",
+     "step_images": [],
+     "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/loops/short-foot.mp4",
+     "name_en": "Toe curl using towel for intrinsic strength",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/zwijanie-recznika-palcami.mp3",
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "b945e8d4-9703-4ab2-bcda-00b70c1ebd89"
+     ],
+     "patient_program_items": [],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ }
+]

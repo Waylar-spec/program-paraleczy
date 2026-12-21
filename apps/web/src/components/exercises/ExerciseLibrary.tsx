@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo, useEffect, useRef } from "react"
+import { useState, useMemo, useEffect } from "react"
 import Link from "next/link"
 import { Search, Filter, X, ChevronDown, ChevronUp } from "lucide-react"
 import { ExerciseCard } from "./ExerciseCard"
@@ -53,7 +53,6 @@ export function ExerciseLibrary({ exercises }: Props) {
   const [showAllBodyParts, setShowAllBodyParts] = useState(false)
   const [bodyPartSearch, setBodyPartSearch] = useState("")
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
-  const sentinelRef = useRef<HTMLDivElement>(null)
 
   const bodyPartCounts = useMemo(() => {
     const map = new Map<string, number>()
@@ -89,22 +88,6 @@ export function ExerciseLibrary({ exercises }: Props) {
     setVisibleCount(PAGE_SIZE)
   }, [search, onlyOwn, onlyPublic, onlyStaged, onlyFavorites, selectedBodyParts, selectedCategories, selectedDifficulties])
 
-  // Infinite scroll sentinel
-  useEffect(() => {
-    const el = sentinelRef.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setVisibleCount((c) => c + PAGE_SIZE)
-        }
-      },
-      { rootMargin: "200px" }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
   const filtered = useMemo(() => {
     return exercises.filter((ex) => {
       if (search) {
@@ -121,6 +104,26 @@ export function ExerciseLibrary({ exercises }: Props) {
       return true
     })
   }, [exercises, search, onlyOwn, onlyPublic, onlyStaged, onlyFavorites, selectedBodyParts, selectedCategories, selectedDifficulties])
+
+  const hasMore = visibleCount < filtered.length
+
+  // Infinite scroll. Znacznik końca listy podpinamy przez callback ref, bo znika
+  // i wraca, gdy filtr chwilowo nic nie zwraca (obserwator podpięty raz zostałby
+  // na odłączonym elemencie). Obserwator tworzymy na nowo po każdej porcji: nowy
+  // od razu zgłasza bieżącą widoczność, więc doczytywanie trwa, dopóki koniec
+  // listy jest w zasięgu wzroku.
+  const [sentinel, setSentinel] = useState<HTMLDivElement | null>(null)
+  useEffect(() => {
+    if (!sentinel || !hasMore) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisibleCount((c) => c + PAGE_SIZE)
+      },
+      { rootMargin: "600px" }
+    )
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [sentinel, hasMore, visibleCount])
 
   function toggleBodyPart(bp: string) {
     setSelectedBodyParts((prev) => {
@@ -413,11 +416,19 @@ export function ExerciseLibrary({ exercises }: Props) {
               ))}
             </div>
             {/* Sentinel — triggers next page load */}
-            <div ref={sentinelRef} className="h-4" />
-            {visibleCount < filtered.length && (
-              <p className="text-center text-xs text-gray-400 pb-4">
-                {filtered.slice(0, visibleCount).length} z {filtered.length} ćwiczeń
-              </p>
+            <div ref={setSentinel} className="h-4" />
+            {hasMore && (
+              <div className="flex flex-col items-center gap-2 pb-4">
+                <p className="text-xs text-gray-400">
+                  {visibleCount} z {filtered.length} ćwiczeń
+                </p>
+                <button
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  className="text-xs text-navy-500 hover:underline"
+                >
+                  Pokaż więcej
+                </button>
+              </div>
             )}
           </>
         ) : (

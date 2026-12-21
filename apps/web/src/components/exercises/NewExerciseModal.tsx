@@ -22,9 +22,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { toast } from "sonner"
+import { BODY_PARTS, EXERCISE_CATEGORIES } from "@/lib/exercise-taxonomy"
 
-const BODY_PARTS = ["Kolano", "Bark", "Biodro", "Kręgosłup lędźwiowy", "Kręgosłup szyjny", "Łokieć", "Nadgarstek", "Stopa/Skokowy", "Całe ciało", "Inne"]
-const CATEGORIES = ["Siła", "Rozciąganie", "Stabilizacja", "Mobilność", "Propriocepcja", "Kardio", "Relaksacja"]
 
 function resizeToWebP(file: File | Blob, maxWidth = 800): Promise<Blob> {
   return new Promise((resolve, reject) => {
@@ -198,7 +197,7 @@ export function NewExerciseModal() {
               <Label>Kategoria</Label>
               <select value={form.category} onChange={e => update("category", e.target.value)} className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50">
                 <option value="">— wybierz —</option>
-                {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                {EXERCISE_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
           </div>

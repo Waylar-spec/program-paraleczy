@@ -7,8 +7,8 @@ import { LayoutTemplate, X, Dumbbell, Search, Check, Pencil, ExternalLink, Trash
 import { useProgramBuilder } from "@/store/programBuilder"
 import { updateTemplate, deleteTemplate } from "@/lib/actions/templates"
 import { toast } from "sonner"
+import { BODY_PARTS } from "@/lib/exercise-taxonomy"
 
-const BODY_PARTS = ["Kolano", "Bark", "Biodro", "Kręgosłup lędźwiowy", "Kręgosłup szyjny", "Łokieć", "Nadgarstek", "Stopa/Skokowy", "Całe ciało", "Inne"]
 
 type TemplateItem = {
   id: string

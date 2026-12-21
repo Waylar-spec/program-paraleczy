@@ -1,0 +1,83 @@
+[
+ {
+  "keeperId": "180ff8f8-51e9-4440-a32b-cf07c07194b9",
+  "keeperName": "Rozciąganie dźwigacza łopatki",
+  "keeperWasFavorite": false,
+  "dups": [
+   {
+    "row": {
+     "id": "e9b0a385-0cba-4966-85b4-17ed34c7bc02",
+     "practitioner_id": null,
+     "name": "Rozciąganie górnego trapezu i levator scapulae",
+     "description": null,
+     "video_url": null,
+     "thumbnail_url": "https://media.physitrack.com/exercises/ba60eb37-cc87-4b5d-9cba-7a9573469714/pl/thumbnail_800x450.jpg",
+     "body_part": "Kręgosłup szyjny",
+     "category": "Rozciąganie",
+     "difficulty": 1,
+     "default_sets": 3,
+     "default_reps": null,
+     "default_duration_seconds": 30,
+     "default_rest_seconds": 30,
+     "is_public": true,
+     "is_favorite": false,
+     "created_at": "2026-05-24T19:11:55.814173",
+     "step_images": [],
+     "animated_gif_url": "https://media.physitrack.com/exercises/ba60eb37-cc87-4b5d-9cba-7a9573469714/pl/video_720p.mp4",
+     "name_en": "Upper Trapezius & Levator Scapulae Stretch",
+     "exercise_type": "standard",
+     "breathing_config": null,
+     "running_config": null,
+     "audio_cue_url": null,
+     "migration_status": null,
+     "source_slug": null
+    },
+    "refs": {
+     "program_template_items": [
+      "f4c7fbab-f97a-48f9-8a14-1f3803901e34"
+     ],
+     "patient_program_items": [
+      "4b115219-9b15-4cfc-bcb6-a686cffe2e9e",
+      "d4a28ba4-00df-4d4d-9521-ffa573e8f24a",
+      "f0e5c861-3e23-4d61-bcae-3dca4dd1f5bd",
+      "1fa8d2f3-ca07-442b-b8ee-0484ca0db8e2",
+      "37e63382-139a-477c-8acd-8e6ea4e1920a",
+      "91d0cb06-42b0-4c43-a94a-0e03ab5d6fc2",
+      "529231b2-4785-4ea2-a5dd-433221f78d18",
+      "26adbd7c-0730-4aea-b8e1-19914c047834",
+      "e03bc7a8-53da-49c0-a7b8-da1afa1e4468",
+      "59ae0733-bc91-4150-999c-503ab14b5b0e",
+      "db5371d7-70b9-4543-aade-6045e45e5ef8",
+      "0b29b29a-cd4d-4507-bbf8-6ffa5d5d01bd",
+      "b1db9e1c-a1df-465d-b5a7-cf7b609bec72",
+      "880cf600-1b66-465d-8be5-378888c850a8",
+      "0ff67888-e79d-41b4-97ad-e4b1a3d09fd2",
+      "7ad7f99f-89b2-40f6-8144-1d210cc8abc6",
+      "e0acb332-4cfa-431f-b040-d2511e6fa3a0",
+      "3b940588-e51f-408c-851a-1de346997296",
+      "e1804540-765d-49cd-8feb-6f25b72d1c9e",
+      "6cbb5ef0-c1f3-472a-afcf-c4a39fa79efa",
+      "0f9375b5-0111-468d-b4da-6d0745b6e66f",
+      "b9ee5c79-bd1c-4306-853e-2d546c14c4d2",
+      "2e1e2c74-0c18-4de4-b687-ff5d32e00422",
+      "464f0583-6ddd-4d0c-8ded-ab86df9c7fb3",
+      "6af38a5b-0554-4314-a33e-72979d5fa691",
+      "ca9432b8-50fa-4a8c-b956-72f6820dba86",
+      "64091f3f-5acc-449c-894f-f12b613a215f",
+      "4d3f52d2-88ef-4e54-99ef-4a770378edc0",
+      "d4bfc40c-58e8-4973-a52d-7abf1e0df2b4",
+      "3153b7d3-be7f-47ce-ba11-0ddd7d2f3512",
+      "38a33cee-bc6e-4269-ac69-e9bee536d64e",
+      "f9211d05-c61a-457e-b5f5-05e6b0dff092",
+      "a362644a-a7c2-48a8-a079-2fae7f17fea8",
+      "33927ac4-a8e4-4807-a001-b29bd325971b",
+      "758df195-4bbc-445d-83b5-e9f98ca20954",
+      "a2025506-f9a1-40e6-8bfa-8bebd2903cde",
+      "3702d6f4-3837-480f-9331-f73fe273e102"
+     ],
+     "patient_exercise_feedback": []
+    }
+   }
+  ]
+ }
+]

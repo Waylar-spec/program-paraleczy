@@ -6,6 +6,7 @@ import { useProgramBuilder } from "@/store/programBuilder"
 import { toggleFavorite, updateExercise, getExerciseTemplateUsage } from "@/lib/actions/exercises"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
+import { BODY_PARTS, EXERCISE_CATEGORIES } from "@/lib/exercise-taxonomy"
 
 async function uploadViaApi(blob: Blob, name: string): Promise<{ url: string } | { error: string }> {
   const fd = new FormData()
@@ -45,8 +46,6 @@ const DIFFICULTY_COLOR: Record<number, string> = {
   2: "text-yellow-600 bg-yellow-50",
   3: "text-red-600 bg-red-50",
 }
-const BODY_PARTS = ["Kolano", "Bark", "Biodro", "Kręgosłup lędźwiowy", "Kręgosłup szyjny", "Łokieć", "Nadgarstek", "Stopa/Skokowy", "Całe ciało", "Inne"]
-const CATEGORIES = ["Siła", "Rozciąganie", "Stabilizacja", "Mobilność", "Propriocepcja", "Kardio", "Relaksacja"]
 
 function extractYouTubeId(url: string): string | null {
   const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)
@@ -461,7 +460,7 @@ function EditMode({ exercise, onClose, onSaved }: {
             <label className="text-xs font-medium text-gray-700">Kategoria</label>
             <select className={selectCls} value={form.category} onChange={e => update("category", e.target.value)}>
               <option value="">— wybierz —</option>
-              {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+              {EXERCISE_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
         </div>

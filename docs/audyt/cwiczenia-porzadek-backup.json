@@ -1,0 +1,2249 @@
+[
+ {
+  "id": "24ecc75b-0314-4e20-9dfe-9e89b9fedecb",
+  "name": "4-7-8 Oddychanie",
+  "body_part": "Oddychanie",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "09cb3953-f273-4ea0-be7a-8fc72c8887bd",
+  "name": "90/90 Pozycja odciążająca",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Relaksacja",
+  "difficulty": 1
+ },
+ {
+  "id": "af0486e4-98cf-4fa8-af4c-a251a03e1be7",
+  "name": "Aktywacja głębokich fleksorów szyi",
+  "body_part": "Kręgosłup szyjny",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "24ed846b-8bf6-4659-a457-096ab1163093",
+  "name": "Aktywacja TrA (Abdominal Bracing)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "15ebdbc1-805d-44d8-a3e6-a9b7d8d09bc4",
+  "name": "Alphabet (pisanie alfabetu stopą)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "6f0175f6-a0cc-47ca-9974-80ba6c997ebb",
+  "name": "Asymetryczne rozciąganie (strona wklęsła)",
+  "body_part": "Kręgosłup",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "171c8dcc-19d1-4591-9465-a7b8dfc790cd",
+  "name": "Auto-elongacja w siedzeniu",
+  "body_part": "Całe ciało",
+  "category": "Rozciąganie",
+  "difficulty": 2
+ },
+ {
+  "id": "f7fc6863-7b4f-4b93-b76f-30c64c042e95",
+  "name": "Auto-elongacja w staniu",
+  "body_part": "Całe ciało",
+  "category": "Rozciąganie",
+  "difficulty": 2
+ },
+ {
+  "id": "9184bdef-0251-4d2e-83ee-5c89acbfc3d4",
+  "name": "Bear Crawl (pozycja)",
+  "body_part": "Stabilizacja",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "bfcfa78e-7f7a-4823-bb40-b85e6fb953c7",
+  "name": "Bieg z zmianami kierunku",
+  "body_part": "Stopa / Kostka",
+  "category": "Dynamika",
+  "difficulty": 3
+ },
+ {
+  "id": "20d094a9-faff-4b29-8781-183a3ef9bba9",
+  "name": "Bird-Dog",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "ca784f02-dc1f-4e2c-9b17-e9c454c16c1e",
+  "name": "Bird-Dog asymetryczny (Schroth)",
+  "body_part": "Kręgosłup",
+  "category": "Skolioza",
+  "difficulty": 2
+ },
+ {
+  "id": "03e5fe03-d7a8-4e89-b3dd-a4f70afc705c",
+  "name": "Bird-Dog asymetryczny (strona wklęsła górna)",
+  "body_part": "Kręgosłup",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "e8e2a114-fa39-4234-af89-182f31b6fe59",
+  "name": "Box Breathing",
+  "body_part": "Oddychanie",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "bb11f026-63d9-4302-b394-f606d0741c61",
+  "name": "Brzuszek na zginacze biodra",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "cf83cd3e-8786-4e8c-b562-b2ca511d9879",
+  "name": "Calf Raise",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "2486020d-cec0-4054-821d-194532b458a0",
+  "name": "Calf Raise dwunożny",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "415cf07c-9e70-4e52-b70c-e132a942ebf5",
+  "name": "Cat-Cow (kot-krowa)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "0c12a5cd-4d23-4807-8506-7aac45a3e504",
+  "name": "Cat-Cow z derotacją",
+  "body_part": "Kręgosłup",
+  "category": "Skolioza",
+  "difficulty": 2
+ },
+ {
+  "id": "5b3f8f31-e949-45ee-a03a-38c3171cf630",
+  "name": "Cat-Cow z rotacją (derotacja)",
+  "body_part": "Kręgosłup",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "2dab04db-e139-4cf5-9ba9-59936e2f20fc",
+  "name": "Cervical Retraction + Extension",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Mobilność",
+  "difficulty": 2
+ },
+ {
+  "id": "e5f33155-ef42-4dc9-a74f-f2487b05cca0",
+  "name": "Chair Stand (siad do stania)",
+  "body_part": "Kolano",
+  "category": "Gonarthroza",
+  "difficulty": 2
+ },
+ {
+  "id": "3ec2c08a-0a13-4a3c-934d-28819a78c596",
+  "name": "Chair Stand (sit-to-stand)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "c7313ed5-64fe-433f-86f5-5e4258b86e02",
+  "name": "Child Pose (rozciąganie LS)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Hiperlordoza",
+  "difficulty": 1
+ },
+ {
+  "id": "e7f85ea6-a4ff-4e62-8fef-2b91e1f3b203",
+  "name": "Chin Tuck",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "46a657e9-2cf8-4970-b41d-e84b45e4acf9",
+  "name": "Chin Tuck Isometric",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "7aefd2ee-98c1-453c-b05c-c38107a28014",
+  "name": "Chodzenie na palcach (Toe Walking)",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 2
+ },
+ {
+  "id": "00658d93-7967-4de6-8736-84bd76cb04c3",
+  "name": "Chodzenie na zewnętrznych krawędziach stóp",
+  "body_part": "Stopa / Kostka",
+  "category": "Korekcja",
+  "difficulty": 2
+ },
+ {
+  "id": "8537fc8b-6e8a-48a0-b793-6ecf4bfc876d",
+  "name": "Chód bokiem z gumą",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "2dda727b-43ee-43ff-bf4e-d24b2e1c5b72",
+  "name": "Clamshell (Małż)",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "9e3192c6-cab6-498b-a308-c4fccafbd590",
+  "name": "Clamshell (małż) z gumą",
+  "body_part": "Biodro",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "e292d04c-0c68-41f2-95aa-2e5d963df8ae",
+  "name": "Cofanie brody z oporem",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "c1097552-ddbe-4a07-b2ab-f6cebbf2604e",
+  "name": "Copenhagen Plank (adduktory)",
+  "body_part": "Stabilizacja",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "1c216c78-b225-427f-9c16-69491a347faf",
+  "name": "Ćwiczenia aerobowe",
+  "body_part": "Całe ciało",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "7c0ac9ad-ea32-4fcd-bbdc-135a50e856d7",
+  "name": "Ćwiczenia Kegla",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "3e937a88-cee0-443f-9a01-00db0ee7107e",
+  "name": "Ćwiczenia oddechowe przeponowe",
+  "body_part": "Kręgosłup szyjny",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "2632ef80-c61e-47c6-9543-80b0e8721930",
+  "name": "Ćwiczenia Twarzy i Głosu — LOUD (Parkinson)",
+  "body_part": "Całe ciało",
+  "category": "Neurologia",
+  "difficulty": null
+ },
+ {
+  "id": "8ba454c3-40a1-41de-9a5e-95cd16351864",
+  "name": "Ćwiczenie \"W\" (aktywacja środkowego trapeza)",
+  "body_part": "Kręgosłup piersiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "7b5d2324-b240-429b-8680-4d6ef649c4ff",
+  "name": "Ćwiczenie \"W\" / \"Y\" / \"T\" (prone)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "17a10b29-7931-4035-b276-4cbac7c43d51",
+  "name": "Ćwiczenie Y-T-W",
+  "body_part": "Bark",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "975b6443-3d9c-4cc7-977c-37a701a8937d",
+  "name": "Dead Bug",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "84ea49e1-c158-4ae1-af5a-18c38228b070",
+  "name": "Dead Bug (nacisk na PPT)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "39530497-33ef-498b-af29-f4e1fae3551f",
+  "name": "Dead Bug z naciskiem na PPT",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Hiperlordoza",
+  "difficulty": 2
+ },
+ {
+  "id": "1ddca40b-c9a4-4463-8d41-8f2483fdb93d",
+  "name": "Diagonal PNF D1 (z gumą)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "c57664e8-0381-4c91-93b7-580332c42846",
+  "name": "Diagonal PNF D2 (z gumą)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "65d84c8b-c841-47cf-b5d2-67137bb38ac9",
+  "name": "Diagonale PNF z gumą — wzorzec D2 flexion",
+  "body_part": "Bark",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "1a22364f-b0c6-4da0-99b6-0f38c77f51d5",
+  "name": "Dipy",
+  "body_part": "Bark",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "00ec4e4a-ce58-464e-88b3-805f0cafeba6",
+  "name": "Duże Ruchy — Amplituda Ruchów (Parkinson)",
+  "body_part": "Całe ciało",
+  "category": "Neurologia",
+  "difficulty": null
+ },
+ {
+  "id": "51e39387-2fe5-4140-80b9-8dca7d8134c9",
+  "name": "Eccentric Calf Lower (achilles)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "cf4bb768-be1e-49ae-a250-bb0ae06bb6ad",
+  "name": "Eccentric Calf Lower na schodku",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "4e539492-07b2-4fb0-a8d0-6e4cb85b63db",
+  "name": "Eccentric Wrist Extension (Tyler Twist / Therabar)",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "82266e30-0341-4675-914f-d1acd92aea85",
+  "name": "Eccentric Wrist Extension (Tyler Twist)",
+  "body_part": "Łokieć",
+  "category": "Epicondylitis",
+  "difficulty": 2
+ },
+ {
+  "id": "c95364c9-206d-44db-8901-da26529191d0",
+  "name": "Eccentric Wrist Flexion (golfista)",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "429739a3-573f-47cb-9624-b2d7df7529b7",
+  "name": "Ekscentryczne odwodzenie kciuka z gumą",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Wzmocnienie",
+  "difficulty": null
+ },
+ {
+  "id": "5a5dec61-baab-4591-9bf7-f422c1585aad",
+  "name": "Ekscentryczne opuszczanie pięty — kolano proste (gastrocnemius)",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 2
+ },
+ {
+  "id": "dd17d84a-be0c-4a5c-b84e-78cf7d0da55a",
+  "name": "Ekscentryczne przywodzenie (Copenhagen Plank)",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "3dd799eb-e1f2-4821-86d6-67b166b0bc74",
+  "name": "Ekscentryczne wyprostowanie nadgarstka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Siła",
+  "difficulty": null
+ },
+ {
+  "id": "d2ccd1c2-a468-4dcb-baf8-f04671a401a9",
+  "name": "Ekscentryczne zgięcie nadgarstka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Siła",
+  "difficulty": null
+ },
+ {
+  "id": "7d210b11-f169-4706-a3d7-636a4be758b3",
+  "name": "Ekscentryczno-koncentryczne zgięcie nadgarstka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Siła",
+  "difficulty": null
+ },
+ {
+  "id": "7bc9c417-592d-4a4e-ab73-00f26408cea0",
+  "name": "Ekscentryczny przysiad jednonóż",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "cec3a5bf-68df-4917-bea0-5a62a3d13098",
+  "name": "Elbow Flexion/Extension (bez obciążenia — ROM)",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "d4e4b87e-a1f2-4f8e-acce-eb094d765e48",
+  "name": "Elbow Flexion/Extension ROM",
+  "body_part": "Łokieć",
+  "category": "Epicondylitis",
+  "difficulty": 1
+ },
+ {
+  "id": "73f1582a-ba32-4db6-9ea7-005827885050",
+  "name": "ER ekscentryczna z gumą (slow lowering)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "bc17c36e-27bc-4a55-827f-b39f3457bfd2",
+  "name": "ER izometryczna (ściana, 0°)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "59b73857-4496-46ff-8569-9f74f0d8779b",
+  "name": "ER izometryczna przy ścianie (0°)",
+  "body_part": "Bark",
+  "category": "Stożek rotatorów",
+  "difficulty": 1
+ },
+ {
+  "id": "6716a2ca-530f-4740-b6d4-49c2d5f97c43",
+  "name": "ER leżąc na boku (Side-lying ER)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "aa60222a-c612-40e0-b3c5-2cf0527144ee",
+  "name": "Ewersja stopy z gumą oporową",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 2
+ },
+ {
+  "id": "f5fc68c1-71be-4e73-810d-1e6a99794261",
+  "name": "Femoral Nerve Slider (rwa udowa)",
+  "body_part": "Neurodynamika",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "e163feab-2b59-4db0-807d-315b38f761d9",
+  "name": "Finger Extension (gumka na palcach)",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "6a0060fa-c636-44e8-a7b5-90e9778283de",
+  "name": "Finger Extension z gumką",
+  "body_part": "Łokieć",
+  "category": "Epicondylitis",
+  "difficulty": 1
+ },
+ {
+  "id": "28cdbce4-21c0-47f0-817c-98105b75fa69",
+  "name": "Forearm Pronation/Supination z obciążeniem",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "0198dabf-d766-48c3-892a-07e55b8b8c49",
+  "name": "Frog Jump (Skoki żaby)",
+  "body_part": "Całe ciało",
+  "category": "Pliometria",
+  "difficulty": null
+ },
+ {
+  "id": "27ecbf09-3e21-44ae-a832-932de4f942b6",
+  "name": "Full Can (pełna puszka — 30° elewacja)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "3ba1a02f-e858-4c8e-96b0-9f82d40db60f",
+  "name": "Glute Set (izometryczne napięcie pośladka)",
+  "body_part": "Biodro",
+  "category": "Stabilizacja",
+  "difficulty": null
+ },
+ {
+  "id": "8a0a2d13-6353-4184-8bf7-630bebd0b794",
+  "name": "Głęboki przysiad — utrzymanie (Deep Squat Hold)",
+  "body_part": "Biodro",
+  "category": "Relaksacja",
+  "difficulty": 2
+ },
+ {
+  "id": "a935ba1e-573b-4c49-9d01-ccbf264fb196",
+  "name": "Hamstring Curl (leżenie — bierne zginanie)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "32bd43a5-d1df-49fe-9e4d-f5f11ad39b5c",
+  "name": "Hamstring Curl w leżeniu (bierne zginanie)",
+  "body_part": "Kolano",
+  "category": "Menisk",
+  "difficulty": 1
+ },
+ {
+  "id": "d5a0762d-40a7-4cbb-856f-ca119e5d2d4b",
+  "name": "Happy Baby (szczęśliwe dziecko)",
+  "body_part": "Biodro",
+  "category": "Relaksacja",
+  "difficulty": 1
+ },
+ {
+  "id": "36d2b839-9dd0-4e57-ad98-618df2728cc5",
+  "name": "Hip Abduction stojąc (odciążenie kolana)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "9f044020-883f-4e7d-b5f2-68e8140ed571",
+  "name": "Hip Abduction w staniu z gumą",
+  "body_part": "Biodro",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "c19d9a40-90d7-48a1-9e94-1e97c2691485",
+  "name": "Hip Extension z gumą w leżeniu",
+  "body_part": "Biodro",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "d9ff188f-4ce7-46de-8bef-f59bfea0092d",
+  "name": "Hip Flexor Stretch (wykrok klęczny, pogłębiony)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "05a2d6b5-9e01-4c23-b9ff-103999390ac1",
+  "name": "Hip Flexor Stretch (wykrok klęczny)",
+  "body_part": "Biodro",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "7f219536-afc7-4dfe-8c90-9c02eab59925",
+  "name": "Hip Flexor Stretch pogłębiony (klęk)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Hiperlordoza",
+  "difficulty": 1
+ },
+ {
+  "id": "85b98246-e631-4fa5-86d8-c8f6709430bf",
+  "name": "Hip Hinge",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Mobilność",
+  "difficulty": 2
+ },
+ {
+  "id": "f61e54a0-2a16-4dcd-bf0f-318e315f12e5",
+  "name": "Hollow Body Hold",
+  "body_part": "Stabilizacja",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "2cc1a43c-d5d3-4699-bb13-923a2df7cdee",
+  "name": "Intrinsic foot strengthening (theraband palce)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "a1d65d62-dd11-4dae-9df7-4868c6a1d6de",
+  "name": "Intrinsic Foot Strengthening (theraband palce)",
+  "body_part": "Stopa / Kostka",
+  "category": "Ostroga piętowa",
+  "difficulty": 2
+ },
+ {
+  "id": "3ca06465-801e-47a6-b336-3f98e45efcb7",
+  "name": "Inwersja i ewersja z uniesionymi palcami",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "74cfad68-70f9-40cf-a6b1-bed7095d18e9",
+  "name": "IR izometryczna przy ścianie",
+  "body_part": "Bark",
+  "category": "Stożek rotatorów",
+  "difficulty": 1
+ },
+ {
+  "id": "b2daf264-07c3-48fe-9c97-4712c9d0a9a7",
+  "name": "Izometria przywodzicieli z piłką (leżenie)",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "7235f596-5e7d-40c0-8e19-0c060a9b74db",
+  "name": "Izometria szyjna — all planes",
+  "body_part": "Kręgosłup szyjny",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "ecd155ae-3035-4122-aa1e-b5c2dfec1d7a",
+  "name": "Izometryczna ewersja stopy przy ścianie",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 2
+ },
+ {
+  "id": "6e007d6d-9455-459b-b53f-f67f4585c72f",
+  "name": "Izometryczne odwodzenie biodra",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "278a8548-f2e1-48d7-ad65-da0c37b51979",
+  "name": "Izometryczne odwodzenie kciuka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Wzmocnienie",
+  "difficulty": null
+ },
+ {
+  "id": "0b10e042-2641-4141-a86c-3e7e4f02cd60",
+  "name": "Izometryczne przywodzenie biodra (Adductor Squeeze)",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "d307e1fa-1196-4c6b-8f19-511dfec55a58",
+  "name": "Izometryczne skłony boczne głowy",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "f97638ee-695d-4573-9be6-2c214b6f61d2",
+  "name": "Izometryczne wyprostowanie nadgarstka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Stabilizacja",
+  "difficulty": null
+ },
+ {
+  "id": "6f4c3fb9-781e-4401-8232-95459eb437f7",
+  "name": "Izometryczne wyprosty szyi na podłożu",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "b133f5d8-88f9-4102-9e5e-5a7144f132ab",
+  "name": "Izometryczne wyprosty szyi na wałku",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "53b4ff79-85d0-4d8b-8fc6-cb1e1a8a58b3",
+  "name": "Izometryczne wzmocnienie stożka rotatorów — ER",
+  "body_part": "Bark",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "89d3fe90-b924-46bf-b283-ef4f99f5b553",
+  "name": "Izometryczne wzmocnienie stożka rotatorów — IR",
+  "body_part": "Bark",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "06af6a0c-fb48-4cdb-903b-095cf22c4662",
+  "name": "Izometryczne zgięcie nadgarstka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Stabilizacja",
+  "difficulty": null
+ },
+ {
+  "id": "70c8d7a3-59a9-4260-a69b-3cd2e15af5e5",
+  "name": "Izometryczny wyprost kolana 20°",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "9710d534-3b13-458a-8564-4a3c952a3c0b",
+  "name": "Kickbacki z rotacją w staniu",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "cf4480a5-85ca-4f7f-8cf8-068868bebf5f",
+  "name": "Koci grzbiet z oporem",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "750c80a8-c789-4340-bcdb-6b7bb676173e",
+  "name": "Koherencja HRV",
+  "body_part": "Oddychanie",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "af164939-5cb9-45ca-b8dc-50ae0e2a60c3",
+  "name": "Koncentryczno-ekscentryczny wyprost nadgarstka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Siła",
+  "difficulty": null
+ },
+ {
+  "id": "0243397f-f5cf-47bc-a7e2-ef90ad1d6cd9",
+  "name": "Kopnięcia 90/90",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "32a0b7d1-1968-407b-abc6-434553e32f4c",
+  "name": "Korekta pozycji w staniu",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "5188e0cf-1875-49a4-b2e7-966b223b11fe",
+  "name": "Kręgi nadgarstka (Wrist Circles)",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Mobilność",
+  "difficulty": null
+ },
+ {
+  "id": "7d6e75f4-3fd5-477b-9445-53a13239766d",
+  "name": "Lateral Band Walk",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "78278953-eddb-4d41-9c76-3020290e816a",
+  "name": "Leg press",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "b8d93d2e-eca0-49b6-a273-b71de0453c2f",
+  "name": "Lód krioterapia",
+  "body_part": "Kolano",
+  "category": "Relaksacja",
+  "difficulty": 1
+ },
+ {
+  "id": "31c43957-a368-4627-b0c1-5d9365da1bf0",
+  "name": "Marble Pickup — zbieranie kulek palcami stopy",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "a7a99fd8-0251-46ca-81c6-21c81236ac36",
+  "name": "Marsz w staniu — zginacze biodra",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "c3b5dd86-a3e2-424d-b28f-339d454d82ca",
+  "name": "Marsz z cueing — Trening Chodu (Parkinson)",
+  "body_part": "Całe ciało",
+  "category": "Neurologia",
+  "difficulty": null
+ },
+ {
+  "id": "8282621a-7960-4762-9d88-dd2b51582c7a",
+  "name": "Masaż rozcięgna podeszwowego piłką",
+  "body_part": "Stopa / Kostka",
+  "category": "Mobilność",
+  "difficulty": 1
+ },
+ {
+  "id": "5c9911c4-f4b3-4e1f-8702-ef51a88d1c1f",
+  "name": "McGill Curl-up (flexja bez zgięcia LS)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "ef3abca7-f541-4619-9ca9-3f9c34dd385c",
+  "name": "Median Nerve Slider (ślizg nerwu pośrodkowego)",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Neurodynamika",
+  "difficulty": null
+ },
+ {
+  "id": "775207e0-1747-45fb-8b7e-3a76c60748f6",
+  "name": "Median Nerve Tensioner (napięciowanie nerwu pośrodkowego)",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Neurodynamika",
+  "difficulty": null
+ },
+ {
+  "id": "a9e8a6b5-8f3f-4f27-af96-b11037a696ba",
+  "name": "Mini przysiady",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "aae89535-6e44-4de9-b00c-86662fa0a1f6",
+  "name": "Mini Squat (ostrożnie — zakres do granicy bólu)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "ad9a69a3-3fd5-4bc6-bf8c-0a0bc5bcedf6",
+  "name": "Mobilizacja kciuka — zakres ruchu",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Mobilność",
+  "difficulty": null
+ },
+ {
+  "id": "7815b2c1-f16f-4dac-8a82-c721b1587913",
+  "name": "Mobilizacja klatki piersiowej",
+  "body_part": "Całe ciało",
+  "category": "Rozciąganie",
+  "difficulty": 1
+ },
+ {
+  "id": "689a9e22-11cd-4170-a92b-e84eb1415cf7",
+  "name": "Monster walks",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "ada1d6d2-a990-4172-9f97-7beec4593e49",
+  "name": "Most jednonożny (Single Leg Bridge)",
+  "body_part": "Biodro",
+  "category": "Siła",
+  "difficulty": null
+ },
+ {
+  "id": "7dec6b12-f0aa-4a06-b9f2-02f2ffc30aa1",
+  "name": "Mostek (Glute Bridge)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "d22cd063-ea21-41bc-9971-77ae28f3bbf0",
+  "name": "Mostek jednonóż",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "d55a6a41-b954-4974-9751-57d5190be3f2",
+  "name": "Mostek z cofniętą brodą",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "640a8627-6acd-46e7-8092-7a30fe58b1c1",
+  "name": "Mostek z gumą (kolana na zewnątrz)",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "64360531-ecec-4fd9-8d17-785805b20828",
+  "name": "Mountain climbers z oporem",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Stabilizacja",
+  "difficulty": 1
+ },
+ {
+  "id": "a8dfef06-1098-4107-a9b7-ed35ea42e99d",
+  "name": "Muscular Cylinder (wydłużanie osiowe — stanie)",
+  "body_part": "Kręgosłup",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "2f7466b0-56e0-4f59-9a38-d8f48c85c44f",
+  "name": "Muscular Cylinder (wydłużanie osiowe)",
+  "body_part": "Kręgosłup",
+  "category": "Skolioza",
+  "difficulty": 2
+ },
+ {
+  "id": "4f1fb967-3ec4-413b-8595-e70e9c4fa9b4",
+  "name": "Napięcia pośladków w leżeniu",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "ddb2367b-1fb8-48a9-971e-023339fb9c46",
+  "name": "Napięcie łuku z oporem kciuka",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "ce103103-a585-4ba7-8f32-2cecc961a6c9",
+  "name": "Naprzemienne napięcia stóp z gumą",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "dd37a3a5-a580-4afc-bcc2-d6ea44b0d2b2",
+  "name": "Neural mobilization — Radial Nerve (neurodynamika)",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "44c7c582-9fd6-44b1-a4ac-0b0a8c2ba1de",
+  "name": "Nordic Hamstring Curl (excentryczny)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "ae51a733-f007-4a5a-b5a6-691117e97e77",
+  "name": "Odchylenie promieniowe nadgarstka z hantlą",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Wzmocnienie",
+  "difficulty": null
+ },
+ {
+  "id": "67939de5-0395-4ba8-9b0d-f17ae0297f18",
+  "name": "Oddech przeponowo-piersiowy",
+  "body_part": "Oddychanie",
+  "category": "Relaksacja",
+  "difficulty": 1
+ },
+ {
+  "id": "18ee9738-bcd4-48e9-8e1c-c0de1c88bef7",
+  "name": "Oddech redukcyjny",
+  "body_part": "Oddychanie",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "2087406f-9286-4b81-896f-fbc25a4c47a5",
+  "name": "Oddech rotacyjny Schroth (Rotational Breathing)",
+  "body_part": "Całe ciało",
+  "category": "Rozciąganie",
+  "difficulty": null
+ },
+ {
+  "id": "097d922a-9336-466f-a83c-47d974a16fc1",
+  "name": "Oddech z ruchem ramion",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Mobilność",
+  "difficulty": 1
+ },
+ {
+  "id": "31c16fed-5500-4eb5-8a43-f5adc7bbd2dd",
+  "name": "Oddychanie jednostronne (trening drożności prawej strony)",
+  "body_part": "Inne",
+  "category": "Propriocepcja",
+  "difficulty": 1
+ },
+ {
+  "id": "19147595-6a8b-4aea-abd1-80de7839f9ae",
+  "name": "Oddychanie przez nos i nucenie",
+  "body_part": "Inne",
+  "category": null,
+  "difficulty": 1
+ },
+ {
+  "id": "aa780098-fe59-400e-b5f3-e065d326038e",
+  "name": "Odwodzenie biodra w leżeniu bokiem",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "c8094270-070f-4c40-9fbf-b27b45b49715",
+  "name": "Odwodzenie biodra w staniu z gumą",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "ba893ae0-402f-4eab-b497-0f2bfc257307",
+  "name": "Odwodzenie ramion w dół z gumą",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "c6db57fa-9f42-4323-a016-247ada1a9221",
+  "name": "Odwodzenie w leżeniu bokiem — clamshell",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "1ce89861-41f8-4b1d-adbc-923eb3687f9f",
+  "name": "Odwodzenie z rotacją w leżeniu bokiem",
+  "body_part": "Biodro",
+  "category": "Mobilność",
+  "difficulty": 1
+ },
+ {
+  "id": "6ed652d5-d837-478f-87ce-55b4045ed028",
+  "name": "Odwrócony Kegel (Reverse Kegel)",
+  "body_part": "Biodro",
+  "category": "Relaksacja",
+  "difficulty": 1
+ },
+ {
+  "id": "38749432-fa44-49bb-872c-69db8c74451a",
+  "name": "Opadanie na ścianę",
+  "body_part": "Stopa / Kostka",
+  "category": "Stabilizacja",
+  "difficulty": 1
+ },
+ {
+  "id": "851d6987-324f-4104-b562-fb1d929949a9",
+  "name": "Oporowana pronacja przedramienia",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Wzmocnienie",
+  "difficulty": null
+ },
+ {
+  "id": "f5c16fcf-df90-4e78-9864-0e8b57c5f597",
+  "name": "Oporowana rotacja zewnętrzna w odwiedzeniu 90°",
+  "body_part": "Bark",
+  "category": "Siła",
+  "difficulty": 3
+ },
+ {
+  "id": "76acd822-7f7d-4c06-ae34-db316fe44130",
+  "name": "Oporowana supinacja przedramienia",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Wzmocnienie",
+  "difficulty": null
+ },
+ {
+  "id": "c2fef544-e8db-4e35-bad6-6e137ac2af3d",
+  "name": "Opozycja kciuka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Wzmocnienie",
+  "difficulty": null
+ },
+ {
+  "id": "b80497c8-8de3-4351-8307-8ee01d1b7e56",
+  "name": "Overhead reach przy ścianie",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "b80c502d-3722-48f6-b7f1-ed4e6b1fe6d5",
+  "name": "Pallof Press z gumą",
+  "body_part": "Stabilizacja",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "2e8df738-07f9-4b85-9755-96fe89cddfde",
+  "name": "Passive Correction w leżeniu na boku",
+  "body_part": "Kręgosłup",
+  "category": "Skolioza",
+  "difficulty": 2
+ },
+ {
+  "id": "986dd3c2-b9ca-4b05-b0d3-5496c76d352b",
+  "name": "Passive Correction w leżeniu na boku (strona wypukła)",
+  "body_part": "Kręgosłup",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "5ac07401-3baa-4b74-b924-7ba48c85b083",
+  "name": "Pełny wydech",
+  "body_part": "Oddychanie",
+  "category": "Relaksacja",
+  "difficulty": 1
+ },
+ {
+  "id": "86f31c49-b926-4915-ab8a-8dc67342d1d9",
+  "name": "Pigeon Stretch (gołąb)",
+  "body_part": "Biodro",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "e82083df-b952-4392-beb0-3e730c808d72",
+  "name": "Piriformis stretch",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Rozciąganie",
+  "difficulty": 1
+ },
+ {
+  "id": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+  "name": "Plank",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Stabilizacja",
+  "difficulty": 1
+ },
+ {
+  "id": "7ffbb4c9-8d2e-47f4-9f3a-25d9eb46caba",
+  "name": "Plank (przodem)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "a5b9703e-1cc2-41ed-bf4e-9afff20125d1",
+  "name": "Plank dużego palucha",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "48491e3e-4460-4d53-913e-b2aedeb3d424",
+  "name": "Plank z rotacją",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Stabilizacja",
+  "difficulty": 1
+ },
+ {
+  "id": "04cf44ba-5ea9-47b3-97fa-08cad8bce75c",
+  "name": "Plank z unoszeniem ręki i nogi",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Stabilizacja",
+  "difficulty": 1
+ },
+ {
+  "id": "7a465d35-3b81-4fc3-a21c-e256d4829a3f",
+  "name": "Plantar Fascia Stretch — palce cofnięte (stojąc)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "531f90eb-c422-45e0-8a33-98a302e7fb04",
+  "name": "Plantar Fascia Stretch — przez butelkę z lodem",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "98c9bd8b-bae9-4132-a4fa-14c78a292895",
+  "name": "Plantar Fascia Stretch (przez butelkę)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "02679017-b209-478c-9f49-54dcf99008c8",
+  "name": "Plantar Fascia Stretch przez butelkę z lodem",
+  "body_part": "Stopa / Kostka",
+  "category": "Ostroga piętowa",
+  "difficulty": 1
+ },
+ {
+  "id": "ce343a3a-710d-48d8-aad2-a611ac461b31",
+  "name": "Plyometria barku (rzuty piłką lekarską z rotacją)",
+  "body_part": "Bark",
+  "category": "Siła",
+  "difficulty": 3
+ },
+ {
+  "id": "581f2196-e774-4a1f-8e2b-a015490ae258",
+  "name": "PNF z góry na ukos w dół — staw ramienno-łopatkowy",
+  "body_part": "Bark",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "9fe545ae-38dc-4c21-8df5-a8fd88e41a2f",
+  "name": "Pochylenie boczne szyji",
+  "body_part": "Kręgosłup szyjny",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "cfce9dd5-34d6-4ce9-89ee-7d72be8d14d6",
+  "name": "Pompka łopatkowa",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "225317c0-f21c-4191-8f80-b05d2dafdd3d",
+  "name": "Posterior Pelvic Tilt (leżenie, spłaszczanie LS)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "2f126a0b-5d3e-4bb4-a1ed-f72c438c9f04",
+  "name": "Posterior Pelvic Tilt (PPT) — nauka",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Hiperlordoza",
+  "difficulty": 1
+ },
+ {
+  "id": "d494e2b0-f9c8-4d19-a02a-bb4e6173dec2",
+  "name": "Prawidłowa postawa przy ścianie",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Stabilizacja",
+  "difficulty": null
+ },
+ {
+  "id": "51e47188-9a66-482d-a267-43fea05c0cfb",
+  "name": "Progresja skoków",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "dc4f64dd-b159-49f8-8105-cbf4004a7bf0",
+  "name": "Pronacja / supinacja przedramienia",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Mobilność",
+  "difficulty": null
+ },
+ {
+  "id": "c6eabd5d-4514-4c7a-a646-e8243cd91673",
+  "name": "Pronacja ekscentryczna przedramienia",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Siła",
+  "difficulty": null
+ },
+ {
+  "id": "c18b6d24-56fd-41b2-adc8-8838c172ae76",
+  "name": "Prone Row z ER (bent-over)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "3249e8d3-f2b8-40ea-b620-38bb0e169b66",
+  "name": "Propriocepcja barku",
+  "body_part": "Bark",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "9fc9bb48-1372-4f72-9cfb-e1af1e4e6a10",
+  "name": "Prostowanie kolana (OKC)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "e80703ec-d612-4bc5-852a-db5702d5a87c",
+  "name": "Protrakcje łopatki z gumą",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "08baa714-e641-44ba-b49d-0015b33b491c",
+  "name": "Przyciąganie pięty do przodu",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "80abf899-4608-41ec-a5e8-40dffb2a99c3",
+  "name": "Przysiad jednonóż",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "203320ad-93bc-4ab7-958b-36ddad4e8f85",
+  "name": "Przysiad z asekuracją gumy",
+  "body_part": "Kolano",
+  "category": "Mobilność",
+  "difficulty": 1
+ },
+ {
+  "id": "705cc91d-d236-4acb-9f03-05883cedb09f",
+  "name": "Przysiad z planku w tył",
+  "body_part": "Kolano",
+  "category": "Stabilizacja",
+  "difficulty": 1
+ },
+ {
+  "id": "911820bb-10e7-4c68-9b1a-d4daa3b0e4b9",
+  "name": "Przysiad z wyskokiem",
+  "body_part": "Kolano",
+  "category": "Pliometria",
+  "difficulty": 2
+ },
+ {
+  "id": "1afff643-4511-4929-970e-a773f6270082",
+  "name": "Przysiad ze sztangą z tyłu",
+  "body_part": "Kolano",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "78f14b35-815e-468e-a70e-7365f6fe5cbf",
+  "name": "Pseudo-łuk stopy",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "b0802919-3888-4d21-969f-c5b590287ac7",
+  "name": "Psoas Release na wałku (pasywne rolowanie)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "ff13da93-e0d6-4e3b-925e-f1beeb397313",
+  "name": "Psoas Release na wałku (rolowanie)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Hiperlordoza",
+  "difficulty": 1
+ },
+ {
+  "id": "a32b1b0d-68a7-4588-afce-1fb7068d2911",
+  "name": "Push-up Plus (aktywacja serratus anterior)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "42445779-aacf-4811-866d-88ceb0a3b294",
+  "name": "Quad Set (izometria czworogłowego)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "30808346-7ed5-451e-86e8-0ebc87410bea",
+  "name": "Radial Nerve Mobilization",
+  "body_part": "Neurodynamika",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "2e6a6dc8-256e-4b34-a634-646d42c83ef3",
+  "name": "Radial Nerve Mobilization (łokieć)",
+  "body_part": "Łokieć",
+  "category": "Epicondylitis",
+  "difficulty": 2
+ },
+ {
+  "id": "304cc2f9-4ad6-4717-bd7b-29218fe89e2f",
+  "name": "RDL (Romanian Deadlift)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "3869a04d-0208-42f4-baea-f4777fe1455f",
+  "name": "Retrakcje brody w klęku podpartym",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "b80cf5bb-2397-4ba4-a114-f8f21e23a4d8",
+  "name": "Retrakcje łopatki z gumą",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "fb96b800-fb57-4fa6-bb07-d99acb3220e4",
+  "name": "Retrakcje w leżeniu",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "4dc6c85e-f489-4548-acc0-e0a7323f01b9",
+  "name": "Reverse fly w klęku podpartym",
+  "body_part": "Bark",
+  "category": "Mobilność",
+  "difficulty": 1
+ },
+ {
+  "id": "557fc3bf-0b50-43f9-b25a-8dcdb01176dd",
+  "name": "Rolling piłką golfową (masaż rozcięgna)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "51d52758-97ff-4148-832e-cd1233c211f4",
+  "name": "Rolowanie szyi w podporze",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Mobilność",
+  "difficulty": 1
+ },
+ {
+  "id": "04eb86ae-1083-40f8-bb5b-946a676cfaab",
+  "name": "Romanian Deadlift jednonóż",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "22eedec6-8698-4e6d-bde4-5226f8331706",
+  "name": "Rotacja kręgosłupa w leżeniu (Supine Twist)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "da95c1d3-1a34-43e0-a5dc-e10d23b366c5",
+  "name": "Rotacja piersiowa w siadzie (Seated Rotation)",
+  "body_part": "Kręgosłup piersiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "21529f24-157e-40f0-9ec3-e2e4c95878a4",
+  "name": "Rotacja szyjna (aktywna)",
+  "body_part": "Kręgosłup szyjny",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "75d6dbc4-6111-4a5f-babc-849df7dd2b97",
+  "name": "Rotacja wewnętrzna z gumą",
+  "body_part": "Bark",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "0a1f2053-9d82-45a3-9650-5a89c24087ae",
+  "name": "Rotacja zewnętrzna biodra z gumą",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "862e1e5b-2f57-4a81-9ccd-1cfc5f9a2c64",
+  "name": "Rotacja zewnętrzna z gumą (łokieć przy tułowiu)",
+  "body_part": "Bark",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "c692d8dd-12ce-4e82-a19d-d379d004ab3c",
+  "name": "Rotacje biodra (Hip Rotations)",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "e6d10745-78b2-4456-9faf-e1df1c46a886",
+  "name": "Rotacje biodra jednonóż",
+  "body_part": "Biodro",
+  "category": "Mobilność",
+  "difficulty": 1
+ },
+ {
+  "id": "8f33e7e4-7d40-4741-bf8c-72c08d3753c7",
+  "name": "Rotacje głowy z oporem",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "a413e1c1-3297-41ab-82fe-cd8c468ec7d9",
+  "name": "Rotacje kolan (Knee Rocks)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "7fa48105-544a-4f07-b847-9d848c61c3da",
+  "name": "Rotacje ramienia z prostym łokciem",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "e77ede79-f41d-409a-804e-8c7f4f5a5370",
+  "name": "Rotacje z łokciem przy tułowiu",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "c3c185e2-d626-4586-8831-d2dfb280550a",
+  "name": "Rotational Angular Breathing (RAB)",
+  "body_part": "Kręgosłup",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "6c472c77-a084-4d7e-9048-a00cc3a35ae3",
+  "name": "Rowerek",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Stabilizacja",
+  "difficulty": 1
+ },
+ {
+  "id": "a50c8428-fbc1-4ba7-baa1-9d4f519c64fa",
+  "name": "Rozciąganie czworogłowego uda",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "a997b8d6-a912-4103-a120-1af8e4eae541",
+  "name": "Rozciąganie górnego trapeza",
+  "body_part": "Kręgosłup szyjny",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "c7ba2b53-0335-4931-9bb8-ad0c299a2bb1",
+  "name": "Rozciąganie kapsułki tylnej (Cross-body stretch)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "b6763488-641c-4c3e-8a76-16d561c1a87c",
+  "name": "Rozciąganie kulszowo-goleniowych",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "f0ffebfc-dc52-4eec-af01-95b07d17def4",
+  "name": "Rozciąganie łydki na schodku",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "a17e9ffe-3e6b-424a-8e90-8608b5f2f11c",
+  "name": "Rozciąganie łydki stojąc (gastrocnemius)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "d869d7da-3414-4308-a0ce-5f978e3d72d3",
+  "name": "Rozciąganie mięśni piersiowych (Doorway Stretch)",
+  "body_part": "Bark",
+  "category": "Rozciąganie",
+  "difficulty": null
+ },
+ {
+  "id": "01985c4c-f2ef-4cd7-9cc6-761b366b199a",
+  "name": "Rozciąganie nadgrzebieniowego – T-bar",
+  "body_part": "Bark",
+  "category": "Mobilność",
+  "difficulty": 1
+ },
+ {
+  "id": "2347bdd5-a27e-46d2-bb3f-d275d12f65eb",
+  "name": "Rozciąganie pasma IT",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "90b4ccdc-0c0c-4941-a55d-46f61fe1b090",
+  "name": "Rozciąganie prostownika grzbietu (child pose)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "fa3a893b-a511-4d04-9397-c37c316f59ae",
+  "name": "Rozciąganie prostowników nadgarstka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Rozciąganie",
+  "difficulty": null
+ },
+ {
+  "id": "2ee0ca93-0ddd-4c5f-b583-2604dd0d8f24",
+  "name": "Rozciąganie przywodzicieli (Butterfly Stretch)",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "5e939704-8403-4dfe-94a3-7718ffae1e65",
+  "name": "Rozciąganie strony kręgosłupa",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Rozciąganie",
+  "difficulty": null
+ },
+ {
+  "id": "c2f81e04-5d6e-4875-9305-a47d9dcef72e",
+  "name": "Rozciąganie ścięgien kciuka (Finkelstein Stretch)",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Rozciąganie",
+  "difficulty": null
+ },
+ {
+  "id": "4038a522-9279-4828-a540-97632bfd8ac1",
+  "name": "Rozciąganie zginaczy biodra (Hip Flexor Stretch)",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "7db651d3-e4dd-43f3-a359-1674cccb7fde",
+  "name": "Rozciąganie zginaczy nadgarstka",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Rozciąganie",
+  "difficulty": null
+ },
+ {
+  "id": "1af0542f-de65-4d82-bc2f-5de1db78833e",
+  "name": "Rozstawianie palców przez obrót stopy",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "117c42b5-45e7-4d5f-90d8-008f60d3376e",
+  "name": "Scap dips",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "e72b329c-515b-4dfa-b23d-c0ed94789e0e",
+  "name": "Scapular Stabilization (wpływ na łokieć)",
+  "body_part": "Łokieć",
+  "category": "Epicondylitis",
+  "difficulty": 2
+ },
+ {
+  "id": "b1cfabb6-acff-4c2c-a6a4-2b38facaeec4",
+  "name": "Scapular stabilization (wpływa na łokieć)",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "78880318-60b9-45d3-82b0-925557ffb783",
+  "name": "Sciatic Nerve Flossing",
+  "body_part": "Neurodynamika",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "f595c903-899b-4053-85d2-42fe4d81a704",
+  "name": "Sciatic Nerve Slider (pozycja siedząca)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Neurodynamika",
+  "difficulty": 2
+ },
+ {
+  "id": "22e10221-51f3-4ce5-929d-18f740647048",
+  "name": "Seated elongation (siedzenie z elongacją)",
+  "body_part": "Kręgosłup",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "106e358f-aac5-4595-8be3-0672870088e5",
+  "name": "Short Arc Quad (SAQ — zakres 0-30°)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "20b3c690-425c-4e32-a3aa-ca0c18e11bdf",
+  "name": "Short Foot Exercise",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 2
+ },
+ {
+  "id": "be8c1243-df35-4ee0-bfb6-20a2b3e119e0",
+  "name": "Short Foot Exercise (skrócenie stopy)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "c338c131-5106-4db3-b15a-191d7a7ba72b",
+  "name": "Side Plank",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "c90a0f17-58c4-4fd5-aa80-f0cca8dea974",
+  "name": "Side Plank — po stronie wklęsłej (dłużej)",
+  "body_part": "Kręgosłup",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "458c3e67-c8d1-41ef-b94d-98c72e8ebd21",
+  "name": "Side Plank asymetryczny (Schroth)",
+  "body_part": "Kręgosłup",
+  "category": "Skolioza",
+  "difficulty": 3
+ },
+ {
+  "id": "e8183eec-a622-4cc6-ae13-3aa84a290769",
+  "name": "Side Plank na kolanach",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "d408aba7-66f0-45d9-9ce2-b6736139fc33",
+  "name": "Side-lying ER z obciążeniem (progresja)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "44c93128-f014-419c-97a5-d147150c294b",
+  "name": "Sięganie za plecy z gumą",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "217bca76-9aee-40a5-9ad5-e9a66cff3bcf",
+  "name": "Siła zginaczy biodra — poziom 1",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "070069f6-1965-44b1-a7ce-b50fd407edbf",
+  "name": "Single leg Balance",
+  "body_part": "Całe ciało",
+  "category": "Propriocepcja",
+  "difficulty": 2
+ },
+ {
+  "id": "709cf1f1-ea3a-4584-b395-7972208818fc",
+  "name": "Single-leg Calf Raise progresja",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "61ffd150-fca8-46bc-b8d2-550813e39c8d",
+  "name": "Sissy squat",
+  "body_part": "Kolano",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "1357d12c-b1dc-4ab4-966b-6d83a19b079c",
+  "name": "Skłony boczne głowy z gumą",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "0ef98fa6-8d4e-4092-9937-6e614e698a3a",
+  "name": "Skłony boczne z gumą",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "62b44dee-bfbf-4388-b9eb-77714757ab9a",
+  "name": "Skoki obunóż z kontrolowanym lądowaniem",
+  "body_part": "Stopa / Kostka",
+  "category": "Pliometria",
+  "difficulty": 3
+ },
+ {
+  "id": "ba91c894-5748-4afa-ba76-63fbbb029b26",
+  "name": "Skręt z gumą w staniu",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "949e48d7-e1fa-47f9-951a-e70919f3466c",
+  "name": "Sleeper Stretch",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "24b089cf-f5f4-49ce-882f-ce3c41bb298f",
+  "name": "SLR",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "3b97246d-74a1-4873-9316-4bb430e7b135",
+  "name": "SLR Neurodynamic Mobilization (rwa kulszowa)",
+  "body_part": "Neurodynamika",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "3de35fcb-c940-4562-9cc9-6f2daf00c348",
+  "name": "SLR z obciążeniem (progresja)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "4e58c1ce-cde1-4263-b30f-713731165e3f",
+  "name": "Slump Test / Slump Mobilization",
+  "body_part": "Neurodynamika",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "8133af98-bec5-46b4-8e85-af323f3fcf7a",
+  "name": "Snap Technique",
+  "body_part": "Oddychanie",
+  "category": "Relaksacja",
+  "difficulty": 1
+ },
+ {
+  "id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb",
+  "name": "Spacer",
+  "body_part": "Całe ciało",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "faba5ede-64b4-4ee0-aefd-c3a3ac92e02e",
+  "name": "Stabilizacja w staniu przy ścianie",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "24f36b4c-e78f-4630-8a93-29f3274585b7",
+  "name": "Standing Hip Flexor Stretch (aktywny)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "209b3999-2c7e-453c-92cb-d7b83291cda2",
+  "name": "Stanie na jednej nodze (równoważnia)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "66c8256d-16b3-4d55-8511-e50f65ce7275",
+  "name": "Stationary Bike (niski opór)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "74501f95-3153-4b1c-87a2-01d0089cb30f",
+  "name": "Step Down (eccentric)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "3685c568-de84-40f1-8342-ed3ef9428759",
+  "name": "Step Up (10cm, bez bólu)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "e7b4357b-576a-4e68-b70e-46cffe91b0ce",
+  "name": "Step Up 10cm (niski stopień)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "d2c11f7c-a35f-4441-b26e-4e952efec025",
+  "name": "Stopniowy powrót do biegania",
+  "body_part": "Całe ciało",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "4c7f743c-5c3b-42e2-a834-18397d740d1a",
+  "name": "Straight Leg Raise (SLR)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "b6d15eb4-09d5-4920-8fdb-bdceb3b7d4a8",
+  "name": "Superman (leżenie na brzuchu — unoszenie)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "4eff58e2-6f1a-4aed-8fac-d3aa44d67770",
+  "name": "Ściąganie drążka z gumą",
+  "body_part": "Bark",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "b5a98693-eee5-4c9f-a6d5-9af9cff1eb5c",
+  "name": "Ściąganie łopatek z gumą",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "52db5f26-9a41-4c73-a86a-f989bbaee08b",
+  "name": "Ściskanie piłki",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "cd0ae227-e819-4e4a-94b2-4920a9e3b310",
+  "name": "Tendon Gliding (ślizgi ścięgien)",
+  "body_part": "Ręka / Nadgarstek",
+  "category": "Mobilność",
+  "difficulty": null
+ },
+ {
+  "id": "72958898-33c3-4243-ad46-d9b26a0ee3e4",
+  "name": "Terminal Knee Extension (TKE) z gumą",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "933d27a9-e4c2-42c6-b782-d7c568d5f3ed",
+  "name": "Thoracic Extension na wałku/krześle",
+  "body_part": "Kręgosłup piersiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "596592c3-0c88-4cc2-b5be-109cd4cf84d0",
+  "name": "Tibialis Anterior Strengthening (wzmocnienie piszczelowego przedniego)",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": null
+ },
+ {
+  "id": "e7c580c6-1c01-41f7-b8bd-1868320f970d",
+  "name": "Toe Curl — zwijanie palców ręcznikiem",
+  "body_part": "Stopa / Kostka",
+  "category": "Ostroga piętowa",
+  "difficulty": 1
+ },
+ {
+  "id": "9fc169f3-d676-4014-ab1d-7716c34242ba",
+  "name": "Toe Curl (zwijanie palców — ręcznik)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "166310ef-8c18-474e-ab16-5bbbc6ac54de",
+  "name": "Toe Splay (rozstawianie palców)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "cdd135fc-9528-4fdd-89d9-2fd9494c5d56",
+  "name": "Towel Scrunching (palce)",
+  "body_part": "Stopa / Kostka",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "27d26582-d9a5-41b0-b8b9-ce7ecde20c86",
+  "name": "Trakcja kolana z ręcznikiem",
+  "body_part": "Kolano",
+  "category": "Rozciąganie",
+  "difficulty": 1
+ },
+ {
+  "id": "632fe70b-b585-4eb9-bc97-53e586179b4f",
+  "name": "Trening propriocepcji szyi",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "2a262762-16f1-48bf-8d31-dd73602853d2",
+  "name": "Ulnar Nerve Slider",
+  "body_part": "Neurodynamika",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "2cd5adde-944e-4199-bf25-20d032149889",
+  "name": "ULNT Slider — nerw łokciowy",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Neurodynamika",
+  "difficulty": 2
+ },
+ {
+  "id": "a55c6a5f-f05e-4533-b379-bb06698dfc2d",
+  "name": "ULNT1 Slider (nerw pośrodkowy)",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Neurodynamika",
+  "difficulty": 2
+ },
+ {
+  "id": "438b5f57-ed4b-4d66-bead-0d665a64760c",
+  "name": "Unoszenie biodra na podwyższeniu",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "b7285d9f-0296-4491-bee4-1df7e6e5053c",
+  "name": "Ustawienie łopatki — shrug + retraction",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "ed3e4bfd-6bc8-47d1-9980-2bee62eb19ad",
+  "name": "V-upy na zginacze biodra",
+  "body_part": "Biodro",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "d1e4da26-847e-4529-b50f-33cfcba7f764",
+  "name": "Wahadło Codmana (Codman Pendulum)",
+  "body_part": "Bark",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "20fa5f08-954a-4600-9920-39825e4e50a6",
+  "name": "Wahadło nogi",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "31802108-b625-4738-a12e-a49b077dbd41",
+  "name": "Wall sit (siedzenie przy ścianie)",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "4877c6fa-bfa4-43f6-a04d-3ac8d6ed6695",
+  "name": "Wall Squat z gumą (kolana na zewnątrz)",
+  "body_part": "Biodro",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "3c04bc49-3aba-45cf-aa40-c00a79d21947",
+  "name": "Wall Squat z PPT (plecy przy ścianie)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "d2dcc6a6-a311-42dc-bef0-712d078662ef",
+  "name": "Wall Squat z PPT (przy ścianie)",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Hiperlordoza",
+  "difficulty": 1
+ },
+ {
+  "id": "61ae7646-661d-498b-9794-dd84999e65b4",
+  "name": "Water walking / pływanie (jeśli dostępne)",
+  "body_part": "Kolano",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "415d230f-0bf4-4494-a855-90a8d5227e4c",
+  "name": "Weight shifts — przenoszenie ciężaru",
+  "body_part": "Całe ciało",
+  "category": "Stabilizacja",
+  "difficulty": 1
+ },
+ {
+  "id": "edef2329-5e1f-4ff3-ab63-fe368a28661e",
+  "name": "Wiosłowanie z gumą (Rowing)",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "97ff9d53-20ca-42d7-8763-3c7b71423fe6",
+  "name": "Wrist Extension izometryczna",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "ce4e9dd6-df2d-4da7-9380-a3fcfee4f433",
+  "name": "Wrist Extension Stretch (rozciąganie prostowników)",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "be46ce46-da3a-4257-90f9-9e4813ac07e4",
+  "name": "Wrist Flexion izometryczna",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "6c166c5d-0f02-486f-a0e6-ae05ec53e313",
+  "name": "Wrist Flexion Stretch (rozciąganie zginaczy)",
+  "body_part": "Łokieć",
+  "category": "MSK",
+  "difficulty": 1
+ },
+ {
+  "id": "86448211-58df-4770-a128-5cb330abdc18",
+  "name": "Wspięcie na palce — jednonóż (Single-Leg Calf Raise)",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 2
+ },
+ {
+  "id": "29dd1663-36a3-437d-bb97-a9b7ca1bf727",
+  "name": "Wykrok boczny",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "26890c5a-9775-48aa-af0a-fe012a023f8b",
+  "name": "Wykrok do przodu",
+  "body_part": "Kolano",
+  "category": null,
+  "difficulty": null
+ },
+ {
+  "id": "8ee19d72-5eec-4d18-a5b8-2984c2b3f05b",
+  "name": "Wykrok z asekuracją ściany",
+  "body_part": "Kolano",
+  "category": "Siła",
+  "difficulty": 2
+ },
+ {
+  "id": "20d410f1-e66b-4b5d-8c88-c535f1365d65",
+  "name": "Wypchnięcia w planku bocznym",
+  "body_part": "Kręgosłup lędźwiowy",
+  "category": "Stabilizacja",
+  "difficulty": 1
+ },
+ {
+  "id": "1b1a8092-98b9-476e-9c9c-86445e79f551",
+  "name": "Wyprost kolana w staniu z gumą",
+  "body_part": "Kolano",
+  "category": "Mobilność",
+  "difficulty": 1
+ },
+ {
+  "id": "e6f2984f-53c0-4a28-a17d-b1eb318b163c",
+  "name": "Wyprost ramion w tył z gumą",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "bb7155be-c355-4b14-9eec-9142fef68c55",
+  "name": "Wzmocnienie prostowników szyi (izometryczne)",
+  "body_part": "Kręgosłup szyjny",
+  "category": "Stabilizacja",
+  "difficulty": 2
+ },
+ {
+  "id": "8300c8eb-b541-4f35-a1e5-0b8cc9c73b4c",
+  "name": "Wznos ramienia w przód z gumą",
+  "body_part": "Bark",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ },
+ {
+  "id": "19110c71-0308-48ad-90d4-97c3cc65e806",
+  "name": "Zbieranie chusteczek palcami stopy (Towel Scrunching)",
+  "body_part": "Stopa / Kostka",
+  "category": "Wzmocnienie",
+  "difficulty": 1
+ }
+]

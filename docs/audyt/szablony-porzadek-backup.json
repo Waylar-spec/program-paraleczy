@@ -1,0 +1,102 @@
+[
+ {
+  "id": "fd9f393e-0748-49f9-8c2a-138700058a27",
+  "name": "Skolioza — ćwiczenia korekcyjne (Schroth)",
+  "body_part": "Kręgosłup"
+ },
+ {
+  "id": "aa9ac83f-bbcb-4220-9327-7fa559a63b5f",
+  "name": "Neurodynamika — mobilizacje nerwów",
+  "body_part": "Neurodynamika"
+ },
+ {
+  "id": "09714da6-5979-4af5-a7a6-90c5f5192c45",
+  "name": "Skolioza łagodna (Cobb <25°) — program domowy",
+  "body_part": "Kręgosłup"
+ },
+ {
+  "id": "7cb08ec2-bd15-416e-9d52-5391e20fcedb",
+  "name": "Skolioza umiarkowana (Cobb 25-45°) — Schroth-based",
+  "body_part": "Kręgosłup"
+ },
+ {
+  "id": "cb735cd8-cfdd-4350-a34c-f3fb745aae0c",
+  "name": "Core i stabilizacja — ćwiczenia ogólne",
+  "body_part": "Stabilizacja"
+ },
+ {
+  "id": "2ae3fd03-846b-43c7-8a23-7d1ff53f07f3",
+  "name": "Fasciitis Plantaris — Faza 2: Wzmocnienie i rozciąganie",
+  "body_part": "Stopa"
+ },
+ {
+  "id": "a6c4ec1e-1fc3-4543-8b98-6cd5b9854223",
+  "name": "Fasciitis Plantaris · Faza 3 — Utrzymanie",
+  "body_part": "Stopa"
+ },
+ {
+  "id": "edc5c2ed-2d65-4dd2-b982-738a66a88594",
+  "name": "Fasciitis Plantaris — Faza 1: Redukcja bólu i odciążenie",
+  "body_part": "Stopa"
+ },
+ {
+  "id": "ab829f24-7de3-4a4a-b65c-de19a45f288f",
+  "name": "Niestabilność Stawu Skokowego — Faza 1: PRICE i wczesna rehabilitacja",
+  "body_part": "Staw skokowy"
+ },
+ {
+  "id": "0e877f23-5192-4e54-90d3-17709218b7a0",
+  "name": "Płaskostopie Dziecięce — Faza 1: Zabawowa aktywacja stopy",
+  "body_part": "Stopa"
+ },
+ {
+  "id": "ffdd0ed8-422b-45bd-b9b1-0666c5b49c97",
+  "name": "Płaskostopie Dorosły — Faza 1: Aktywacja mięśni wewnętrznych stopy",
+  "body_part": "Stopa"
+ },
+ {
+  "id": "86ecde47-16b6-4190-b2ba-4fc835e5542f",
+  "name": "Tendinopatia Achillesa — Faza 1: Odciążenie i kontrola bólu",
+  "body_part": "Ścięgno Achillesa"
+ },
+ {
+  "id": "5f2c33c0-e752-4c0f-ab18-ce651a5397f5",
+  "name": "Niestabilność Stawu Skokowego — Faza 2: Wzmocnienie i propriocepcja",
+  "body_part": "Staw skokowy"
+ },
+ {
+  "id": "7c1c717f-30ee-45f5-9fef-0f73682a3c1d",
+  "name": "Niestabilność Stawu Skokowego Po Skręceniu · Faza 3 — Utrzymanie",
+  "body_part": "Staw skokowy"
+ },
+ {
+  "id": "6f4692b4-79a4-4a98-b1e3-7fa167ac01f4",
+  "name": "Płaskostopie Dziecięce — Faza 2: Ćwiczenia korekcyjne",
+  "body_part": "Stopa"
+ },
+ {
+  "id": "cad6650a-b9d5-4a31-8502-5591d1b77893",
+  "name": "Płaskostopie Dziecięce · Faza 3 — Utrzymanie",
+  "body_part": "Stopa"
+ },
+ {
+  "id": "ff0208e0-9376-42ae-b63b-fe983c261ecb",
+  "name": "Płaskostopie Dorosły — Faza 2: Korekcja łuku i wzmocnienie",
+  "body_part": "Stopa"
+ },
+ {
+  "id": "f94a29bd-d361-42d8-ba7b-e8cbb0f080db",
+  "name": "Płaskostopie Nabyte · Faza 3 — Utrzymanie",
+  "body_part": "Stopa"
+ },
+ {
+  "id": "b53c1f8f-a022-485a-a78c-30f44600ae93",
+  "name": "Tendinopatia Achillesa — Faza 2: Ekscentryczne obciążenie ścięgna",
+  "body_part": "Ścięgno Achillesa"
+ },
+ {
+  "id": "7281d054-d9ce-4bea-b649-8908ea57d9a9",
+  "name": "Tendinopatia Achillesa · Faza 3 — Utrzymanie",
+  "body_part": "Ścięgno Achillesa"
+ }
+]

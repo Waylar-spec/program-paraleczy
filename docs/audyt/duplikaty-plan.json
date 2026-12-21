@@ -1,0 +1,1018 @@
+[
+ {
+  "keeper": {
+   "id": "171c8dcc-19d1-4591-9465-a7b8dfc790cd",
+   "name": "Auto-elongacja w siedzeniu"
+  },
+  "dups": [
+   {
+    "id": "22e10221-51f3-4ce5-929d-18f740647048",
+    "name": "Seated elongation (siedzenie z elongacją)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "ca784f02-dc1f-4e2c-9b17-e9c454c16c1e",
+   "name": "Bird-Dog asymetryczny (Schroth)"
+  },
+  "dups": [
+   {
+    "id": "03e5fe03-d7a8-4e89-b3dd-a4f70afc705c",
+    "name": "Bird-Dog asymetryczny (strona wklęsła górna)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "2486020d-cec0-4054-821d-194532b458a0",
+   "name": "Calf Raise dwunożny"
+  },
+  "dups": [
+   {
+    "id": "c76501f9-23c5-4149-b88f-b3d95c8f8002",
+    "name": "Calf Raises",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "415cf07c-9e70-4e52-b70c-e132a942ebf5",
+   "name": "Cat-Cow (kot-krowa)"
+  },
+  "dups": [
+   {
+    "id": "0c12a5cd-4d23-4807-8506-7aac45a3e504",
+    "name": "Cat-Cow z derotacją",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   },
+   {
+    "id": "5b3f8f31-e949-45ee-a03a-38c3171cf630",
+    "name": "Cat-Cow z rotacją (derotacja)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "3ec2c08a-0a13-4a3c-934d-28819a78c596",
+   "name": "Chair Stand (sit-to-stand)"
+  },
+  "dups": [
+   {
+    "id": "e5f33155-ef42-4dc9-a74f-f2487b05cca0",
+    "name": "Chair Stand (siad do stania)",
+    "tpl": 2,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "8537fc8b-6e8a-48a0-b793-6ecf4bfc876d",
+   "name": "Chód bokiem z gumą"
+  },
+  "dups": [
+   {
+    "id": "7d6e75f4-3fd5-477b-9445-53a13239766d",
+    "name": "Lateral Band Walk",
+    "tpl": 0,
+    "pat": 1,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "17a10b29-7931-4035-b276-4cbac7c43d51",
+   "name": "Ćwiczenie Y-T-W"
+  },
+  "dups": [
+   {
+    "id": "7b5d2324-b240-429b-8680-4d6ef649c4ff",
+    "name": "Ćwiczenie \"W\" / \"Y\" / \"T\" (prone)",
+    "tpl": 2,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "39530497-33ef-498b-af29-f4e1fae3551f",
+   "name": "Dead Bug z naciskiem na PPT"
+  },
+  "dups": [
+   {
+    "id": "84ea49e1-c158-4ae1-af5a-18c38228b070",
+    "name": "Dead Bug (nacisk na PPT)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "65d84c8b-c841-47cf-b5d2-67137bb38ac9",
+   "name": "Diagonale PNF z gumą — wzorzec D2 flexion"
+  },
+  "dups": [
+   {
+    "id": "c57664e8-0381-4c91-93b7-580332c42846",
+    "name": "Diagonal PNF D2 (z gumą)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "51e39387-2fe5-4140-80b9-8dca7d8134c9",
+   "name": "Eccentric Calf Lower (achilles)"
+  },
+  "dups": [
+   {
+    "id": "cf4bb768-be1e-49ae-a250-bb0ae06bb6ad",
+    "name": "Eccentric Calf Lower na schodku",
+    "tpl": 5,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "82266e30-0341-4675-914f-d1acd92aea85",
+   "name": "Eccentric Wrist Extension (Tyler Twist)"
+  },
+  "dups": [
+   {
+    "id": "4e539492-07b2-4fb0-a8d0-6e4cb85b63db",
+    "name": "Eccentric Wrist Extension (Tyler Twist / Therabar)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "dd17d84a-be0c-4a5c-b84e-78cf7d0da55a",
+   "name": "Ekscentryczne przywodzenie (Copenhagen Plank)"
+  },
+  "dups": [
+   {
+    "id": "c1097552-ddbe-4a07-b2ab-f6cebbf2604e",
+    "name": "Copenhagen Plank (adduktory)",
+    "tpl": 2,
+    "pat": 2,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "d2ccd1c2-a468-4dcb-baf8-f04671a401a9",
+   "name": "Ekscentryczne zgięcie nadgarstka"
+  },
+  "dups": [
+   {
+    "id": "c95364c9-206d-44db-8901-da26529191d0",
+    "name": "Eccentric Wrist Flexion (golfista)",
+    "tpl": 2,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "d4e4b87e-a1f2-4f8e-acce-eb094d765e48",
+   "name": "Elbow Flexion/Extension ROM"
+  },
+  "dups": [
+   {
+    "id": "cec3a5bf-68df-4917-bea0-5a62a3d13098",
+    "name": "Elbow Flexion/Extension (bez obciążenia — ROM)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "e163feab-2b59-4db0-807d-315b38f761d9",
+   "name": "Finger Extension (gumka na palcach)"
+  },
+  "dups": [
+   {
+    "id": "6a0060fa-c636-44e8-a7b5-90e9778283de",
+    "name": "Finger Extension z gumką",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "32bd43a5-d1df-49fe-9e4d-f5f11ad39b5c",
+   "name": "Hamstring Curl w leżeniu (bierne zginanie)"
+  },
+  "dups": [
+   {
+    "id": "a935ba1e-573b-4c49-9d01-ccbf264fb196",
+    "name": "Hamstring Curl (leżenie — bierne zginanie)",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "7f219536-afc7-4dfe-8c90-9c02eab59925",
+   "name": "Hip Flexor Stretch pogłębiony (klęk)"
+  },
+  "dups": [
+   {
+    "id": "d9ff188f-4ce7-46de-8bef-f59bfea0092d",
+    "name": "Hip Flexor Stretch (wykrok klęczny, pogłębiony)",
+    "tpl": 0,
+    "pat": 1,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "2cc1a43c-d5d3-4699-bb13-923a2df7cdee",
+   "name": "Intrinsic foot strengthening (theraband palce)"
+  },
+  "dups": [
+   {
+    "id": "a1d65d62-dd11-4dae-9df7-4868c6a1d6de",
+    "name": "Intrinsic Foot Strengthening (theraband palce)",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "74cfad68-70f9-40cf-a6b1-bed7095d18e9",
+   "name": "IR izometryczna przy ścianie"
+  },
+  "dups": [
+   {
+    "id": "89d3fe90-b924-46bf-b283-ef4f99f5b553",
+    "name": "Izometryczne wzmocnienie stożka rotatorów — IR",
+    "tpl": 1,
+    "pat": 5,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "b2daf264-07c3-48fe-9c97-4712c9d0a9a7",
+   "name": "Izometria przywodzicieli z piłką (leżenie)"
+  },
+  "dups": [
+   {
+    "id": "0b10e042-2641-4141-a86c-3e7e4f02cd60",
+    "name": "Izometryczne przywodzenie biodra (Adductor Squeeze)",
+    "tpl": 0,
+    "pat": 2,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "f97638ee-695d-4573-9be6-2c214b6f61d2",
+   "name": "Izometryczne wyprostowanie nadgarstka"
+  },
+  "dups": [
+   {
+    "id": "97ff9d53-20ca-42d7-8763-3c7b71423fe6",
+    "name": "Wrist Extension izometryczna",
+    "tpl": 2,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "06af6a0c-fb48-4cdb-903b-095cf22c4662",
+   "name": "Izometryczne zgięcie nadgarstka"
+  },
+  "dups": [
+   {
+    "id": "be46ce46-da3a-4257-90f9-9e4813ac07e4",
+    "name": "Wrist Flexion izometryczna",
+    "tpl": 2,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "32f717f5-3e59-4cf4-9266-8261a1cbdabb",
+   "name": "Martwy ciąg jednonóż"
+  },
+  "dups": [
+   {
+    "id": "04eb86ae-1083-40f8-bb5b-946a676cfaab",
+    "name": "Romanian Deadlift jednonóż",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "8282621a-7960-4762-9d88-dd2b51582c7a",
+   "name": "Masaż rozcięgna podeszwowego piłką"
+  },
+  "dups": [
+   {
+    "id": "557fc3bf-0b50-43f9-b25a-8dcdb01176dd",
+    "name": "Rolling piłką golfową (masaż rozcięgna)",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "aae89535-6e44-4de9-b00c-86662fa0a1f6",
+   "name": "Mini Squat (ostrożnie — zakres do granicy bólu)"
+  },
+  "dups": [
+   {
+    "id": "a9e8a6b5-8f3f-4f27-af96-b11037a696ba",
+    "name": "Mini przysiady",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "c0959b54-38d9-4c44-8f70-df9fe36de9f1",
+   "name": "Mobilizacja piersiowa (Thoracic Extension)"
+  },
+  "dups": [
+   {
+    "id": "933d27a9-e4c2-42c6-b782-d7c568d5f3ed",
+    "name": "Thoracic Extension na wałku/krześle",
+    "tpl": 1,
+    "pat": 1,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "d22cd063-ea21-41bc-9971-77ae28f3bbf0",
+   "name": "Mostek jednonóż"
+  },
+  "dups": [
+   {
+    "id": "ada1d6d2-a990-4172-9f97-7beec4593e49",
+    "name": "Most jednonożny (Single Leg Bridge)",
+    "tpl": 0,
+    "pat": 12,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "2f7466b0-56e0-4f59-9a38-d8f48c85c44f",
+   "name": "Muscular Cylinder (wydłużanie osiowe)"
+  },
+  "dups": [
+   {
+    "id": "a8dfef06-1098-4107-a9b7-ed35ea42e99d",
+    "name": "Muscular Cylinder (wydłużanie osiowe — stanie)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "aa780098-fe59-400e-b5f3-e065d326038e",
+   "name": "Odwodzenie biodra w leżeniu bokiem"
+  },
+  "dups": [
+   {
+    "id": "3945117b-3c95-41f7-82f4-efa7c632876c",
+    "name": "Side lying hip abduction",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "c8094270-070f-4c40-9fbf-b27b45b49715",
+   "name": "Odwodzenie biodra w staniu z gumą"
+  },
+  "dups": [
+   {
+    "id": "9f044020-883f-4e7d-b5f2-68e8140ed571",
+    "name": "Hip Abduction w staniu z gumą",
+    "tpl": 1,
+    "pat": 3,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "c6db57fa-9f42-4323-a016-247ada1a9221",
+   "name": "Odwodzenie w leżeniu bokiem — clamshell"
+  },
+  "dups": [
+   {
+    "id": "2dda727b-43ee-43ff-bf4e-d24b2e1c5b72",
+    "name": "Clamshell (Małż)",
+    "tpl": 0,
+    "pat": 3,
+    "fb": 0,
+    "fav": false
+   },
+   {
+    "id": "9e3192c6-cab6-498b-a308-c4fccafbd590",
+    "name": "Clamshell (małż) z gumą",
+    "tpl": 0,
+    "pat": 42,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "f5c16fcf-df90-4e78-9864-0e8b57c5f597",
+   "name": "Oporowana rotacja zewnętrzna w odwiedzeniu 90°"
+  },
+  "dups": [
+   {
+    "id": "db80f68c-4fe0-4725-aeaa-101de83f885f",
+    "name": "Rotacja zewnętrzna w odwiedzeniu",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "986dd3c2-b9ca-4b05-b0d3-5496c76d352b",
+   "name": "Passive Correction w leżeniu na boku (strona wypukła)"
+  },
+  "dups": [
+   {
+    "id": "2e8df738-07f9-4b85-9755-96fe89cddfde",
+    "name": "Passive Correction w leżeniu na boku",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+   "name": "Plank"
+  },
+  "dups": [
+   {
+    "id": "7ffbb4c9-8d2e-47f4-9f3a-25d9eb46caba",
+    "name": "Plank (przodem)",
+    "tpl": 4,
+    "pat": 20,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "02679017-b209-478c-9f49-54dcf99008c8",
+   "name": "Plantar Fascia Stretch przez butelkę z lodem"
+  },
+  "dups": [
+   {
+    "id": "531f90eb-c422-45e0-8a33-98a302e7fb04",
+    "name": "Plantar Fascia Stretch — przez butelkę z lodem",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   },
+   {
+    "id": "98c9bd8b-bae9-4132-a4fa-14c78a292895",
+    "name": "Plantar Fascia Stretch (przez butelkę)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "225317c0-f21c-4191-8f80-b05d2dafdd3d",
+   "name": "Posterior Pelvic Tilt (leżenie, spłaszczanie LS)"
+  },
+  "dups": [
+   {
+    "id": "2f126a0b-5d3e-4bb4-a1ed-f72c438c9f04",
+    "name": "Posterior Pelvic Tilt (PPT) — nauka",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "1255c98f-4eb6-4130-8995-5956380a3ee3",
+   "name": "Pozycja dziecka"
+  },
+  "dups": [
+   {
+    "id": "c7313ed5-64fe-433f-86f5-5e4258b86e02",
+    "name": "Child Pose (rozciąganie LS)",
+    "tpl": 0,
+    "pat": 62,
+    "fb": 0,
+    "fav": false
+   },
+   {
+    "id": "90b4ccdc-0c0c-4941-a55d-46f61fe1b090",
+    "name": "Rozciąganie prostownika grzbietu (child pose)",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "c1077e46-43f0-4296-bbce-ce3b9df862af",
+   "name": "Przysiad izometryczny przy ścianie"
+  },
+  "dups": [
+   {
+    "id": "31802108-b625-4738-a12e-a49b077dbd41",
+    "name": "Wall sit (siedzenie przy ścianie)",
+    "tpl": 0,
+    "pat": 9,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "ff13da93-e0d6-4e3b-925e-f1beeb397313",
+   "name": "Psoas Release na wałku (rolowanie)"
+  },
+  "dups": [
+   {
+    "id": "b0802919-3888-4d21-969f-c5b590287ac7",
+    "name": "Psoas Release na wałku (pasywne rolowanie)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "30808346-7ed5-451e-86e8-0ebc87410bea",
+   "name": "Radial Nerve Mobilization"
+  },
+  "dups": [
+   {
+    "id": "dd37a3a5-a580-4afc-bcc2-d6ea44b0d2b2",
+    "name": "Neural mobilization — Radial Nerve (neurodynamika)",
+    "tpl": 1,
+    "pat": 1,
+    "fb": 0,
+    "fav": false
+   },
+   {
+    "id": "2e6a6dc8-256e-4b34-a634-646d42c83ef3",
+    "name": "Radial Nerve Mobilization (łokieć)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "fb96b800-fb57-4fa6-bb07-d99acb3220e4",
+   "name": "Retrakcje w leżeniu"
+  },
+  "dups": [
+   {
+    "id": "1cd92154-ffcc-460f-a139-4a1a2bc3ea9c",
+    "name": "Cervical Retraction w leżeniu",
+    "tpl": 0,
+    "pat": 25,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "c3c185e2-d626-4586-8831-d2dfb280550a",
+   "name": "Rotational Angular Breathing (RAB)"
+  },
+  "dups": [
+   {
+    "id": "2087406f-9286-4b81-896f-fbc25a4c47a5",
+    "name": "Oddech rotacyjny Schroth (Rotational Breathing)",
+    "tpl": 3,
+    "pat": 6,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "39f68700-5c49-479b-be31-12b6e44364b5",
+   "name": "Rozciąganie brzuchatego o ścianę"
+  },
+  "dups": [
+   {
+    "id": "88dac39c-2470-4d53-af48-ba06067ec41b",
+    "name": "Rozciąganie łydki — gastrocnemius przy ścianie",
+    "tpl": 0,
+    "pat": 14,
+    "fb": 0,
+    "fav": false
+   },
+   {
+    "id": "a17e9ffe-3e6b-424a-8e90-8608b5f2f11c",
+    "name": "Rozciąganie łydki stojąc (gastrocnemius)",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "e9b0a385-0cba-4966-85b4-17ed34c7bc02",
+   "name": "Rozciąganie górnego trapezu i levator scapulae"
+  },
+  "dups": [
+   {
+    "id": "a997b8d6-a912-4103-a120-1af8e4eae541",
+    "name": "Rozciąganie górnego trapeza",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "c11f45f5-5223-4bc6-87a1-09fc458bea47",
+   "name": "Rozciąganie piersiowego większego"
+  },
+  "dups": [
+   {
+    "id": "d869d7da-3414-4308-a0ce-5f978e3d72d3",
+    "name": "Rozciąganie mięśni piersiowych (Doorway Stretch)",
+    "tpl": 0,
+    "pat": 40,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "2b59627f-c96f-402e-aad2-d0347e4e3560",
+   "name": "Rozciąganie płaszczkowatego"
+  },
+  "dups": [
+   {
+    "id": "9658db33-8330-4517-a224-aa9c9188477f",
+    "name": "Rozciąganie łydki — soleus (z ugiętym kolanem)",
+    "tpl": 0,
+    "pat": 14,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "fa3a893b-a511-4d04-9397-c37c316f59ae",
+   "name": "Rozciąganie prostowników nadgarstka"
+  },
+  "dups": [
+   {
+    "id": "ce4e9dd6-df2d-4da7-9380-a3fcfee4f433",
+    "name": "Wrist Extension Stretch (rozciąganie prostowników)",
+    "tpl": 3,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "4038a522-9279-4828-a540-97632bfd8ac1",
+   "name": "Rozciąganie zginaczy biodra (Hip Flexor Stretch)"
+  },
+  "dups": [
+   {
+    "id": "05a2d6b5-9e01-4c23-b9ff-103999390ac1",
+    "name": "Hip Flexor Stretch (wykrok klęczny)",
+    "tpl": 1,
+    "pat": 2,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "7db651d3-e4dd-43f3-a359-1674cccb7fde",
+   "name": "Rozciąganie zginaczy nadgarstka"
+  },
+  "dups": [
+   {
+    "id": "6c166c5d-0f02-486f-a0e6-ae05ec53e313",
+    "name": "Wrist Flexion Stretch (rozciąganie zginaczy)",
+    "tpl": 2,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "b7e01c9c-f063-4dd5-891f-5853eaec2566",
+   "name": "Rozciąganie/rozkładanie palców stopy (Toe Spreading)"
+  },
+  "dups": [
+   {
+    "id": "166310ef-8c18-474e-ab16-5bbbc6ac54de",
+    "name": "Toe Splay (rozstawianie palców)",
+    "tpl": 0,
+    "pat": 1,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "b17b5528-cd66-4f21-98aa-4f4994bb46b3",
+   "name": "Rysowanie liter stopą (ABC Exercise)"
+  },
+  "dups": [
+   {
+    "id": "15ebdbc1-805d-44d8-a3e6-a9b7d8d09bc4",
+    "name": "Alphabet (pisanie alfabetu stopą)",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "e72b329c-515b-4dfa-b23d-c0ed94789e0e",
+   "name": "Scapular Stabilization (wpływ na łokieć)"
+  },
+  "dups": [
+   {
+    "id": "b1cfabb6-acff-4c2c-a6a4-2b38facaeec4",
+    "name": "Scapular stabilization (wpływa na łokieć)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "20b3c690-425c-4e32-a3aa-ca0c18e11bdf",
+   "name": "Short Foot Exercise"
+  },
+  "dups": [
+   {
+    "id": "be8c1243-df35-4ee0-bfb6-20a2b3e119e0",
+    "name": "Short Foot Exercise (skrócenie stopy)",
+    "tpl": 4,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "458c3e67-c8d1-41ef-b94d-98c72e8ebd21",
+   "name": "Side Plank asymetryczny (Schroth)"
+  },
+  "dups": [
+   {
+    "id": "c90a0f17-58c4-4fd5-aa80-f0cca8dea974",
+    "name": "Side Plank — po stronie wklęsłej (dłużej)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "3685c568-de84-40f1-8342-ed3ef9428759",
+   "name": "Step Up (10cm, bez bólu)"
+  },
+  "dups": [
+   {
+    "id": "e7b4357b-576a-4e68-b70e-46cffe91b0ce",
+    "name": "Step Up 10cm (niski stopień)",
+    "tpl": 6,
+    "pat": 1,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "4c7f743c-5c3b-42e2-a834-18397d740d1a",
+   "name": "Straight Leg Raise (SLR)"
+  },
+  "dups": [
+   {
+    "id": "24b089cf-f5f4-49ce-882f-ce3c41bb298f",
+    "name": "SLR",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   },
+   {
+    "id": "e722fc47-f7b5-4f36-b0c6-d1b6a516ae83",
+    "name": "Straight Leg Raises",
+    "tpl": 0,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "91b17afd-9ffc-4d9d-b58a-bf027a845c2f",
+   "name": "Wall Slides (ślizgi po ścianie)"
+  },
+  "dups": [
+   {
+    "id": "aea38699-b786-40e8-800c-9b58cbb5391c",
+    "name": "Ślizganie po ścianie (unoszenie barku)",
+    "tpl": 2,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "3c04bc49-3aba-45cf-aa40-c00a79d21947",
+   "name": "Wall Squat z PPT (plecy przy ścianie)"
+  },
+  "dups": [
+   {
+    "id": "d2dcc6a6-a311-42dc-bef0-712d078662ef",
+    "name": "Wall Squat z PPT (przy ścianie)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ },
+ {
+  "keeper": {
+   "id": "19110c71-0308-48ad-90d4-97c3cc65e806",
+   "name": "Zbieranie chusteczek palcami stopy (Towel Scrunching)"
+  },
+  "dups": [
+   {
+    "id": "e7c580c6-1c01-41f7-b8bd-1868320f970d",
+    "name": "Toe Curl — zwijanie palców ręcznikiem",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   },
+   {
+    "id": "9fc169f3-d676-4014-ab1d-7716c34242ba",
+    "name": "Toe Curl (zwijanie palców — ręcznik)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   },
+   {
+    "id": "cdd135fc-9528-4fdd-89d9-2fd9494c5d56",
+    "name": "Towel Scrunching (palce)",
+    "tpl": 1,
+    "pat": 0,
+    "fb": 0,
+    "fav": false
+   }
+  ]
+ }
+]

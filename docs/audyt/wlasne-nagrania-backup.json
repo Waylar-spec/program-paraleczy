@@ -1,0 +1,73 @@
+{
+ "exercises": [
+  {
+   "id": "aa780098-fe59-400e-b5f3-e065d326038e",
+   "practitioner_id": null,
+   "name": "Odwodzenie biodra w leżeniu bokiem",
+   "description": "Ćwiczenie wzmacniające mięsień pośladkowy średni. Leżąc na boku unoś prostą nogę ku górze, kontroluj ruch powolnie w dół.",
+   "video_url": "https://media.physitrack.com/exercises/87cbdabc-0a44-4b0b-9c0a-738e8638af9c/pl/video_720p.mp4",
+   "thumbnail_url": "https://media.physitrack.com/exercises/87cbdabc-0a44-4b0b-9c0a-738e8638af9c/pl/thumbnail_800x450.jpg",
+   "body_part": "Biodro",
+   "category": "Siła",
+   "difficulty": 1,
+   "default_sets": null,
+   "default_reps": null,
+   "default_duration_seconds": null,
+   "default_rest_seconds": null,
+   "is_public": true,
+   "is_favorite": false,
+   "created_at": "2026-05-28T20:35:25.056576",
+   "step_images": [],
+   "animated_gif_url": null,
+   "name_en": null,
+   "exercise_type": "standard",
+   "breathing_config": null,
+   "running_config": null,
+   "audio_cue_url": null,
+   "migration_status": null,
+   "source_slug": null
+  },
+  {
+   "id": "458c3e67-c8d1-41ef-b94d-98c72e8ebd21",
+   "practitioner_id": null,
+   "name": "Side Plank asymetryczny (Schroth)",
+   "description": "Deska boczna asymetryczna — dłużej po stronie wklęsłej (20s) niż wypukłej (10s). Korekcja siłowa krzywizny Schroth.",
+   "video_url": null,
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Side_Plank.gif",
+   "body_part": "Kręgosłup piersiowy",
+   "category": "Stabilizacja",
+   "difficulty": 3,
+   "default_sets": 3,
+   "default_reps": null,
+   "default_duration_seconds": 20,
+   "default_rest_seconds": 30,
+   "is_public": true,
+   "is_favorite": false,
+   "created_at": "2026-05-04T21:29:07.773883",
+   "step_images": [],
+   "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Side_Plank.gif",
+   "name_en": null,
+   "exercise_type": "standard",
+   "breathing_config": null,
+   "running_config": null,
+   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/deska-boczna-schroth.mp3",
+   "migration_status": null,
+   "source_slug": null
+  }
+ ],
+ "shiftedItems": [
+  {
+   "id": "55bec02d-c058-460b-ae9b-7238228e414e",
+   "order": 7
+  },
+  {
+   "id": "2dd53360-e276-4e7a-8736-fdcca28732d7",
+   "order": 8
+  },
+  {
+   "id": "d2d6f729-af66-4a41-b662-9c44818750e9",
+   "order": 9
+  }
+ ],
+ "insertedItemId": "2a2b244f-96c1-4677-8c01-3f811f0af066"
+}

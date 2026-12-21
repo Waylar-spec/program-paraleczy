@@ -15,8 +15,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { toast } from "sonner"
+import { BODY_PARTS } from "@/lib/exercise-taxonomy"
 
-const BODY_PARTS = ["Kolano", "Bark", "Biodro", "Kręgosłup lędźwiowy", "Kręgosłup szyjny", "Łokieć", "Nadgarstek", "Stopa/Skokowy", "Całe ciało", "Inne"]
 
 export function NewTemplateModal() {
   const router = useRouter()
