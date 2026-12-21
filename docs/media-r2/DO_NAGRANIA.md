@@ -4,7 +4,7 @@
 Priorytet: 🔴 = Twoje filmy na Vimeo, Vimeo wyłącza je 6.01.2027 — pobrać albo nagrać od nowa · A = dużo szablonów lub pacjentów · B = średnio · C = pojedyncze.
 Kolumny: szablony = w ilu szablonach jest ćwiczenie, pacjenci = ilu pacjentów ma je teraz w aktywnym programie.
 
-Razem: 131 ćwiczeń — 🔴 2, A 11, B 42, C 76.
+Razem: 130 ćwiczeń — 🔴 2, A 10, B 42, C 76.
 
 ## Najpierw (🔴 i A)
 
@@ -14,15 +14,14 @@ Razem: 131 ćwiczeń — 🔴 2, A 11, B 42, C 76.
 | 🔴 | **Weight shifts — przenoszenie ciężaru** | Stopa / Kostka | 1 | 1 | vimeo | Stojąc prosto, przenoś ciężar ciała z jednej nogi na drugą wykonując płynne ruchy biodra na boki. |
 | 1 | **Ściskanie piłki** _(Ball Squeeze)_ | Ręka / Nadgarstek | 10 | 3 | physitrack |  |
 | 2 | **Balans jednonóż na niestabilnym podłożu** _(Single-Leg Balance on Unstable Surface)_ | Stopa / Kostka | 8 | 4 | physitrack | Stojąc na jednej nodze na poduszce sensomotorycznej, boisuzie lub złożonym ręczniku, utrzymaj równowagę przez 30–60 sekund. Zegnij lekko kolano. |
-| 3 | **Pompowanie stawu skokowego (Ankle Pumps)** _(Ankle Pumps)_ | Stopa / Kostka | 8 | 3 | physitrack | Leżąc lub siedząc z uniesioną nogą, na przemian zginaj stopę do góry (dorsifleksja — ciągnij palce ku sobie) i prostuj w dół (plantarfleksja — wskazuj palcami). Wykonuj rytmicznie, 20–30 powtórzeń. |
-| 4 | **Ćwiczenie Y-T-W** _(Y-T-W Exercise)_ | Bark | 7 | 4 | physitrack |  |
-| 5 | **Chair Stand (sit-to-stand)** | Kolano | 8 | 0 | physitrack | Wstawanie z krzesła i siadanie w kontrolowany sposób. Wzmacnia mięśnie czworogłowe i pośladkowe oraz przywraca funkcjonalny wzorzec ruchu kolana. |
-| 6 | **Rozciąganie zginaczy nadgarstka** _(Wrist Flexor Stretch)_ | Łokieć | 5 | 5 | physitrack |  |
-| 7 | **Skoki obunóż z kontrolowanym lądowaniem** _(Two-Leg Jump with Controlled Landing)_ | Stopa / Kostka | 7 | 1 | youtube | Skocz obunóż w górę lub do przodu, lądując miękko z ugięciem kolan i bioder — cicho, amortyzując uderzenie. Trenuje dynamiczną stabilizację stawów skokowych i kolan. |
-| 8 | **Wall Angels** _(Wall Angels)_ | Kręgosłup piersiowy | 5 | 5 | physitrack |  |
-| 9 | **Nordic Hamstring Curl (excentryczny)** _(Nordic hamstring curl – eccentric / concentric – with bench)_ | Kolano | 7 | 0 | physitrack | Ekscentryczne obniżanie tułowia z pozycji klęczącej. Intensywnie wzmacnia mięsień dwugłowy uda — najskuteczniejsze ćwiczenie profilaktyki uszkodzeń ścięgna udowego. |
-| 10 | **Spacer farmera (Farmer's Carry)** _(Farmer's Carry)_ | Całe ciało | 6 | 2 | youtube |  |
-| 11 | **Step Down (eccentric)** _(Step down)_ | Kolano | 7 | 0 | physitrack | Ekscentryczne schodzenie ze stopnia na jednej nodze. Wzmacnia mięsień czworogłowy w fazie hamowania — ćwiczenie funkcjonalne po rekonstrukcji ACL i skokach. |
+| 3 | **Ćwiczenie Y-T-W** _(Y-T-W Exercise)_ | Bark | 7 | 4 | physitrack |  |
+| 4 | **Chair Stand (sit-to-stand)** | Kolano | 8 | 0 | physitrack | Wstawanie z krzesła i siadanie w kontrolowany sposób. Wzmacnia mięśnie czworogłowe i pośladkowe oraz przywraca funkcjonalny wzorzec ruchu kolana. |
+| 5 | **Rozciąganie zginaczy nadgarstka** _(Wrist Flexor Stretch)_ | Łokieć | 5 | 5 | physitrack |  |
+| 6 | **Skoki obunóż z kontrolowanym lądowaniem** _(Two-Leg Jump with Controlled Landing)_ | Stopa / Kostka | 7 | 1 | youtube | Skocz obunóż w górę lub do przodu, lądując miękko z ugięciem kolan i bioder — cicho, amortyzując uderzenie. Trenuje dynamiczną stabilizację stawów skokowych i kolan. |
+| 7 | **Wall Angels** _(Wall Angels)_ | Kręgosłup piersiowy | 5 | 5 | physitrack |  |
+| 8 | **Nordic Hamstring Curl (excentryczny)** _(Nordic hamstring curl – eccentric / concentric – with bench)_ | Kolano | 7 | 0 | physitrack | Ekscentryczne obniżanie tułowia z pozycji klęczącej. Intensywnie wzmacnia mięsień dwugłowy uda — najskuteczniejsze ćwiczenie profilaktyki uszkodzeń ścięgna udowego. |
+| 9 | **Spacer farmera (Farmer's Carry)** _(Farmer's Carry)_ | Całe ciało | 6 | 2 | youtube |  |
+| 10 | **Step Down (eccentric)** _(Step down)_ | Kolano | 7 | 0 | physitrack | Ekscentryczne schodzenie ze stopnia na jednej nodze. Wzmacnia mięsień czworogłowy w fazie hamowania — ćwiczenie funkcjonalne po rekonstrukcji ACL i skokach. |
 
 ## Nowe — brakuje ich w bibliotece
 

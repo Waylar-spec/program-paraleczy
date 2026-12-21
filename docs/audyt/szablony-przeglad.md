@@ -1,14 +1,14 @@
 # Przegląd wszystkich szablonów — 21.12.2026
 
 161 szablonów, 1028 pozycji: 114 faz w 37 protokołach i 47 szablonów luźnych. Oceniane: liczba ćwiczeń, dawka, dopasowanie do fazy, braki.
-Nic z tej listy nie zostało jeszcze zmienione. Zmiana szablonu nie zmienia programów, które pacjenci już mają (to osobne kopie).
+Część A wdrożona 21.12.2026 (79 pozycji, `media-migration/szablony-dawki.mjs`, jest `--rollback`). B i D czekają na decyzję. Zmiana szablonu nie zmienia programów, które pacjenci już mają (to osobne kopie).
 
 ## Liczba ćwiczeń
 - Protokoły: każda faza ma 5–9 ćwiczeń (112 z 114 ma 5–8). Dobrze.
 - Dużo jak na codzienny program: TEP biodra F2 (9), TKA F2 (8), Rwa F2 (8). Propozycja: co drugi dzień połowa zestawu.
 - Luźne: CPPS 16, SM moduł A 12, Całe ciało — rozruch 12, Ból łokcia 11. „Cieśnia — F1: Odciążenie i mobilizacja” jest pusty.
 
-## A. Błędy dawek (do poprawy bez dyskusji klinicznej)
+## A. Błędy dawek — WDROŻONE
 | Gdzie | Jest | Powinno być |
 |---|---|---|
 | TKA F3 — Chair Stand | 1 × 1200 s (20 minut wstawania z krzesła) | 3 × 10 |
@@ -21,19 +21,29 @@ Nic z tej listy nie zostało jeszcze zmienione. Zmiana szablonu nie zmienia prog
 | 40 pozycji: deski, balans, rozciąganie, farmer | powtórzenia zamiast czasu | 20–40 s |
 | 17 pozycji w luźnych szablonach | brak dawki | uzupełnić |
 
-## B. Dobór ćwiczeń (decyzja fizjoterapeuty)
-1. **De Quervain F1:** rozciąganie Finkelsteina w fazie bólowej prowokuje objawy. Przenieść do F2.
-2. **Ból przedni biodra F1:** rozciąganie przywodzicieli (motyl) dociska przyczep i drażni biodro w FAI. Zamienić na izometrię przywodzicieli z piłką (własne nagranie, dziś dopiero w F2).
-3. **Rwa F2:** Tensioner od pierwszego dnia fazy. Dopisać „od drugiej połowy fazy, gdy slider nie prowokuje”.
-4. **Rwa F1:** Press-up bez warunku. Dopisać „jeśli ból schodzi niżej w nogę, przerwij”.
-5. **Skolioza (F2, F3 i szablony Schroth):** deska asymetryczna nie ma podanej strony. Dopisać „strona ustalona na wizycie”.
-6. **Cieśnia F2–F3:** ściskanie piłki podnosi ciśnienie w kanale. Usunąć albo zostawić dopiero w F3.
-7. **Rozcięgno podeszwowe F2:** „Heel slides z calf raise” to ćwiczenie na kolano. Usunąć.
-8. **NLBP F1:** same ćwiczenia w leżeniu i klęku. Dodać krótki spacer.
-9. **Gonartroza F2:** trzy przysiady (mini, przedni, przy ścianie), brak równowagi. Jeden zamienić na Single leg Balance.
-10. **Koślawe kolana dorosły:** F3 to te same 5 ćwiczeń i dawki co F2. Dodać progresję (Martwy ciąg jednonóż, Step Down).
-11. **Discektomia F1:** rotacje kolan w pierwszych 4 tygodniach po operacji. Potwierdzić z zaleceniem operatora albo usunąć.
-12. **TEP F2:** hip hinge bez przypomnienia o limicie 90° zgięcia przy dostępie tylnym. Dopisać.
+## B. Dobór ćwiczeń (decyzja fizjoterapeuty), po porównaniu z protokołami
+
+| # | Szablon | Zmiana | Podstawa |
+|---|---|---|---|
+| 1 | [de Quervain F1](https://program.paraleczy.pl/biblioteka/szablony/09fd4682-6681-4059-af22-d60a21293cae) | Rozciąganie Finkelsteina przenieść do F2 | Protokół St. Cloud wprowadza je dopiero w fazie II, gdy ból spadnie; NHS Torbay zaczyna od ortezy |
+| 2 | [Ból przedni biodra F1](https://program.paraleczy.pl/biblioteka/szablony/f3d10d15-842c-43e9-ab97-630425594f46) | Motyl → Izometria przywodzicieli z piłką (własne), 5 × 20 s | Hölmich: faza 1 to ściskanie piłki, rozciąganie przywodzicieli zabronione. Wersja zmodyfikowana (2018) rozciąganie dopuszcza |
+| 3 | [Rwa F1](https://program.paraleczy.pl/biblioteka/szablony/85212c62-7b0c-40b0-a77c-a551ded65288) | Up dog / press up: dopisać „jeśli ból schodzi niżej w nogę, przerwij” | Ocena własna (zasada centralizacji) |
+| 4 | [Rwa F2](https://program.paraleczy.pl/biblioteka/szablony/9dcf39db-8c5c-4956-9cf9-0829113e938e) | Tensioner: dopisać „od drugiej połowy fazy, gdy slider nie prowokuje” | JOSPT 2021: neuromobilizacja możliwa (B); kolejność to ocena własna |
+| 5 | [Rozcięgno podeszwowe F2](https://program.paraleczy.pl/biblioteka/szablony/2ae3fd03-846b-43c7-8a23-7d1ff53f07f3) | Heel slides z calf raise → Plank dużego palucha (własne) | Ocena własna: to ćwiczenie na kolano |
+| 6 | [NLBP F1](https://program.paraleczy.pl/biblioteka/szablony/ae8b860e-52c9-432f-b7a9-44a2d9fde957) | Dodać spacer 1 × 10 min | Ocena własna, wyszukiwanie nie potwierdziło zapisu o chodzeniu w JOSPT 2021 |
+| 7 | [Gonartroza F2](https://program.paraleczy.pl/biblioteka/szablony/0965372d-abfa-4402-a065-51b64882202e) | Przysiad przedni → Single leg Balance 3 × 30 s (własne) | GLA:D: kontrola sensomotoryczna i stabilność obok siły |
+| 8 | [Koślawe kolana dorosły F3](https://program.paraleczy.pl/biblioteka/szablony/04ff9787-1ad0-4bae-b619-fefc15f409b9) | Dodać Martwy ciąg jednonóż i Wykrok z gumą na kolanie (własne) za Chód bokiem i Step Up | Ocena własna: F3 powtarza F2, brak progresji |
+| 9 | [Discektomia F1](https://program.paraleczy.pl/biblioteka/szablony/80a16c22-950e-4963-89b1-9e78dcabcf31) | Rotacje kolan → Napięcia pośladków w leżeniu (własne) | NHS Lothian: 4 tygodnie bez skrajnych skłonów i skrętów; NHS Glasgow: napięcia pośladków w tyg. 0–4 |
+| 10 | [TEP biodra F2](https://program.paraleczy.pl/biblioteka/szablony/f393c7af-21fa-4c95-ad98-2ac115825dd5) | Hip hinge: dopisać „biodro nie więcej niż 90° zgięcia, dopóki operator nie zniesie ograniczeń” | Protokoły dostępu tylnego: bez zgięcia > 90° przez ok. 6 tygodni |
+| 11 | [TKA F2](https://program.paraleczy.pl/biblioteka/szablony/bea5bf85-475a-429a-9cb1-95a98564be85) | Quad Set → Single leg Balance z asekuracją (własne) od drugiej połowy fazy | APTA 2020: trening równowagi, chodu i symetrii z najwyższą oceną; dziś F2 nie ma równowagi |
+| 12 | [Achilles F3](https://program.paraleczy.pl/biblioteka/szablony/7281d054-d9ce-4bea-b649-8908ea57d9a9) | 2 → 3 treningi w tygodniu | Wytyczne 2024: co najmniej 3× w tygodniu, obciążenie tak duże, jak tolerowane |
+
+Wycofane z pierwszej wersji:
+- Skolioza, strona deski: opis ćwiczenia już mówi, że strony ustala fizjoterapeuta i że czasy są różne.
+- Cieśnia, ściskanie piłki: nie udało się potwierdzić w wytycznych, więc bez zmian.
+
+Pełne teksty JOSPT (cieśnia, rozcięgno, kostka) były niedostępne; podstawy pochodzą ze streszczeń wyszukiwarki, nie z lektury całych wytycznych.
+Dawki z części A: CCF 10 × 10 s zgodne z opisami protokołu; McGill 3 × 6 × 8 s mieści się między schematami 5-3-1 i 8-6-4 po 8–10 s.
 
 ## C. Brakujące ćwiczenia (nie ma ich w bibliotece)
 - Opuszczanie pięty z ugiętym kolanem: Achilles F2, shin splints F2.

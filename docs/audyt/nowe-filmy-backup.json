@@ -1,0 +1,12 @@
+[
+ {
+  "id": "ddb92b8b-05f0-430d-b709-016a904f71c5",
+  "name": "Pompowanie stawu skokowego (Ankle Pumps)",
+  "name_en": "Ankle Pumps",
+  "description": "Leżąc lub siedząc z uniesioną nogą, na przemian zginaj stopę do góry (dorsifleksja — ciągnij palce ku sobie) i prostuj w dół (plantarfleksja — wskazuj palcami). Wykonuj rytmicznie, 20–30 powtórzeń. Poprawia krążenie, zmniejsza obrzęk, mobilizuje staw skokowy po unieruchomieniu lub operacji.",
+  "animated_gif_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Ankle_Pumps.svg",
+  "video_url": null,
+  "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Ankle_Pumps_static.svg",
+  "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/pompowanie-stopa.mp3"
+ }
+]

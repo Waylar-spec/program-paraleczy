@@ -1,0 +1,634 @@
+[
+ {
+  "id": "d863d1d2-0bc7-45f1-97a5-ce9244b78344",
+  "exercise_id": "1ddca40b-c9a4-4463-8d41-8f2483fdb93d",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "4d29fdee-f0e9-48dd-a00a-121090d78430",
+  "exercise_id": "709cf1f1-ea3a-4584-b395-7972208818fc",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "f649f464-9bd4-4d95-aeb2-119e82f01b91",
+  "exercise_id": "171c8dcc-19d1-4591-9465-a7b8dfc790cd",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "cde8bbd5-6e3b-4654-965d-77c7f6bf8b2e",
+  "exercise_id": "ca784f02-dc1f-4e2c-9b17-e9c454c16c1e",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "1d4480f4-e55b-4807-91b3-5a7d2988e848",
+  "exercise_id": "39530497-33ef-498b-af29-f4e1fae3551f",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "c042d2c7-41e3-4d19-af35-fed94363d4a6",
+  "exercise_id": "65d84c8b-c841-47cf-b5d2-67137bb38ac9",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "0207b515-03ad-4fa3-af86-cd4ba1410cf0",
+  "exercise_id": "986dd3c2-b9ca-4b05-b0d3-5496c76d352b",
+  "sets": 1,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "a78db841-8fdb-449d-9888-2c8f0b73f587",
+  "exercise_id": "c3c185e2-d626-4586-8831-d2dfb280550a",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "36137cd0-529d-4208-aa33-742be4b8ab4a",
+  "exercise_id": "28cdbce4-21c0-47f0-817c-98105b75fa69",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "8bada2ab-eaaf-4813-a640-f5afd6f774e0",
+  "exercise_id": "36d2b839-9dd0-4e57-ad98-618df2728cc5",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "a4d82628-0a2e-4910-840f-a76983d28b33",
+  "exercise_id": "66c8256d-16b3-4d55-8511-e50f65ce7275",
+  "sets": 1,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "2f0f5a2b-7218-403d-909a-870652369290",
+  "exercise_id": "61ae7646-661d-498b-9794-dd84999e65b4",
+  "sets": 1,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "24764c53-045e-47c7-87c1-e00092b79acb",
+  "exercise_id": "2f7466b0-56e0-4f59-9a38-d8f48c85c44f",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "3c3d8aac-303e-4fcf-a7dc-edf75d60758f",
+  "exercise_id": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "f8166c58-428c-413a-88b5-78e5b393a4c8",
+  "exercise_id": "c338c131-5106-4db3-b15a-191d7a7ba72b",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "7831fbc1-cab3-4eb9-9a4e-abb717c1db61",
+  "exercise_id": "02679017-b209-478c-9f49-54dcf99008c8",
+  "sets": 1,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "5d1e81b2-053c-4d34-8996-95b1dfa428c1",
+  "exercise_id": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "7ad3ce07-ba12-4a8c-9be6-9ce1e84593b1",
+  "exercise_id": "30808346-7ed5-451e-86e8-0ebc87410bea",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "3ac7749f-669f-446a-804f-f1c25c90a8f9",
+  "exercise_id": "3685c568-de84-40f1-8342-ed3ef9428759",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "31c54c1a-cf61-4833-9946-0633c9570bb5",
+  "exercise_id": "86f31c49-b926-4915-ab8a-8dc67342d1d9",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "36e360d6-a48b-4fca-96eb-82ea741ed51f",
+  "exercise_id": "4038a522-9279-4828-a540-97632bfd8ac1",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "13a46c17-3bb9-4338-b281-35ca2f148d13",
+  "exercise_id": "9184bdef-0251-4d2e-83ee-5c89acbfc3d4",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "79914fca-b679-4e8d-bbd8-9428f98bb3f6",
+  "exercise_id": "f61e54a0-2a16-4dcd-bf0f-318e315f12e5",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "f1e20ed8-d09a-4ce4-9b5e-e99a089a25cf",
+  "exercise_id": "c338c131-5106-4db3-b15a-191d7a7ba72b",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "e1d52c6b-5bf7-4fb0-a459-ede5500bf79d",
+  "exercise_id": "070069f6-1965-44b1-a7ce-b50fd407edbf",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "e9593a47-91d8-4d17-ac9a-84e573185b07",
+  "exercise_id": "c338c131-5106-4db3-b15a-191d7a7ba72b",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "eca053a6-7649-4d68-89e4-173db5c5c6ca",
+  "exercise_id": "02679017-b209-478c-9f49-54dcf99008c8",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "f291dcbf-9efa-422c-8a88-82a9f5cd2fc4",
+  "exercise_id": "c7ba2b53-0335-4931-9bb8-ad0c299a2bb1",
+  "sets": 3,
+  "reps": 12,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "f4c7fbab-f97a-48f9-8a14-1f3803901e34",
+  "exercise_id": "180ff8f8-51e9-4440-a32b-cf07c07194b9",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "73cf9538-b0e9-42f9-b86d-5fb92d3d9aa4",
+  "exercise_id": "c7ba2b53-0335-4931-9bb8-ad0c299a2bb1",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "29f86363-0ecf-4db6-a03d-c48c6f25355f",
+  "exercise_id": "949e48d7-e1fa-47f9-951a-e70919f3466c",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "197bfd09-0803-4bd7-acea-dd4b415a0e9a",
+  "exercise_id": "209b3999-2c7e-453c-92cb-d7b83291cda2",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "a557ff0f-2e43-4c1c-9933-e858f418fee9",
+  "exercise_id": "f0ffebfc-dc52-4eec-af01-95b07d17def4",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "867cda11-c321-4736-817b-b434170bea1b",
+  "exercise_id": "070069f6-1965-44b1-a7ce-b50fd407edbf",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "69c21c59-a2fb-4c6d-9467-e87cf6601a4f",
+  "exercise_id": "f14adfeb-464e-474e-96b9-9f65dd21d67c",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 1800,
+  "notes": null
+ },
+ {
+  "id": "0b7e33a3-91c8-4c2f-bcf0-b58493f77183",
+  "exercise_id": "e82083df-b952-4392-beb0-3e730c808d72",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "65623c2d-5ebf-4143-a664-86f4c1bf428c",
+  "exercise_id": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "05789ea9-246b-439a-a6c0-663934ae991d",
+  "exercise_id": "f14adfeb-464e-474e-96b9-9f65dd21d67c",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 1800,
+  "notes": null
+ },
+ {
+  "id": "745ddb85-4027-4550-90da-e5d265dcbc7e",
+  "exercise_id": "070069f6-1965-44b1-a7ce-b50fd407edbf",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "220c6973-e722-41cf-a8c8-8ffda8981e00",
+  "exercise_id": "c1077e46-43f0-4296-bbce-ce3b9df862af",
+  "sets": 3,
+  "reps": 12,
+  "duration_seconds": null,
+  "notes": "MINI SQUAT z gumą: Schodzisz w dół — aktywnie rozpychasz kolana na zewnątrz przeciwko gumie. Kolano nad środkiem stopy przez cały ruch."
+ },
+ {
+  "id": "7eb4899f-c614-4a27-8669-d8669e839681",
+  "exercise_id": "4038a522-9279-4828-a540-97632bfd8ac1",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "646f9004-8196-44b8-bbda-a268b1e92653",
+  "exercise_id": "c1077e46-43f0-4296-bbce-ce3b9df862af",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": "Dla dziecka: \"Robot squat — kolana nad palcami!\" Guma oporna powyżej kolan."
+ },
+ {
+  "id": "310463de-1548-4c93-8b4b-52321add299c",
+  "exercise_id": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": "Od drugiej połowy fazy (gdy pozostałe ćwiczenia są łatwe)."
+ },
+ {
+  "id": "e92e8723-8f82-4320-8e63-396d65ef8533",
+  "exercise_id": "3e379c61-b740-4187-a01b-c6301878aabe",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 10,
+  "notes": "Protokół Jull — aktywacja głębokich zginaczy szyi. Każdy poziom utrzymaj 10 sekund, 10 powtórzeń. Nie kompensuj SCM. Codziennie."
+ },
+ {
+  "id": "784251f6-cbfb-4281-8b29-a51ba86ff866",
+  "exercise_id": "67871273-3bbb-41e7-95a1-55d718d3fa8c",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "Codziennie. Kluczowe po discektomii. Obserwuj ból nerwowy po stronie operowanej."
+ },
+ {
+  "id": "35c06e84-f6ee-44c6-858c-05bf68ee5c1f",
+  "exercise_id": "5a5dec61-baab-4591-9bf7-f422c1585aad",
+  "sets": 3,
+  "reps": 15,
+  "duration_seconds": null,
+  "notes": "Ekscentryczne opuszczanie pięty — KOLANO PROSTE (gastrocnemius). Stań na krawędzi schodka. Wejdź na palce obiema nogami → przenieś ciężar na bolącą nogę → powoli opuść piętę poniżej poziomu stopnia przez 3–4s → wróć obiema nogami na górę. Ból do 4/10 akceptowalny. 3 × 15 powt. Progresja: plecak z obciążeniem gdy 15 powt. bez bólu > 3/10. 2× dziennie, 7 dni w tygodniu."
+ },
+ {
+  "id": "0d767d70-ce03-4b54-9393-35b0887772d6",
+  "exercise_id": "5c9911c4-f4b3-4e1f-8702-ef51a88d1c1f",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "Codziennie. Izometryczna aktywacja zginaczy bez ucisku na operowany poziom."
+ },
+ {
+  "id": "a8906132-8db2-48ec-a56b-6ad3058245bd",
+  "exercise_id": "67871273-3bbb-41e7-95a1-55d718d3fa8c",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "2× w tygodniu na zawsze — profilaktycznie. Big 3 McGill."
+ },
+ {
+  "id": "05844976-ee8b-4b6a-93f3-c335d2d3de24",
+  "exercise_id": "5c9911c4-f4b3-4e1f-8702-ef51a88d1c1f",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "2× w tygodniu na zawsze — profilaktycznie. Big 3 McGill."
+ },
+ {
+  "id": "cad9638d-b1ca-4bce-9914-abdda93db435",
+  "exercise_id": "5c9911c4-f4b3-4e1f-8702-ef51a88d1c1f",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "Codziennie. Aktywuj TrA PRZED każdym powtórzeniem."
+ },
+ {
+  "id": "355a3b6a-0fc4-4877-9ca1-ee4023643748",
+  "exercise_id": "5c9911c4-f4b3-4e1f-8702-ef51a88d1c1f",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "3× w tygodniu na zawsze — Big 3 McGill."
+ },
+ {
+  "id": "8b9b1593-4e02-4505-a5a9-226e1b06dd72",
+  "exercise_id": "17cad867-08d8-40eb-ab44-5fa0c1a57139",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": "Od drugiej połowy fazy (gdy pozostałe ćwiczenia są łatwe). W domu: dwie torby z zakupami lub butelkami wody (zacznij od 2–3 kg w ręce). Mocny chwyt, łokcie proste, 30–40 s marszu."
+ },
+ {
+  "id": "a3fef846-e1e8-4fc3-b3b2-99d9f757adcd",
+  "exercise_id": "cf8d3c40-2d1e-4bc8-9f5a-8e0e382ef8c6",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "Codziennie. TrA aktywny PRZED każdym powtórzeniem. Kręgosłup absolutnie nieruchomy — sprawdź w lustrze."
+ },
+ {
+  "id": "7ae6f9b1-2df5-4e2e-a169-5794cbdcc611",
+  "exercise_id": "cf8d3c40-2d1e-4bc8-9f5a-8e0e382ef8c6",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "3× w tygodniu na zawsze — Big 3 McGill."
+ },
+ {
+  "id": "e3037bca-0767-4018-8871-5202a216c0cf",
+  "exercise_id": "c7ba2b53-0335-4931-9bb8-ad0c299a2bb1",
+  "sets": 3,
+  "reps": 12,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "0216cb26-b739-4ae4-a0ba-d8a4cf3f0085",
+  "exercise_id": "cf8d3c40-2d1e-4bc8-9f5a-8e0e382ef8c6",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "3× w tygodniu na zawsze — Big 3 McGill."
+ },
+ {
+  "id": "9677aa01-594f-4cf6-aa27-04fea434dc01",
+  "exercise_id": "c1077e46-43f0-4296-bbce-ce3b9df862af",
+  "sets": 3,
+  "reps": 12,
+  "duration_seconds": null,
+  "notes": "Squat z gumą — kolana nad środkiem stopy. 3× w tygodniu."
+ },
+ {
+  "id": "647eca32-2525-4279-a9f6-b2d2987a7f00",
+  "exercise_id": "c1077e46-43f0-4296-bbce-ce3b9df862af",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": "Robot squat z gumą."
+ },
+ {
+  "id": "b1e8777a-b83e-484b-8706-a32305a19084",
+  "exercise_id": "39f68700-5c49-479b-be31-12b6e44364b5",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "f6e4f663-162c-4a14-b1e3-0ec71f9918c8",
+  "exercise_id": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "d388a425-a8e1-4163-9bd8-a7e1709f9eed",
+  "exercise_id": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "c1a41a84-af48-4ee6-be44-5e8a031dd6ae",
+  "exercise_id": "e55b4c3f-dc08-41e8-88b8-69f00e2884cb",
+  "sets": 1,
+  "reps": null,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "5f05fd95-8326-4754-a462-73923765b910",
+  "exercise_id": "17cad867-08d8-40eb-ab44-5fa0c1a57139",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": "Neutralny nadgarstek, chwyt pełną dłonią. Progresja: cięższe torby."
+ },
+ {
+  "id": "ba0c3a52-c065-4428-9e1f-233480de1691",
+  "exercise_id": "67871273-3bbb-41e7-95a1-55d718d3fa8c",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "2× w tygodniu na zawsze — profilaktycznie. Big 3 McGill."
+ },
+ {
+  "id": "0bae0574-6535-46a9-9849-c95bab85648f",
+  "exercise_id": "3e379c61-b740-4187-a01b-c6301878aabe",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 10,
+  "notes": null
+ },
+ {
+  "id": "76a4bfbc-33e4-4ef4-a4a7-791b55e1a565",
+  "exercise_id": "17cad867-08d8-40eb-ab44-5fa0c1a57139",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": "Od drugiej połowy fazy (gdy pozostałe ćwiczenia są łatwe). W domu: dwie torby z zakupami lub butelkami wody (zacznij od 2–3 kg w ręce). Mocny chwyt, łokcie proste, 30–40 s marszu."
+ },
+ {
+  "id": "2697a255-7b79-4a71-a91d-d1bd9787689f",
+  "exercise_id": "5c9911c4-f4b3-4e1f-8702-ef51a88d1c1f",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "2× w tygodniu na zawsze — profilaktycznie. Big 3 McGill."
+ },
+ {
+  "id": "ed67fe9b-7357-414f-8672-12f2bcfd26f1",
+  "exercise_id": "3ec2c08a-0a13-4a3c-934d-28819a78c596",
+  "sets": 1,
+  "reps": null,
+  "duration_seconds": 1200,
+  "notes": "Krzesło bez podłokietników. Wstań bez pomocy rąk, usiądź powoli (3 s). Gdy łatwe — niższe krzesło lub plecak."
+ },
+ {
+  "id": "825d215d-75a2-4d9b-bb9b-6aec99e9572d",
+  "exercise_id": "17cad867-08d8-40eb-ab44-5fa0c1a57139",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": "W domu: dwie torby z zakupami lub butelkami wody (zacznij od 2–3 kg w ręce). Mocny chwyt, łokcie proste, 30–40 s marszu."
+ },
+ {
+  "id": "34fec56d-5a4b-4373-934e-4ea477d32b1f",
+  "exercise_id": "17cad867-08d8-40eb-ab44-5fa0c1a57139",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": "W domu: dwie torby z zakupami lub butelkami wody (zacznij od 2–3 kg w ręce). Mocny chwyt, łokcie proste, 30–40 s marszu."
+ },
+ {
+  "id": "456606b9-bd22-4d58-814c-56187e872004",
+  "exercise_id": "070069f6-1965-44b1-a7ce-b50fd407edbf",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "9bfd9a55-d0a7-494f-beb6-2af25bb5378c",
+  "exercise_id": "edef2329-5e1f-4ff3-ab63-fe368a28661e",
+  "sets": 3,
+  "reps": 30,
+  "duration_seconds": null,
+  "notes": "30 metrów z chin tuckiem + retrakcją łopatki + neutralną szyją. Dynamiczna stabilizacja postawy pod obciążeniem. 3× w tygodniu."
+ },
+ {
+  "id": "1cbff5bd-7e77-4b93-a2ef-1a93db6a6816",
+  "exercise_id": "5c9911c4-f4b3-4e1f-8702-ef51a88d1c1f",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 8,
+  "notes": "3× w tygodniu na zawsze — Big 3 McGill."
+ },
+ {
+  "id": "c8765492-0f6c-4c94-ab19-dc8a3d27a959",
+  "exercise_id": "070069f6-1965-44b1-a7ce-b50fd407edbf",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "7d2e7fdd-51d7-42ab-9b3a-209bca942c60",
+  "exercise_id": "c338c131-5106-4db3-b15a-191d7a7ba72b",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": null
+ },
+ {
+  "id": "5e10c239-ca5e-42f1-8ccb-a001f23c8cb0",
+  "exercise_id": "f14adfeb-464e-474e-96b9-9f65dd21d67c",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 1800,
+  "notes": null
+ },
+ {
+  "id": "bcb253e6-c8be-4733-9adf-7067d3d2963c",
+  "exercise_id": "3e379c61-b740-4187-a01b-c6301878aabe",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 10,
+  "notes": null
+ },
+ {
+  "id": "4c4bd1d9-a09a-4544-8b72-87a5d525714f",
+  "exercise_id": "3e379c61-b740-4187-a01b-c6301878aabe",
+  "sets": 3,
+  "reps": null,
+  "duration_seconds": 10,
+  "notes": null
+ },
+ {
+  "id": "2e280a98-a885-46b5-9a4e-e5a5784ae04e",
+  "exercise_id": "c9244869-fec0-45c2-93d7-2c7298db7c0a",
+  "sets": 3,
+  "reps": 10,
+  "duration_seconds": null,
+  "notes": "Od drugiej połowy fazy (gdy pozostałe ćwiczenia są łatwe)."
+ }
+]
