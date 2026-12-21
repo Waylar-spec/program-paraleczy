@@ -68,7 +68,6 @@ export default async function PatientProgramPage({
   return (
     <PatientProgramView
       program={{ ...program, patient_program_items: items }}
-      patientId={patient.id}
       patientName={patient.first_name}
       kod={kod}
       doneTodayIds={doneTodayIds}

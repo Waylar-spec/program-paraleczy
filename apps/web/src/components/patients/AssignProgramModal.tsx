@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { Plus, Search, ChevronDown, ChevronUp, Dumbbell, Pencil } from "lucide-react"
 import { assignTemplateToPatient } from "@/lib/actions/patient-programs"
+import { getTemplates } from "@/lib/actions/templates"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -42,7 +43,6 @@ type Template = {
 
 interface Props {
   patientId: string
-  templates: Template[]
 }
 
 function getExercise(item: TemplateItem): ExerciseItem | null {
@@ -54,7 +54,13 @@ function sortItems(items: TemplateItem[]): TemplateItem[] {
   return [...items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
 }
 
-export function AssignProgramModal({ patientId, templates }: Props) {
+const NO_TEMPLATES: Template[] = []
+
+export function AssignProgramModal({ patientId }: Props) {
+  // Szablony (ok. 0,5 MB z ćwiczeniami) dociągamy dopiero przy otwarciu okna, nie z całym profilem
+  const [loaded, setLoaded] = useState<Template[] | null>(null)
+  const [loadFailed, setLoadFailed] = useState(false)
+  const templates = loaded ?? NO_TEMPLATES
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -100,6 +106,20 @@ export function AssignProgramModal({ patientId, templates }: Props) {
     return new Date(end).toLocaleDateString("pl-PL", { day: "numeric", month: "short" })
   }
 
+  async function loadTemplates() {
+    setLoadFailed(false)
+    try {
+      setLoaded((await getTemplates()) as unknown as Template[])
+    } catch {
+      setLoadFailed(true)
+    }
+  }
+
+  function handleOpen() {
+    setOpen(true)
+    loadTemplates()
+  }
+
   function handleSelectTemplate(id: string) {
     setSelectedTemplate(id)
     setEditingName(false)
@@ -139,7 +159,7 @@ export function AssignProgramModal({ patientId, templates }: Props) {
   const selectedTpl = templates.find(t => t.id === selectedTemplate)
 
   return (
-    <Dialog open={open} onOpenChange={(v) => { if (!v) handleClose(); else setOpen(true) }}>
+    <Dialog open={open} onOpenChange={(v) => { if (!v) handleClose(); else handleOpen() }}>
       <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors">
         <Plus size={15} />
         Przypisz program
@@ -149,7 +169,20 @@ export function AssignProgramModal({ patientId, templates }: Props) {
           <DialogTitle>Przypisz program</DialogTitle>
         </DialogHeader>
 
-        {templates.length === 0 ? (
+        {loaded === null ? (
+          <div className="py-10 px-6 text-center text-sm text-gray-500">
+            {loadFailed ? (
+              <>
+                Nie udało się wczytać szablonów.{" "}
+                <button type="button" onClick={loadTemplates} className="text-navy-500 hover:underline">
+                  Spróbuj ponownie
+                </button>
+              </>
+            ) : (
+              "Wczytuję szablony…"
+            )}
+          </div>
+        ) : templates.length === 0 ? (
           <div className="py-10 px-6 text-center text-sm text-gray-500">
             Brak szablonów programów.{" "}
             <a href="/biblioteka/szablony" className="text-navy-500 hover:underline">

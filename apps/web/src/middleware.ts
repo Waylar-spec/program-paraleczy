@@ -36,6 +36,8 @@ export const config = {
     "/dzis/:path*",
     "/biblioteka/:path*",
     "/pacjenci/:path*",
+    "/komunikacja/:path*",
+    "/raporty/:path*",
     "/ustawienia/:path*",
     "/drukuj/:path*",
   ],

@@ -2,7 +2,6 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, MessageCircle } from "lucide-react"
 import { getPatient } from "@/lib/actions/patients"
-import { getTemplates } from "@/lib/actions/templates"
 import { getProtocols, getPatientProtocols } from "@/lib/actions/protocols"
 import { getSurveys, getPatientSurveys, getPatientSurveyResponses } from "@/lib/actions/surveys"
 import { getPatientSupplements, getSupplements } from "@/lib/actions/supplements"
@@ -26,9 +25,8 @@ import { loadPendingEasierRequests } from "@/lib/phase-requests"
 
 export default async function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const [patient, templates, protocols, patientProtocols, surveys, patientSurveys, surveyResponses, patientSupplements, allSupplements] = await Promise.all([
+  const [patient, protocols, patientProtocols, surveys, patientSurveys, surveyResponses, patientSupplements, allSupplements] = await Promise.all([
     getPatient(id),
-    getTemplates(),
     getProtocols(),
     getPatientProtocols(id),
     getSurveys(),
@@ -85,7 +83,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
             <span className="hidden sm:inline">Wiadomość</span>
           </Link>
           <PatientReportMenu patientId={id} />
-          <AssignProgramModal patientId={id} templates={templates} />
+          <AssignProgramModal patientId={id} />
           <EditPatientModal patient={patient} />
           <PatientArchiveButton patientId={id} />
         </div>
@@ -117,7 +115,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           <div className="bg-white rounded-xl border border-gray-200 p-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-semibold text-gray-900">Programy ćwiczeń</h2>
-              <AssignProgramModal patientId={id} templates={templates} />
+              <AssignProgramModal patientId={id} />
             </div>
 
             <PatientProgramsSection

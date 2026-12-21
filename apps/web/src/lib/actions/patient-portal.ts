@@ -65,7 +65,7 @@ export async function getPatientPrograms(patientId: string) {
 }
 
 export async function logExercise(params: {
-  patientId: string
+  kod: string
   programId: string
   programItemId: string
   completedSets: number
@@ -75,16 +75,16 @@ export async function logExercise(params: {
 }) {
   const supabase = createServiceClient()
 
-  // Akcja jest publicznym endpointem: sprawdzamy, że ćwiczenie należy do programu,
-  // a program do aktywnego (niezarchiwizowanego) pacjenta, i że wartości mają sens.
+  // Akcja jest publicznym endpointem: pacjenta wyznacza kod dostępu (nie id), ćwiczenie musi
+  // należeć do programu, a program do tego pacjenta; wartości muszą mieć sens.
   const { data: item } = await supabase
     .from("patient_program_items")
-    .select("id, program_id, patient_programs!inner(patient_id, patients!inner(archived_at))")
+    .select("id, program_id, patient_programs!inner(patient_id, patients!inner(access_code, archived_at))")
     .eq("id", params.programItemId)
     .eq("program_id", params.programId)
     .maybeSingle()
-  const owner = item?.patient_programs as unknown as { patient_id: string; patients: { archived_at: string | null } } | null
-  if (!item || owner?.patient_id !== params.patientId || owner.patients?.archived_at) {
+  const owner = item?.patient_programs as unknown as { patient_id: string; patients: { access_code: string; archived_at: string | null } } | null
+  if (!item || !owner || owner.patients.access_code !== params.kod.toUpperCase() || owner.patients.archived_at) {
     throw new Error("Nie znaleziono ćwiczenia")
   }
   const intIn = (v: number | null, min: number, max: number) =>
@@ -96,7 +96,7 @@ export async function logExercise(params: {
   const { error } = await supabase
     .from("patient_exercise_logs")
     .insert({
-      patient_id: params.patientId,
+      patient_id: owner.patient_id,
       program_id: params.programId,
       program_item_id: params.programItemId,
       completed_sets: params.completedSets,

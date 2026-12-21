@@ -23,7 +23,6 @@ import {
 
 interface Props {
   program: Program
-  patientId: string
   patientName: string
   kod: string
   doneTodayIds: string[]
@@ -32,7 +31,7 @@ interface Props {
   easier?: { patientProtocolId: string; firstPhase: boolean; pendingSince: string | null } | null
 }
 
-export function PatientProgramView({ program, patientId, kod, doneTodayIds, phaseInfo, easier }: Props) {
+export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easier }: Props) {
   const [done, setDone] = useState<Set<string>>(new Set(doneTodayIds))
   const [active, setActive] = useState<ExerciseItem | null>(null)
   const [guided, setGuided] = useState<ExerciseItem[] | null>(null)
@@ -70,7 +69,7 @@ export function PatientProgramView({ program, patientId, kod, doneTodayIds, phas
     setDone(next)
     try {
       await logExercise({
-        patientId,
+        kod,
         programId: program.id,
         programItemId: item.id,
         completedSets: item.sets ?? 1,
