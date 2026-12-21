@@ -43,5 +43,15 @@
   "id": "add399da-572d-49e4-b585-0057c48f0af3",
   "name": "Dieta Tendinopatia Regeneracja",
   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Dieta_tendinopatia_regeneracja.pdf"
+ },
+ {
+  "id": "6c55efa1-f379-4a50-8e7c-e5e124516262",
+  "name": "Zrozumiec Cukrzyce",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Zrozumiec_cukrzyce.pdf"
+ },
+ {
+  "id": "83d1732c-eed2-4a30-bbc0-54ff648d48d8",
+  "name": "Reumatoidalne Zapalenie Stawow",
+  "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/Reumatoidalne_zapalenie_stawow.pdf"
  }
 ]

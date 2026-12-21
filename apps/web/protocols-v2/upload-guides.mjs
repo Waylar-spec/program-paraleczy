@@ -12,10 +12,15 @@ const c = new pg.Client({ connectionString: process.env.DATABASE_URL })
 await c.connect()
 const q = async (s, a) => (await c.query(s, a)).rows
 let attached = 0
+// Pliki idą po 6 naraz; wpisy w bazie niżej po kolei.
+for (let i = 0; i < manifest.length; i += 6) {
+  await Promise.all(manifest.slice(i, i + 6).map(async (m) => {
+    const { error } = await sb.storage.from("education").upload(`przewodniki/${m.slug}.pdf`, fs.readFileSync(m.file), { contentType: "application/pdf", upsert: true })
+    if (error) throw new Error(`${m.slug}: ${error.message}`)
+  }))
+}
 for (const m of manifest) {
   const key = `przewodniki/${m.slug}.pdf`
-  const { error } = await sb.storage.from("education").upload(key, fs.readFileSync(m.file), { contentType: "application/pdf", upsert: true })
-  if (error) throw new Error(error.message)
   const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/education/${key}`
   const name = `Przewodnik — ${m.protocol}`
   let [row] = await q(`select id from educational_content where name = $1`, [name])
