@@ -99,6 +99,9 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
   const [editingItemId, setEditingItemId] = useState<string | null>(null)
   const [editDraft, setEditDraft] = useState({ sets: "", reps: "", duration: "", notes: "" })
   const [savingItem, setSavingItem] = useState(false)
+  const [removingId, setRemovingId] = useState<string | null>(null)
+  /** Ćwiczenie z historią wykonań czeka na potwierdzenie usunięcia. */
+  const [confirmRemove, setConfirmRemove] = useState<{ id: string; doneCount: number } | null>(null)
 
   const isDirty = editingName || editingItemId !== null
 
@@ -219,15 +222,21 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
     }
   }
 
-  async function handleRemove(itemId: string) {
-    setItems((prev) => prev.filter((i) => i.id !== itemId))
+  async function handleRemove(itemId: string, withHistory = false) {
+    if (removingId) return
+    setRemovingId(itemId)
     try {
-      await removePatientProgramItem(itemId, patientId)
+      const res = await removePatientProgramItem(itemId, patientId, withHistory)
+      if (res.removed) {
+        setItems((prev) => prev.filter((i) => i.id !== itemId))
+        setConfirmRemove(null)
+      } else {
+        setConfirmRemove({ id: itemId, doneCount: res.doneCount })
+      }
     } catch {
       toast.error("Nie udało się usunąć")
-      getPatientProgramWithItems(programId).then((data) => {
-        if (data) setItems([...(data.patient_program_items ?? [])] as ProgramItem[])
-      })
+    } finally {
+      setRemovingId(null)
     }
   }
 
@@ -425,13 +434,38 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                           )}
                           <button
                             onClick={() => handleRemove(item.id)}
-                            disabled={isEditing}
+                            disabled={isEditing || removingId !== null}
+                            title="Usuń z programu"
                             className="p-1.5 rounded-lg hover:bg-red-50 text-gray-300 hover:text-red-500 transition-colors disabled:opacity-30"
                           >
-                            <Trash2 size={14} />
+                            {removingId === item.id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
                           </button>
                         </div>
                       </div>
+
+                      {confirmRemove?.id === item.id && !isEditing && (
+                        <div className="mt-3 pt-3 border-t border-gray-200 space-y-2">
+                          <p className="text-xs text-gray-600">
+                            Pacjent ma to ćwiczenie w historii (wpisy: {confirmRemove.doneCount}). Treningi i ból zostaną,
+                            ale te wpisy stracą nazwę ćwiczenia. Tego nie da się cofnąć.
+                          </p>
+                          <div className="flex gap-1.5">
+                            <button
+                              onClick={() => handleRemove(item.id, true)}
+                              disabled={removingId !== null}
+                              className="h-7 px-3 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-medium disabled:opacity-50"
+                            >
+                              Usuń ćwiczenie
+                            </button>
+                            <button
+                              onClick={() => setConfirmRemove(null)}
+                              className="h-7 px-3 rounded-lg border border-gray-200 text-gray-600 text-xs hover:bg-gray-50"
+                            >
+                              Zostaw
+                            </button>
+                          </div>
+                        </div>
+                      )}
 
                       {/* Inline edit form */}
                       {isEditing && (

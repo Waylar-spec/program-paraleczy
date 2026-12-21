@@ -348,10 +348,36 @@ export async function addExerciseToPatientProgram(programId: string, patientId: 
   return { ...data, exercises: ex }
 }
 
-export async function removePatientProgramItem(itemId: string, patientId: string) {
+/**
+ * Usuwa ćwiczenie z programu pacjenta. Jeśli pacjent już je wykonywał, wpisy w historii
+ * wskazują na tę pozycję i baza nie pozwala jej skasować. Wtedy bez `withHistory` nic nie
+ * usuwamy, tylko zwracamy liczbę wykonań do potwierdzenia; z `withHistory` wpisy zostają
+ * (data, ból), ale tracą powiązanie z ćwiczeniem.
+ */
+export async function removePatientProgramItem(
+  itemId: string,
+  patientId: string,
+  withHistory = false
+): Promise<{ removed: boolean; doneCount: number }> {
   const supabase = await createClient()
   const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
+
+  const { count, error: countError } = await supabase
+    .from("patient_exercise_logs")
+    .select("id", { count: "exact", head: true })
+    .eq("program_item_id", itemId)
+  if (countError) throw new Error(countError.message)
+  const doneCount = count ?? 0
+
+  if (doneCount > 0) {
+    if (!withHistory) return { removed: false, doneCount }
+    const { error: unlinkError } = await supabase
+      .from("patient_exercise_logs")
+      .update({ program_item_id: null })
+      .eq("program_item_id", itemId)
+    if (unlinkError) throw new Error(unlinkError.message)
+  }
 
   const { error } = await supabase
     .from("patient_program_items")
@@ -360,6 +386,7 @@ export async function removePatientProgramItem(itemId: string, patientId: string
 
   if (error) throw new Error(error.message)
   revalidatePath(`/pacjenci/${patientId}`)
+  return { removed: true, doneCount }
 }
 
 export async function getPatientProgramForPrint(programId: string) {

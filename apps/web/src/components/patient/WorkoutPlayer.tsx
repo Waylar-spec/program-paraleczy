@@ -62,8 +62,8 @@ const PREP_SEC = 5
 const COUNTDOWN_SEC = 3.2
 /** One tap on "+15 s" during a set counted in repetitions. */
 const EXTEND_SEC = 15
-/** Longest a set waits for its spoken instruction before the clock starts. */
-const MAX_CUE_WAIT_SEC = 40
+/** What is left of a set, at least, once its spoken instruction has ended. */
+const AFTER_CUE_SEC = 15
 const AUTO_KEY = "pp-auto-tempo"
 
 type WorkStep =
@@ -383,10 +383,6 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   const playingRef = useRef(true)
   const firedRef = useRef(new Set<string>())
   const lastTickRef = useRef(0)
-  /** Seconds the current set has waited for its spoken instruction. */
-  const cueWaitRef = useRef(0)
-  /** The clock is standing still while the instruction plays. */
-  const [listening, setListening] = useState(false)
   /** Steps stretched past their planned length, by step index: prep to fit
    * its voice cue, a set of reps when the patient asks for more time. */
   const prepDurRef = useRef<Record<number, number>>({})
@@ -477,8 +473,6 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     if (i >= steps.length) { finish(cur?.kind === "talk"); return }
     stepIdxRef.current = i
     delete prepDurRef.current[i]
-    cueWaitRef.current = 0
-    setListening(false)
     elapsedRef.current = 0
     lastTickRef.current = performance.now()
     setStepIdx(i)
@@ -522,16 +516,19 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
       }
 
       const timedReps = s.kind === "work" && s.mode === "reps" && dur !== null
-      if (s.kind === "work" && s.mode === "time") dur = Math.max(s.dur, prepDurRef.current[stepIdxRef.current] ?? 0)
-      if (timedReps && dur !== null) {
-        dur = Math.max(dur, prepDurRef.current[stepIdxRef.current] ?? 0)
-        // The first set starts counting once the instruction has been heard.
-        const waiting = opensWithCue(steps, stepIdxRef.current) && sounds.cueLeft() !== null && cueWaitRef.current < MAX_CUE_WAIT_SEC
-        if (waiting) {
-          cueWaitRef.current += delta
-          e = elapsedRef.current
+      if (s.kind === "work" && s.mode !== "hold" && dur !== null) {
+        const i = stepIdxRef.current
+        // The clock runs under the instruction. Only a set too short for that
+        // is stretched, so some of it is always left once the voice is done.
+        const cueLeft = opensWithCue(steps, i) ? sounds.cueLeft() : null
+        if (cueLeft !== null && Number.isFinite(cueLeft)) {
+          const needed = e + Math.min(cueLeft, 40) + Math.min(AFTER_CUE_SEC, dur)
+          if (needed > Math.max(dur, prepDurRef.current[i] ?? 0) + 0.5) {
+            prepDurRef.current[i] = needed
+            setPrepDur({ step: i, dur: needed })
+          }
         }
-        setListening(waiting)
+        dur = Math.max(dur, prepDurRef.current[i] ?? 0)
       }
 
       elapsedRef.current = e
@@ -783,7 +780,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     }
   } else if (step.mode === "reps") {
     view = {
-      label: listening ? "Posłuchaj instrukcji" : dur !== null && step.reps ? `${setLabel(step)} · ${step.reps} powt.` : setLabel(step),
+      label: dur !== null && step.reps ? `${setLabel(step)} · ${step.reps} powt.` : setLabel(step),
       labelColor: P.accent,
       ringProgress: dur !== null ? frac : step.set / step.sets,
       ringColor: P.accent,
