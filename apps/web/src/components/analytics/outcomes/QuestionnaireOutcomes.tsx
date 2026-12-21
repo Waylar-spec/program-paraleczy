@@ -2,7 +2,7 @@ import { ClipboardList, Info } from "lucide-react"
 import { fmtDay, fmtNum, fmtSigned, type InstrumentOutcome, type ScorePoint } from "@/lib/analytics/outcomes"
 import { McidBadge, VerdictBadge } from "./OutcomeBadges"
 
-const LINE_COLOR = "#1F5F99"
+const LINE_COLOR = "#5488ee"
 
 function directionLabel(d: InstrumentOutcome["instrument"]["direction"]) {
   return d === "higher_better" ? "wyższy = lepszy" : d === "lower_better" ? "niższy = lepszy" : "kierunek nieznany"
@@ -29,10 +29,10 @@ function Sparkline({ points, min, max }: { points: ScorePoint[]; min: number; ma
   const d = points.map((p, i) => `${i ? "L" : "M"}${x(p).toFixed(1)},${y(p).toFixed(1)}`).join(" ")
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Trend wyniku" className="shrink-0">
-      <line x1={P} x2={W - P} y1={H - P} y2={H - P} stroke="#F0F0F0" />
+      <line x1={P} x2={W - P} y1={H - P} y2={H - P} stroke="#252a40" />
       <path d={d} fill="none" stroke={LINE_COLOR} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
       {points.map((p) => (
-        <circle key={p.responseId} cx={x(p)} cy={y(p)} r={2.5} fill={LINE_COLOR} stroke="#fff" strokeWidth={1}>
+        <circle key={p.responseId} cx={x(p)} cy={y(p)} r={2.5} fill={LINE_COLOR} stroke="#171a2b" strokeWidth={1}>
           <title>{`${fmtDay(p.date)}: ${fmtNum(p.score)}`}</title>
         </circle>
       ))}

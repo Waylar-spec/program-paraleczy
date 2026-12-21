@@ -281,7 +281,7 @@ function JourneyCard({ pp, progress, kod, pendingSince, openRequest }: { pp: Pat
             <Link
               href={`/p/${kod}/program/${programId}`}
               prefetch={false}
-              className="mt-3 flex items-center justify-between w-full h-12 px-4 rounded-[14px] bg-[#2d6ae0] hover:bg-[#c02a33] text-white text-sm font-semibold transition-colors"
+              className="mt-3 flex items-center justify-between w-full h-12 px-4 rounded-[14px] bg-[#2d6ae0] hover:bg-[#2458bd] text-white text-sm font-semibold transition-colors"
             >
               <span className="inline-flex items-center gap-2">
                 <Play size={14} className="fill-white" />

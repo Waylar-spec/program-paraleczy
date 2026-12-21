@@ -136,7 +136,8 @@ export interface WeekStat extends PeriodActivity {
   isCurrent: boolean
 }
 
-export type ExerciseFlag = "never" | "low" | "pain" | "dropped"
+/** Bez bólu: pacjent ocenia go raz, po całej sesji, więc nie da się go przypisać do ćwiczenia. */
+export type ExerciseFlag = "never" | "low" | "dropped"
 
 export interface ExerciseStat {
   itemId: string
@@ -155,8 +156,6 @@ export interface ExerciseStat {
   /** % zaliczenia w ostatnich 14 dniach (null = brak planu w tym oknie). */
   pct14: number | null
   logs: number
-  avgPainAfter: number | null
-  painReports: number
   lastDoneAt: string | null
   flags: ExerciseFlag[]
 }
@@ -566,15 +565,12 @@ export function computeAdherence(
       }
       plannedDays = round1(plannedDays)
       const itLogs = logsByItem.get(it.id) ?? []
-      const pains = itLogs.filter((l) => l.painAfter !== null).map((l) => l.painAfter as number)
-      const avgPain = pains.length ? round1(pains.reduce((s, x) => s + x, 0) / pains.length) : null
       const itemPct = pct(doneDays, plannedDays)
       const itemPct14 = pct(done14, planned14)
       const flags: ExerciseFlag[] = []
       if (plannedDays > 0 && itLogs.length === 0) flags.push("never")
       else if (itemPct !== null && itemPct < 50) flags.push("low")
       if (itemPct !== null && itemPct >= 50 && itemPct14 !== null && days14 >= 7 && itemPct - itemPct14 >= 25) flags.push("dropped")
-      if (avgPain !== null && avgPain >= 5) flags.push("pain")
       exercises.push({
         itemId: it.id,
         programId: p.id,
@@ -589,8 +585,6 @@ export function computeAdherence(
         pct: itemPct,
         pct14: itemPct14,
         logs: itLogs.length,
-        avgPainAfter: avgPain,
-        painReports: pains.length,
         lastDoneAt: itLogs.at(-1)?.iso ?? null,
         flags,
       })
@@ -658,7 +652,7 @@ export function computeAdherence(
 /**
  * Kolejność „problemy na górze”: najpierw ćwiczenia z trwających programów, w nich te
  * z planem i najniższym % wykonania,
- * przy remisie — wyższy średni ból; na końcu ćwiczenia bez planu (np. program jeszcze nie ruszył).
+ * przy remisie alfabetycznie; na końcu ćwiczenia bez planu (np. program jeszcze nie ruszył).
  */
 export function compareExercises(a: ExerciseStat, b: ExerciseStat): number {
   if (a.programPhase !== b.programPhase) return PHASE_ORDER[a.programPhase] - PHASE_ORDER[b.programPhase]
@@ -669,9 +663,6 @@ export function compareExercises(a: ExerciseStat, b: ExerciseStat): number {
   if (a.pct === null && b.pct !== null) return 1
   if (b.pct === null && a.pct !== null) return -1
   if (a.pct !== null && b.pct !== null && a.pct !== b.pct) return a.pct - b.pct
-  const pa = a.avgPainAfter ?? -1
-  const pb = b.avgPainAfter ?? -1
-  if (pa !== pb) return pb - pa
   return a.name.localeCompare(b.name, "pl")
 }
 

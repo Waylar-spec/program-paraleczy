@@ -27,7 +27,7 @@ function MiniBar({ days }: { days: { date: string; done: number }[] }) {
           className="flex-1 rounded-sm transition-all"
           style={{
             height: d.done > 0 ? `${Math.max(20, (d.done / max) * 100)}%` : "15%",
-            backgroundColor: d.done > 0 ? "#0F4C81" : "#E5E7EB",
+            backgroundColor: d.done > 0 ? "#2d6ae0" : "var(--color-gray-200)",
           }}
           title={`${new Date(d.date).toLocaleDateString("pl-PL", { weekday: "short", day: "numeric" })}: ${d.done} ćwiczeń`}
         />
@@ -44,7 +44,7 @@ function PctRing({ pct }: { pct: number }) {
 
   return (
     <svg width="48" height="48" viewBox="0 0 48 48" className="shrink-0">
-      <circle cx="24" cy="24" r={r} fill="none" stroke="#E5E7EB" strokeWidth="4" />
+      <circle cx="24" cy="24" r={r} fill="none" stroke="var(--color-gray-200)" strokeWidth="4" />
       <circle
         cx="24" cy="24" r={r} fill="none"
         stroke={color} strokeWidth="4"

@@ -3,7 +3,7 @@ import { datePl } from "@/lib/analytics/reports-shared"
 import { PainTrendChart } from "@/components/reports/PainTrendChart"
 import { ClinicianNotesField } from "@/components/reports/ClinicianNotesField"
 
-const ACCENT = "#e05c2a"
+const ACCENT = "#2d6ae0"
 
 function dayPl(day: string) {
   const [y, m, d] = day.split("-")
@@ -155,7 +155,7 @@ export function PatientReport({ report }: { report: Report }) {
                           key={i}
                           className={`text-[10px] px-2 py-0.5 rounded border ${
                             ph.state === "current"
-                              ? "border-[#e05c2a] text-[#e05c2a] font-semibold"
+                              ? "border-[#2d6ae0] text-[#2d6ae0] font-semibold"
                               : ph.state === "done"
                                 ? "border-gray-200 text-gray-400 line-through"
                                 : "border-gray-200 text-gray-600"

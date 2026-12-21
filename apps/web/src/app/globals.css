@@ -142,7 +142,7 @@
     @apply font-sans;
   }
 }
-/* ─── Panel terapeuty: ciemny motyw jak portal pacjenta (Fizjofy) ─────────────
+/* ─── Panel terapeuty: ciemny motyw jak portal pacjenta (granat Para Leczy) ─────────────
    Panel używa „na sztywno” klas bg-white / text-gray-* / navy-*. Zamiast
    przepisywać ~2000 klas, odwracamy palety w jednym miejscu. Znacznik
    .clinician-dark jest tylko w layoucie (dashboard), a :has() na <html>
@@ -150,89 +150,91 @@
 html:has(.clinician-dark) {
   color-scheme: dark;
 
-  --clin-bg: #120b0a;
-  --clin-card: #1a1a1a;
+  --clin-bg: #0d0f1a;
+  --clin-card: #171a2b;
 
-  --color-gray-50: #212121;
-  --color-gray-100: #2a2a2a;
-  --color-gray-200: #303030;
-  --color-gray-300: #474747;
-  --color-gray-400: #7d7d7d;
-  --color-gray-500: #949494;
-  --color-gray-600: #ababab;
-  --color-gray-700: #c8c8c8;
-  --color-gray-800: #e0e0e0;
-  --color-gray-900: #f4f4f4;
+  --color-gray-50: #1d2135;
+  --color-gray-100: #252a40;
+  --color-gray-200: #2c314a;
+  --color-gray-300: #424862;
+  --color-gray-400: #7b8099;
+  --color-gray-500: #949ab2;
+  --color-gray-600: #abb0c4;
+  --color-gray-700: #c8cbd9;
+  --color-gray-800: #e0e2ec;
+  --color-gray-900: #f3f4f9;
   --color-gray-950: #ffffff;
 
-  /* Akcent: czerwień Para Leczy zamiast granatu; jaśniejsze odcienie = wyższe numery */
-  --color-navy-50: #2a1517;
-  --color-navy-100: #3a1b1e;
-  --color-navy-200: #55242a;
-  --color-navy-300: #7d2c33;
-  --color-navy-400: #b8323b;
-  --color-navy-500: #d8323c;
-  --color-navy-600: #e5505a;
-  --color-navy-700: #ef7179;
+  /* Akcent: niebieski Para Leczy (paraleczy.pl), ten sam co w portalu pacjenta;
+     jaśniejsze odcienie = wyższe numery. Czerwień (--color-red-*) zostaje dla
+     błędów, usuwania i alarmów. */
+  --color-navy-50: #18233f;
+  --color-navy-100: #1c2c52;
+  --color-navy-200: #23396b;
+  --color-navy-300: #28498f;
+  --color-navy-400: #2a5bc0;
+  --color-navy-500: #2d6ae0;
+  --color-navy-600: #5488ee;
+  --color-navy-700: #8fb3f7;
 
-  --color-red-50: color-mix(in oklab, #ef4444 13%, #1a1a1a);
-  --color-red-100: color-mix(in oklab, #ef4444 22%, #1a1a1a);
-  --color-red-200: color-mix(in oklab, #ef4444 32%, #1a1a1a);
+  --color-red-50: color-mix(in oklab, #ef4444 13%, var(--clin-card));
+  --color-red-100: color-mix(in oklab, #ef4444 22%, var(--clin-card));
+  --color-red-200: color-mix(in oklab, #ef4444 32%, var(--clin-card));
   --color-red-700: #f87171;
   --color-red-800: #fca5a5;
-  --color-green-50: color-mix(in oklab, #22c55e 12%, #1a1a1a);
-  --color-green-100: color-mix(in oklab, #22c55e 20%, #1a1a1a);
-  --color-green-200: color-mix(in oklab, #22c55e 30%, #1a1a1a);
+  --color-green-50: color-mix(in oklab, #22c55e 12%, var(--clin-card));
+  --color-green-100: color-mix(in oklab, #22c55e 20%, var(--clin-card));
+  --color-green-200: color-mix(in oklab, #22c55e 30%, var(--clin-card));
   --color-green-700: #4ade80;
   --color-green-800: #86efac;
-  --color-emerald-50: color-mix(in oklab, #10b981 12%, #1a1a1a);
-  --color-emerald-100: color-mix(in oklab, #10b981 20%, #1a1a1a);
-  --color-emerald-200: color-mix(in oklab, #10b981 30%, #1a1a1a);
+  --color-emerald-50: color-mix(in oklab, #10b981 12%, var(--clin-card));
+  --color-emerald-100: color-mix(in oklab, #10b981 20%, var(--clin-card));
+  --color-emerald-200: color-mix(in oklab, #10b981 30%, var(--clin-card));
   --color-emerald-700: #34d399;
   --color-emerald-800: #6ee7b7;
-  --color-amber-50: color-mix(in oklab, #f59e0b 12%, #1a1a1a);
-  --color-amber-100: color-mix(in oklab, #f59e0b 20%, #1a1a1a);
-  --color-amber-200: color-mix(in oklab, #f59e0b 30%, #1a1a1a);
+  --color-amber-50: color-mix(in oklab, #f59e0b 12%, var(--clin-card));
+  --color-amber-100: color-mix(in oklab, #f59e0b 20%, var(--clin-card));
+  --color-amber-200: color-mix(in oklab, #f59e0b 30%, var(--clin-card));
   --color-amber-700: #fbbf24;
   --color-amber-800: #fcd34d;
-  --color-yellow-50: color-mix(in oklab, #eab308 12%, #1a1a1a);
-  --color-yellow-100: color-mix(in oklab, #eab308 20%, #1a1a1a);
-  --color-yellow-200: color-mix(in oklab, #eab308 30%, #1a1a1a);
+  --color-yellow-50: color-mix(in oklab, #eab308 12%, var(--clin-card));
+  --color-yellow-100: color-mix(in oklab, #eab308 20%, var(--clin-card));
+  --color-yellow-200: color-mix(in oklab, #eab308 30%, var(--clin-card));
   --color-yellow-700: #facc15;
   --color-yellow-800: #fde047;
-  --color-orange-50: color-mix(in oklab, #f97316 12%, #1a1a1a);
-  --color-orange-100: color-mix(in oklab, #f97316 20%, #1a1a1a);
-  --color-orange-200: color-mix(in oklab, #f97316 30%, #1a1a1a);
+  --color-orange-50: color-mix(in oklab, #f97316 12%, var(--clin-card));
+  --color-orange-100: color-mix(in oklab, #f97316 20%, var(--clin-card));
+  --color-orange-200: color-mix(in oklab, #f97316 30%, var(--clin-card));
   --color-orange-700: #fb923c;
   --color-orange-800: #fdba74;
-  --color-blue-50: color-mix(in oklab, #3b82f6 12%, #1a1a1a);
-  --color-blue-100: color-mix(in oklab, #3b82f6 20%, #1a1a1a);
-  --color-blue-200: color-mix(in oklab, #3b82f6 30%, #1a1a1a);
+  --color-blue-50: color-mix(in oklab, #3b82f6 12%, var(--clin-card));
+  --color-blue-100: color-mix(in oklab, #3b82f6 20%, var(--clin-card));
+  --color-blue-200: color-mix(in oklab, #3b82f6 30%, var(--clin-card));
   --color-blue-700: #60a5fa;
   --color-blue-800: #93c5fd;
-  --color-purple-50: color-mix(in oklab, #a855f7 12%, #1a1a1a);
-  --color-purple-100: color-mix(in oklab, #a855f7 20%, #1a1a1a);
+  --color-purple-50: color-mix(in oklab, #a855f7 12%, var(--clin-card));
+  --color-purple-100: color-mix(in oklab, #a855f7 20%, var(--clin-card));
   --color-purple-700: #c084fc;
-  --color-teal-50: color-mix(in oklab, #14b8a6 12%, #1a1a1a);
+  --color-teal-50: color-mix(in oklab, #14b8a6 12%, var(--clin-card));
   --color-teal-700: #2dd4bf;
 
   --background: var(--clin-bg);
-  --foreground: #f4f4f4;
+  --foreground: #f3f4f9;
   --card: var(--clin-card);
-  --card-foreground: #f4f4f4;
-  --popover: #1f1f1f;
-  --popover-foreground: #f4f4f4;
-  --primary: #d8323c;
+  --card-foreground: #f3f4f9;
+  --popover: #1b1f33;
+  --popover-foreground: #f3f4f9;
+  --primary: #2d6ae0;
   --primary-foreground: #ffffff;
-  --secondary: #2a2a2a;
-  --secondary-foreground: #f4f4f4;
-  --muted: #2a2a2a;
-  --muted-foreground: #949494;
-  --accent: #2a2a2a;
-  --accent-foreground: #f4f4f4;
+  --secondary: #252a40;
+  --secondary-foreground: #f3f4f9;
+  --muted: #252a40;
+  --muted-foreground: #949ab2;
+  --accent: #252a40;
+  --accent-foreground: #f3f4f9;
   --border: rgb(255 255 255 / 0.08);
   --input: rgb(255 255 255 / 0.12);
-  --ring: #d8323c;
+  --ring: #2d6ae0;
 
   background: var(--clin-bg);
 }
@@ -247,9 +249,9 @@ html:has(.clinician-dark) {
   html:has(.clinician-dark) :where(.border-white) { border-color: var(--clin-card); }
   html:has(.clinician-dark) :where(.from-white) { --tw-gradient-from: var(--clin-card); }
   @media (hover: hover) {
-    html:has(.clinician-dark) :where(.hover\:bg-white:hover) { background-color: #242424; }
+    html:has(.clinician-dark) :where(.hover\:bg-white:hover) { background-color: #1f2338; }
   }
-  html:has(.clinician-dark) :where(input, textarea, select):not([type="checkbox"]):not([type="radio"]) { background-color: #161616; color: #f4f4f4; }
+  html:has(.clinician-dark) :where(input, textarea, select):not([type="checkbox"]):not([type="radio"]) { background-color: #11131f; color: #f3f4f9; }
   html:has(.clinician-dark) :where(.shadow-sm, .shadow, .shadow-md) { --tw-shadow-color: rgb(0 0 0 / 0.5); }
 }
 

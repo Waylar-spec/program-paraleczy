@@ -1,10 +1,10 @@
 import { ADHERENCE_TZ, adherenceLevel, type DayKey } from "@/lib/analytics/adherence"
 
-/** Kolejne odcienie navy (walidowane: jeden odcień, rosnąca jasność, jasny koniec ≥ 2:1 na białym). */
-export const ADHERENCE_RAMP = ["#93B7DB", "#6496C8", "#3A72A9", "#0F4C81"] as const
-export const MISSED_FILL = "#E5E7EB"
-export const NO_PLAN_FILL = "#F9FAFB"
-export const NAVY = "#0F4C81"
+/** Odcienie niebieskiego marki na ciemnym panelu: im więcej wykonane, tym jaśniej. */
+export const ADHERENCE_RAMP = ["#28498f", "#2d6ae0", "#5c90f2", "#a9c6fb"] as const
+export const MISSED_FILL = "#424862"
+export const NO_PLAN_FILL = "#1d2135"
+export const NAVY = "#5488ee"
 
 export function rampColor(pct: number): string {
   if (pct >= 100) return ADHERENCE_RAMP[3]
@@ -24,13 +24,6 @@ export function pctTextClass(pct: number | null): string {
     default:
       return "text-gray-400"
   }
-}
-
-export function painTextClass(pain: number | null): string {
-  if (pain === null) return "text-gray-400"
-  if (pain >= 6) return "text-red-500"
-  if (pain >= 4) return "text-yellow-600"
-  return "text-green-600"
 }
 
 export function formatPct(pct: number | null): string {

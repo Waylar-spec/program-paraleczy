@@ -11,18 +11,18 @@ const GAP = 3
 type CellStyle = { background: string; boxShadow?: string; opacity?: number }
 
 function cellStyle(c: DayCell): CellStyle {
-  if (c.isFuture) return { background: "transparent", boxShadow: "inset 0 0 0 1px #F3F4F6" }
-  const todayRing = c.isToday ? ", 0 0 0 1.5px #111827" : ""
+  if (c.isFuture) return { background: "transparent", boxShadow: "inset 0 0 0 1px #252a40" }
+  const todayRing = c.isToday ? ", 0 0 0 1.5px #f3f4f9" : ""
   if (c.pct !== null) {
     const bg = c.pct === 0 ? MISSED_FILL : rampColor(c.pct)
     return { background: bg, boxShadow: todayRing ? todayRing.slice(2) : undefined }
   }
   if (c.logs > 0) {
     // Aktywność bez planu (np. po terminie programu)
-    return { background: "#FFFFFF", boxShadow: `inset 0 0 0 2px ${NAVY}${todayRing}` }
+    return { background: "transparent", boxShadow: `inset 0 0 0 2px ${NAVY}${todayRing}` }
   }
   // Brak planu albo dziś jeszcze bez aktywności
-  return { background: NO_PLAN_FILL, boxShadow: `inset 0 0 0 1px #E5E7EB${todayRing}` }
+  return { background: NO_PLAN_FILL, boxShadow: `inset 0 0 0 1px #2c314a${todayRing}` }
 }
 
 function describe(c: DayCell): string {
@@ -104,7 +104,7 @@ export function ActivityHeatmap({ days }: { days: DayCell[] }) {
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[10px] text-gray-500 max-w-[19rem]">
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block rounded-[2px]" style={{ width: 10, height: 10, background: NO_PLAN_FILL, boxShadow: "inset 0 0 0 1px #E5E7EB" }} />
+          <span className="inline-block rounded-[2px]" style={{ width: 10, height: 10, background: NO_PLAN_FILL, boxShadow: "inset 0 0 0 1px #2c314a" }} />
           brak planu
         </span>
         <span className="inline-flex items-center gap-1">
@@ -118,7 +118,7 @@ export function ActivityHeatmap({ days }: { days: DayCell[] }) {
           <span className="ml-0.5">1% → 100%</span>
         </span>
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block rounded-[2px]" style={{ width: 10, height: 10, background: "#fff", boxShadow: `inset 0 0 0 2px ${NAVY}` }} />
+          <span className="inline-block rounded-[2px]" style={{ width: 10, height: 10, background: "transparent", boxShadow: `inset 0 0 0 2px ${NAVY}` }} />
           poza planem
         </span>
       </div>

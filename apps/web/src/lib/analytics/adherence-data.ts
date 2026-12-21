@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
+import { loadExerciseNames } from "@/lib/exercise-names"
 import {
   computePatientAdherence,
   type AdherenceLogInput,
@@ -10,8 +11,6 @@ import {
 /** Supabase zwraca max 1000 wierszy na zapytanie — logi czytamy stronami. */
 const PAGE = 1000
 const MAX_LOGS = 20_000
-
-type ExerciseRel = { name: string | null } | { name: string | null }[] | null
 
 /**
  * Dane do sekcji „Współpraca z programem” na profilu pacjenta (widok klinicysty).
@@ -36,13 +35,15 @@ export async function loadPatientAdherence(
     .from("patient_programs")
     .select(`
       id, name, status, start_date, end_date, updated_at, sessions_per_week,
-      patient_program_items(id, order, exercise_id, sets, reps, duration_seconds, exercises(name))
+      patient_program_items(id, order, exercise_id, sets, reps, duration_seconds)
     `)
     .eq("patient_id", patientId)
     .eq("practitioner_id", practitionerId)
     .order("start_date", { ascending: false })
 
   if (error || !programs) return null
+
+  const names = await loadExerciseNames(programs.flatMap((p) => (p.patient_program_items ?? []).map((i) => i.exercise_id)))
 
   const programInputs: AdherenceProgramInput[] = programs.map((p) => ({
     id: p.id,
@@ -57,8 +58,7 @@ export async function loadPatientAdherence(
     items: [...(p.patient_program_items ?? [])]
       .sort((a, b) => a.order - b.order)
       .map((it) => {
-        const ex = it.exercises as ExerciseRel
-        const name = (Array.isArray(ex) ? ex[0]?.name : ex?.name) ?? "Ćwiczenie"
+        const name = names.get(it.exercise_id) ?? "Ćwiczenie"
         return {
           id: it.id,
           exerciseId: it.exercise_id,

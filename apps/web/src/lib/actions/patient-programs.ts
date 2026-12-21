@@ -334,12 +334,18 @@ export async function addExerciseToPatientProgram(programId: string, patientId: 
       duration_seconds: exercise.durationSeconds,
       notes: exercise.notes || null,
     })
-    .select(`id, order, sets, reps, duration_seconds, notes, exercises(id, name, thumbnail_url, body_part)`)
+    .select(`id, order, sets, reps, duration_seconds, notes`)
     .single()
 
   if (error) throw new Error(error.message)
+  // Przez klienta serwisowego: RLS ukrywa ćwiczenia z biblioteki ogólnej.
+  const { data: ex } = await createServiceClient()
+    .from("exercises")
+    .select("id, name, thumbnail_url, body_part")
+    .eq("id", exercise.exerciseId)
+    .maybeSingle()
   revalidatePath(`/pacjenci/${patientId}`)
-  return data
+  return { ...data, exercises: ex }
 }
 
 export async function removePatientProgramItem(itemId: string, patientId: string) {

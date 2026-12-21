@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
 import { ProgramBuilderButton } from "@/components/exercises/ProgramBuilderButton"
 import { ProgramBuilderPanel } from "@/components/exercises/ProgramBuilderPanel"
 
-const ACCENT = "#D8323C"
+const ACCENT = "#5488ee"
 
 const navItems = [
   { href: "/dzis", label: "Dziś", short: "Dziś", icon: LayoutDashboard },
@@ -77,7 +77,7 @@ export function Topbar({ userName }: TopbarProps) {
       {/* Desktop / tablet: sidebar */}
       <aside
         aria-label="Nawigacja"
-        className="hidden md:flex fixed inset-y-0 left-0 z-50 w-60 flex-col border-r border-white/[0.08] bg-[#150d0c]/95 backdrop-blur-md px-3 py-6"
+        className="hidden md:flex fixed inset-y-0 left-0 z-50 w-60 flex-col border-r border-white/[0.08] bg-[#0d0f1a]/95 backdrop-blur-md px-3 py-6"
       >
         <Link href="/dzis" prefetch={false} className="mb-6 flex items-center gap-2.5 px-3">
           <Image src="/logo.png" alt="" width={30} height={30} className="rounded-md bg-white/90 p-0.5" />

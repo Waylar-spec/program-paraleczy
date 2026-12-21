@@ -1,3 +1,4 @@
+import { loadExerciseNames } from "@/lib/exercise-names"
 import type { SupabaseClient } from "@supabase/supabase-js"
 import {
   computeFeedbackAlerts,
@@ -78,7 +79,7 @@ export async function loadPatientFeedback(
       .order("session_date", { ascending: true }),
     supabase
       .from("patient_exercise_feedback")
-      .select("exercise_id, program_item_id, flag, note, session_date, exercises(name)")
+      .select("exercise_id, program_item_id, flag, note, session_date")
       .eq("patient_id", patientId)
       .gte("session_date", sinceDate)
       .order("session_date", { ascending: false }),
@@ -95,13 +96,14 @@ export async function loadPatientFeedback(
     comment: s.comment,
   }))
 
+  const names = await loadExerciseNames((flags ?? []).map((f) => f.exercise_id))
   const groups = new Map<string, FlaggedExercise>()
   for (const f of flags ?? []) {
     const key = f.exercise_id ?? f.program_item_id ?? "unknown"
     const g: FlaggedExercise = groups.get(key) ?? {
       key,
       exerciseId: f.exercise_id,
-      exerciseName: one(f.exercises as { name: string } | { name: string }[] | null)?.name ?? "Usunięte ćwiczenie",
+      exerciseName: (f.exercise_id ? names.get(f.exercise_id) : undefined) ?? "Usunięte ćwiczenie",
       counts: emptyCounts(),
       total: 0,
       lastDate: f.session_date,
@@ -149,16 +151,12 @@ export async function loadFeedbackAlerts(
       .gte("session_date", sinceDate),
     supabase
       .from("patient_exercise_feedback")
-      .select("patient_id, exercise_id, program_item_id, flag, session_date, exercises(name)")
+      .select("patient_id, exercise_id, program_item_id, flag, session_date")
       .in("patient_id", ids)
       .gte("session_date", sinceDate),
   ])
 
-  const exercises = new Map<string, string>()
-  for (const f of flags ?? []) {
-    const ex = one(f.exercises as { name: string } | { name: string }[] | null)
-    if (f.exercise_id && ex?.name) exercises.set(f.exercise_id, ex.name)
-  }
+  const exercises = await loadExerciseNames((flags ?? []).map((f) => f.exercise_id))
 
   return computeFeedbackAlerts(
     sessions ?? [],

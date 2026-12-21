@@ -3,7 +3,7 @@ import type { PainDay } from "@/lib/analytics/reports"
 const W = 700
 const H = 190
 const PAD = { top: 10, right: 12, bottom: 24, left: 28 }
-const NAVY = "#0F4C81"
+const NAVY = "#2d6ae0"
 const ORANGE = "#e05c2a"
 
 function dayIndex(from: string, day: string) {

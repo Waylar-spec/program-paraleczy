@@ -1061,7 +1061,7 @@ export async function buildPatientExportCsv(
       : []
 
     const csv = toCsv(
-      ["Data i godzina", "Program", "Ćwiczenie", "Strona", "Wykonane serie", "Wykonane powtórzenia", "Ból przed (0–10)", "Ból po (0–10)", "Notatka pacjenta"],
+      ["Data i godzina", "Program", "Ćwiczenie", "Strona", "Wykonane serie", "Wykonane powtórzenia", "Ból przed (0–10)", "Ból po całej sesji (0–10)", "Notatka pacjenta"],
       logs.map((l) => {
         const info = l.program_item_id ? itemInfo.get(l.program_item_id) : undefined
         return [

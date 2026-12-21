@@ -43,14 +43,14 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
       >
         {[0, 50, 100].map((g) => (
           <g key={g}>
-            <line x1={LEFT} x2={W - 4} y1={y(g)} y2={y(g)} stroke="#F3F4F6" strokeWidth={1} />
+            <line x1={LEFT} x2={W - 4} y1={y(g)} y2={y(g)} stroke="#252a40" strokeWidth={1} />
             <text x={LEFT - 6} y={y(g) + 3} textAnchor="end" fontSize={10} fill="#9CA3AF">
               {g}%
             </text>
           </g>
         ))}
         <line x1={LEFT} x2={W - 4} y1={y(TARGET)} y2={y(TARGET)} stroke="#9CA3AF" strokeWidth={1} strokeDasharray="3 3" />
-        <text x={W - 6} y={y(TARGET) - 3} textAnchor="end" fontSize={9} fill="#6B7280">
+        <text x={W - 6} y={y(TARGET) - 3} textAnchor="end" fontSize={9} fill="#949ab2">
           cel {TARGET}%
         </text>
 
@@ -67,7 +67,7 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
                 y={TOP}
                 width={slot}
                 height={plotH}
-                fill={active ? "#F3F4F6" : "transparent"}
+                fill={active ? "#252a40" : "transparent"}
                 onMouseEnter={() => setHover(i)}
               >
                 <title>{describe(w)}</title>
@@ -84,7 +84,7 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
                 <line x1={x} x2={x + barW} y1={y(0) - 1} y2={y(0) - 1} stroke="#EF4444" strokeWidth={2} pointerEvents="none" />
               )}
               {w.pct === null && (
-                <text x={cx} y={y(0) - 4} textAnchor="middle" fontSize={10} fill="#D1D5DB" pointerEvents="none">
+                <text x={cx} y={y(0) - 4} textAnchor="middle" fontSize={10} fill="#7b8099" pointerEvents="none">
                   –
                 </text>
               )}

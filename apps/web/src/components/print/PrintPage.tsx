@@ -110,8 +110,8 @@ export function PrintPage({ title, subtitle, patientName, practitioner, items, c
         </div>
 
         {/* Program title accent bar */}
-        <div className="border-t-2 border-[#e05c2a] mt-3 pt-2 mb-6">
-          <p className="text-[15px] font-bold text-[#e05c2a] tracking-wide uppercase">{title}</p>
+        <div className="border-t-2 border-[#2d6ae0] mt-3 pt-2 mb-6">
+          <p className="text-[15px] font-bold text-[#2d6ae0] tracking-wide uppercase">{title}</p>
           {subtitle && <p className="text-[11px] text-gray-400 mt-0.5">{subtitle}</p>}
         </div>
 
@@ -133,7 +133,7 @@ export function PrintPage({ title, subtitle, patientName, practitioner, items, c
               >
                 {/* Params right-aligned */}
                 {params && (
-                  <p className="text-right text-[11px] text-[#e05c2a] font-medium mb-1">{params}</p>
+                  <p className="text-right text-[11px] text-[#2d6ae0] font-medium mb-1">{params}</p>
                 )}
 
                 <div className="flex gap-4">
@@ -184,7 +184,7 @@ export function PrintPage({ title, subtitle, patientName, practitioner, items, c
                     )}
 
                     {item.notes && (
-                      <p className="text-[12px] text-gray-500 italic mt-1.5 leading-relaxed border-l-2 border-[#e05c2a] pl-2">
+                      <p className="text-[12px] text-gray-500 italic mt-1.5 leading-relaxed border-l-2 border-[#2d6ae0] pl-2">
                         {item.notes}
                       </p>
                     )}
@@ -204,7 +204,7 @@ export function PrintPage({ title, subtitle, patientName, practitioner, items, c
             <div className="space-y-1">
               {content.map((c) => (
                 <div key={c.id} className="flex items-center gap-2">
-                  <FileText size={11} className="text-[#e05c2a] shrink-0" />
+                  <FileText size={11} className="text-[#2d6ae0] shrink-0" />
                   <span className="text-[12px] text-gray-700">{c.name}</span>
                   {(c.file_url || c.external_url) && (
                     <span className="text-[11px] text-gray-400">— {c.file_url ?? c.external_url}</span>
@@ -217,7 +217,7 @@ export function PrintPage({ title, subtitle, patientName, practitioner, items, c
 
         {/* ── Footer ─────────────────────────────────────────────────────────── */}
         <div className="mt-8 pt-3 border-t border-gray-200 flex items-center justify-between">
-          <p className="text-[11px] text-[#e05c2a] font-medium">{title}</p>
+          <p className="text-[11px] text-[#2d6ae0] font-medium">{title}</p>
           <p className="text-[11px] text-gray-400">wydrukowane dnia {printedAt}</p>
         </div>
       </div>

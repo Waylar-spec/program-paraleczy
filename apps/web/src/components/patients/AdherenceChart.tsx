@@ -176,7 +176,7 @@ export function AdherenceChart({ data }: Props) {
           <p className="text-xs text-gray-400 mb-2">Aktywność — ostatnie 30 dni</p>
           <ResponsiveContainer width="100%" height={160}>
             <BarChart data={chartData} barSize={8} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#252a40" />
               <XAxis
                 dataKey="date"
                 tickFormatter={(val, idx) => formatXTick(val, idx)}
@@ -193,8 +193,8 @@ export function AdherenceChart({ data }: Props) {
                   width={28}
                 />
               )}
-              <Tooltip content={<CustomTooltip />} cursor={{ fill: "#f3f4f6" }} />
-              <Bar dataKey="done" fill="#1e3a5f" radius={[3, 3, 0, 0]} />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: "#252a40" }} />
+              <Bar dataKey="done" fill="#2d6ae0" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

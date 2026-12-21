@@ -80,7 +80,7 @@ type Step =
 
 type TalkKind = "welcome" | "outro"
 const TALK: Record<TalkKind, { url: string; dur: number }> = {
-  welcome: { url: "/audio/system/powitanie.mp3", dur: 23 },
+  welcome: { url: "/audio/system/powitanie-2.mp3", dur: 10 },
   outro: { url: "/audio/system/zakonczenie.mp3", dur: 17 },
 }
 
@@ -148,10 +148,12 @@ function doseOf(item: PlayerItem) {
   return [`${sets} ${setsWord(sets)}`, work].filter(Boolean).join(" · ")
 }
 
-/** The short figure inside an idle card's ring. */
-function ringFigureOf(item: PlayerItem) {
+/** The short figure inside an idle card's ring: the time of one set, or the
+ * reps when the patient paces those sets themselves. */
+function ringFigureOf(item: PlayerItem, auto: boolean) {
   const reps = item.reps && item.reps > 0 ? item.reps : null
   const hold = item.duration_seconds && item.duration_seconds > 0 ? item.duration_seconds : null
+  if (auto && !hold) return fmt(repSetSeconds(reps, exOf(item), item.notes))
   if (reps && (!hold || reps > 1)) return `${reps}×`
   if (hold) return fmt(hold)
   return "–"
@@ -506,11 +508,12 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
         // never starts mid-sentence and the countdown never talks over it.
         const cueLeft = sounds.cueLeft()
         if (cueLeft !== null) {
+          // Only a known length may stretch the step: guessing while the file
+          // loads used to leave a 23 s welcome showing 0:41 for good.
           const needed = e + Math.min(cueLeft, 40) + tail
-          if (needed > (prepDurRef.current[stepIdxRef.current] ?? dur)) {
-            const stretched = Number.isFinite(needed) ? needed : dur
-            prepDurRef.current[stepIdxRef.current] = stretched
-            setPrepDur({ step: stepIdxRef.current, dur: stretched })
+          if (Number.isFinite(cueLeft) && needed > (prepDurRef.current[stepIdxRef.current] ?? dur)) {
+            prepDurRef.current[stepIdxRef.current] = needed
+            setPrepDur({ step: stepIdxRef.current, dur: needed })
           }
           // Still loading (duration unknown): hold before the countdown.
           if (!Number.isFinite(cueLeft) && dur - e <= tail) e = elapsedRef.current
@@ -519,6 +522,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
       }
 
       const timedReps = s.kind === "work" && s.mode === "reps" && dur !== null
+      if (s.kind === "work" && s.mode === "time") dur = Math.max(s.dur, prepDurRef.current[stepIdxRef.current] ?? 0)
       if (timedReps && dur !== null) {
         dur = Math.max(dur, prepDurRef.current[stepIdxRef.current] ?? 0)
         // The first set starts counting once the instruction has been heard.
@@ -602,11 +606,11 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     goTo(target, false)
   }
   const advance = () => goTo(stepIdxRef.current + 1, true)
-  /** Slower today: the current set of reps gets more time. */
+  /** Slower today, or a longer hold: the current set gets more time. */
   const extendSet = () => {
     const i = stepIdxRef.current
     const s = steps[i]
-    if (s.kind !== "work" || s.mode !== "reps" || !s.dur) return
+    if (s.kind !== "work" || s.mode === "hold" || !s.dur) return
     const next = Math.max(s.dur, prepDurRef.current[i] ?? 0) + EXTEND_SEC
     prepDurRef.current[i] = next
     firedRef.current.delete(`${i}:last10`)
@@ -650,17 +654,17 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
       name: e?.name ?? "Ćwiczenie",
       still: stillOf(e),
       idleLabel: doseOf(it),
-      idleRing: ringFigureOf(it),
+      idleRing: ringFigureOf(it, autoTempo),
       sets: Math.max(1, it.sets ?? 1),
     }
-  }), [items])
+  }), [items, autoTempo])
   const carouselItems = useMemo<CarouselItem[]>(() => [
     { id: "__welcome", name: "Witaj w programie", still: null, icon: "hello", idleLabel: "Wstęp", idleRing: "", sets: 1 },
     ...exerciseCards,
     { id: "__outro", name: "Podsumowanie", still: null, icon: "finish", idleLabel: "Zakończenie", idleRing: "", sets: 1 },
   ], [exerciseCards])
   const baseDur = step ? stepDur(step) : null
-  const dur = baseDur !== null && (step?.kind === "prep" || step?.kind === "talk" || (step?.kind === "work" && step.mode === "reps")) && prepDur?.step === stepIdx ? Math.max(baseDur, prepDur.dur) : baseDur
+  const dur = baseDur !== null && (step?.kind === "prep" || step?.kind === "talk" || (step?.kind === "work" && step.mode !== "hold")) && prepDur?.step === stepIdx ? Math.max(baseDur, prepDur.dur) : baseDur
   const left = dur !== null ? Math.max(0, dur - elapsed) : 0
   const frac = dur ? Math.min(1, elapsed / dur) : 0
 
@@ -742,7 +746,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
 
   // ═══ Running ═══
 
-  const setLabel = (s: WorkStep) => (s.sets > 1 ? `Seria ${s.set} z ${s.sets}` : "Aktualna pozycja")
+  const setLabel = (s: WorkStep) => (s.sets > 1 ? `Seria ${s.set} z ${s.sets}` : s.mode === "reps" ? "1 seria" : "Aktualna pozycja")
   let view: ActiveCardView
   if (step.kind === "talk") {
     view = {
@@ -779,11 +783,11 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     }
   } else if (step.mode === "reps") {
     view = {
-      label: listening ? "Posłuchaj instrukcji" : setLabel(step),
+      label: listening ? "Posłuchaj instrukcji" : dur !== null && step.reps ? `${setLabel(step)} · ${step.reps} powt.` : setLabel(step),
       labelColor: P.accent,
       ringProgress: dur !== null ? frac : step.set / step.sets,
       ringColor: P.accent,
-      ringContent: step.reps ? `${step.reps}×` : fmt(dur !== null ? left : elapsed),
+      ringContent: dur !== null ? fmt(left) : step.reps ? `${step.reps}×` : fmt(elapsed),
       segments: dur === null && step.sets > 1 ? Array.from({ length: step.sets - 1 }, (_, i) => (i + 1) / step.sets) : undefined,
     }
   } else {
@@ -791,6 +795,12 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   }
 
   const trackFrac = dur !== null ? frac : step.kind === "work" ? (step.set - 1) / step.sets : 0
+
+  const extendButton = (
+    <button type="button" onClick={extendSet} className="h-12 px-3.5 rounded-full text-[14.5px] font-semibold tabular-nums whitespace-nowrap transition active:scale-[0.97] shrink-0" style={{ background: P.chip }} aria-label={`Dodaj ${EXTEND_SEC} sekund`}>
+      +{EXTEND_SEC} s
+    </button>
+  )
 
   let action: ReactNode
   if (step.kind === "talk") {
@@ -802,9 +812,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   } else if (step.kind === "work" && step.mode === "reps" && step.dur) {
     action = (
       <div className="w-full flex items-center justify-center gap-2.5">
-        <button type="button" onClick={extendSet} className="h-12 px-3.5 rounded-full text-[14.5px] font-semibold tabular-nums whitespace-nowrap transition active:scale-[0.97] shrink-0" style={{ background: P.chip }} aria-label={`Dodaj ${EXTEND_SEC} sekund`}>
-          +{EXTEND_SEC} s
-        </button>
+        {extendButton}
         <button type="button" onClick={advance} className="h-12 px-4 rounded-full text-[14.5px] font-semibold whitespace-nowrap flex items-center justify-center gap-1.5 transition active:scale-[0.97]" style={{ background: P.chip }}>
           <Check size={17} strokeWidth={2.8} /> Już zrobione
         </button>
@@ -832,7 +840,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     // Timed set: the clock runs on its own, but the patient can finish the set
     // early and still have it counted (the skip arrow doesn't count it).
     const doneEarly = (
-      <button type="button" onClick={advance} className="h-12 px-5 rounded-full text-[14.5px] font-semibold flex items-center justify-center gap-2 transition active:scale-[0.97] shrink-0" style={{ background: P.chip }}>
+      <button type="button" onClick={advance} className="h-12 px-4 rounded-full text-[14.5px] font-semibold whitespace-nowrap flex items-center justify-center gap-1.5 transition active:scale-[0.97] shrink-0" style={{ background: P.chip }}>
         <Check size={17} strokeWidth={2.8} /> {step.set < step.sets ? "Seria zrobiona" : "Zrobione"}
       </button>
     )
@@ -843,7 +851,12 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
         </p>
         {doneEarly}
       </div>
-    ) : doneEarly
+    ) : (
+      <div className="w-full flex items-center justify-center gap-2.5">
+        {extendButton}
+        {doneEarly}
+      </div>
+    )
   }
 
   const iconBtn = "w-11 h-11 rounded-full flex items-center justify-center shrink-0 active:bg-white/10 transition-colors"
