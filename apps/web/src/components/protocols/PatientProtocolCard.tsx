@@ -43,6 +43,8 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId }: Props) {
   const [confirmAdvance, setConfirmAdvance] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  // Oś faz: pierwsze kliknięcie tylko zaznacza fazę, drugie ją zmienia (chroni przed przypadkowym kliknięciem)
+  const [confirmPhaseId, setConfirmPhaseId] = useState<string | null>(null)
   const menuRef = useRef<HTMLDivElement>(null)
 
   // ── Custom name editing ───────────────────────────────────────────────────
@@ -85,7 +87,18 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId }: Props) {
     }
   }
 
+  function handleTimelineClick(phaseId: string, phaseName: string) {
+    if (confirmPhaseId !== phaseId) {
+      setConfirmPhaseId(phaseId)
+      setTimeout(() => setConfirmPhaseId((cur) => (cur === phaseId ? null : cur)), 3000)
+      return
+    }
+    setConfirmPhaseId(null)
+    handleSetPhase(phaseId, phaseName)
+  }
+
   async function handleSetPhase(phaseId: string, phaseName: string) {
+    if (loading) return
     setLoading(true)
     setMenuOpen(false)
     try {
@@ -297,10 +310,12 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId }: Props) {
             return (
               <div key={phase.id} className="flex items-center gap-1.5 shrink-0">
                 <button
-                  onClick={() => handleSetPhase(phase.id, phase.name)}
+                  onClick={() => handleTimelineClick(phase.id, phase.name)}
                   disabled={loading || isCurrent}
                   className={`flex items-center gap-1.5 px-2 py-1 rounded-md text-xs transition-colors ${
-                    isCurrent
+                    confirmPhaseId === phase.id
+                      ? "bg-navy-500 text-white font-medium"
+                      : isCurrent
                       ? "bg-navy-50 text-navy-700 font-medium cursor-default"
                       : isDone
                       ? "text-gray-400 hover:bg-gray-100 hover:text-gray-600"
@@ -315,8 +330,8 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId }: Props) {
                   ) : (
                     <Circle size={12} className="shrink-0" />
                   )}
-                  <span>{phase.name}</span>
-                  <span className="text-gray-400 font-normal">({phase.duration_weeks}t)</span>
+                  <span>{confirmPhaseId === phase.id ? `Przejść do: ${phase.name}?` : phase.name}</span>
+                  {confirmPhaseId !== phase.id && <span className="text-gray-400 font-normal">({phase.duration_weeks}t)</span>}
                 </button>
                 {i < phases.length - 1 && (
                   <ChevronRight size={10} className="text-gray-300 shrink-0" />
