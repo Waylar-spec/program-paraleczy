@@ -28,6 +28,11 @@ Razem: 130 ćwiczeń — 🔴 2, A 10, B 42, C 76.
 Priorytet od góry, bo pierwsze fazy nie mają prawie żadnych Twoich nagrań:
 Aktywny wspomagany zakres ruchu — unoszenie · Rotacja zewnętrzna bierna (kij) · Izometryczna ER w leżeniu · IR izometryczna przy ścianie · Wahadło Codmana · Ustawienie łopatki · Zginanie i prostowanie łokcia · Ściskanie piłki · Kręgi nadgarstka · Rotacja wewnętrzna z gumą · Diagonale PNF D2 · Rotacja zewnętrzna w odwiedzeniu 90° · Rozciąganie kapsułki tylnej · Rozciąganie ręka za plecami · Propriocepcja barku · Plyometria barku
 
+## Złamany nadgarstek — używane w protokole, a film nie jest Twój
+
+W fazach 1–2 nie ma ani jednego Twojego nagrania. Od góry według ważności:
+Tendon Gliding · Opozycja kciuka · Pronacja / supinacja przedramienia · Kręgi nadgarstka · Ściskanie piłki · Elbow Flexion/Extension ROM (bez filmu) · Rozciąganie zginaczy nadgarstka · Koncentryczno-ekscentryczny wyprost nadgarstka · Ekscentryczno-koncentryczne zgięcie nadgarstka · Oporowana pronacja · Oporowana supinacja · Spacer farmera
+
 ## Nowe — brakuje ich w bibliotece
 
 | Ćwiczenie | Gdzie wejdzie | Jak wygląda ruch |
@@ -35,6 +40,11 @@ Aktywny wspomagany zakres ruchu — unoszenie · Rotacja zewnętrzna bierna (kij
 | **Ślizg dłoni po stole (table slide)** | Artroskopia barku: odbarczenie F1, stożek F2 | Usiądź przy stole, obie dłonie na ściereczce. Pochyl tułów i pozwól dłoniom odjechać do przodu, bark zostaje luźny. |
 | **Unoszenie ręki z kijem w leżeniu** | Artroskopia barku: wszystkie, F1–F3 | Leżąc na plecach, trzymaj kij oburącz. Zdrowa ręka prowadzi operowaną w górę i z powrotem. |
 | **Ustawianie łopatki w temblaku** | Artroskopia barku: stożek i Bankart, F1 | Ręka w temblaku. Mały ruch łopatek do tyłu i w dół, 5 s, bez ruchu w barku. |
+| **Wspięcie na palce obunóż na podłodze** ⬅ wpis już jest w bibliotece, bez filmu | Zerwany Achilles F3–F4, złamana kostka F2 | Przy blacie, płaska podłoga (nie stopień!). Obie pięty w górę, powoli w dół. |
+| **Wspięcie na palce w siadzie** ⬅ wpis już jest, bez filmu | Zerwany Achilles F2–F3 | Na krześle, stopy płasko. Pięty w górę, 2 s, powoli w dół. |
+| **Zginanie i prostowanie nadgarstka (bez ciężaru)** ⬅ wpis już jest, bez filmu | Złamany nadgarstek F2 | Przedramię na stole, dłoń poza krawędzią. Góra 5 s, dół 5 s. |
+| **Podpór dłoni na blacie** ⬅ wpis już jest, bez filmu | Złamany nadgarstek F3 | Dłoń płasko na stole, łokieć prosty, powoli przenieś ciężar ciała na 5–10 s. |
+| **Unoszenie ręki nad głowę** ⬅ wpis już jest, bez filmu | Złamany nadgarstek F1 | Siad, ręka przodem w górę i powoli w dół, potem bokiem. |
 | **Ekscentryczne opuszczanie pięty — kolano ugięte** | Achilles F2, shin splints F2 | Stań przodem stóp na schodku, kolano lekko ugięte przez cały ruch. Wejdź obiema nogami, opuść piętę na jednej przez 3 s. |
 | **Wspięcie na palce z ręcznikiem pod palcami (Rathleff)** | Rozcięgno podeszwowe F2 | Zwinięty ręcznik pod palcami na schodku. 3 s w górę, 2 s pauza, 3 s w dół. |
 | **Kolano do ściany (mobilność kostki)** | Skręcenie kostki F1–F2 | Stopa przy ścianie, pięta na podłodze. Dosuń kolano do ściany bez odrywania pięty, stopniowo odsuwaj stopę. |

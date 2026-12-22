@@ -188,6 +188,95 @@ export const GUIDES = [
       "silny ból, który nie słabnie po lekach",
     ],
   },
+  // ── PO URAZACH (po operacji lub bez: `uraz` zmienia nagłówek tabeli i tekst o układzie nerwowym) ──
+  {
+    match: "Zerwanie Ścięgna Achillesa",
+    uraz: true,
+    region: "stopa",
+    prom: "FAAM — Funkcja Stopy i Kostki",
+    pdfs: [],
+    about:
+      "Ścięgno Achillesa łączy łydkę z piętą i daje siłę do wybicia przy każdym kroku. Po zerwaniu może się zrosnąć po szyciu albo bez operacji, w specjalnym bucie. W obu przypadkach najważniejsze jest to samo: nie rozciągnąć ścięgna, zanim się zrośnie, i potem cierpliwie odbudować siłę łydki.",
+    facts: [
+      "Nie rozciągaj łydki. Zrośnięte „na długo” ścięgno na stałe osłabia wybicie.",
+      "Najwięcej ponownych zerwań zdarza się w pierwszych tygodniach po odstawieniu buta: uważaj na schodach i mokrej podłodze.",
+      "Bieganie zwykle po ok. 6 miesiącach, sport z nagłymi startami po 9–12 miesiącach.",
+    ],
+    limits: [
+      ["Tyg. 0–2", "Odpoczynek z nogą w górze, ćwiczenia uda, bioder i brzucha.", "Zdejmowania szyny, ruszania stopą i stawania na nodze bez zgody lekarza."],
+      ["Tyg. 3–6", "Obciążanie w bucie z klinami, tyle ile pozwolił lekarz.", "Przyciągania palców do siebie powyżej kąta prostego i stawania bez buta."],
+      ["Tyg. 7–12", "Stopniowe wyjście z buta, podkładka pod piętę, wspięcia obunóż na podłodze.", "Chodzenia boso, rozciągania łydki, wspięć na stopniu, szybkiego marszu."],
+      ["Tyg. 13–24", "Mocniejszy trening, wspięcia na jednej nodze.", "Biegania, skoków, nagłych startów, opuszczania pięty poniżej stopnia."],
+    ],
+    limitsNote: "Bez operacji but odstawia się zwykle później, ok. 10–11 tygodni od urazu. Kliny, obciążanie i leki przeciwzakrzepowe ustala lekarz, a jego zalecenia są ważniejsze niż ta tabela.",
+    pain: BOL_PO_OPERACJI,
+    needs: ["podkładki pod piętę do zwykłych butów", "osłona na but lub gips pod prysznic", "stabilny blat do podparcia", "guma oporowa, najlżejsza (od 7. tygodnia)"],
+    redFlags: [
+      "„strzał” lub nagły ból w łydce, brak siły do wspięcia na palce — jedź na SOR",
+      "ból, obrzęk i ocieplenie łydki; przy duszności lub bólu w klatce dzwoń pod 112",
+      "gips lub but uciska, palce są zimne, sine lub drętwe",
+      "gorączka, wyciek lub narastające zaczerwienienie rany",
+    ],
+  },
+  {
+    match: "Złamanie Kostki",
+    uraz: true,
+    region: "stopa",
+    prom: "FAAM — Funkcja Stopy i Kostki",
+    pdfs: [],
+    about:
+      "Kość zrasta się zwykle ok. 6 tygodni, niezależnie od tego, czy trzyma ją płytka, czy gips lub but. Kostka po unieruchomieniu jest sztywna, słaba i puchnie wieczorem. To normalne i mija dzięki ruchowi, sile i czasowi.",
+    facts: [
+      "Ile obciążać nogę, decyduje lekarz. Stabilne złamania często od razu w bucie, po operacji bywa różnie.",
+      "Obrzęk może wracać wieczorem nawet przez 6 miesięcy.",
+      "Równowaga i siła łydki są tak samo ważne jak zrośnięta kość, bo chronią przed kolejnym urazem.",
+    ],
+    limits: [
+      ["Tyg. 0–6", "Noga w górze, ćwiczenia uda i bioder, ruch stopy, gdy lekarz pozwoli.", "Stawania bez buta lub ortezy i większego obciążania, niż zalecił lekarz."],
+      ["Tyg. 7–12", "Odstawianie buta i kul, rozciąganie łydki, wspięcia obunóż.", "Biegania, skoków i chodzenia po nierównym terenie."],
+      ["Tyg. 13–16", "Mocniejszy trening na jednej nodze, schody.", "Biegania, skoków i sportu kontaktowego."],
+      ["Tyg. 17–20", "Małe skoki obunóż, szybki marsz.", "Biegania i sportu z nagłymi zwrotami."],
+    ],
+    limitsNote: "Tabela dotyczy głównie kostki po operacji. Stabilne złamanie bez operacji goi się szybciej i często pozwala wrócić do sportu po 8–12 tygodniach. Zalecenia lekarza są ważniejsze niż ta tabela.",
+    pain: BOL_PO_OPERACJI,
+    needs: ["poduszki, żeby trzymać nogę wyżej", "zimny okład i ściereczka", "stabilny blat do podparcia", "guma oporowa i niski stopień (od 7. tygodnia)"],
+    redFlags: [
+      "ból, obrzęk i ocieplenie łydki; przy duszności lub bólu w klatce dzwoń pod 112",
+      "gips lub but uciska, palce są zimne, sine lub drętwe",
+      "gorączka, wyciek lub narastające zaczerwienienie rany",
+      "nagłe nasilenie bólu lub nowe zniekształcenie kostki",
+    ],
+  },
+  {
+    match: "Złamanie Nadgarstka",
+    uraz: true,
+    region: "reka",
+    prom: "QuickDASH — Kończyna górna (skrócony)",
+    pdfs: [],
+    about:
+      "Najczęściej łamie się koniec kości promieniowej, tuż przy nadgarstku, po upadku na wyprostowaną rękę. Kość zrasta się w ok. 6 tygodni w gipsie albo na płytce. Zdjęcie gipsu to początek powrotu do sprawności, a nie jego koniec.",
+    facts: [
+      "Ruszaj palcami, łokciem i barkiem od pierwszego dnia, żeby nie zesztywniały.",
+      "Sztywność i osłabienie po gipsie są normalne i mogą ustępować przez wiele miesięcy.",
+      "Krótko, ale często: kilka małych sesji dziennie działa lepiej niż jedna długa.",
+    ],
+    limits: [
+      ["Tyg. 0–5", "Ruch palców, łokcia i barku, lekkie czynności.", "Dźwigania, mocnego ściskania, podpierania się i prowadzenia auta."],
+      ["Tyg. 6–8", "Ruch nadgarstka we wszystkich kierunkach, lekkie prace domowe.", "Podpierania się na dłoni, dźwigania i dociągania na siłę."],
+      ["Tyg. 9–12", "Rozciąganie, lekkie ciężarki, oparcie dłoni o stół.", "Pompek, ciężkich zakupów i sportu kontaktowego."],
+      ["Od 13. tyg.", "Podpór na podłodze, większe ciężary, stopniowo sport.", "Pracy z dużym ciężarem i sportu kontaktowego bez zgody lekarza."],
+    ],
+    limitsNote: "Po operacji płytką ruch nadgarstka zaczyna się zwykle wcześniej, ok. 2 tygodnie po zabiegu. Złamanie wchodzące do stawu: podpór dopiero po 10–12 tygodniach. Zalecenia lekarza są ważniejsze niż ta tabela.",
+    pain: BOL_PO_OPERACJI,
+    needs: ["ciepły ręcznik lub termofor przed ćwiczeniami", "bardzo miękka piłka", "mała butelka wody lub ciężarek 0,5–1 kg (od 9. tygodnia)", "stabilny stół"],
+    redFlags: [
+      "gips uciska, palce są sine, zimne albo nie możesz nimi ruszać",
+      "narastające drętwienie lub mrowienie palców",
+      "bardzo silny ból, a skóra jest napięta, spocona lub zmienia kolor",
+      "kciuk nagle przestał się prostować",
+      "gorączka, wyciek lub zaczerwienienie rany",
+    ],
+  },
   // ── BARK ────────────────────────────────────────────────────────────────
   {
     match: "Impingement + Tendinopatia Stożka",

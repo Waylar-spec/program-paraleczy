@@ -106,7 +106,7 @@ table.lim { width: 100%; border-collapse: collapse; font-size: 9.3pt; margin: 6p
 ${g.limits ? alarm : ""}
 ${
     g.limits
-      ? `<div class="neuro"><b>Operacja, układ nerwowy i ćwiczenia</b>Po operacji układ nerwowy włącza ochronę: napina jedne mięśnie i wyłącza inne. Na początku ta ochrona jest potrzebna, bo daje tkankom czas na gojenie. Później bywa, że trzyma dłużej, niż trzeba. Wtedy na wizytach pracuję metodą P-DTR, żeby ją wyciszyć, a ćwiczenia utrwalają prawidłowy ruch. Dlatego regularność jest ważniejsza niż intensywność.</div>`
+      ? `<div class="neuro"><b>${g.uraz ? "Uraz" : "Operacja"}, układ nerwowy i ćwiczenia</b>Po ${g.uraz ? "urazie" : "operacji"} układ nerwowy włącza ochronę: napina jedne mięśnie i wyłącza inne. Na początku ta ochrona jest potrzebna, bo daje tkankom czas na gojenie. Później bywa, że trzyma dłużej, niż trzeba. Wtedy na wizytach pracuję metodą P-DTR, żeby ją wyciszyć, a ćwiczenia utrwalają prawidłowy ruch. Dlatego regularność jest ważniejsza niż intensywność.</div>`
       : `<div class="neuro"><b>Dlaczego praca z układem nerwowym + ćwiczenia</b>Ból i ograniczony ruch to nie tylko stan tkanek — to także decyzja układu nerwowego, który włącza ochronę: napina jedne mięśnie, wyłącza inne. Bywa, że trzyma ją dłużej, niż trzeba, np. przez stary uraz, bliznę albo przeciążenie w zupełnie innym miejscu. Na wizytach pracuję metodą P-DTR: szukam tych źródeł i wyłączam niepotrzebną ochronę. Ćwiczenia z programu utrwalają zmianę — przecierają nową, prawidłową drogę ruchu. Dlatego regularność jest ważniejsza niż intensywność.</div>`
   }
 
@@ -120,7 +120,7 @@ ${p.phases
 
 ${
     g.limits
-      ? `<div style="break-inside:avoid"><h2>Co wolno, a czego jeszcze nie</h2><table class="lim"><thead><tr><th>Czas od operacji</th><th>Możesz</th><th>Jeszcze unikaj</th></tr></thead><tbody>${g.limits.map((l) => `<tr>${l.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>${g.limitsNote ? `<p style="color:#52606d;font-size:9.3pt">${esc(g.limitsNote)}</p>` : ""}</div>`
+      ? `<div style="break-inside:avoid"><h2>Co wolno, a czego jeszcze nie</h2><table class="lim"><thead><tr><th>${g.uraz ? "Czas od urazu lub operacji" : "Czas od operacji"}</th><th>Możesz</th><th>Jeszcze unikaj</th></tr></thead><tbody>${g.limits.map((l) => `<tr>${l.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>${g.limitsNote ? `<p style="color:#52606d;font-size:9.3pt">${esc(g.limitsNote)}</p>` : ""}</div>`
       : ""
   }
 <div style="break-inside:avoid"><h2>Ile bólu jest w porządku?</h2>
