@@ -23,10 +23,18 @@ Razem: 130 ćwiczeń — 🔴 2, A 10, B 42, C 76.
 | 9 | **Spacer farmera (Farmer's Carry)** _(Farmer's Carry)_ | Całe ciało | 6 | 2 | youtube |  |
 | 10 | **Step Down (eccentric)** _(Step down)_ | Kolano | 7 | 0 | physitrack | Ekscentryczne schodzenie ze stopnia na jednej nodze. Wzmacnia mięsień czworogłowy w fazie hamowania — ćwiczenie funkcjonalne po rekonstrukcji ACL i skokach. |
 
+## Po artroskopii barku — używane w protokołach, a film jest z Physitracka
+
+Priorytet od góry, bo pierwsze fazy nie mają prawie żadnych Twoich nagrań:
+Aktywny wspomagany zakres ruchu — unoszenie · Rotacja zewnętrzna bierna (kij) · Izometryczna ER w leżeniu · IR izometryczna przy ścianie · Wahadło Codmana · Ustawienie łopatki · Zginanie i prostowanie łokcia · Ściskanie piłki · Kręgi nadgarstka · Rotacja wewnętrzna z gumą · Diagonale PNF D2 · Rotacja zewnętrzna w odwiedzeniu 90° · Rozciąganie kapsułki tylnej · Rozciąganie ręka za plecami · Propriocepcja barku · Plyometria barku
+
 ## Nowe — brakuje ich w bibliotece
 
 | Ćwiczenie | Gdzie wejdzie | Jak wygląda ruch |
 |---|---|---|
+| **Ślizg dłoni po stole (table slide)** | Artroskopia barku: odbarczenie F1, stożek F2 | Usiądź przy stole, obie dłonie na ściereczce. Pochyl tułów i pozwól dłoniom odjechać do przodu, bark zostaje luźny. |
+| **Unoszenie ręki z kijem w leżeniu** | Artroskopia barku: wszystkie, F1–F3 | Leżąc na plecach, trzymaj kij oburącz. Zdrowa ręka prowadzi operowaną w górę i z powrotem. |
+| **Ustawianie łopatki w temblaku** | Artroskopia barku: stożek i Bankart, F1 | Ręka w temblaku. Mały ruch łopatek do tyłu i w dół, 5 s, bez ruchu w barku. |
 | **Ekscentryczne opuszczanie pięty — kolano ugięte** | Achilles F2, shin splints F2 | Stań przodem stóp na schodku, kolano lekko ugięte przez cały ruch. Wejdź obiema nogami, opuść piętę na jednej przez 3 s. |
 | **Wspięcie na palce z ręcznikiem pod palcami (Rathleff)** | Rozcięgno podeszwowe F2 | Zwinięty ręcznik pod palcami na schodku. 3 s w górę, 2 s pauza, 3 s w dół. |
 | **Kolano do ściany (mobilność kostki)** | Skręcenie kostki F1–F2 | Stopa przy ścianie, pięta na podłodze. Dosuń kolano do ściany bez odrywania pięty, stopniowo odsuwaj stopę. |
