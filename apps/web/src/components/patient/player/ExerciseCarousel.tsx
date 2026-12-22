@@ -16,6 +16,8 @@ export type CarouselItem = {
   sets: number
   /** Talk cards (welcome / wrap-up) show an icon instead of a still. */
   icon?: "hello" | "finish"
+  /** Oddech ma znak Para Leczy zamiast zdjęcia. */
+  breath?: boolean
 }
 
 export type ActiveCardView = {
@@ -100,6 +102,11 @@ export function ExerciseCarousel({
             <div className="w-[52px] h-[52px] rounded-[11px] overflow-hidden shrink-0 flex items-center justify-center" style={{ background: P.thumb }}>
               {it.icon ? (
                 it.icon === "hello" ? <Hand size={22} style={{ color: P.accent }} /> : <Flag size={22} style={{ color: P.success }} />
+              ) : it.breath ? (
+                <span className="flex h-full w-full items-center justify-center bg-navy-50">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/logo.png" alt="" className="h-[68%] w-auto" />
+                </span>
               ) : it.still ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={it.still} alt="" loading="lazy" className="w-full h-full object-cover" />

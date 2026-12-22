@@ -9,10 +9,13 @@ import { VasPainModal } from "./VasPainModal"
 import { voiceUrlOf } from "./VoiceCueButton"
 import { LoopMedia, stillOf } from "./player/LoopMedia"
 import { ExerciseCarousel, type ActiveCardView, type CarouselItem } from "./player/ExerciseCarousel"
-import { playerAudio, playerAudioReady } from "./player/quickStart"
+import { playerAudio, playerAudioReady, playerBreath } from "./player/quickStart"
+import { BreathStage } from "./player/BreathStage"
+import { DEFAULT_CONFIG, breathSoundPref, planOf, saveBreathSoundPref, type BreathingConfig } from "./player/breathing"
 import { SettingSwitch } from "./player/SettingSwitch"
 import { PlayerFinish } from "./player/PlayerFinish"
 import { EasierPhaseRequest } from "./EasierPhaseRequest"
+import { saveSessionPain } from "@/lib/actions/patient-portal"
 import { SessionFeedbackForm } from "@/components/feedback/SessionFeedbackForm"
 import { GhostAction, PrimaryPill, Sheet, SheetClose } from "./player/Sheet"
 import { fmt, setsWord } from "./player/format"
@@ -29,6 +32,7 @@ export type PlayerExercise = {
   animated_gif_url?: string | null
   video_url: string | null
   exercise_type?: string | null
+  breathing_config?: BreathingConfig | null
   audio_cue_url?: string | null
   default_rest_seconds?: number | null
 }
@@ -43,15 +47,23 @@ export type PlayerItem = {
   exercises: PlayerExercise | PlayerExercise[] | null
 }
 
-/** Breathing and running/aerobic sessions have their own players. */
+/** Walks, runs and advice stay outside: the phone is in a pocket then. */
 export function isGuidedExercise(item: PlayerItem) {
   const ex = exOf(item)
   if (!ex) return false
-  return !["breathing", "running_intervals", "aerobic_session"].includes(ex.exercise_type ?? "")
+  return !["running_intervals", "aerobic_session"].includes(ex.exercise_type ?? "")
 }
 
 function exOf(item: PlayerItem): PlayerExercise | null {
   return Array.isArray(item.exercises) ? item.exercises[0] ?? null : item.exercises
+}
+
+/** The rhythm of a breathing exercise, null for anything else. */
+function breathOf(item: PlayerItem) {
+  const ex = exOf(item)
+  if (ex?.exercise_type !== "breathing") return null
+  const config = ex.breathing_config ?? DEFAULT_CONFIG
+  return { config, ...planOf(config, item.duration_seconds) }
 }
 
 // ─── Session plan ─────────────────────────────────────────────────────────────
@@ -75,6 +87,7 @@ type WorkStep =
   | { kind: "work"; ex: number; set: number; sets: number; mode: "time"; dur: number }
   | { kind: "work"; ex: number; set: number; sets: number; mode: "hold"; dur: number; reps: number; hold: number; relax: number }
   | { kind: "work"; ex: number; set: number; sets: number; mode: "reps"; reps: number | null; est: number; dur?: number }
+  | { kind: "work"; ex: number; set: 1; sets: 1; mode: "breath"; dur: number; cycle: number; cycles: number }
 type Step =
   | { kind: "prep"; ex: number; dur: number }
   | WorkStep
@@ -110,6 +123,13 @@ function buildSteps(items: PlayerItem[], auto: boolean, voice: boolean): Step[] 
   const steps: Step[] = []
   if (items.length) steps.push({ kind: "talk", talk: "welcome", ex: 0, dur: TALK.welcome.dur })
   items.forEach((item, ex) => {
+    const breath = breathOf(item)
+    if (breath) {
+      // Always a moment to sit down first, so no voice talks over the breathing.
+      steps.push({ kind: "prep", ex, dur: PREP_SEC })
+      steps.push({ kind: "work", ex, set: 1, sets: 1, mode: "breath", dur: breath.total, cycle: breath.cycle, cycles: breath.cycles })
+      return
+    }
     const sets = Math.max(1, item.sets ?? 1)
     const reps = item.reps && item.reps > 0 ? item.reps : null
     const hold = item.duration_seconds && item.duration_seconds > 0 ? item.duration_seconds : null
@@ -141,6 +161,8 @@ function buildSteps(items: PlayerItem[], auto: boolean, voice: boolean): Step[] 
 
 /** "3 serie, 10 powt." — what the clinician prescribed, in words. */
 function doseOf(item: PlayerItem) {
+  const breath = breathOf(item)
+  if (breath) return `${Math.max(1, Math.round(breath.total / 60))} min`
   const sets = Math.max(1, item.sets ?? 1)
   const reps = item.reps && item.reps > 0 ? item.reps : null
   const hold = item.duration_seconds && item.duration_seconds > 0 ? item.duration_seconds : null
@@ -151,6 +173,8 @@ function doseOf(item: PlayerItem) {
 /** The short figure inside an idle card's ring: the time of one set, or the
  * reps when the patient paces those sets themselves. */
 function ringFigureOf(item: PlayerItem, auto: boolean) {
+  const breath = breathOf(item)
+  if (breath) return fmt(breath.total)
   const reps = item.reps && item.reps > 0 ? item.reps : null
   const hold = item.duration_seconds && item.duration_seconds > 0 ? item.duration_seconds : null
   if (auto && !hold) return fmt(repSetSeconds(reps, exOf(item), item.notes))
@@ -309,6 +333,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   const [voiceOn, setVoiceOn] = useState(() => {
     try { return localStorage.getItem(VOICE_KEY) !== "0" } catch { return true }
   })
+  /** Breathing has its own sound, on even when the voice is off. */
+  const [breathSound, setBreathSound] = useState(breathSoundPref)
   /** The voice setting the session started with: switching it mid-session must
    * not reshuffle the steps under the patient. */
   const [plannedVoice] = useState(voiceOn)
@@ -359,6 +385,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   const step = steps[stepIdx]
   const ex = step ? exOf(items[step.ex]) : null
   const item = step ? items[step.ex] : null
+  const breath = useMemo(() => (item ? breathOf(item) : null), [item])
+  const breathing = phase === "running" && step?.kind === "work" && step.mode === "breath"
 
   const fireOnce = (key: string, fn: () => void) => {
     const k = `${stepIdxRef.current}:${key}`
@@ -371,7 +399,10 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     const s = steps[i]
     if (!sounds.voiceOn()) {
       // No voice: one tone when a set starts and one when it ends.
-      if (s.kind === "work" || steps[i - 1]?.kind === "work") sounds.play("chime")
+      // Breathing rings its own bells.
+      const prev = steps[i - 1]
+      const rings = (x?: Step) => x?.kind === "work" && x.mode !== "breath"
+      if (rings(s) || rings(prev)) sounds.play("chime")
     } else if (s.kind === "talk") {
       sounds.playCue(TALK[s.talk].url)
     } else if (s.kind === "prep" || opensWithCue(steps, i)) {
@@ -419,7 +450,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     setExitOpen(false)
     setInfoOpen(false)
     // Let the summary land before the pain question slides over it.
-    if (pendingFinalRef.current) setTimeout(() => setShowVas(true), 1200)
+    // Asked also when the last exercise was skipped, as long as anything was done.
+    if (pendingFinalRef.current || (kod && programId && loggedRef.current.size > 0)) setTimeout(() => setShowVas(true), 1200)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -538,6 +570,24 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     else sounds.pause()
   }
 
+  // A hidden tab stops the animation, so the breathing waits for the patient.
+  useEffect(() => {
+    if (!breathing) return
+    const onHide = () => {
+      if (document.visibilityState !== "hidden" || !playingRef.current) return
+      playingRef.current = false
+      setPlaying(false)
+    }
+    document.addEventListener("visibilitychange", onHide)
+    return () => document.removeEventListener("visibilitychange", onHide)
+  }, [breathing])
+  useEffect(() => () => playerBreath().close(), [])
+
+  const toggleBreathSound = () => {
+    setBreathSound(!breathSound)
+    saveBreathSoundPref(!breathSound)
+  }
+
   const toggleAutoTempo = () => {
     const next = !autoTempo
     setAutoTempo(next)
@@ -584,7 +634,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   const extendSet = () => {
     const i = stepIdxRef.current
     const s = steps[i]
-    if (s.kind !== "work" || s.mode === "hold" || !s.dur) return
+    if (s.kind !== "work" || s.mode === "hold" || s.mode === "breath" || !s.dur) return
     const next = Math.max(s.dur, prepDurRef.current[i] ?? 0) + EXTEND_SEC
     prepDurRef.current[i] = next
     firedRef.current.delete(`${i}:last10`)
@@ -629,7 +679,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
       still: stillOf(e),
       idleLabel: doseOf(it),
       idleRing: ringFigureOf(it, autoTempo),
-      sets: Math.max(1, it.sets ?? 1),
+      sets: breathOf(it) ? 1 : Math.max(1, it.sets ?? 1),
+      breath: !!breathOf(it),
     }
   }), [items, autoTempo])
   const carouselItems = useMemo<CarouselItem[]>(() => [
@@ -685,6 +736,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
               setHasPendingFinal(false)
               setPainGiven(pain)
               if (id) logItem(id, pain)
+              else if (kod && programId && pain !== null) saveSessionPain({ kod, programId, pain }).catch(() => {})
               if (kod && programId) setShowFeedback(true)
             }}
           />
@@ -739,6 +791,14 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
       ringProgress: 1 - holdInfo.left / phaseLen,
       ringColor: holdInfo.holding ? P.accent : P.success,
       ringContent: <span className="text-[16px]">{Math.ceil(holdInfo.left)}</span>,
+    }
+  } else if (step.mode === "breath") {
+    view = {
+      label: `Oddech ${Math.min(step.cycles, Math.floor(elapsed / step.cycle) + 1)} z ${step.cycles}`,
+      labelColor: P.accent,
+      ringProgress: frac,
+      ringColor: P.accent,
+      ringContent: fmt(left),
     }
   } else if (step.mode === "reps") {
     view = {
@@ -812,7 +872,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
       </div>
     ) : (
       <div className="w-full flex items-center justify-center gap-2.5">
-        {extendButton}
+        {step.mode === "breath" ? null : extendButton}
         {doneEarly}
       </div>
     )
@@ -859,10 +919,16 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
       </div>
 
       <div className="max-w-xl mx-auto w-full px-4 mt-3 flex items-center gap-3">
-        <button type="button" role="switch" onClick={toggleVoice} className={`${iconBtn} flex-col gap-0.5`} aria-label="Lektor" aria-checked={voiceOn} style={voiceOn ? undefined : { color: P.text2 }}>
-          {voiceOn ? <Volume2 size={20} /> : <VolumeX size={20} />}
-          <span className="text-[10px] font-medium leading-none">Lektor</span>
-        </button>
+        {(() => {
+          const on = breathing ? breathSound : voiceOn
+          const label = breathing ? "Dźwięk" : "Lektor"
+          return (
+            <button type="button" role="switch" onClick={breathing ? toggleBreathSound : toggleVoice} className={`${iconBtn} flex-col gap-0.5`} aria-label={label} aria-checked={on} style={on ? undefined : { color: P.text2 }}>
+              {on ? <Volume2 size={20} /> : <VolumeX size={20} />}
+              <span className="text-[10px] font-medium leading-none">{label}</span>
+            </button>
+          )
+        })()}
         <div className="flex-1 min-w-0 h-12 flex items-center justify-center">{action}</div>
         <button type="button" onClick={openInfo} className={iconBtn} aria-label="Jak wykonać ćwiczenie">
           <Info size={21} />
@@ -871,7 +937,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     </>
   )
 
-  const still = stillOf(ex)
+  const still = breath ? null : stillOf(ex)
 
   return (
     <div className={`fixed inset-0 z-[60] bg-black text-white flex select-none ${landscape ? "flex-row" : "flex-col"}`}>
@@ -894,7 +960,22 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
 
         {/* Footage, centred in whatever height is left */}
         <div className="relative flex-1 min-h-0 my-2" onClick={togglePlay}>
-          <LoopMedia key={step.ex} ex={ex} playing={playing} mark={step.kind !== "talk"} />
+          {breath ? (
+            <BreathStage
+              key={step.ex}
+              config={breath.config}
+              programSeconds={item.duration_seconds}
+              ready={step.kind === "prep"}
+              active={breathing}
+              playing={playing}
+              soundOn={breathSound}
+              sound={playerBreath}
+              elapsedRef={elapsedRef}
+              lastTickRef={lastTickRef}
+            />
+          ) : (
+            <LoopMedia key={step.ex} ex={ex} playing={playing} mark={step.kind !== "talk"} />
+          )}
 
           {step.kind === "prep" && (
             <div className="absolute top-2 inset-x-0 flex justify-center pointer-events-none">

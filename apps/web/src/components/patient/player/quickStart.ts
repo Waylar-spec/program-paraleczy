@@ -5,6 +5,8 @@
 // elementy żyją tutaj (poza komponentami) i odblokowuje je sam przycisk „Ćwicz teraz".
 // Przejście <Link> nie przeładowuje dokumentu, więc odblokowanie zostaje.
 
+import { BreathSound } from "./breathSound"
+
 const SILENCE = "/audio/system/cisza.mp3"
 
 let pair: { sfx: HTMLAudioElement; cue: HTMLAudioElement } | null = null
@@ -21,9 +23,14 @@ export function playerAudio() {
   return pair
 }
 
+let breath: BreathSound | null = null
+/** Dźwięk oddechówki w treningu; żyje tu z tego samego powodu co elementy audio. */
+export const playerBreath = () => (breath ??= new BreathSound())
+
 /** Wywołuj w obsłudze kliknięcia. Gra ciszę, więc wolny telefon nie odezwie się nie w porę. */
 export function unlockPlayerAudio() {
   const { sfx, cue } = playerAudio()
+  playerBreath().prime()
   ready = Promise.race([
     Promise.all([sfx, cue].map(async (a) => {
       a.src = SILENCE

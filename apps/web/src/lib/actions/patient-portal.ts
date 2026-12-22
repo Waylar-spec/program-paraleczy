@@ -108,6 +108,33 @@ export async function logExercise(params: {
   if (error) throw new Error(error.message)
 }
 
+/** Ból po treningu, w którym pacjent pominął ostatnie ćwiczenie: dopisz do ostatniego dzisiejszego wpisu. */
+export async function saveSessionPain(params: { kod: string; programId: string; pain: number }) {
+  const { kod, programId, pain } = params
+  if (!(Number.isInteger(pain) && pain >= 0 && pain <= 10)) throw new Error("Nieprawidłowe dane")
+  const supabase = createServiceClient()
+  const { data: program } = await supabase
+    .from("patient_programs")
+    .select("id, patient_id, patients!inner(access_code, archived_at)")
+    .eq("id", programId)
+    .eq("patients.access_code", kod.toUpperCase())
+    .is("patients.archived_at", null)
+    .maybeSingle()
+  if (!program) throw new Error("Nie znaleziono programu")
+  const { data: last } = await supabase
+    .from("patient_exercise_logs")
+    .select("id, pain_after")
+    .eq("patient_id", program.patient_id)
+    .eq("program_id", programId)
+    .gte("logged_at", warsawDayStartUtc())
+    .order("logged_at", { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  if (!last || last.pain_after !== null) return
+  const { error } = await supabase.from("patient_exercise_logs").update({ pain_after: pain }).eq("id", last.id)
+  if (error) throw new Error(error.message)
+}
+
 /**
  * „Już zrobione”: odhacza wszystkie ćwiczenia programu, których pacjent dziś jeszcze nie zapisał
  * (ćwiczył z pamięci albo z wydruku). Ból zapisujemy raz, przy ostatnim — tak jak po treningu w aplikacji.

@@ -16,12 +16,40 @@ export class BreathSound {
   private air!: GainNode
   private airTone!: BiquadFilterNode
   private on = true
+  private active = false
+  private restTimer: ReturnType<typeof setTimeout> | undefined
 
-  /** Musi być wywołane z kliknięcia — inaczej telefon zablokuje dźwięk. */
+  /** Musi być wywołane z kliknięcia (albo po prime()) — inaczej telefon zablokuje dźwięk. */
   start(on: boolean) {
     this.on = on
+    this.active = true
+    clearTimeout(this.restTimer)
     this.session(on)
     if (this.ctx) { void this.ctx.resume(); this.setOn(on); return }
+    this.build(on)
+  }
+
+  /** Odblokowuje dźwięk w trakcie kliknięcia i zasypia, aż trening dojdzie do oddechu. */
+  prime() {
+    if (!this.ctx) this.build(true)
+    const ctx = this.ctx
+    ctx?.resume().then(() => { if (!this.active && this.ctx === ctx) return ctx.suspend() }).catch(() => {})
+  }
+
+  /** Koniec oddechu w środku treningu: wycisz i oddaj dźwięk lektorowi. */
+  rest(completed: boolean) {
+    this.active = false
+    if (!this.ctx) return
+    if (completed) this.finish()
+    else {
+      this.glide(this.pad.gain, [[0.4, 0]])
+      this.glide(this.air.gain, [[0.3, 0]])
+    }
+    clearTimeout(this.restTimer)
+    this.restTimer = setTimeout(() => { if (!this.active) this.pause() }, completed ? 3500 : 600)
+  }
+
+  private build(on: boolean) {
     try {
       const Ctx = window.AudioContext
         ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
@@ -131,6 +159,8 @@ export class BreathSound {
   resume() { void this.ctx?.resume().catch(() => {}) }
 
   close() {
+    this.active = false
+    clearTimeout(this.restTimer)
     this.session(false)
     void this.ctx?.close().catch(() => {})
     this.ctx = null

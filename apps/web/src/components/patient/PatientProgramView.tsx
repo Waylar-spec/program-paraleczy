@@ -43,7 +43,7 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
   const allDone = items.length > 0 && doneCount === items.length
   const guidedItems = items.filter(isGuidedExercise)
   const guidedUndone = guidedItems.filter((i) => !done.has(i.id))
-  // Oddechówki, marsz i porady nie wchodzą do treningu prowadzonego — po nim prowadzimy do nich osobno.
+  // Marsz, bieg i porady nie wchodzą do treningu prowadzonego — po nim prowadzimy do nich osobno.
   const soloUndone = items.find((i) => !isGuidedExercise(i) && !done.has(i.id)) ?? null
 
   // „Ćwicz teraz" na ekranie startowym otwiera program od razu w treningu.
