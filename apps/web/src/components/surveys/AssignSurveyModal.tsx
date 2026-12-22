@@ -78,7 +78,7 @@ export function AssignSurveyModal({ patientId, surveys, programs = [] }: Props) 
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger aria-label="Przypisz kwestionariusz" className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      <DialogTrigger aria-label="Przypisz kwestionariusz" className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
         <Plus size={15} />
         Przypisz
       </DialogTrigger>
@@ -202,7 +202,7 @@ export function AssignSurveyModal({ patientId, surveys, programs = [] }: Props) 
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 Anuluj
               </button>

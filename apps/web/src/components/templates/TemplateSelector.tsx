@@ -104,7 +104,7 @@ function EditModal({ template, onClose, onSaved }: EditModalProps) {
         </div>
 
         <div className="px-5 pb-5 flex gap-3">
-          <button onClick={onClose} className="flex-1 h-10 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+          <button onClick={onClose} className="flex-1 h-10 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
             Anuluj
           </button>
           <button
@@ -242,7 +242,7 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
               key={template.id}
               onClick={() => toggleTemplate(template)}
               className={`relative bg-white rounded-[20px] border cursor-pointer hover:shadow-sm transition-all flex flex-col overflow-hidden ${
-                selected ? "border-navy-400 ring-1 ring-navy-300" : "border-gray-200 hover:border-gray-300"
+                selected ? "border-navy-400 ring-1 ring-navy-300" : "border-transparent hover:border-gray-300"
               }`}
             >
               {/* Checkbox */}

@@ -153,7 +153,7 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
     <div className="rounded-[20px] border border-gray-200">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
           {editingName ? (
             <div className="flex items-center gap-1.5">
               <input
@@ -221,7 +221,7 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setMenuOpen((o) => !o)}
-              className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 hover:bg-white hover:border-gray-300 transition-colors text-gray-400 hover:text-gray-600"
+              className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 bg-white hover:bg-white hover:border-gray-300 transition-colors text-gray-400 hover:text-gray-600"
             >
               <MoreVertical size={14} />
             </button>

@@ -69,7 +69,7 @@ export function EditProtocolModal({ protocol }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="h-8 w-8 rounded-full border border-gray-300 text-gray-400 hover:bg-gray-50 hover:text-gray-600 transition-colors flex items-center justify-center" title="Edytuj protokół">
+      <DialogTrigger className="h-8 w-8 rounded-full border border-gray-300 bg-white text-gray-400 hover:bg-gray-50 hover:text-gray-600 transition-colors flex items-center justify-center" title="Edytuj protokół">
         <Pencil size={13} />
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
@@ -137,7 +137,7 @@ export function EditProtocolModal({ protocol }: Props) {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="h-9 px-4 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+              className="h-9 px-4 rounded-full border border-gray-300 bg-white text-sm text-gray-600 hover:bg-gray-50 transition-colors"
             >
               Anuluj
             </button>

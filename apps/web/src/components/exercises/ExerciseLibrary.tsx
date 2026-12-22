@@ -174,7 +174,7 @@ export function ExerciseLibrary({ exercises }: Props) {
   return (
     <div className="flex flex-col md:flex-row gap-4 md:gap-6">
       {/* ── Sidebar ──────────────────────────────────────────── */}
-      <aside className={`${filtersOpen ? "block" : "hidden"} md:block md:w-60 shrink-0 space-y-5 bg-white md:bg-transparent rounded-[20px] border border-gray-200 md:border-0 p-4 md:p-0`}>
+      <aside className={`${filtersOpen ? "block" : "hidden"} md:block md:w-60 shrink-0 space-y-5 bg-white rounded-[20px] p-4 md:self-start`}>
         {/* Filter header */}
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">

@@ -78,7 +78,7 @@ export function PillButton({
   const look =
     variant === "primary"
       ? "h-14 bg-navy-500 text-[17px] text-white hover:bg-navy-600"
-      : "h-12 border border-gray-300 text-[16px] text-gray-900 hover:bg-gray-50"
+      : "h-12 border border-gray-300 bg-white text-[16px] text-gray-900 hover:bg-gray-50"
   return (
     <button type="button" onClick={onClick} className={`flex w-full items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors ${look}`}>
       {children}
@@ -90,7 +90,7 @@ export function PillButton({
 export function BottomActionBar({ children }: { children: React.ReactNode }) {
   return (
     <div className="pointer-events-none fixed right-0 left-(--side,0px) bottom-(--nav,0px) z-20">
-      <div className="mx-auto max-w-2xl bg-gradient-to-b from-white/0 to-white to-40% px-5 pb-3.5 pt-9 lg:pb-6">
+      <div className="mx-auto max-w-2xl bg-gradient-to-b from-gray-50/0 to-gray-50 to-40% px-5 pb-3.5 pt-9 lg:pb-6">
         <div className="pointer-events-auto flex flex-col gap-2.5">{children}</div>
       </div>
     </div>

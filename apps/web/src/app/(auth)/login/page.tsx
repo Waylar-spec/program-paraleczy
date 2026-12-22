@@ -35,14 +35,14 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="w-full max-w-md px-5">
         <div className="mb-10 flex items-center gap-2.5">
           <Image src="/logo.png" alt="" width={36} height={36} />
           <span className="font-brand text-[20px] font-semibold tracking-[-0.02em] text-gray-900">Para Leczy</span>
         </div>
 
-        <div>
+        <div className="rounded-[24px] bg-white p-6 sm:p-8">
           <div className="mb-7">
             <h1 className="text-[34px] font-semibold leading-[1.1] text-gray-900">Zaloguj się</h1>
             <p className="mt-2 text-[16px] text-gray-600">Wprowadź dane swojego konta</p>

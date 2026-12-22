@@ -117,7 +117,7 @@ export function AssignProtocolModal({ patientId, protocols }: Props) {
         setOpen(v)
       }}
     >
-      <DialogTrigger className="inline-flex items-center gap-2 h-8 px-3 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      <DialogTrigger className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap h-8 px-3 rounded-full border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors">
         <Activity size={13} />
         Przypisz protokół
       </DialogTrigger>
@@ -285,7 +285,7 @@ export function AssignProtocolModal({ patientId, protocols }: Props) {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 Anuluj
               </button>

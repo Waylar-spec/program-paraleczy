@@ -111,7 +111,7 @@ export function PhaseNotes({ patientProtocolId, phaseId, initialNotes, available
                 className="w-full text-sm rounded-[14px] border border-gray-200 px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-navy-300"
               />
               <div className="flex justify-end gap-1">
-                <button type="button" onClick={() => setEditingId(null)} className="w-7 h-7 flex items-center justify-center rounded-full border border-gray-300 text-gray-500 hover:bg-white" aria-label="Anuluj">
+                <button type="button" onClick={() => setEditingId(null)} className="w-7 h-7 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-500 hover:bg-white" aria-label="Anuluj">
                   <X size={13} />
                 </button>
                 <button type="button" onClick={() => saveEdit(note.id)} disabled={saving} className="w-7 h-7 flex items-center justify-center rounded-full bg-navy-500 text-white disabled:opacity-50" aria-label="Zapisz">

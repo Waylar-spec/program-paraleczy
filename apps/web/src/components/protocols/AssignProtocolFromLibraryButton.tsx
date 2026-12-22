@@ -221,7 +221,7 @@ export function AssignProtocolFromLibraryButton({ protocol }: Props) {
             <button
               type="button"
               onClick={handleClose}
-              className="flex-1 h-10 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              className="flex-1 h-10 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
             >
               Anuluj
             </button>

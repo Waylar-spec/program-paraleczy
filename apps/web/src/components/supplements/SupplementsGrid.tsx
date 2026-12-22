@@ -168,7 +168,7 @@ function SupplementCard({
   return (
     <div
       className={`bg-white rounded-[20px] border transition-all flex flex-col overflow-hidden group cursor-pointer ${
-        checked ? "border-navy-400 ring-2 ring-navy-200 shadow-sm" : "border-gray-200 hover:border-navy-200 hover:shadow-sm"
+        checked ? "border-navy-400 ring-2 ring-navy-200 shadow-sm" : "border-transparent hover:border-navy-200 hover:shadow-sm"
       }`}
       onClick={onToggle}
     >

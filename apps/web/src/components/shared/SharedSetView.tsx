@@ -12,6 +12,7 @@ import { ExerciseRow } from "@/components/patient/session/ExerciseRow"
 import { ExerciseThumb } from "@/components/patient/session/ExerciseThumb"
 import { MaterialsSection } from "@/components/patient/session/ProgramInfoSections"
 import { PhaseHelp } from "@/components/patient/session/PhaseHelp"
+import { LIST_CARD } from "@/components/patient/card"
 import { BottomActionBar, PillButton } from "@/components/patient/session/primitives"
 import { estimateMinutes, exOf, plural, type ExerciseItem, type PhaseInfo } from "@/components/patient/session/model"
 import { photoExercise } from "@/components/patient/home/photo"
@@ -47,6 +48,7 @@ export function SharedSetView({ set, phase }: { set: SharedSet; phase: PhaseInfo
     const idx = items.findIndex((i) => i.id === active.id)
     const next = items[idx + 1] ?? null
     return (
+      <div className="min-h-screen bg-gray-50">
       <ExerciseSession
         key={active.id}
         item={active}
@@ -62,12 +64,14 @@ export function SharedSetView({ set, phase }: { set: SharedSet; phase: PhaseInfo
         phaseInfo={phase}
         onStartGuided={isGuidedExercise(active) ? () => start([active]) : undefined}
       />
+      </div>
     )
   }
 
   const guidedItems = items.filter(isGuidedExercise)
   const photo = photoExercise(set.name, items.map(exOf))
   return (
+    <div className="min-h-screen bg-gray-50">
     <main className={`mx-auto w-full max-w-2xl px-5 ${guidedItems.length > 0 ? "pb-32" : "pb-10"}`}>
       {photo ? (
         <div className="-mx-5 aspect-[4/3] max-h-[44vh] w-[calc(100%+2.5rem)] overflow-hidden rounded-b-[32px] bg-gray-100 sm:aspect-video">
@@ -83,7 +87,7 @@ export function SharedSetView({ set, phase }: { set: SharedSet; phase: PhaseInfo
       {phase ? <div className="mt-4"><PhaseHelp phase={phase} /></div> : null}
       {!phase && set.description ? <p className="mt-4 whitespace-pre-line text-[16px] leading-[25px] text-gray-700">{set.description}</p> : null}
 
-      <div className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
+      <div className={`mt-6 ${LIST_CARD}`}>
         {items.map((item) => <ExerciseRow key={item.id} item={item} done={done.has(item.id)} onClick={() => open(item)} />)}
       </div>
 
@@ -98,5 +102,6 @@ export function SharedSetView({ set, phase }: { set: SharedSet; phase: PhaseInfo
         <BottomActionBar><PillButton onClick={() => start(guidedItems)}>Ćwicz teraz</PillButton></BottomActionBar>
       ) : null}
     </main>
+    </div>
   )
 }

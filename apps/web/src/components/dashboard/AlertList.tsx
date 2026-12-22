@@ -56,7 +56,7 @@ function AlertRow({ alert }: { alert: PatientAlert }) {
           prefetch={false}
           title="Otwórz profil pacjenta"
           aria-label={`Otwórz profil: ${alert.patientName}`}
-          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors"
+          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-full border border-gray-300 bg-white text-sm text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors"
         >
           <span className="hidden md:inline">Profil</span>
           <ChevronRight size={14} aria-hidden />
@@ -109,7 +109,7 @@ export function AlertList({ alerts }: { alerts: PatientAlert[] }) {
   const low = by("low")
 
   return (
-    <div id="alerty" className="bg-white rounded-[20px] border border-gray-200 overflow-hidden scroll-mt-20">
+    <div id="alerty" className="bg-white rounded-[20px] overflow-hidden scroll-mt-20">
       <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100">
         <h2 className="text-[19px] font-semibold text-gray-900 flex items-center gap-2">
           Kto potrzebuje uwagi

@@ -3,6 +3,7 @@ import { getPatientByCode, getPatientPrograms } from "@/lib/actions/patient-port
 import { MaterialsCard } from "@/components/patient/home/MaterialsCard"
 import { METHOD, materialsOf } from "@/components/patient/home/materials"
 import { PatientPage } from "@/components/patient/PatientPage"
+import { LIST_CARD } from "@/components/patient/card"
 
 export const metadata = { title: "Edukacja — Para Leczy" }
 
@@ -18,7 +19,7 @@ export default async function EdukacjaPage({ params }: { params: Promise<{ kod: 
 
   return (
     <PatientPage title="Edukacja" lead="Przewodniki do Twojej rehabilitacji.">
-      <div className="space-y-10">
+      <div className="space-y-8">
         {current.length > 0 && <Section title="Do Twojego programu"><MaterialsCard materials={current} /></Section>}
         {earlier.length > 0 && <Section title="Z poprzednich programów"><MaterialsCard materials={earlier} /></Section>}
         <Section title="Dla każdego"><MaterialsCard materials={[METHOD]} /></Section>
@@ -31,7 +32,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section>
       <h2 className="mb-3 text-[20px] font-semibold text-gray-900">{title}</h2>
-      {children}
+      <div className={LIST_CARD}>{children}</div>
     </section>
   )
 }

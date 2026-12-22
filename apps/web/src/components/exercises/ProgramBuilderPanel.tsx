@@ -419,7 +419,7 @@ export function ProgramBuilderPanel() {
                   <button
                     onClick={handlePrint}
                     disabled={!exercises.length}
-                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 transition-colors"
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 transition-colors"
                     title="Drukuj / PDF"
                   >
                     <Printer size={13} />
@@ -428,7 +428,7 @@ export function ProgramBuilderPanel() {
                   <button
                     onClick={handleSaveTemplate}
                     disabled={saving || !exercises.length}
-                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 transition-colors"
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 transition-colors"
                   >
                     <Save size={13} />
                     Szablon
@@ -986,7 +986,7 @@ export function ProgramBuilderPanel() {
               <div className="px-5 py-4 bg-white sm:rounded-b-2xl border-t border-gray-200 flex items-center justify-end gap-3">
                 <button
                   onClick={() => setView("editor")}
-                  className="h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                  className="h-9 px-4 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                 >
                   Wróć
                 </button>

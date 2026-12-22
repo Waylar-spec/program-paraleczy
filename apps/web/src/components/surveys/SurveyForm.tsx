@@ -1,5 +1,6 @@
 "use client"
 
+import { CARD, LIST_CARD } from "@/components/patient/card"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { submitSurveyResponse } from "@/lib/actions/surveys"
@@ -40,7 +41,7 @@ export function SurveyForm({ assignmentId, questions, kod }: Props) {
 
   if (done) {
     return (
-      <div className="space-y-5">
+      <div className={`space-y-5 ${CARD}`}>
         <div>
           <h2 className="text-[24px] font-semibold text-gray-900">Kwestionariusz wysłany</h2>
           <p className="text-[16px] text-gray-600 mt-1.5">
@@ -59,7 +60,7 @@ export function SurveyForm({ assignmentId, questions, kod }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="divide-y divide-gray-200 border-y border-gray-200">
+      <div className={LIST_CARD}>
         {questions.map((q, idx) => (
           <QuestionCard
             key={q.id}

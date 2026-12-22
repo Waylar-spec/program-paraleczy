@@ -414,7 +414,7 @@ export function AssignProgramModal({ patientId }: Props) {
               <button
                 type="button"
                 onClick={handleClose}
-                className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 Anuluj
               </button>

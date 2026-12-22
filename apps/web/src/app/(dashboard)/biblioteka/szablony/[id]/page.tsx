@@ -43,7 +43,7 @@ export default async function SzablonPage({ params }: { params: Promise<{ id: st
           href={`/drukuj/szablon/${id}`}
           prefetch={false}
           target="_blank"
-          className="inline-flex items-center gap-2 h-8 px-3 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+          className="inline-flex items-center gap-2 h-8 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-600 hover:bg-gray-50 transition-colors"
         >
           <Printer size={14} />
           Drukuj / PDF
@@ -56,7 +56,7 @@ export default async function SzablonPage({ params }: { params: Promise<{ id: st
           <p className="text-sm text-gray-500 mt-1">{template.description}</p>
         )}
         {template.body_part && (
-          <span className="inline-block mt-2 text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
+          <span className="inline-block mt-2 text-xs text-gray-600 bg-white px-2.5 py-0.5 rounded-full">
             {template.body_part}
           </span>
         )}

@@ -52,15 +52,15 @@ export default async function MigracjaPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white rounded-[20px] border border-gray-200 p-4">
+        <div className="bg-white rounded-[20px] p-4">
           <p className="text-[32px] font-semibold leading-[1.1] text-gray-900">{plan.replace.length}</p>
           <p className="text-sm text-gray-500">ćwiczeń dostaje Twoje wideo i głos</p>
         </div>
-        <Link href="/biblioteka" className="bg-white rounded-[20px] border border-gray-200 p-4 hover:border-emerald-300">
+        <Link href="/biblioteka" className="bg-white rounded-[20px] p-4 hover:border-emerald-300">
           <p className="text-2xl font-semibold text-emerald-700">{staged ?? 0}</p>
           <p className="text-sm text-gray-500">nowych czeka (filtr „Nowe z migracji”)</p>
         </Link>
-        <div className="bg-white rounded-[20px] border border-gray-200 p-4">
+        <div className="bg-white rounded-[20px] p-4">
           <p className="text-[32px] font-semibold leading-[1.1] text-gray-900">{noLoop.length}</p>
           <p className="text-sm text-gray-500">bez wideo — do nagrania</p>
         </div>
@@ -71,7 +71,7 @@ export default async function MigracjaPage() {
 
       <section className="space-y-3">
         <h2 className="text-sm font-semibold text-gray-700">Podmiana: teraz → po migracji</h2>
-        <div className="bg-white rounded-[20px] border border-gray-200 divide-y divide-gray-100">
+        <div className="bg-white rounded-[20px] divide-y divide-gray-100">
           {plan.replace.map((r) => {
             const now = current.get(r.exercise_name)
             return (

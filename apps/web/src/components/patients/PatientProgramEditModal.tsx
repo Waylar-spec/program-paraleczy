@@ -459,7 +459,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                             </button>
                             <button
                               onClick={() => setConfirmRemove(null)}
-                              className="h-7 px-3 rounded-full border border-gray-300 text-gray-600 text-xs hover:bg-gray-50"
+                              className="h-7 px-3 rounded-full border border-gray-300 bg-white text-gray-600 text-xs hover:bg-gray-50"
                             >
                               Zostaw
                             </button>
@@ -524,7 +524,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                             <button
                               onClick={cancelEditItem}
                               disabled={savingItem}
-                              className="h-7 px-3 rounded-full border border-gray-300 text-gray-600 text-xs font-medium hover:bg-gray-50"
+                              className="h-7 px-3 rounded-full border border-gray-300 bg-white text-gray-600 text-xs font-medium hover:bg-gray-50"
                             >
                               Anuluj
                             </button>

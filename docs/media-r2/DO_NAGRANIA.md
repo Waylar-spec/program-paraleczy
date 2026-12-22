@@ -26,12 +26,12 @@ Razem: 130 ćwiczeń — 🔴 2, A 10, B 42, C 76.
 ## Po artroskopii barku — używane w protokołach, a film jest z Physitracka
 
 Priorytet od góry, bo pierwsze fazy nie mają prawie żadnych Twoich nagrań:
-Aktywny wspomagany zakres ruchu — unoszenie · Rotacja zewnętrzna bierna (kij) · Izometryczna ER w leżeniu · IR izometryczna przy ścianie · Wahadło Codmana · Ustawienie łopatki · Zginanie i prostowanie łokcia · Ściskanie piłki · Kręgi nadgarstka · Rotacja wewnętrzna z gumą · Diagonale PNF D2 · Rotacja zewnętrzna w odwiedzeniu 90° · Rozciąganie kapsułki tylnej · Rozciąganie ręka za plecami · Propriocepcja barku · Plyometria barku
+Aktywny wspomagany zakres ruchu — unoszenie · Rotacja zewnętrzna bierna (kij) · Izometryczna ER w leżeniu · IR izometryczna przy ścianie · Wahadło Codmana · Ustawienie łopatki · Zginanie i prostowanie łokcia — ramię przy tułowiu (bez filmu) · Ściskanie piłki · Kręgi nadgarstka · Rotacja wewnętrzna z gumą · Diagonale PNF D2 · Rotacja zewnętrzna w odwiedzeniu 90° · Rozciąganie kapsułki tylnej · Rozciąganie ręka za plecami · Propriocepcja barku · Plyometria barku
 
 ## Złamany nadgarstek — używane w protokole, a film nie jest Twój
 
 W fazach 1–2 nie ma ani jednego Twojego nagrania. Od góry według ważności:
-Tendon Gliding · Opozycja kciuka · Pronacja / supinacja przedramienia · Kręgi nadgarstka · Ściskanie piłki · Elbow Flexion/Extension ROM (bez filmu) · Rozciąganie zginaczy nadgarstka · Koncentryczno-ekscentryczny wyprost nadgarstka · Ekscentryczno-koncentryczne zgięcie nadgarstka · Oporowana pronacja · Oporowana supinacja · Spacer farmera
+Tendon Gliding · Opozycja kciuka · Pronacja / supinacja przedramienia · Kręgi nadgarstka · Ściskanie piłki · Zginanie i prostowanie łokcia · Rozciąganie zginaczy nadgarstka · Koncentryczno-ekscentryczny wyprost nadgarstka · Ekscentryczno-koncentryczne zgięcie nadgarstka · Oporowana pronacja · Oporowana supinacja · Spacer farmera
 
 ## Nowe — brakuje ich w bibliotece
 
@@ -43,6 +43,7 @@ Tendon Gliding · Opozycja kciuka · Pronacja / supinacja przedramienia · Kręg
 | **Wspięcie na palce obunóż na podłodze** ⬅ wpis już jest w bibliotece, bez filmu | Zerwany Achilles F3–F4, złamana kostka F2 | Przy blacie, płaska podłoga (nie stopień!). Obie pięty w górę, powoli w dół. |
 | **Wspięcie na palce w siadzie** ⬅ wpis już jest, bez filmu | Zerwany Achilles F2–F3 | Na krześle, stopy płasko. Pięty w górę, 2 s, powoli w dół. |
 | **Zginanie i prostowanie nadgarstka (bez ciężaru)** ⬅ wpis już jest, bez filmu | Złamany nadgarstek F2 | Przedramię na stole, dłoń poza krawędzią. Góra 5 s, dół 5 s. |
+| **Zginanie i prostowanie łokcia — ramię przy tułowiu** ⬅ wpis już jest, bez filmu | Artroskopia barku (odbarczenie F1, szycie stożka F1 i F2, Bankart F1) | Stoisz bokiem, ramię cały czas przy tułowiu, zginasz i prostujesz sam łokieć. Po operacji barku nie wolno unosić ręki, więc nagranie z ręką przed sobą tu się nie nadaje. |
 | **Podpór dłoni na blacie** ⬅ wpis już jest, bez filmu | Złamany nadgarstek F3 | Dłoń płasko na stole, łokieć prosty, powoli przenieś ciężar ciała na 5–10 s. |
 | **Unoszenie ręki nad głowę** ⬅ wpis już jest, bez filmu | Złamany nadgarstek F1 | Siad, ręka przodem w górę i powoli w dół, potem bokiem. |
 | **Ekscentryczne opuszczanie pięty — kolano ugięte** | Achilles F2, shin splints F2 | Stań przodem stóp na schodku, kolano lekko ugięte przez cały ruch. Wejdź obiema nogami, opuść piętę na jednej przez 3 s. |
@@ -144,7 +145,6 @@ Część to opisy (spacer, bieganie, porady) i film nie jest im potrzebny.
 | B | **Radial Nerve Mobilization** _(Neural Mobilisation - Radial Nerve Slider)_ | 3 | 0 | Neurodynamiczna mobilizacja nerwu promieniowego przez sekwencję ruchów ramienia i nadgarstka. Redukuje napięcie i drażnienie nerwu w rwie szyjnej C6. |
 | C | **Ekscentryczne wyprostowanie nadgarstka** _(Eccentric Wrist Extension)_ | 2 | 1 |  |
 | C | **Pronacja / supinacja przedramienia** _(Forearm Pronation / Supination)_ | 2 | 1 |  |
-| C | **Elbow Flexion/Extension ROM** | 2 | 0 | Aktywne zginanie i prostowanie łokcia bez obciążenia — utrzymanie pełnego zakresu ruchu. 3×10, codziennie. |
 | C | **Finger Extension (gumka na palcach)** | 2 | 0 | Prostowanie palców ręki z oporem gumki. Wzmacnia prostowniki palców i równoważy napięcie mięśniowe — pomocniczo w leczeniu łokcia tenisisty. |
 | C | **Oporowana supinacja przedramienia** | 2 | 0 | Nawracanie przedramienia (dłoń ku górze) z oporem gumy lub hantli. Wzmacnia mięsień dwugłowy ramienia i supinator — stosowane w rehabilitacji epikondylozy bocznej i dystalnych urazów przedramienia. |
 | C | **Oporowana pronacja przedramienia** | 1 | 1 | Odwracanie przedramienia (dłoń ku dołowi) z oporem gumy lub hantli. Wzmacnia mięśnie nawrotne — stosowane w rehabilitacji epikondylozy przyśrodkowej i zespołów bólowych proksymalnego nadgarstka. |
@@ -232,7 +232,6 @@ Część to opisy (spacer, bieganie, porady) i film nie jest im potrzebny.
 | Prio | Ćwiczenie | Szablony | Pacjenci | Jak wygląda ruch |
 |---|---|---|---|---|
 | B | **Mobilizacja piersiowa (Thoracic Extension)** _(Thoracic Extension Mobilisation)_ | 1 | 4 |  |
-| C | **Asymetryczne rozciąganie (strona wklęsła)** | 2 | 0 | Boczne rozciąganie tułowia ze szczególnym naciskiem na stronę wklęsłą krzywizny. Koryguje asymetrię mięśniową w bocznych skrzywieniach kręgosłupa. |
 | C | **Bird-Dog asymetryczny (Schroth)** | 2 | 0 | Bird-Dog z korekcją Schroth — nacisk na stronę wklęsłą górną, co wzmacnia mięśnie derotacyjne. 3×10/stronę, 3s hold, co 2 dni. |
 | C | **Passive Correction w leżeniu na boku (strona wypukła)** | 2 | 0 | Bierna korekcja krzywizny w leżeniu na stronie wypukłej z podkładką. Grawitacyjnie koryguje boczne wygięcie kręgosłupa w skoliozie. |
 | C | **Ćwiczenie "W" (aktywacja środkowego trapeza)** _(Resisted shoulder scaption with exercise band)_ | 1 | 0 | Odciąganie łokci ku tyłowi z pozycji leżenia przodem w kształt litery W. Wzmacnia środkowy trapez i dolne włókna prostownika grzbietu. |

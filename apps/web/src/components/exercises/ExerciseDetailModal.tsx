@@ -575,7 +575,7 @@ function EditMode({ exercise, onClose, onSaved }: {
       </form>
 
       <div className="px-5 py-4 border-t border-gray-100 flex gap-3 shrink-0">
-        <button type="button" onClick={onClose} className="flex-1 h-10 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+        <button type="button" onClick={onClose} className="flex-1 h-10 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
           Anuluj
         </button>
         <button type="submit" form="edit-form" disabled={saving}

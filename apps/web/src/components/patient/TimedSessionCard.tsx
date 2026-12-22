@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { CARD } from "./card"
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 
@@ -38,7 +39,7 @@ export function TimedSessionCard({ steps, howTo, seconds }: {
   return (
     <div className="space-y-7">
       {seconds > 0 ? (
-        <div className="flex items-center gap-5 rounded-[20px] bg-gray-50 p-5">
+        <div className="flex items-center gap-5 rounded-[24px] bg-white p-5">
           <div className="relative h-[104px] w-[104px] shrink-0">
             <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100" aria-hidden>
               <circle cx="50" cy="50" r="45" fill="none" className="stroke-gray-200" strokeWidth="6" />
@@ -75,7 +76,7 @@ export function TimedSessionCard({ steps, howTo, seconds }: {
       ) : null}
 
       {steps?.length ? (
-        <ol className="space-y-3.5">
+        <ol className={`space-y-3.5 ${CARD}`}>
           {steps.map((step, i) => (
             <li key={i} className="flex items-start gap-3">
               <span className="w-6 shrink-0 font-brand text-[17px] font-semibold leading-[25px] tabular-nums text-navy-600">
@@ -86,7 +87,7 @@ export function TimedSessionCard({ steps, howTo, seconds }: {
           ))}
         </ol>
       ) : howTo ? (
-        <p className="whitespace-pre-line text-[16px] leading-[25px] text-gray-700">{howTo}</p>
+        <p className={`whitespace-pre-line text-[16px] leading-[25px] text-gray-700 ${CARD}`}>{howTo}</p>
       ) : null}
     </div>
   )

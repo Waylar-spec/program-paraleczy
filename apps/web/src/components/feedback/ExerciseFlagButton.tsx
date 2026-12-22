@@ -90,7 +90,7 @@ export function ExerciseFlagButton({
         onClick={openSheet}
         aria-label={flagged ? "Zmień zgłoszenie ćwiczenia" : "Zgłoś problem z ćwiczeniem"}
         className={`inline-flex h-11 items-center gap-2 rounded-full border px-5 text-[16px] font-medium transition-colors ${
-          flagged ? "border-red-200 bg-red-50 text-red-700" : "border-gray-300 text-gray-900 hover:bg-gray-50"
+          flagged ? "border-red-200 bg-red-50 text-red-700" : "border-gray-300 bg-white text-gray-900 hover:bg-gray-50"
         } ${className}`}
       >
         <Flag size={16} className={flagged ? "fill-current" : ""} aria-hidden />

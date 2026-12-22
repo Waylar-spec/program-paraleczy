@@ -14,7 +14,7 @@ export function PatientReportMenu({ patientId }: { patientId: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors text-sm outline-none"
+        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors text-sm outline-none"
         title="Raport postępów i pobieranie danych pacjenta"
       >
         <FileBarChart size={16} />

@@ -93,7 +93,7 @@ export function ClinicReportTabs({ report, initialTab }: Props) {
             {t.label}
             <span
               className={`min-w-5 px-1.5 rounded-full text-xs leading-5 ${
-                counts[t.key] ? "bg-navy-50 text-navy-700" : "bg-gray-100 text-gray-400"
+                counts[t.key] ? "bg-navy-50 text-navy-700" : "bg-gray-200 text-gray-500"
               }`}
             >
               {counts[t.key]}
@@ -213,12 +213,12 @@ function ReportTable<T>({
 
   if (!rows.length) {
     return (
-      <div className="bg-white rounded-[20px] border border-gray-200 py-12 text-center text-sm text-gray-400">{empty}</div>
+      <div className="bg-white rounded-[20px] py-12 text-center text-sm text-gray-400">{empty}</div>
     )
   }
 
   return (
-    <div className="bg-white rounded-[20px] border border-gray-200 overflow-x-auto">
+    <div className="bg-white rounded-[20px] overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-gray-200 bg-gray-50/60">

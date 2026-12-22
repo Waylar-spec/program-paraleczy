@@ -55,7 +55,7 @@ KIEDY WRÓCIĆ DO FAZY ${n} / NAPISAĆ DO FIZJOTERAPEUTY:
 • Planujesz start w zawodach lub ciężką pracę nad głową`
 
 // Skróty: [ćwiczenie, serie, powtórzenia, sekundy, notatka]
-const PILKA = "Ściskanie piłki", LOKIEC = "Elbow Flexion/Extension ROM", NADG = "Kręgi nadgarstka (Wrist Circles)"
+const PILKA = "Ściskanie piłki", LOKIEC = "Zginanie i prostowanie łokcia — ramię przy tułowiu", NADG = "Kręgi nadgarstka (Wrist Circles)"
 const ODDECH = "Oddech przeponowo-piersiowy", SPACER = "Spacer/Aktywność aerobowa", LOPATKA = "Ustawienie łopatki — shrug + retraction"
 const WAHADLO = "Wahadło Codmana (Codman Pendulum)", WSPOM = "Aktywny wspomagany zakres ruchu — unoszenie", ERKIJ = "Rotacja zewnętrzna bierna (kij/parasol)"
 const UDFB = "U-D-F-B: góra, dół, przód, tył", ERIZO = "Izometryczne wzmocnienie stożka rotatorów — ER", IRIZO = "IR izometryczna przy ścianie"

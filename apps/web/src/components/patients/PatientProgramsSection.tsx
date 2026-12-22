@@ -41,11 +41,11 @@ export function PatientProgramsSection({ programs, patientId }: Props) {
   return (
     <>
       {programs.length > 0 ? (
-        <div className="divide-y divide-gray-200 border-y border-gray-200">
+        <div className="divide-y divide-gray-200 border-t border-gray-200">
           {programs.map((program) => (
             <div key={program.id}>
               <div
-                className={`flex items-center justify-between -mx-3 px-3 py-4 transition-colors ${
+                className={`flex items-center justify-between -mx-3 rounded-[14px] px-3 py-4 transition-colors ${
                   confirmDeleteId === program.id
                     ? "bg-red-50"
                     : program.status === "active"

@@ -120,7 +120,7 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
 
   return (
     // Na telefonie szare tło i białe karty, na komputerze białe tło i szary panel z boku.
-    <div className="max-lg:bg-gray-50">
+    <div className="lg:min-h-screen lg:bg-white">
     <div className="mx-auto max-w-2xl px-5 pb-12 lg:max-w-6xl lg:px-10 lg:pt-10">
       <SurveyPopup pending={pendingSurveys} kod={kod} />
 
@@ -133,7 +133,7 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
           {pendingSurveys.length > 0 && <div className="mt-8">{surveys}</div>}
 
           <Section title="Do poczytania">
-            <div className="max-lg:rounded-[24px] max-lg:bg-white max-lg:px-5 max-lg:[&_ul]:border-0">
+            <div className="max-lg:rounded-[24px] max-lg:bg-white max-lg:px-5 lg:border-y lg:border-gray-200">
               <MaterialsCard materials={[...materialsOf(active), METHOD]} />
             </div>
           </Section>

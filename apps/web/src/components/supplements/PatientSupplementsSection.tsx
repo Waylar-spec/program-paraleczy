@@ -109,14 +109,14 @@ export function PatientSupplementsSection({ supplements, patientId }: Props) {
                 href={`https://formeds.pl/products/${s.formeds_handle}${AFFILIATE_SUFFIX}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-7 px-2.5 rounded-full border border-gray-300 text-gray-500 hover:text-navy-600 hover:border-navy-200 text-xs flex items-center gap-1 transition-colors"
+                className="h-7 px-2.5 rounded-full border border-gray-300 bg-white text-gray-500 hover:text-navy-600 hover:border-navy-200 text-xs flex items-center gap-1 transition-colors"
               >
                 <ExternalLink size={11} />
                 Formeds.pl
               </a>
               <button
                 onClick={() => handleRemove(ps.id, s.name)}
-                className="h-7 w-7 rounded-full border border-gray-300 text-gray-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center transition-colors"
+                className="h-7 w-7 rounded-full border border-gray-300 bg-white text-gray-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center transition-colors"
               >
                 <Trash2 size={12} />
               </button>

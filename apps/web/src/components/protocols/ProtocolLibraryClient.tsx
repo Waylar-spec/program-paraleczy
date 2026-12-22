@@ -49,7 +49,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
           <button
             onClick={() => setBodyPart(null)}
             className={`h-9 px-4 rounded-full text-sm font-medium transition-colors ${
-              bodyPart === null ? "bg-navy-500 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              bodyPart === null ? "bg-navy-500 text-white" : "bg-white text-gray-600 hover:bg-gray-200"
             }`}
           >
             Wszystkie
@@ -66,7 +66,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
                 key={part}
                 onClick={() => setBodyPart(active ? null : part)}
                 className={`h-9 px-4 rounded-full text-sm font-medium transition-colors ${
-                  active ? "bg-navy-500 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  active ? "bg-navy-500 text-white" : "bg-white text-gray-600 hover:bg-gray-200"
                 }`}
               >
                 {part}
@@ -77,7 +77,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
         </div>
 
         {/* View toggle */}
-        <div className="flex items-center border border-gray-300 rounded-full overflow-hidden shrink-0">
+        <div className="flex items-center border border-gray-300 bg-white rounded-full overflow-hidden shrink-0">
           <button
             onClick={() => setView("grid")}
             title="Siatka"
@@ -111,7 +111,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
             return (
               <div
                 key={protocol.id}
-                className="group bg-white rounded-[20px] border border-gray-200 hover:border-navy-200 hover:shadow-sm transition-all flex flex-col"
+                className="group bg-white rounded-[20px] hover:border-navy-200 hover:shadow-sm transition-all flex flex-col"
               >
                 <div className="p-5 flex-1">
                   <h3 className="text-[19px] font-semibold text-gray-900 leading-snug mb-2">
@@ -136,7 +136,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
                   <Link
                     href={`/biblioteka/protokoly/${protocol.id}`}
                     prefetch={false}
-                    className="flex-1 h-8 rounded-full border border-gray-300 text-xs text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition-colors flex items-center justify-center gap-1"
+                    className="flex-1 h-8 rounded-full border border-gray-300 bg-white text-xs text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition-colors flex items-center justify-center gap-1"
                   >
                     Edytuj fazy <ChevronRight size={11} />
                   </Link>
@@ -189,7 +189,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
                   <Link
                     href={`/biblioteka/protokoly/${protocol.id}`}
                     prefetch={false}
-                    className="h-8 px-3 rounded-full border border-gray-300 text-xs text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition-colors flex items-center gap-1 whitespace-nowrap"
+                    className="h-8 px-3 rounded-full border border-gray-300 bg-white text-xs text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition-colors flex items-center gap-1 whitespace-nowrap"
                   >
                     Edytuj <ChevronRight size={11} />
                   </Link>

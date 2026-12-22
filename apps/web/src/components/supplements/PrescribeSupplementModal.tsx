@@ -74,7 +74,7 @@ export function PrescribeSupplementModal({ patientId, supplements, prescribedIds
 
   return (
     <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setSelected({}); setSearch("") } }}>
-      <DialogTrigger aria-label="Przepisz suplement" className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      <DialogTrigger aria-label="Przepisz suplement" className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
         <Plus size={15} />
         Przepisz
       </DialogTrigger>
@@ -190,7 +190,7 @@ export function PrescribeSupplementModal({ patientId, supplements, prescribedIds
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="h-9 px-4 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+                className="h-9 px-4 rounded-full border border-gray-300 bg-white text-sm text-gray-600 hover:bg-gray-50 transition-colors"
               >
                 Anuluj
               </button>

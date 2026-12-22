@@ -85,7 +85,7 @@ export function PatientChatWindow({ kod, initialMessages, embedded = false, onCl
   const lastMineId = [...messages].reverse().find((m) => m.sender_type === "patient" && !m.deleted_at)?.id
 
   return (
-    <div className={embedded ? "flex flex-col h-full min-h-0 bg-white" : "flex flex-col h-[calc(100vh-3.5rem)] lg:h-screen max-w-2xl mx-auto"}>
+    <div className={embedded ? "flex flex-col h-full min-h-0 bg-white" : "flex flex-col h-[calc(100dvh-3.5rem)] max-lg:-mb-2 max-w-2xl mx-auto bg-white lg:my-6 lg:h-[calc(100vh-3rem)] lg:overflow-hidden lg:rounded-[24px]"}>
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 bg-white border-b border-gray-200 shrink-0">
         {!embedded && (

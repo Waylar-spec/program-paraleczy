@@ -67,7 +67,7 @@ export function PhaseMoveButtons({
           type="button"
           onClick={() => setPending("previous")}
           disabled={!canPrev || loading}
-          className="inline-flex items-center gap-1 h-9 px-3 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
+          className="inline-flex items-center gap-1 h-9 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
         >
           <ChevronLeft size={15} />
           Poprzednia faza
@@ -112,7 +112,7 @@ export function PhaseMoveButtons({
               type="button"
               onClick={() => setPending(null)}
               disabled={loading}
-              className="h-9 px-3 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50"
+              className="h-9 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-600 hover:bg-gray-50"
             >
               Anuluj
             </button>

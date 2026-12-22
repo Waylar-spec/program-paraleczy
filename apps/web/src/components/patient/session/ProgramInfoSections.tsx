@@ -1,6 +1,7 @@
 "use client"
 
 import { MaterialsCard } from "../home/MaterialsCard"
+import { LIST_CARD } from "../card"
 import { SectionTitle } from "./primitives"
 import { contentOf, type ContentItem } from "./model"
 
@@ -29,7 +30,7 @@ export function MaterialsSection({ content }: { content?: ContentItem[] }) {
   return (
     <section className="mt-10">
       <SectionTitle>Do poczytania</SectionTitle>
-      <div className="mt-3"><MaterialsCard materials={rows} /></div>
+      <div className={`mt-3 ${LIST_CARD}`}><MaterialsCard materials={rows} /></div>
     </section>
   )
 }

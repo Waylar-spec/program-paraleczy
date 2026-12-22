@@ -15,6 +15,7 @@ import { ExerciseThumb } from "./session/ExerciseThumb"
 import { AreaChips, MaterialsSection } from "./session/ProgramInfoSections"
 import { nameWithoutPhase } from "./home/format"
 import { photoExercise } from "./home/photo"
+import { LIST_CARD } from "./card"
 import { BottomActionBar, PillButton, TopBar, useScrolledPast } from "./session/primitives"
 import {
   estimateMinutes, exOf, groupConsecutive, plural,
@@ -174,7 +175,7 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
           </div>
         ) : null}
 
-        <div className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
+        <div className={`mt-6 ${LIST_CARD}`}>
           {groups.length === 0 ? (
             <p className="py-6 text-[16px] text-gray-600">Fizjoterapeuta nie dodał jeszcze ćwiczeń do tego programu.</p>
           ) : (

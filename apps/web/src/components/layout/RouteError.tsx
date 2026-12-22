@@ -46,7 +46,7 @@ export function RouteError({ error, retry, backHref, backLabel }: Props) {
           <Link
             href={backHref}
             prefetch={false}
-            className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+            className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 bg-white text-sm text-gray-600 hover:bg-gray-50 transition-colors"
           >
             {backLabel ?? "Wróć"}
           </Link>

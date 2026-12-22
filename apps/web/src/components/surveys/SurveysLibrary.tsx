@@ -75,10 +75,10 @@ export function SurveysLibrary({ surveys }: Props) {
             <div
               key={survey.id}
               onClick={() => toggleSurvey(survey)}
-              className={`relative bg-white rounded-xl border p-4 cursor-pointer hover:shadow-sm transition-all flex flex-col gap-3 ${
+              className={`relative bg-white rounded-[20px] border p-4 cursor-pointer hover:shadow-sm transition-all flex flex-col gap-3 ${
                 selected
                   ? "border-navy-400 ring-1 ring-navy-300"
-                  : "border-gray-200 hover:border-gray-300"
+                  : "border-transparent hover:border-gray-300"
               }`}
             >
               {/* Checkbox */}

@@ -57,7 +57,7 @@ export function ProtocolEditor({ protocolId, phases, templates }: Props) {
       </div>
 
       {phases.length === 0 && !showAddForm && (
-        <div className="bg-white rounded-xl border border-dashed border-gray-300 p-12 text-center">
+        <div className="bg-white rounded-[20px] border border-dashed border-gray-300 p-12 text-center">
           <Layers size={32} className="text-gray-300 mx-auto mb-3" />
           <p className="text-sm text-gray-400 mb-3">Protokół nie ma jeszcze żadnych faz</p>
           <button
@@ -162,7 +162,7 @@ function PhaseCard({
   const assignedTemplate = templates.find((t) => t.id === phase.template_id)
 
   return (
-    <div className="bg-white rounded-[20px] border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-[20px] overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3">
         <div className="w-7 h-7 rounded-full bg-navy-50 flex items-center justify-center flex-shrink-0">
@@ -302,7 +302,7 @@ function PhaseCard({
               <div className="flex justify-end gap-2">
                 <button
                   onClick={() => setEditing(false)}
-                  className="h-8 px-3 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                  className="h-8 px-3 rounded-full border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                 >
                   Anuluj
                 </button>
@@ -430,7 +430,7 @@ function AddPhaseForm({
           </div>
         </div>
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={onCancel} className="h-8 px-3 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+          <button type="button" onClick={onCancel} className="h-8 px-3 rounded-full border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors">
             Anuluj
           </button>
           <button type="submit" disabled={loading} className="h-8 px-3 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-xs font-medium transition-colors">

@@ -99,7 +99,7 @@ export function ProtocolHeaderEditor({
         </div>
         <button
           onClick={() => setEditing(true)}
-          className="flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 text-xs text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors shrink-0 mt-1"
+          className="flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-xs text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors shrink-0 mt-1"
         >
           <Pencil size={12} />
           Edytuj
@@ -176,7 +176,7 @@ export function ProtocolHeaderEditor({
         <button
           type="button"
           onClick={handleCancel}
-          className="h-8 px-4 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+          className="h-8 px-4 rounded-full border border-gray-300 bg-white text-sm text-gray-600 hover:bg-gray-50 transition-colors"
         >
           Anuluj
         </button>

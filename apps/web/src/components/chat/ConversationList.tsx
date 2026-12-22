@@ -76,7 +76,7 @@ export function ConversationList({ active, archived }: Props) {
         >
           Aktywne
           {active.length > 0 && (
-            <span className="ml-2 text-xs bg-gray-100 text-gray-600 rounded-full px-2 py-0.5">
+            <span className="ml-2 text-xs bg-gray-200 text-gray-600 rounded-full px-2 py-0.5">
               {active.length}
             </span>
           )}
@@ -91,7 +91,7 @@ export function ConversationList({ active, archived }: Props) {
         >
           Zarchiwizowane
           {archived.length > 0 && (
-            <span className="ml-2 text-xs bg-gray-100 text-gray-600 rounded-full px-2 py-0.5">
+            <span className="ml-2 text-xs bg-gray-200 text-gray-600 rounded-full px-2 py-0.5">
               {archived.length}
             </span>
           )}
@@ -100,17 +100,17 @@ export function ConversationList({ active, archived }: Props) {
 
       {/* List */}
       {conversations.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-center">
+        <div className="flex flex-col items-center justify-center rounded-[20px] bg-white py-16 text-center">
           <p className="text-sm text-gray-500">
             {tab === "archived" ? "Brak zarchiwizowanych rozmów" : "Brak aktywnych wiadomości"}
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-gray-200 border-b border-gray-200">
+        <div className="divide-y divide-gray-200 overflow-hidden rounded-[20px] bg-white">
           {conversations.map(({ patient, lastMessage, unreadCount }) => {
             const name = `${patient.first_name} ${patient.last_name}`
             return (
-              <div key={patient.id} className="group relative flex items-center gap-4 px-2 py-4 transition-colors hover:bg-gray-50">
+              <div key={patient.id} className="group relative flex items-center gap-4 px-5 py-4 transition-colors hover:bg-gray-50">
                 {/* Clickable area */}
                 <Link
                   href={`/komunikacja/${patient.id}`}
@@ -161,7 +161,7 @@ export function ConversationList({ active, archived }: Props) {
                         onClick={(e) => { e.preventDefault(); handleArchive(patient.id, name) }}
                         disabled={pending}
                         title="Archiwizuj rozmowę"
-                        className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-400 hover:text-amber-600 hover:border-amber-200 hover:bg-amber-50 transition-colors"
+                        className="w-8 h-8 rounded-full border border-gray-300 bg-white flex items-center justify-center text-gray-400 hover:text-amber-600 hover:border-amber-200 hover:bg-amber-50 transition-colors"
                       >
                         <Archive size={14} />
                       </button>
@@ -170,7 +170,7 @@ export function ConversationList({ active, archived }: Props) {
                         onClick={(e) => { e.preventDefault(); handleUnarchive(patient.id, name) }}
                         disabled={pending}
                         title="Przywróć rozmowę"
-                        className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 transition-colors"
+                        className="w-8 h-8 rounded-full border border-gray-300 bg-white flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 transition-colors"
                       >
                         <ArchiveRestore size={14} />
                       </button>
@@ -179,7 +179,7 @@ export function ConversationList({ active, archived }: Props) {
                       onClick={(e) => { e.preventDefault(); handleDelete(patient.id, name) }}
                       disabled={pending}
                       title="Usuń historię rozmowy"
-                      className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-colors"
+                      className="w-8 h-8 rounded-full border border-gray-300 bg-white flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-colors"
                     >
                       <Trash2 size={14} />
                     </button>

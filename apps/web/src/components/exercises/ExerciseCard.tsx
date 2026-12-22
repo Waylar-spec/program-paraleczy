@@ -115,7 +115,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
       <div
         onClick={builderOpen ? undefined : () => setShowDetail(true)}
         className={`group bg-white rounded-[20px] border overflow-hidden transition-all ${
-          inProgram ? "border-navy-400 ring-1 ring-navy-300" : "border-gray-200"
+          inProgram ? "border-navy-400 ring-1 ring-navy-300" : "border-transparent"
         } ${builderOpen ? "cursor-default" : "cursor-pointer hover:shadow-sm hover:border-navy-200"}`}
       >
         {/* Thumbnail / GIF area */}

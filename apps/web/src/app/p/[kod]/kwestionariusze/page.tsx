@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { getPatientByCode } from "@/lib/actions/patient-portal"
 import { PatientPage } from "@/components/patient/PatientPage"
+import { LIST_CARD } from "@/components/patient/card"
 import { getPatientSurveysForPortal } from "@/lib/actions/surveys"
 
 const SCHEDULE_LABELS: Record<string, string> = {
@@ -30,7 +31,7 @@ export default async function PatientSurveysPage({
         : "Nie masz teraz nic do wypełnienia. Gdy fizjoterapeuta przypisze kwestionariusz, zobaczysz go tutaj."}
     >
       {assignments.length > 0 && (
-        <ul className="divide-y divide-gray-200 border-y border-gray-200">
+        <ul className={LIST_CARD}>
           {assignments.map((assignment) => {
             const lastFilled = assignment.last_response_at
               ? new Date(assignment.last_response_at).toLocaleDateString("pl-PL", {

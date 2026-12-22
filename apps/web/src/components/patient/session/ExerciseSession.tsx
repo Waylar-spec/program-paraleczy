@@ -12,6 +12,7 @@ import { ExerciseFlagButton } from "@/components/feedback/ExerciseFlagButton"
 import { DescriptionFormatter } from "./DescriptionFormatter"
 import { ExerciseRow } from "./ExerciseRow"
 import { ExerciseThumb } from "./ExerciseThumb"
+import { CARD, LIST_CARD } from "../card"
 import { BottomActionBar, Collapsible, PillButton, Prose, SectionTitle, TherapistNote, TopBar, useScrolledPast } from "./primitives"
 import { exOf, formatParams, specialKind, specialSeconds, type ExerciseItem, type PhaseInfo } from "./model"
 
@@ -98,7 +99,7 @@ export function ExerciseSession({
   const nextSection = nextItem ? (
     <section className="mt-10">
       <SectionTitle>Następne</SectionTitle>
-      <div className="mt-2"><ExerciseRow item={nextItem} done={nextDone} onClick={onNext} /></div>
+      <div className={`mt-3 ${LIST_CARD}`}><ExerciseRow item={nextItem} done={nextDone} onClick={onNext} /></div>
     </section>
   ) : null
 
@@ -121,7 +122,7 @@ export function ExerciseSession({
           <div className="mt-6 space-y-7">
             {item.notes ? <TherapistNote title="Twój plan od fizjoterapeuty">{item.notes}</TherapistNote> : null}
             <TimedSessionCard steps={ex.running_config?.steps} howTo={ex.running_config?.howTo} seconds={specialSeconds(item)} />
-            {ex.description ? <DescriptionFormatter text={ex.description} /> : null}
+            {ex.description ? <div className={CARD}><DescriptionFormatter text={ex.description} /></div> : null}
             {kod ? <ExerciseFlagButton kod={kod} programItemId={item.id} exerciseName={ex.name} /> : null}
           </div>
           {nextSection}
@@ -242,7 +243,7 @@ export function ExerciseSession({
         {ex?.description ? (
           <section className="mt-10">
             <SectionTitle>Jak wykonać</SectionTitle>
-            <div className="mt-3"><DescriptionFormatter text={ex.description} /></div>
+            <div className={`mt-3 ${CARD}`}><DescriptionFormatter text={ex.description} /></div>
           </section>
         ) : null}
 
@@ -251,7 +252,7 @@ export function ExerciseSession({
         ) : null}
 
         {phaseInfo && (phaseInfo.goals || phaseInfo.rules) ? (
-          <div className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+          <div className={`mt-8 ${LIST_CARD}`}>
             {phaseInfo.goals ? <Collapsible title="Cele tej fazy"><Prose>{phaseInfo.goals}</Prose></Collapsible> : null}
             {phaseInfo.rules ? <Collapsible title="Zasady tej fazy"><Prose>{phaseInfo.rules}</Prose></Collapsible> : null}
           </div>

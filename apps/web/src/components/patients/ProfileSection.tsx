@@ -17,7 +17,7 @@ export function ProfileSection({
   children: ReactNode
 }) {
   return (
-    <div className="relative border-t border-gray-200">
+    <div className="relative">
       <details className="group">
         <summary
           className={`flex cursor-pointer list-none items-start gap-2.5 rounded-lg py-5 outline-none focus-visible:ring-2 focus-visible:ring-navy-500 [&::-webkit-details-marker]:hidden ${action ? "pr-36" : ""}`}

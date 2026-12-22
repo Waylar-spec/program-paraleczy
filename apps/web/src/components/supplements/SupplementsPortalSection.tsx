@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { ShoppingCart } from "lucide-react"
+import { LIST_CARD } from "@/components/patient/card"
 
 type PortalSupplement = {
   id: string
@@ -67,7 +68,7 @@ export function SupplementsPortalSection({ supplements, cart }: Props) {
   const total = supplements.reduce((sum, s) => sum + (s.price ?? 0), 0)
   return (
     <div>
-      <ul className="divide-y divide-gray-200 border-y border-gray-200">
+      <ul className={LIST_CARD}>
         {supplements.map((s) => (
           <li key={s.id}>
             <a href={s.affiliate_url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 py-4">
@@ -114,7 +115,7 @@ export function SupplementsPortalSection({ supplements, cart }: Props) {
 
       <section className="mt-10">
         <h2 className="text-[20px] font-semibold text-gray-900">Twoje kody rabatowe na formeds.pl</h2>
-        <ul className="mt-2 divide-y divide-gray-200">{CODES.map((c) => <CouponRow key={c.code} {...c} />)}</ul>
+        <ul className={`mt-3 ${LIST_CARD}`}>{CODES.map((c) => <CouponRow key={c.code} {...c} />)}</ul>
       </section>
     </div>
   )

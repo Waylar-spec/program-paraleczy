@@ -62,7 +62,7 @@ const MINI = "Mini Squat (ostrożnie — zakres do granicy bólu)", ROWER = "Sta
 const NIEST = "Balans jednonóż na niestabilnym podłożu", MC1 = "Martwy ciąg jednonóż", PRZEDNI = "Przysiad przedni", BOK = "Chód bokiem z gumą", PALCE = "Chodzenie na palcach (Toe Walking)", STOPIEN = "Calf Raise"
 const BIEG = "Stopniowy powrót do biegania", SKOKI = "Skoki obunóż z kontrolowanym lądowaniem", PROGR = "Progresja skoków", KIER = "Bieg z zmianami kierunku", PILKA = "Balans jednonóż z łapaniem piłki", J1 = "Przysiad jednonóż"
 const BRZUCH = "Rozciąganie brzuchatego o ścianę", PLASZCZ = "Rozciąganie płaszczkowatego", ZEGAR = "Wykroki dookoła zegara"
-const SLIZGI = "Tendon Gliding (ślizgi ścięgien)", KCIUK = "Opozycja kciuka", LOKIEC = "Elbow Flexion/Extension ROM", PRON = "Pronacja / supinacja przedramienia", KREGI = "Kręgi nadgarstka (Wrist Circles)", PILECZKA = "Ściskanie piłki"
+const SLIZGI = "Tendon Gliding (ślizgi ścięgien)", KCIUK = "Opozycja kciuka", LOKIEC = "Zginanie i prostowanie łokcia", PRON = "Pronacja / supinacja przedramienia", KREGI = "Kręgi nadgarstka (Wrist Circles)", PILECZKA = "Ściskanie piłki"
 const RPROST = "Rozciąganie prostowników nadgarstka", RZGIN = "Rozciąganie zginaczy nadgarstka", WYPR = "Koncentryczno-ekscentryczny wyprost nadgarstka", ZGIE = "Ekscentryczno-koncentryczne zgięcie nadgarstka"
 const OPRON = "Oporowana pronacja przedramienia", OSUP = "Oporowana supinacja przedramienia", SCIANA = "Rozsuwanie łopatek przy ścianie", PLANK = "Plank", POMPKA = "Pompka", FARMER = "Spacer farmera (Farmer's Carry)", WIOSLO = "Wiosłowanie w klęku podpartym"
 

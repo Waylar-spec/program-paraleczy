@@ -4,6 +4,7 @@ import { loadProtocolProgress, phaseCriteria, type ProtocolProgress } from "@/li
 import { days, daysBetween, fmtDayLong, weeks } from "@/components/protocols/progress-format"
 import { createServiceClient } from "@/lib/supabase/service"
 import { loadPendingEasierRequests } from "@/lib/phase-requests"
+import { CARD, LIST_CARD } from "@/components/patient/card"
 import { EasierPhaseRequest } from "@/components/patient/EasierPhaseRequest"
 
 // Widok pacjenta: gdzie jestem w rehabilitacji (faza N z M, tydzień X), co robię teraz,
@@ -69,7 +70,7 @@ export async function ProtocolJourney({ protocols, kod, openRequestId = null }: 
   const { progressById, pendingById } = await loadJourneyData(protocols)
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-12">
       {protocols.map((pp) => (
         <JourneyCard
           key={pp.id}
@@ -200,7 +201,8 @@ function JourneyCard({ pp, progress, kod, pendingSince, openRequest }: { pp: Pat
   const criteria = phase ? phaseCriteria(phase) : null
 
   return (
-    <article id={`pp-${pp.id}`} className="scroll-mt-6">
+    <article id={`pp-${pp.id}`} className="scroll-mt-6 space-y-3">
+      <div className={CARD}>
       <h2 className="text-[24px] font-semibold leading-[1.15] text-gray-900">{pp.custom_name || protocol.name}</h2>
       <PhaseBar phases={phases} idx={idx} isCompleted={isCompleted} notStarted={notStarted} fill={phaseFill} />
       <p className="mt-2 text-[15px] text-gray-600">
@@ -245,8 +247,9 @@ function JourneyCard({ pp, progress, kod, pendingSince, openRequest }: { pp: Pat
       {!isCompleted && !notStarted && phase && (
         <EasierPhaseRequest kod={kod} patientProtocolId={pp.id} firstPhase={idx === 0} pendingSince={pendingSince} defaultOpen={openRequest} className="mt-6" />
       )}
+      </div>
 
-      <div className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
+      <div className={LIST_CARD}>
         {/* Kiedy przejdę dalej */}
         {!isCompleted && criteria && criteria.criteria.length > 0 && (
           <Fold title={next ? "Kiedy przejdziesz dalej" : "Kiedy zakończysz"} open>

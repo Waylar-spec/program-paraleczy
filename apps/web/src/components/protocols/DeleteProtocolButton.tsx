@@ -42,7 +42,7 @@ export function DeleteProtocolButton({ protocolId, protocolName, isOwn }: Props)
         </button>
         <button
           onClick={() => setConfirm(false)}
-          className="h-8 px-2.5 rounded-full border border-gray-300 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+          className="h-8 px-2.5 rounded-full border border-gray-300 bg-white text-xs text-gray-600 hover:bg-gray-50 transition-colors"
         >
           Anuluj
         </button>
@@ -53,7 +53,7 @@ export function DeleteProtocolButton({ protocolId, protocolName, isOwn }: Props)
   return (
     <button
       onClick={() => setConfirm(true)}
-      className="h-8 w-8 rounded-full border border-gray-300 text-gray-400 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-colors flex items-center justify-center shrink-0"
+      className="h-8 w-8 rounded-full border border-gray-300 bg-white text-gray-400 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-colors flex items-center justify-center shrink-0"
       title="Usuń protokół"
     >
       <Trash2 size={13} />

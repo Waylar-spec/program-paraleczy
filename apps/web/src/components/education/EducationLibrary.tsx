@@ -85,8 +85,8 @@ export function EducationLibrary({ content }: Props) {
             return (
               <div
                 key={item.id}
-                className={`relative bg-white rounded-xl border p-4 hover:shadow-sm transition-all flex flex-col gap-3 ${
-                  selected ? "border-navy-400 ring-1 ring-navy-300" : "border-gray-200 hover:border-gray-300"
+                className={`relative bg-white rounded-[20px] border p-4 hover:shadow-sm transition-all flex flex-col gap-3 ${
+                  selected ? "border-navy-400 ring-1 ring-navy-300" : "border-transparent hover:border-gray-300"
                 }`}
               >
                 {/* Checkbox */}

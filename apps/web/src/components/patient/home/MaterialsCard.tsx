@@ -13,7 +13,7 @@ export function MaterialsCard({ materials }: { materials: Material[] }) {
   const [open, setOpen] = useState<Material | null>(null)
   return (
     <>
-      <ul className="divide-y divide-gray-200 border-y border-gray-200">
+      <ul className="divide-y divide-gray-200">
         {materials.map((m) => (
           <li key={m.id}>
             <a

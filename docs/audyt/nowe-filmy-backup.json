@@ -8,5 +8,29 @@
   "video_url": null,
   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/gifs/Ankle_Pumps_static.svg",
   "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/pompowanie-stopa.mp3"
+ },
+ {
+  "id": "d4e4b87e-a1f2-4f8e-acce-eb094d765e48",
+  "name": "Elbow Flexion/Extension ROM",
+  "name_en": null,
+  "description": "Aktywne zginanie i prostowanie łokcia bez obciążenia — utrzymanie pełnego zakresu ruchu. 3×10, codziennie.",
+  "default_reps": 10,
+  "default_duration_seconds": null,
+  "animated_gif_url": null,
+  "video_url": null,
+  "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/54c590a9-095a-40f5-b78f-59d1d93c94cf/medium_line-drawing-uzfdpgdg.jpg",
+  "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/lokiec-zakres.mp3"
+ },
+ {
+  "id": "6f0175f6-a0cc-47ca-9974-80ba6c997ebb",
+  "name": "Asymetryczne rozciąganie (strona wklęsła)",
+  "name_en": null,
+  "description": "Boczne rozciąganie tułowia ze szczególnym naciskiem na stronę wklęsłą krzywizny. Koryguje asymetrię mięśniową w bocznych skrzywieniach kręgosłupa.",
+  "default_reps": 10,
+  "default_duration_seconds": null,
+  "animated_gif_url": null,
+  "video_url": null,
+  "thumbnail_url": "https://media.physitrack.com/exercises/b63722f9-a1df-4b3d-bb5f-a8bff4b1bd08/en/thumbnail_800x450.jpg",
+  "audio_cue_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/cues/rozciaganie-strona-wklesla.mp3"
  }
 ]

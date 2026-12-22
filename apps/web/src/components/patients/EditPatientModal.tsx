@@ -61,7 +61,7 @@ export function EditPatientModal({ patient }: Props) {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-600 hover:bg-gray-50 transition-colors"
       >
         <Pencil size={13} />
         Edytuj
@@ -118,7 +118,7 @@ export function EditPatientModal({ patient }: Props) {
 
           <div className="flex justify-end gap-3 pt-1">
             <button type="button" onClick={() => setOpen(false)}
-              className="h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50">
+              className="h-9 px-4 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
               Anuluj
             </button>
             <button type="submit" disabled={saving}

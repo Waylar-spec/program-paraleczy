@@ -243,7 +243,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
         </div>
 
         {items.length === 0 ? (
-          <div className="bg-white rounded-xl border border-dashed border-gray-300 p-12 text-center">
+          <div className="bg-white rounded-[20px] border border-dashed border-gray-300 p-12 text-center">
             <Dumbbell size={32} className="text-gray-300 mx-auto mb-3" />
             <p className="text-sm text-gray-400">Dodaj ćwiczenia z listy po prawej stronie</p>
           </div>
@@ -608,7 +608,7 @@ function ExerciseItem({
   ].filter(Boolean).join(", ")
 
   return (
-    <div className="bg-white rounded-[20px] border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-[20px] overflow-hidden">
       <div className="flex items-center gap-3 px-4 py-3">
         <span className="text-xs font-medium text-gray-400 w-5 text-center">{index + 1}</span>
         <GripVertical size={16} className="text-gray-300 cursor-grab flex-shrink-0" />

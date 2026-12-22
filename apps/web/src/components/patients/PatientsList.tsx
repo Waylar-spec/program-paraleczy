@@ -336,7 +336,7 @@ export function PatientsList({
       )}
 
       <div
-        className={`bg-white rounded-[20px] border border-gray-200 overflow-hidden transition-opacity duration-150 ${
+        className={`bg-white rounded-[20px] overflow-hidden transition-opacity duration-150 ${
           isPending ? "opacity-60" : "opacity-100"
         }`}
       >
@@ -514,7 +514,7 @@ export function PatientsList({
               <button
                 onClick={() => goToPage(listPage - 1)}
                 disabled={isPending}
-                className="h-8 w-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                className="h-8 w-8 rounded-full border border-gray-300 bg-white flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
               >
                 <ChevronLeft size={15} />
               </button>
@@ -527,7 +527,7 @@ export function PatientsList({
               <button
                 onClick={() => goToPage(listPage + 1)}
                 disabled={isPending}
-                className="h-8 w-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                className="h-8 w-8 rounded-full border border-gray-300 bg-white flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
               >
                 <ChevronRight size={15} />
               </button>

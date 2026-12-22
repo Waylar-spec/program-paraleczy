@@ -22,7 +22,7 @@ function painTone(p: number) {
 
 export function ActivityFeed({ items, now }: { items: ActivityItem[]; now: Date }) {
   return (
-    <div className="bg-white rounded-[20px] border border-gray-200">
+    <div className="bg-white rounded-[20px]">
       <div className="px-5 py-4 border-b border-gray-100">
         <h2 className="text-[19px] font-semibold text-gray-900">
           Ostatnia aktywność

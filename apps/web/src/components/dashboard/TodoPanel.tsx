@@ -65,7 +65,7 @@ export function TodoPanel({ phases, stale, expired, easier = [] }: { phases: Tod
   const total = easier.length + phases.length + expired.length + (stale.length ? 1 : 0)
   if (total === 0) {
     return (
-      <div className="bg-white rounded-[20px] border border-gray-200 p-5 text-sm text-gray-500">
+      <div className="bg-white rounded-[20px] p-5 text-sm text-gray-500">
         <h2 className="text-[19px] font-semibold text-gray-900 mb-1">Do zrobienia</h2>
         Nic nie czeka na Twoją decyzję.
       </div>
@@ -73,7 +73,7 @@ export function TodoPanel({ phases, stale, expired, easier = [] }: { phases: Tod
   }
 
   return (
-    <div className="bg-white rounded-[20px] border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-[20px] overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-gray-100">
         <h2 className="text-[19px] font-semibold text-gray-900">
           Do zrobienia <span className="ml-1 text-sm font-normal text-gray-400">({total})</span>
@@ -133,7 +133,7 @@ export function TodoPanel({ phases, stale, expired, easier = [] }: { phases: Tod
                   {confirmBack === e.patientProtocolId ? "Potwierdź" : "Cofnij fazę"}
                 </button>
               )}
-              <Link href={`/komunikacja/${e.patientId}`} prefetch={false} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 text-sm text-gray-700 hover:bg-gray-50">
+              <Link href={`/komunikacja/${e.patientId}`} prefetch={false} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-700 hover:bg-gray-50">
                 <MessageCircle size={14} />
                 Odpisz
               </Link>
@@ -182,10 +182,10 @@ export function TodoPanel({ phases, stale, expired, easier = [] }: { phases: Tod
               </p>
             </div>
             <div className="flex gap-2 shrink-0">
-              <button type="button" disabled={pending} onClick={() => run(e.programId + "x", () => extendProgram(e.programId, 4), "Przedłużono o 4 tygodnie")} className="h-8 px-3 rounded-full border border-gray-300 text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50">
+              <button type="button" disabled={pending} onClick={() => run(e.programId + "x", () => extendProgram(e.programId, 4), "Przedłużono o 4 tygodnie")} className="h-8 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50">
                 {busy === e.programId + "x" ? <Loader2 size={14} className="animate-spin" /> : "Przedłuż 4 tyg."}
               </button>
-              <button type="button" disabled={pending} onClick={() => run(e.programId + "f", () => finishProgram(e.programId), "Program zakończony")} className="h-8 px-3 rounded-full border border-gray-300 text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50">
+              <button type="button" disabled={pending} onClick={() => run(e.programId + "f", () => finishProgram(e.programId), "Program zakończony")} className="h-8 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50">
                 {busy === e.programId + "f" ? <Loader2 size={14} className="animate-spin" /> : "Zakończ"}
               </button>
             </div>
@@ -208,7 +208,7 @@ export function TodoPanel({ phases, stale, expired, easier = [] }: { phases: Tod
                   if (!confirm(`Zakończyć ${stale.length} protokołów bez aktywności? Programy z ich faz też się zakończą.`)) return
                   run("stale", () => completeProtocols(stale.map((s) => ({ patientProtocolId: s.patientProtocolId, patientId: s.patientId }))), "Protokoły zakończone")
                 }}
-                className="shrink-0 inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50"
               >
                 {busy === "stale" ? <Loader2 size={14} className="animate-spin" /> : <Archive size={14} />}
                 Zakończ wszystkie

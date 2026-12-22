@@ -72,7 +72,7 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
   return (
     <div className="space-y-4">
       {/* Bieżąca faza */}
-      <div className="bg-white rounded-[20px] border border-gray-200 p-5">
+      <div className="bg-white rounded-[20px] p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-medium text-gray-400">
@@ -131,7 +131,7 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
 
       {/* Gotowość do przejścia */}
       {p.readiness.checks.length > 0 && (
-        <div className="bg-white rounded-[20px] border border-gray-200 p-5">
+        <div className="bg-white rounded-[20px] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 className="font-semibold text-gray-900">
               {p.readiness.isFinalPhase ? "Gotowość do zakończenia protokołu" : "Gotowość do następnej fazy"}
@@ -167,7 +167,7 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
       )}
 
       {/* Oś faz */}
-      <div className="bg-white rounded-[20px] border border-gray-200 p-5">
+      <div className="bg-white rounded-[20px] p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <h3 className="font-semibold text-gray-900">Przebieg faz</h3>
           <p className="text-xs text-gray-500">

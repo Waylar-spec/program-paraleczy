@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
+import { CARD } from "@/components/patient/card"
 import { verifyAccessCode } from "@/lib/actions/patient-portal"
 
 export default function PatientLoginPage() {
@@ -35,14 +36,14 @@ export default function PatientLoginPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-6 py-10">
+    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-10">
       <div className="flex items-center gap-2.5">
         <Image src="/logo.png" alt="" width={40} height={40} />
         <span className="font-brand text-[22px] font-semibold tracking-[-0.02em] text-gray-900">Para Leczy</span>
       </div>
       <h1 className="mt-10 text-[38px] font-semibold leading-[1.05] text-gray-900">Twój program ćwiczeń</h1>
       <p className="mt-3 text-[16px] leading-[24px] text-gray-600">Wpisz 8-znakowy kod od swojego fizjoterapeuty.</p>
-      <form onSubmit={handleSubmit} className="mt-8">
+      <form onSubmit={handleSubmit} className={`mt-7 ${CARD}`}>
         <label htmlFor="kod" className="text-[16px] font-medium text-gray-900">Kod dostępu</label>
         <input
           id="kod"

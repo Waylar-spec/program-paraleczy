@@ -84,7 +84,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           <Link
             href={`/komunikacja/${id}`}
             prefetch={false}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors text-sm"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors text-sm"
             title="Wyślij wiadomość"
           >
             <MessageCircle size={16} />
@@ -97,11 +97,11 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-9 lg:gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
         {/* Main */}
-        <div className="lg:col-span-2 space-y-9 min-w-0">
+        <div className="lg:col-span-2 space-y-4 lg:space-y-6 min-w-0">
           {/* Protokoły rehabilitacyjne */}
-          <div className="border-t border-gray-200 pt-6">
+          <div className="rounded-[20px] bg-white p-5 md:p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-[19px] font-semibold text-gray-900">Protokoły rehabilitacyjne</h2>
               <AssignProtocolModal patientId={id} protocols={protocols} />
@@ -120,7 +120,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Programy ćwiczeń */}
-          <div className="border-t border-gray-200 pt-6">
+          <div className="rounded-[20px] bg-white p-5 md:p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-[19px] font-semibold text-gray-900">Programy ćwiczeń</h2>
               <AssignProgramModal patientId={id} />
@@ -133,7 +133,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Reszta zwinięta: tytuł z krótkim podsumowaniem, szczegóły po kliknięciu */}
-          <div className="border-b border-gray-200">
+          <div className="divide-y divide-gray-200 rounded-[20px] bg-white px-5 md:px-6">
             {/* Współpraca z programem (adherencja) */}
             <PatientAdherenceSection patientId={id} />
 
@@ -190,7 +190,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
         {/* Sidebar — dane pacjenta */}
         <div className="space-y-4">
           {/* Dostęp */}
-          <div className="rounded-[20px] bg-gray-50 p-5">
+          <div className="rounded-[20px] bg-white p-5">
             <h3 className="text-[17px] font-semibold text-gray-900 mb-3">Dostęp pacjenta</h3>
             <div className="space-y-2">
               <div>
@@ -213,7 +213,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Dane kontaktowe */}
-          <div className="rounded-[20px] bg-gray-50 p-5">
+          <div className="rounded-[20px] bg-white p-5">
             <h3 className="text-[17px] font-semibold text-gray-900 mb-3">Dane kontaktowe</h3>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between gap-4">
@@ -239,7 +239,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
 
           {/* Notatki */}
           {patient.notes && (
-            <div className="rounded-[20px] bg-gray-50 p-5">
+            <div className="rounded-[20px] bg-white p-5">
               <h3 className="text-[17px] font-semibold text-gray-900 mb-2">Notatki</h3>
               <p className="text-sm text-gray-600 leading-relaxed">{patient.notes}</p>
             </div>

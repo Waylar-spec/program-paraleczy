@@ -10,14 +10,14 @@ function Stat({ label, value, hint, warn, href }: { label: string; value: string
       <span className="mt-0.5 block text-[14px] leading-[19px] text-gray-600">{hint}</span>
     </>
   )
-  const cls = "group block py-1 lg:px-7 lg:first:pl-0"
+  const cls = "group block py-1 lg:px-7 lg:first:pl-1"
   return href ? <Link href={href} prefetch={false} className={cls}>{body}</Link> : <div className={cls}>{body}</div>
 }
 
-/** Cztery liczby w jednej linijce, bez kafelków. */
+/** Cztery liczby w jednej białej karcie. */
 export function KpiRow({ kpis, sessionsPerWeek }: { kpis: DashboardKpis; sessionsPerWeek: number }) {
   return (
-    <div className="grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-gray-200">
+    <div className="grid grid-cols-2 gap-x-6 gap-y-7 rounded-[20px] bg-white p-5 md:p-7 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-gray-200">
       <Stat label="Aktywni pacjenci" value={String(kpis.activePatients)} hint="z trwającym programem" />
       <Stat
         label="Wykonanie planu (7 dni)"

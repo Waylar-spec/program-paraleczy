@@ -66,7 +66,7 @@ export function ProtocolSupplementsSection({ protocolId, allSupplements, protoco
   }
 
   return (
-    <div className="bg-white rounded-[20px] border border-gray-200 p-5">
+    <div className="bg-white rounded-[20px] p-5">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="text-[19px] font-semibold text-gray-900 flex items-center gap-2">
@@ -108,7 +108,7 @@ export function ProtocolSupplementsSection({ protocolId, allSupplements, protoco
                 </div>
                 <button
                   onClick={() => handleRemove(ps.supplement_id)}
-                  className="shrink-0 h-7 w-7 rounded-full border border-gray-300 text-gray-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center transition-colors"
+                  className="shrink-0 h-7 w-7 rounded-full border border-gray-300 bg-white text-gray-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center transition-colors"
                 >
                   <Trash2 size={12} />
                 </button>
