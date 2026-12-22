@@ -7,6 +7,8 @@ import { sendMessage, editMessage, deleteMessage, getMessages, markMessagesRead 
 import { useLiveMessages } from "@/lib/hooks/useLiveMessages"
 import { MessageComposer, type ComposerHandle } from "@/components/chat/MessageComposer"
 import { ChatBubble, type ChatMessage as Message } from "@/components/chat/ChatBubble"
+import { TherapistAvatar } from "@/components/chat/TherapistAvatar"
+import { THERAPISTS, THERAPIST_IDS, type TherapistId } from "@/lib/therapist"
 import { toast } from "sonner"
 
 interface Props {
@@ -26,6 +28,10 @@ export function ChatWindow({ patientId, patientName, initialMessages, embedded =
   const [editingId, setEditingId] = useState<string | null>(null)
   const [draftBeforeEdit, setDraftBeforeEdit] = useState("")
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
+  // Odpisuje ta osoba, do której pacjent pisał ostatnio. Ręczny wybór trwa do jego kolejnej wiadomości.
+  const lastFromPatient = messages.findLast((m) => m.sender_type === "patient")
+  const [chosen, setChosen] = useState<{ who: TherapistId; after?: string } | null>(null)
+  const replyAs = (chosen && chosen.after === lastFromPatient?.id ? chosen.who : lastFromPatient?.therapist ?? messages.at(-1)?.therapist) ?? "wojtek"
   const bottomRef = useRef<HTMLDivElement>(null)
   const composerRef = useRef<ComposerHandle>(null)
 
@@ -84,7 +90,7 @@ export function ChatWindow({ patientId, patientName, initialMessages, embedded =
 
     setText("")
     try {
-      upsert(await sendMessage(patientId, trimmed))
+      upsert(await sendMessage(patientId, trimmed, replyAs))
     } catch {
       toast.error("Błąd wysyłania wiadomości")
       setText(trimmed)
@@ -179,6 +185,12 @@ export function ChatWindow({ patientId, patientName, initialMessages, embedded =
               mine={isMe}
               highlighted={editingId === msg.id}
               showRead={msg.id === lastMineId}
+              person={
+                <span className="mr-1.5 inline-flex items-center gap-1 align-bottom font-medium text-gray-700">
+                  <TherapistAvatar who={msg.therapist ?? "wojtek"} size={18} />
+                  {isMe ? THERAPISTS[msg.therapist ?? "wojtek"].short : THERAPISTS[msg.therapist ?? "wojtek"].to}
+                </span>
+              }
               actions={
                 isMe ? (
                   <>
@@ -208,6 +220,28 @@ export function ChatWindow({ patientId, patientName, initialMessages, embedded =
         <div ref={bottomRef} />
       </div>
 
+      {/* Kto odpisuje: odpowiedź trafia do rozmowy pacjenta z tą osobą */}
+      {editingId === null && (
+        <div role="radiogroup" aria-label="Odpisuje" className={`flex shrink-0 items-center gap-1.5 border-t border-gray-200 bg-white pt-2.5 ${embedded ? "px-3" : "px-6"}`}>
+          <span className="mr-1 text-sm text-gray-600">Odpisuje</span>
+          {THERAPIST_IDS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={replyAs === id}
+              onClick={() => setChosen({ who: id, after: lastFromPatient?.id })}
+              className={`flex items-center gap-1.5 rounded-full py-1 pl-1 pr-3 text-sm font-medium transition-colors ${
+                replyAs === id ? "bg-navy-50 text-navy-700 ring-1 ring-navy-300" : "text-gray-600 hover:bg-gray-100"
+              }`}
+            >
+              <TherapistAvatar who={id} size={24} />
+              {THERAPISTS[id].short}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Input */}
       <MessageComposer
         ref={composerRef}
@@ -218,6 +252,7 @@ export function ChatWindow({ patientId, patientName, initialMessages, embedded =
         editing={editingId !== null}
         onCancelEdit={cancelEdit}
         toolbar={!embedded}
+        divider={editingId !== null}
         inset={embedded ? "px-3" : undefined}
         placeholder={`Wiadomość do ${patientName.split(" ")[0]}...`}
       />

@@ -5,6 +5,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Maximize2, MessageCircle, Search, X } from "lucide-react"
 import { getAllConversations, getChatTarget, getUnreadTotal } from "@/lib/actions/adherence"
+import { TherapistAvatar } from "@/components/chat/TherapistAvatar"
+import { THERAPISTS } from "@/lib/therapist"
 import { ChatWindow } from "@/components/chat/ChatWindow"
 
 type Conversation = Awaited<ReturnType<typeof getAllConversations>>[number]
@@ -205,8 +207,13 @@ export function ChatDock() {
                         <span className="min-w-0 flex-1">
                           <span className={`block text-sm truncate ${bold ? "font-semibold text-gray-900" : "font-medium text-gray-800"}`}>{name}</span>
                           <span className={`flex gap-1 text-xs truncate ${bold ? "text-gray-900 font-medium" : "text-gray-400"}`}>
+                            {c.lastMessage && (
+                              <span className="flex shrink-0 items-center gap-1">
+                                <TherapistAvatar who={c.lastMessage.therapist} size={16} />
+                                {fromMe ? THERAPISTS[c.lastMessage.therapist].short : THERAPISTS[c.lastMessage.therapist].to}:
+                              </span>
+                            )}
                             <span className="truncate">
-                              {fromMe ? "Ty: " : ""}
                               {c.lastMessage?.content.replace(/\*\*/g, "") ?? ""}
                             </span>
                             {c.lastMessage && <span className="shrink-0">{timeLabel(c.lastMessage.created_at)}</span>}

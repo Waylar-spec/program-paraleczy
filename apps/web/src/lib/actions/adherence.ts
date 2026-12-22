@@ -1,5 +1,6 @@
 "use server"
 
+import { isTherapistId, readTherapist, withTherapistTag, type TherapistId } from "@/lib/therapist"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { getVasFirstQuestions } from "@/lib/survey-meta"
 import { warsawDate, warsawDateOfUtcTimestamp } from "@/lib/dates"
@@ -179,12 +180,12 @@ export async function getMessages(patientId: string) {
     .eq("practitioner_id", user.id)
     .order("created_at", { ascending: true })
 
-  return data ?? []
+  return (data ?? []).map(readTherapist)
 }
 
 const MAX_MESSAGE_LENGTH = 5000
 
-export async function sendMessage(patientId: string, content: string) {
+export async function sendMessage(patientId: string, content: string, as: TherapistId = "wojtek") {
   const supabase = await createClient()
   const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
@@ -196,13 +197,19 @@ export async function sendMessage(patientId: string, content: string) {
       practitioner_id: user.id,
       patient_id: patientId,
       sender_type: "practitioner",
-      content: content.trim(),
+      content: withTherapistTag(isTherapistId(as) ? as : "wojtek", content.trim()),
     })
     .select("id, sender_type, content, read_at, created_at, edited_at, deleted_at")
     .single()
 
   if (error) throw new Error(error.message)
-  return data
+  return readTherapist(data)
+}
+
+/** Czyja to wiadomość — zmiana treści nie może przenieść jej do rozmowy z kimś innym. */
+async function therapistOf(supabase: Awaited<ReturnType<typeof createClient>>, messageId: string): Promise<TherapistId> {
+  const { data } = await supabase.from("messages").select("content").eq("id", messageId).maybeSingle()
+  return data ? readTherapist(data).therapist : "wojtek"
 }
 
 /** Edycja własnej (klinicysty) wiadomości. Pacjent zobaczy nową treść z dopiskiem „edytowano”. */
@@ -212,9 +219,10 @@ export async function editMessage(messageId: string, content: string) {
   if (!user) throw new Error("Brak autoryzacji")
   if (!content.trim() || content.length > MAX_MESSAGE_LENGTH) throw new Error("Nieprawidłowa treść")
 
+  const therapist = await therapistOf(supabase, messageId)
   const { data, error } = await supabase
     .from("messages")
-    .update({ content: content.trim(), edited_at: new Date().toISOString() })
+    .update({ content: withTherapistTag(therapist, content.trim()), edited_at: new Date().toISOString() })
     .eq("id", messageId)
     .eq("practitioner_id", user.id)
     .eq("sender_type", "practitioner")
@@ -223,7 +231,7 @@ export async function editMessage(messageId: string, content: string) {
     .single()
 
   if (error) throw new Error(error.message)
-  return data
+  return readTherapist(data)
 }
 
 /** Usunięcie własnej wiadomości — treść znika, w czacie zostaje „Wiadomość usunięta”. */
@@ -232,9 +240,10 @@ export async function deleteMessage(messageId: string) {
   const user = await getAuthUser()
   if (!user) throw new Error("Brak autoryzacji")
 
+  const therapist = await therapistOf(supabase, messageId)
   const { data, error } = await supabase
     .from("messages")
-    .update({ content: "", deleted_at: new Date().toISOString() })
+    .update({ content: withTherapistTag(therapist, ""), deleted_at: new Date().toISOString() })
     .eq("id", messageId)
     .eq("practitioner_id", user.id)
     .eq("sender_type", "practitioner")
@@ -242,7 +251,7 @@ export async function deleteMessage(messageId: string) {
     .single()
 
   if (error) throw new Error(error.message)
-  return data
+  return readTherapist(data)
 }
 
 export async function markMessagesRead(patientId: string) {
@@ -299,10 +308,10 @@ export async function getAllConversations(archived = false) {
   if (!lastMessages?.length) return []
 
   // Deduplicate — one latest message per patient
-  type MsgRow = NonNullable<typeof lastMessages>[number]
+  type MsgRow = NonNullable<typeof lastMessages>[number] & { therapist: TherapistId }
   const byPatient = new Map<string, MsgRow>()
   for (const msg of lastMessages) {
-    if (!byPatient.has(msg.patient_id)) byPatient.set(msg.patient_id, msg)
+    if (!byPatient.has(msg.patient_id)) byPatient.set(msg.patient_id, readTherapist(msg))
   }
 
   // IDs of patients who actually have messages, in order of last message

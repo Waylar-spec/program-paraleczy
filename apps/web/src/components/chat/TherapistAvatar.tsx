@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- mały statyczny plik WebP, next/image nic tu nie daje */
-import { THERAPIST } from "@/lib/therapist"
+import { THERAPISTS, type TherapistId } from "@/lib/therapist"
 
-/** Zdjęcie fizjoterapeuty w kółku (czat pacjenta). */
-export function TherapistAvatar({ size = 36, className = "" }: { size?: number; className?: string }) {
+/** Zdjęcie fizjoterapeuty w kółku. */
+export function TherapistAvatar({ who, size = 36, className = "" }: { who: TherapistId; size?: number; className?: string }) {
   return (
     <img
-      src={THERAPIST.avatar}
-      alt={THERAPIST.name}
+      src={THERAPISTS[who].avatar}
+      alt=""
       width={size}
       height={size}
       draggable={false}

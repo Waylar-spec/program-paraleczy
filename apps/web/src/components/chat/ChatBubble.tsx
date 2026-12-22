@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import type { TherapistId } from "@/lib/therapist"
 import { MessageContent } from "@/components/chat/MessageContent"
 
 export type ChatMessage = {
@@ -9,6 +10,8 @@ export type ChatMessage = {
   created_at: string
   edited_at?: string | null
   deleted_at?: string | null
+  /** Fizjoterapeuta, z którym pacjent pisze. */
+  therapist?: TherapistId
 }
 
 export function formatChatTime(iso: string) {
@@ -27,6 +30,7 @@ export function ChatBubble({
   highlighted,
   avatar,
   showRead,
+  person,
 }: {
   msg: ChatMessage
   mine: boolean
@@ -37,6 +41,8 @@ export function ChatBubble({
   avatar?: ReactNode
   /** Pod własną wiadomością „Wyświetlono”, gdy druga strona ją przeczytała. */
   showRead?: boolean
+  /** W panelu: „do Asi” przy wiadomości pacjenta, „Asia” przy odpowiedzi. */
+  person?: ReactNode
 }) {
   const deleted = Boolean(msg.deleted_at)
 
@@ -66,9 +72,10 @@ export function ChatBubble({
             </div>
           )}
           <span className="text-[13px] text-gray-500 px-1">
+            {person}
             {formatChatTime(msg.created_at)}
-            {msg.edited_at && !deleted && <span className="ml-1">, edytowano</span>}
-            {showRead && mine && msg.read_at && !deleted && <span className="ml-1">, wyświetlono</span>}
+            {msg.edited_at && !deleted && <span>, edytowano</span>}
+            {showRead && mine && msg.read_at && !deleted && <span>, wyświetlono</span>}
           </span>
         </div>
       </div>

@@ -8,12 +8,12 @@ import { useLiveMessages } from "@/lib/hooks/useLiveMessages"
 import { MessageComposer, type ComposerHandle } from "@/components/chat/MessageComposer"
 import { ChatBubble, type ChatMessage as Message } from "@/components/chat/ChatBubble"
 import { TherapistAvatar } from "@/components/chat/TherapistAvatar"
-import { THERAPIST } from "@/lib/therapist"
+import { THERAPISTS, type TherapistId } from "@/lib/therapist"
 import { toast } from "sonner"
 
 interface Props {
-  patientId?: string
-  patientName?: string
+  /** Z kim jest ta rozmowa. */
+  who: TherapistId
   kod: string
   initialMessages: Message[]
   /** W dymku (PatientChatHead): wypełnia okienko, wiadomości dociąga sam, krzyżyk zamyka. */
@@ -23,7 +23,8 @@ interface Props {
 
 const hasUnread = (list: Message[]) => list.some((m) => m.sender_type === "practitioner" && !m.read_at && !m.deleted_at)
 
-export function PatientChatWindow({ kod, initialMessages, embedded = false, onClose }: Props) {
+export function PatientChatWindow({ who, kod, initialMessages, embedded = false, onClose }: Props) {
+  const therapist = THERAPISTS[who]
   const [messages, setMessages] = useState<Message[]>(initialMessages)
   const [text, setText] = useState("")
   const [sending, setSending] = useState(false)
@@ -45,23 +46,23 @@ export function PatientChatWindow({ kod, initialMessages, embedded = false, onCl
   useEffect(() => {
     let cancelled = false
     if (embedded) {
-      getPatientMessages(kod).then((list) => {
+      getPatientMessages(kod, who).then((list) => {
         if (cancelled) return
         setMessages(list)
-        if (hasUnread(list)) markPatientMessagesRead(kod)
+        if (hasUnread(list)) markPatientMessagesRead(kod, who)
       })
     } else if (hasUnread(initialMessages)) {
-      markPatientMessagesRead(kod)
+      markPatientMessagesRead(kod, who)
     }
     return () => { cancelled = true }
-  }, [embedded, kod, initialMessages])
+  }, [embedded, kod, who, initialMessages])
 
   // Odpowiedzi fizjoterapeuty i zmiany — odpytywanie co 5 s przez kod dostępu (patrz useLiveMessages)
   useLiveMessages(
-    () => getPatientMessages(kod),
+    () => getPatientMessages(kod, who),
     (list) => {
       setMessages(list)
-      if (hasUnread(list)) markPatientMessagesRead(kod)
+      if (hasUnread(list)) markPatientMessagesRead(kod, who)
     }
   )
 
@@ -71,7 +72,7 @@ export function PatientChatWindow({ kod, initialMessages, embedded = false, onCl
     setSending(true)
     setText("")
     try {
-      upsert(await sendPatientMessage(kod, trimmed))
+      upsert(await sendPatientMessage(kod, trimmed, who))
     } catch {
       toast.error("Błąd wysyłania")
       setText(trimmed)
@@ -89,14 +90,14 @@ export function PatientChatWindow({ kod, initialMessages, embedded = false, onCl
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 bg-white border-b border-gray-200 shrink-0">
         {!embedded && (
-          <Link href={`/p/${kod}`} prefetch={false} aria-label="Wróć" className="p-2.5 -ml-2.5 rounded-full hover:bg-gray-100 text-gray-500">
+          <Link href={`/p/${kod}/czat`} prefetch={false} aria-label="Wróć do wyboru osoby" className="p-2.5 -ml-2.5 rounded-full hover:bg-gray-100 text-gray-500">
             <ArrowLeft size={20} />
           </Link>
         )}
-        <TherapistAvatar size={40} />
+        <TherapistAvatar who={who} size={40} />
         <div className="min-w-0 flex-1">
-          <p className="font-brand text-[18px] font-semibold text-gray-900 truncate">{THERAPIST.name}</p>
-          <p className="text-[14px] text-gray-600">{THERAPIST.role}</p>
+          <p className="font-brand text-[18px] font-semibold text-gray-900 truncate">{therapist.name}</p>
+          <p className="text-[14px] text-gray-600">{therapist.role}</p>
         </div>
         {onClose && (
           <button
@@ -114,8 +115,8 @@ export function PatientChatWindow({ kod, initialMessages, embedded = false, onCl
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-2.5 bg-white">
         {messages.length === 0 && (
           <div className="flex flex-col items-center text-center pt-8 pb-4 px-6">
-            <TherapistAvatar size={72} />
-            <p className="mt-3 font-brand text-[20px] font-semibold text-gray-900">{THERAPIST.name}</p>
+            <TherapistAvatar who={who} size={72} />
+            <p className="mt-3 font-brand text-[20px] font-semibold text-gray-900">{therapist.name}</p>
             <p className="mt-1 text-[16px] leading-[24px] text-gray-600">
               Napisz, jeśli coś boli, ćwiczenie jest niejasne albo chcesz o coś zapytać.
             </p>
@@ -126,7 +127,7 @@ export function PatientChatWindow({ kod, initialMessages, embedded = false, onCl
             key={msg.id}
             msg={msg}
             mine={msg.sender_type === "patient"}
-            avatar={<TherapistAvatar size={28} />}
+            avatar={<TherapistAvatar who={who} size={28} />}
             showRead={msg.id === lastMineId}
           />
         ))}

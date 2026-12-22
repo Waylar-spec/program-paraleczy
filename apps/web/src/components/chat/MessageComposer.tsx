@@ -19,6 +19,8 @@ interface Props {
   maxLength?: number
   /** Poziomy margines (panel: px-6, aplikacja pacjenta: px-4). */
   inset?: string
+  /** Linia nad polem (wyłączona, gdy nad nim jest wybór osoby). */
+  divider?: boolean
 }
 
 const MAX_HEIGHT = 240 // ok. 10 linii, potem przewijanie w polu
@@ -36,7 +38,7 @@ function subscribeTouch(cb: () => void) {
  * Telefon (ekran dotykowy): Enter robi nową linię, wysyła się przyciskiem — jak w komunikatorach.
  */
 export const MessageComposer = forwardRef<ComposerHandle, Props>(function MessageComposer(
-  { value, onChange, onSubmit, placeholder, disabled, editing, onCancelEdit, toolbar, maxLength = 5000, inset = "px-6" },
+  { value, onChange, onSubmit, placeholder, disabled, editing, onCancelEdit, toolbar, maxLength = 5000, inset = "px-6", divider = true },
   ref
 ) {
   const taRef = useRef<HTMLTextAreaElement>(null)
@@ -87,7 +89,7 @@ export const MessageComposer = forwardRef<ComposerHandle, Props>(function Messag
   const canSend = value.trim().length > 0 && !disabled
 
   return (
-    <div className="bg-white border-t border-gray-200 shrink-0">
+    <div className={`bg-white shrink-0 ${divider ? "border-t border-gray-200" : ""}`}>
       {editing && (
         <div className={`flex items-center justify-between ${inset} pt-3 text-xs text-navy-600`}>
           <span className="font-medium">Edytujesz wiadomość</span>

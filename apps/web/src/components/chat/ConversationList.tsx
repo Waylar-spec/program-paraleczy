@@ -5,11 +5,13 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Archive, ArchiveRestore, Trash2 } from "lucide-react"
 import { archiveConversation, unarchiveConversation, deleteConversation } from "@/lib/actions/adherence"
+import { TherapistAvatar } from "@/components/chat/TherapistAvatar"
+import { THERAPISTS, type TherapistId } from "@/lib/therapist"
 import { toast } from "sonner"
 
 type Conversation = {
   patient: { id: string; first_name: string; last_name: string }
-  lastMessage: { content: string; sender_type: string; created_at: string } | null
+  lastMessage: { content: string; sender_type: string; created_at: string; therapist: TherapistId } | null
   unreadCount: number
 }
 
@@ -130,8 +132,12 @@ export function ConversationList({ active, archived }: Props) {
                 <div className="flex-1 min-w-0 relative z-10 pointer-events-none">
                   <p className="text-[16px] font-semibold text-gray-900">{name}</p>
                   {lastMessage ? (
-                    <p className="text-sm text-gray-600 truncate mt-0.5">
-                      {lastMessage.sender_type === "practitioner" ? "Ty: " : ""}{lastMessage.content || "Wiadomość usunięta"}
+                    <p className="mt-0.5 flex items-center gap-1.5 text-sm text-gray-600">
+                      <TherapistAvatar who={lastMessage.therapist} size={18} />
+                      <span className="shrink-0 font-medium text-gray-800">
+                        {lastMessage.sender_type === "practitioner" ? THERAPISTS[lastMessage.therapist].short : THERAPISTS[lastMessage.therapist].to}:
+                      </span>
+                      <span className="truncate">{lastMessage.content || "Wiadomość usunięta"}</span>
                     </p>
                   ) : (
                     <p className="text-xs text-gray-400 mt-0.5">Brak wiadomości</p>

@@ -1,6 +1,7 @@
 "use server"
 
 import { createServiceClient } from "@/lib/supabase/service"
+import { ASIA_LIKE, isTherapistId, readTherapist, withTherapistTag, type TherapistId } from "@/lib/therapist"
 
 /**
  * Czat po stronie pacjenta. Pacjent nie ma konta — identyfikuje go 8-znakowy kod dostępu.
@@ -22,7 +23,7 @@ async function patientByCode(kod: string) {
   return data
 }
 
-export async function getPatientMessages(kod: string) {
+export async function getPatientMessages(kod: string, who: TherapistId) {
   const patient = await patientByCode(kod)
   if (!patient) return []
 
@@ -32,10 +33,11 @@ export async function getPatientMessages(kod: string) {
     .eq("patient_id", patient.id)
     .order("created_at", { ascending: true })
 
-  return data ?? []
+  return (data ?? []).map(readTherapist).filter((m) => m.therapist === who)
 }
 
-export async function sendPatientMessage(kod: string, content: string) {
+export async function sendPatientMessage(kod: string, content: string, who: TherapistId) {
+  if (!isTherapistId(who)) throw new Error("Nieprawidłowy odbiorca")
   if (!content.trim() || content.length > MAX_MESSAGE_LENGTH) throw new Error("Nieprawidłowa treść")
   const patient = await patientByCode(kod)
   if (!patient?.practitioner_id) throw new Error("Nie znaleziono fizjoterapeuty")
@@ -46,37 +48,40 @@ export async function sendPatientMessage(kod: string, content: string) {
       practitioner_id: patient.practitioner_id,
       patient_id: patient.id,
       sender_type: "patient",
-      content: content.trim(),
+      content: withTherapistTag(who, content.trim()),
     })
     .select(COLS)
     .single()
 
   if (error) throw new Error(error.message)
-  return data
+  return readTherapist(data)
 }
 
-/** Dymek czatu pacjenta: ile odpowiedzi fizjoterapeuty jeszcze nie widział. */
-export async function getPatientUnread(kod: string): Promise<number> {
+/** Dymek czatu pacjenta: ile odpowiedzi jeszcze nie widział, osobno dla każdej osoby. */
+export async function getPatientUnread(kod: string): Promise<Record<TherapistId, number>> {
+  const counts = { wojtek: 0, asia: 0 }
   const patient = await patientByCode(kod)
-  if (!patient) return 0
-  const { count } = await createServiceClient()
+  if (!patient) return counts
+  const { data } = await createServiceClient()
     .from("messages")
-    .select("id", { count: "exact", head: true })
+    .select("content")
     .eq("patient_id", patient.id)
     .eq("sender_type", "practitioner")
     .is("read_at", null)
     .is("deleted_at", null)
-  return count ?? 0
+  for (const m of data ?? []) counts[readTherapist(m).therapist]++
+  return counts
 }
 
 /** Pacjent otworzył rozmowę — odpowiedzi fizjoterapeuty są przeczytane („Wyświetlono” u terapeuty). */
-export async function markPatientMessagesRead(kod: string): Promise<void> {
+export async function markPatientMessagesRead(kod: string, who: TherapistId): Promise<void> {
   const patient = await patientByCode(kod)
   if (!patient) return
-  await createServiceClient()
+  const unread = createServiceClient()
     .from("messages")
     .update({ read_at: new Date().toISOString() })
     .eq("patient_id", patient.id)
     .eq("sender_type", "practitioner")
     .is("read_at", null)
+  await (who === "asia" ? unread.like("content", ASIA_LIKE) : unread.not("content", "like", ASIA_LIKE))
 }
