@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from "react"
 import Link from "next/link"
 import { Search, Filter, X, ChevronDown, ChevronUp } from "lucide-react"
 import { ExerciseCard } from "./ExerciseCard"
+import type { BreathingConfig } from "@/components/patient/BreathingPlayer"
 
 type Exercise = {
   id: string
@@ -23,6 +24,10 @@ type Exercise = {
   is_public: boolean
   practitioner_id: string | null
   migration_status?: string | null
+  /** "breathing" | "running_intervals" | "aerobic_session" — ćwiczenia z własnym ekranem u pacjenta. */
+  exercise_type?: string | null
+  breathing_config?: BreathingConfig | null
+  running_config?: { steps?: string[] | null; totalMinutes?: number } | null
 }
 
 interface Props {

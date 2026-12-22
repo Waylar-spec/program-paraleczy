@@ -1,12 +1,14 @@
 "use client"
 
 import { useState, useRef } from "react"
-import { X, Dumbbell, Star, Plus, Check, Pencil, Loader2, ImageIcon, Film, Info, LayoutTemplate } from "lucide-react"
+import { createPortal } from "react-dom"
+import { X, Dumbbell, Star, Plus, Check, Pencil, Loader2, ImageIcon, Film, Info, LayoutTemplate, Wind } from "lucide-react"
 import { useProgramBuilder } from "@/store/programBuilder"
 import { toggleFavorite, updateExercise, getExerciseTemplateUsage } from "@/lib/actions/exercises"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { BODY_PARTS, EXERCISE_CATEGORIES } from "@/lib/exercise-taxonomy"
+import { BreathingPlayer, type BreathingConfig } from "@/components/patient/BreathingPlayer"
 
 async function uploadViaApi(blob: Blob, name: string): Promise<{ url: string } | { error: string }> {
   const fd = new FormData()
@@ -33,6 +35,10 @@ type Exercise = {
   is_public: boolean
   practitioner_id: string | null
   step_images?: string[] | null
+  /** "breathing" | "running_intervals" | "aerobic_session" — ćwiczenia z własnym ekranem u pacjenta. */
+  exercise_type?: string | null
+  breathing_config?: BreathingConfig | null
+  running_config?: { steps?: string[] | null; totalMinutes?: number } | null
 }
 
 interface Props {
@@ -111,6 +117,9 @@ function ViewMode({ exercise, favorite, onFavorite, onEdit, onClose, onAddRemove
   const isDirectMp4 = !!exercise.video_url && !embedUrl &&
     (exercise.video_url.endsWith(".mp4") || exercise.video_url.includes(".mp4"))
   const isOwn = !!exercise.practitioner_id
+
+  const [breathing, setBreathing] = useState(false)
+  const steps = exercise.running_config?.steps ?? []
 
   // Template usage — lazy fetched on first click
   const [usageOpen, setUsageOpen] = useState(false)
@@ -285,10 +294,41 @@ function ViewMode({ exercise, favorite, onFavorite, onEdit, onClose, onAddRemove
           </div>
         )}
 
+        {exercise.exercise_type === "breathing" && (
+          <div className="px-5 pb-3">
+            <button
+              onClick={() => setBreathing(true)}
+              className="w-full h-10 rounded-xl text-sm font-medium bg-navy-50 text-navy-700 hover:bg-navy-100 transition-colors flex items-center justify-center gap-2"
+            >
+              <Wind size={15} /> Zobacz, jak widzi to pacjent
+            </button>
+          </div>
+        )}
+        {breathing && createPortal(
+          <div className="relative z-[70]">
+            <BreathingPlayer
+              preview
+              item={{ duration_seconds: null, notes: null }}
+              exercise={exercise}
+              isDone={false}
+              onMark={() => {}}
+              onNext={() => {}}
+              hasNext={false}
+              onClose={() => setBreathing(false)}
+            />
+          </div>,
+          document.body,
+        )}
+
         {exercise.description && (
           <div className="px-5 pb-4">
             <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">{exercise.description}</p>
           </div>
+        )}
+        {steps.length > 0 && (
+          <ol className="px-5 pb-4 space-y-1.5 list-decimal list-inside text-sm text-gray-600 leading-relaxed">
+            {steps.map((s, i) => <li key={i}>{s}</li>)}
+          </ol>
         )}
       </div>
 

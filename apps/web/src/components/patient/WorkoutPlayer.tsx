@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react"
+import { useWakeLock } from "@/lib/hooks/useWakeLock"
 import {
   X, Play, Pause, SkipBack, SkipForward, Info, Check, ChevronsRight, Volume2, VolumeX,
 } from "lucide-react"
@@ -308,27 +309,6 @@ function useSounds(voiceAtMount: boolean) {
   const voiceOn = () => enabledRef.current
 
   return { unlock, play, playCue, stopCue, pause, resume, setEnabled, voiceOn, cueLeft, expectCue }
-}
-
-/** Keep the phone's screen on while training. Released automatically when
- * the tab is hidden, so it's re-requested on return. */
-function useWakeLock(active: boolean) {
-  useEffect(() => {
-    if (!active || typeof navigator === "undefined" || !("wakeLock" in navigator)) return
-    type Lock = { release: () => Promise<void> }
-    const wl = (navigator as Navigator & { wakeLock: { request: (t: "screen") => Promise<Lock> } }).wakeLock
-    let lock: Lock | null = null
-    const request = async () => {
-      try { lock = await wl.request("screen") } catch { /* not allowed — fine */ }
-    }
-    const onVisible = () => { if (document.visibilityState === "visible") request() }
-    request()
-    document.addEventListener("visibilitychange", onVisible)
-    return () => {
-      document.removeEventListener("visibilitychange", onVisible)
-      lock?.release().catch(() => {})
-    }
-  }, [active])
 }
 
 // ─── Player ───────────────────────────────────────────────────────────────────

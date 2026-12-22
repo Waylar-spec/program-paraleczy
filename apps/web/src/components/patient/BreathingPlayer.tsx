@@ -1,9 +1,18 @@
 "use client"
+/* eslint-disable @next/next/no-img-element -- trzy nałożone warstwy logo z public/, bez optymalizacji */
 
-import { useState, useEffect, useRef, useCallback } from "react"
-import { X, CheckCircle2, Wind } from "lucide-react"
+// Ćwiczenie oddechowe prowadzone przez logo Para Leczy: przy wdechu kula rośnie,
+// a skrzydła się rozkładają, przy zatrzymaniu wszystko stoi, przy wydechu opada.
+// Czas liczony jest z zegara przeglądarki, a nie z liczby tyknięć, więc sesja
+// trwa dokładnie tyle, ile ma trwać.
 
-// ─── Types ────────────────────────────────────────────────────────────────────
+import { useCallback, useEffect, useRef, useState } from "react"
+import { CheckCircle2, Pause, Play, Volume2, VolumeX, Wind, X } from "lucide-react"
+import { useWakeLock } from "@/lib/hooks/useWakeLock"
+import { plural } from "./session/model"
+import { BreathSound, type BreathKind } from "./player/breathSound"
+
+// ─── Typy ─────────────────────────────────────────────────────────────────────
 
 export type BreathingPhase = {
   label: string
@@ -13,522 +22,333 @@ export type BreathingPhase = {
 
 export type BreathingConfig = {
   pattern: string
-  sessionDuration?: number   // seconds; 0 = count cycles
-  sessionCycles?: number     // used when sessionDuration === 0
+  sessionDuration?: number   // sekundy; 0 = licz cykle
+  sessionCycles?: number     // używane, gdy sessionDuration === 0
   color: "emerald" | "navy" | "purple" | "amber"
   phases: BreathingPhase[]
 }
 
-type ExerciseData = {
-  id: string
-  name: string
-  description: string | null
-  thumbnail_url: string | null
-  animated_gif_url?: string | null
-  video_url: string | null
-  body_part: string | null
-  exercise_type?: string | null
-  breathing_config?: BreathingConfig | null | any
-}
-
-type ExerciseItem = {
-  id: string
-  order: number
-  sets: number | null
-  reps: number | null
-  duration_seconds: number | null
-  notes: string | null
-  exercises: ExerciseData | ExerciseData[] | null
-}
-
 interface Props {
-  item: ExerciseItem
-  exercise: ExerciseData & { breathing_config?: BreathingConfig }
+  item: { duration_seconds: number | null; notes: string | null }
+  exercise: {
+    name: string
+    description: string | null
+    breathing_config?: BreathingConfig | null
+  }
   isDone: boolean
   onMark: () => void
   onClose: () => void
   onNext: () => void
   hasNext: boolean
+  /** Podgląd dla fizjoterapeuty: bez zaliczania ćwiczenia. */
+  preview?: boolean
 }
 
-// ─── Color palette ────────────────────────────────────────────────────────────
+const DEFAULT_CONFIG: BreathingConfig = {
+  pattern: "coherence",
+  sessionDuration: 300,
+  color: "emerald",
+  phases: [
+    { label: "Wdech", cue: "nosem", duration: 5.5 },
+    { label: "Wydech", cue: "nosem", duration: 5.5 },
+  ],
+}
 
-const COLORS = {
-  emerald: {
-    hex: "#10b981",
-    glow: "rgba(16,185,129,0.35)",
-    ring: "rgba(16,185,129,0.15)",
-    bg: "from-emerald-950 via-gray-950 to-gray-950",
-    text: "text-emerald-400",
-    btn: "bg-emerald-500 hover:bg-emerald-400",
-    bar: "bg-emerald-500",
-    badge: "bg-emerald-900/60 text-emerald-300",
-  },
-  navy: {
-    hex: "#3b5bdb",
-    glow: "rgba(59,91,219,0.4)",
-    ring: "rgba(59,91,219,0.15)",
-    bg: "from-blue-950 via-gray-950 to-gray-950",
-    text: "text-blue-400",
-    btn: "bg-blue-600 hover:bg-blue-500",
-    bar: "bg-blue-500",
-    badge: "bg-blue-900/60 text-blue-300",
-  },
-  purple: {
-    hex: "#8b5cf6",
-    glow: "rgba(139,92,246,0.4)",
-    ring: "rgba(139,92,246,0.15)",
-    bg: "from-purple-950 via-gray-950 to-gray-950",
-    text: "text-purple-400",
-    btn: "bg-purple-600 hover:bg-purple-500",
-    bar: "bg-purple-500",
-    badge: "bg-purple-900/60 text-purple-300",
-  },
-  amber: {
-    hex: "#f59e0b",
-    glow: "rgba(245,158,11,0.35)",
-    ring: "rgba(245,158,11,0.15)",
-    bg: "from-amber-950 via-gray-950 to-gray-950",
-    text: "text-amber-400",
-    btn: "bg-amber-500 hover:bg-amber-400",
-    bar: "bg-amber-500",
-    badge: "bg-amber-900/60 text-amber-300",
-  },
-} as const
+const COLOR: Record<BreathingConfig["color"], string> = {
+  emerald: "#10b981",
+  navy: "#2d6ae0",
+  purple: "#8b5cf6",
+  amber: "#d98a06",
+}
 
-// ─── Tone frequencies ─────────────────────────────────────────────────────────
+/** Sekundy na zajęcie pozycji, zanim ruszy pierwszy wdech. */
+const LEAD_IN = 4
+const SOUND_KEY = "pl-oddech-dzwiek"
 
-function getToneHz(label: string): number {
+// ─── Obliczenia ───────────────────────────────────────────────────────────────
+
+function kindOf(label: string): BreathKind {
   const l = label.toLowerCase()
-  if (l.includes("wdech")) return 432
-  if (l.includes("wydech")) return 396
-  return 528 // hold / pause
+  if (l.includes("wydech")) return "out"
+  if (l.includes("wdech")) return "in"
+  return "hold"
 }
 
-// ─── Helper ───────────────────────────────────────────────────────────────────
-
-function fmt(sec: number): string {
-  const m = Math.floor(sec / 60)
-  const s = Math.floor(sec % 60)
-  return m > 0 ? `${m}:${String(s).padStart(2, "0")}` : `${s}s`
+/** Program może skrócić lub wydłużyć sesję; całość kończy się pełnym wydechem. */
+function planOf(config: BreathingConfig, programSeconds: number | null) {
+  const cycle = config.phases.reduce((s, p) => s + p.duration, 0) || 1
+  const seconds = programSeconds && programSeconds > 0 ? programSeconds : config.sessionDuration || 0
+  const cycles = seconds > 0 ? Math.max(1, Math.round(seconds / cycle)) : config.sessionCycles ?? 4
+  return { cycle, cycles, total: cycles * cycle }
 }
 
-// ─── Component ────────────────────────────────────────────────────────────────
-
-export function BreathingPlayer({ item, exercise, isDone, onMark, onClose, onNext, hasNext }: Props) {
-  const config: BreathingConfig = exercise.breathing_config ?? {
-    pattern: "coherence",
-    sessionDuration: 300,
-    color: "emerald",
-    phases: [
-      { label: "Wdech", cue: "nosem", duration: 5.5 },
-      { label: "Wydech", cue: "nosem", duration: 5.5 },
-    ],
-  }
-
-  const palette = COLORS[config.color] ?? COLORS.emerald
-  const phases = config.phases
-  const totalPhaseDuration = phases.reduce((s, p) => s + p.duration, 0)
-  const useCycles = !config.sessionDuration || config.sessionDuration === 0
-  const totalCycles = config.sessionCycles ?? 4
-  const totalSeconds = useCycles
-    ? totalCycles * totalPhaseDuration
-    : config.sessionDuration!
-
-  // ── State ──
-  const [started, setStarted] = useState(false)
-  const [finished, setFinished] = useState(false)
-  const [phaseIdx, setPhaseIdx] = useState(0)
-  const [phaseElapsed, setPhaseElapsed] = useState(0)   // seconds into current phase
-  const [totalElapsed, setTotalElapsed] = useState(0)   // seconds elapsed overall
-  const [cycle, setCycle] = useState(1)
-  const [scale, setScale] = useState(0.6)
-  const [isHold, setIsHold] = useState(false)
-
-  // Audio
-  const audioCtxRef = useRef<AudioContext | null>(null)
-
-  const playTone = useCallback((hz: number) => {
-    try {
-      if (!audioCtxRef.current) {
-        audioCtxRef.current = new (window.AudioContext || (window as any).webkitAudioContext)()
-      }
-      const ctx = audioCtxRef.current
-      if (ctx.state === "suspended") ctx.resume()
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      osc.connect(gain)
-      gain.connect(ctx.destination)
-      osc.type = "sine"
-      osc.frequency.setValueAtTime(hz, ctx.currentTime)
-      gain.gain.setValueAtTime(0, ctx.currentTime)
-      gain.gain.linearRampToValueAtTime(0.1, ctx.currentTime + 0.02)
-      gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.12)
-      osc.start(ctx.currentTime)
-      osc.stop(ctx.currentTime + 0.15)
-    } catch {
-      // Audio not available — silent fallback
+function momentAt(elapsed: number, phases: BreathingPhase[], cycle: number) {
+  const t = Math.max(0, elapsed)
+  const round = Math.floor(t / cycle)
+  let left = t - round * cycle
+  for (let i = 0; i < phases.length; i++) {
+    if (left < phases[i].duration || i === phases.length - 1) {
+      return { round, index: i, inPhase: Math.min(left, phases[i].duration) }
     }
-  }, [])
+    left -= phases[i].duration
+  }
+  return { round, index: 0, inPhase: 0 }
+}
 
-  // ── Derived phase info ──
-  const currentPhase = phases[phaseIdx]
-  const phaseDuration = currentPhase?.duration ?? 1
-  const phaseRemaining = Math.max(0, phaseDuration - phaseElapsed)
-  const sessionRemaining = Math.max(0, totalSeconds - totalElapsed)
+/** 0 = pusto (po wydechu), 1 = pełny wdech. */
+function opennessAt(phases: BreathingPhase[], index: number, inPhase: number): number {
+  const kind = kindOf(phases[index].label)
+  if (kind === "hold") {
+    for (let k = 1; k <= phases.length; k++) {
+      const prev = kindOf(phases[(index - k + phases.length) % phases.length].label)
+      if (prev !== "hold") return prev === "in" ? 1 : 0
+    }
+    return 0
+  }
+  const eased = (1 - Math.cos(Math.PI * Math.min(1, inPhase / phases[index].duration))) / 2
+  return kind === "in" ? eased : 1 - eased
+}
 
-  // Progress bar: 0..1
-  const progress = totalSeconds > 0 ? Math.min(totalElapsed / totalSeconds, 1) : 0
+const clock = (sec: number) => {
+  const s = Math.max(0, Math.ceil(sec))
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
+}
 
-  // Circle scale based on phase label
-  const targetScale = (() => {
-    const l = (currentPhase?.label ?? "").toLowerCase()
-    if (l.includes("wdech")) return 1.0
-    if (l.includes("wydech")) return 0.6
-    return scale  // hold — stay where we are
-  })()
+const pl = (n: number) => String(n).replace(".", ",")
 
-  // Detect hold phase
-  const currentIsHold = (() => {
-    const l = (currentPhase?.label ?? "").toLowerCase()
-    return !l.includes("wdech") && !l.includes("wydech")
-  })()
+// ─── Logo, które oddycha ──────────────────────────────────────────────────────
 
-  // ── Timer tick ──
+/** Wygląd sterowany zmienną CSS --o (0–1), ustawianą co klatkę. */
+function BreathingLogo({ hex, orbRef, children }: {
+  hex: string
+  orbRef: React.RefObject<HTMLDivElement | null>
+  children?: React.ReactNode
+}) {
+  const layer = "absolute inset-0 h-full w-full select-none"
+  return (
+    <div
+      ref={orbRef}
+      aria-hidden
+      className="pl-oddech relative flex h-[min(76vw,38vh,320px)] w-[min(76vw,38vh,320px)] items-center justify-center"
+      style={{ "--o": 0 } as React.CSSProperties}
+    >
+      <div className="pl-oddech-aura absolute inset-0 rounded-full" style={{ background: `radial-gradient(circle, ${hex}66, ${hex}1f 55%, transparent 70%)` }} />
+      <div className="pl-oddech-fala absolute inset-[6%] rounded-full border" style={{ borderColor: `${hex}66` }} />
+      <div
+        className="pl-oddech-kula absolute inset-[11%] rounded-full"
+        style={{ background: `radial-gradient(circle at 38% 30%, ${hex}, ${hex}b8 60%, ${hex}80)`, boxShadow: `0 0 70px 8px ${hex}59, inset 0 0 40px rgba(255,255,255,.14)` }}
+      />
+      <div className="pl-oddech-logo absolute inset-[24%]">
+        <img src="/brand/logo-laska.png" alt="" draggable={false} className={layer} />
+        <img src="/brand/logo-skrzydlo-lewe.png" alt="" draggable={false} className={`${layer} pl-oddech-lewe`} />
+        <img src="/brand/logo-skrzydlo-prawe.png" alt="" draggable={false} className={`${layer} pl-oddech-prawe`} />
+      </div>
+      {children}
+    </div>
+  )
+}
+
+// ─── Komponent ────────────────────────────────────────────────────────────────
+
+export function BreathingPlayer({ item, exercise, isDone, onMark, onClose, onNext, hasNext, preview }: Props) {
+  const config = exercise.breathing_config ?? DEFAULT_CONFIG
+  const phases = config.phases
+  const hex = COLOR[config.color] ?? COLOR.emerald
+  const { cycle, cycles, total } = planOf(config, item.duration_seconds)
+
+  const [stage, setStage] = useState<"intro" | "run" | "done">("intro")
+  const [paused, setPaused] = useState(false)
+  /** Ujemny czas = odliczanie przed pierwszym wdechem. */
+  const [elapsed, setElapsed] = useState(-LEAD_IN)
+  // Odtwarzacz montuje się dopiero po kliknięciu, więc localStorage jest już dostępny.
+  const [soundOn, setSoundOn] = useState(() => {
+    try { return localStorage.getItem(SOUND_KEY) !== "0" } catch { return true }
+  })
+
+  const orbRef = useRef<HTMLDivElement | null>(null)
+  const elapsedRef = useRef(-LEAD_IN)
+  const soundRef = useRef<BreathSound | null>(null)
+
+  const running = stage === "run" && !paused
+  useWakeLock(running)
+
+  useEffect(() => () => { soundRef.current?.close(); soundRef.current = null }, [])
+
+  const pause = useCallback(() => { soundRef.current?.pause(); setPaused(true) }, [])
+
+  // Schowana karta zatrzymuje animację — zatrzymaj też czas i dźwięk.
   useEffect(() => {
-    if (!started || finished) return
+    if (!running) return
+    const onHide = () => { if (document.visibilityState === "hidden") pause() }
+    document.addEventListener("visibilitychange", onHide)
+    return () => document.removeEventListener("visibilitychange", onHide)
+  }, [running, pause])
 
-    const interval = setInterval(() => {
-      setPhaseElapsed((prev) => {
-        const next = prev + 0.1
-        if (next >= phaseDuration) {
-          // Advance to next phase
-          const nextIdx = (phaseIdx + 1) % phases.length
-          const isNewCycle = nextIdx === 0
-          const newCycle = isNewCycle ? cycle + 1 : cycle
-
-          setPhaseIdx(nextIdx)
-          setPhaseElapsed(0)
-          if (isNewCycle) setCycle(newCycle)
-
-          // Play tone for next phase
-          const nextPhase = phases[nextIdx]
-          if (nextPhase) playTone(getToneHz(nextPhase.label))
-
-          // Update scale for next phase
-          const nl = (phases[nextIdx]?.label ?? "").toLowerCase()
-          if (nl.includes("wdech")) setScale(1.0)
-          else if (nl.includes("wydech")) setScale(0.6)
-          // hold — keep current
-
-          return 0
-        }
-        return next
-      })
-
-      setTotalElapsed((prev) => {
-        const next = prev + 0.1
-        if (next >= totalSeconds) {
-          setFinished(true)
-          return totalSeconds
-        }
-        return next
-      })
-    }, 100)
-
-    return () => clearInterval(interval)
-  }, [started, finished, phaseIdx, phaseDuration, phases, cycle, totalSeconds, playTone])
-
-  // Update scale when phase changes
   useEffect(() => {
-    const l = (currentPhase?.label ?? "").toLowerCase()
-    if (l.includes("wdech")) setScale(1.0)
-    else if (l.includes("wydech")) setScale(0.6)
-    setIsHold(currentIsHold)
-  }, [phaseIdx, currentPhase, currentIsHold])
+    if (!running) return
+    let frame = 0
+    let last: number | null = null
+    let shown = Math.ceil(elapsedRef.current * 10)
+    let step = ""
+    {
+      // Wznowienie w środku fazy nie powtarza dzwonka.
+      const m = momentAt(elapsedRef.current, phases, cycle)
+      if (elapsedRef.current > 0) step = `${m.round}/${m.index}`
+    }
+    const tick = (now: number) => {
+      elapsedRef.current += last === null ? 0 : (now - last) / 1000
+      last = now
+      const t = elapsedRef.current
+      if (t >= total) {
+        orbRef.current?.style.setProperty("--o", "0")
+        soundRef.current?.finish()
+        setElapsed(total)
+        setStage("done")
+        return
+      }
+      if (t >= 0) {
+        const m = momentAt(t, phases, cycle)
+        const key = `${m.round}/${m.index}`
+        if (key !== step) {
+          step = key
+          soundRef.current?.phase(kindOf(phases[m.index].label), phases[m.index].duration - m.inPhase)
+        }
+        orbRef.current?.style.setProperty("--o", opennessAt(phases, m.index, m.inPhase).toFixed(4))
+      }
+      const tenth = Math.ceil(t * 10)
+      if (tenth !== shown) { shown = tenth; setElapsed(t) }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [running, phases, cycle, total])
 
-  function handleStart() {
-    setStarted(true)
-    setFinished(false)
-    setPhaseIdx(0)
-    setPhaseElapsed(0)
-    setTotalElapsed(0)
-    setCycle(1)
-    setScale(0.6)
-    // Play first tone
-    playTone(getToneHz(phases[0]?.label ?? ""))
+  function start() {
+    elapsedRef.current = -LEAD_IN
+    setElapsed(-LEAD_IN)
+    soundRef.current ??= new BreathSound()
+    soundRef.current.start(soundOn)
+    setPaused(false)
+    setStage("run")
   }
 
-  // ─── Render ───────────────────────────────────────────────────────────────
+  function togglePause() {
+    if (paused) { soundRef.current?.resume(); setPaused(false) } else pause()
+  }
 
-  // Circle transition duration = phase duration
-  const transitionDuration = currentIsHold ? 0 : `${phaseDuration}s`
+  function toggleSound() {
+    const next = !soundOn
+    setSoundOn(next)
+    soundRef.current?.setOn(next)
+    try { localStorage.setItem(SOUND_KEY, next ? "1" : "0") } catch { /* tylko preferencja */ }
+  }
+
+  const leadIn = elapsed < 0
+  const now = momentAt(elapsed, phases, cycle)
+  const phase = phases[now.index]
+  const left = Math.max(1, Math.ceil(phase.duration - now.inPhase))
+  const rhythm = phases.map((p) => pl(p.duration)).join(" – ")
+
+  const primary = "flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full text-[16px] font-semibold transition-opacity active:opacity-80"
+  const secondary = "h-11 w-full rounded-full text-[14px] text-white/55 transition-colors hover:text-white/80"
+  const round = "flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20"
 
   return (
-    <div className={`fixed inset-0 z-50 bg-gradient-to-b ${palette.bg} flex flex-col`}>
-
-      {/* Top bar */}
-      <div className="flex items-center justify-between px-5 pt-5 pb-3 shrink-0">
-        <button
-          onClick={onClose}
-          className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
-        >
-          <X size={18} className="text-white/70" />
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={exercise.name}
+      className="fixed inset-0 z-50 flex flex-col bg-[#0d0f1a] text-white"
+      style={{ backgroundImage: `radial-gradient(90% 60% at 50% 38%, ${hex}2e, transparent 70%)` }}
+    >
+      <div className="flex shrink-0 items-center gap-3 px-5 pb-2 pt-[max(20px,env(safe-area-inset-top))]">
+        <button type="button" onClick={onClose} aria-label="Zamknij" className={round}><X size={19} /></button>
+        <p className="min-w-0 flex-1 truncate text-center text-[14px] font-semibold text-white/85">
+          {stage === "intro" ? "" : exercise.name}
+        </p>
+        <button type="button" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Wyłącz dźwięk" : "Włącz dźwięk"} className={round}>
+          {soundOn ? <Volume2 size={19} /> : <VolumeX size={19} />}
         </button>
+      </div>
 
-        <div className="text-center">
-          <p className="text-white font-semibold text-sm leading-tight">{exercise.name}</p>
-          {exercise.body_part && (
-            <p className="text-white/40 text-[11px]">{exercise.body_part}</p>
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto flex min-h-full max-w-[480px] flex-col items-center justify-center px-6 py-3">
+          <BreathingLogo hex={hex} orbRef={orbRef} />
+
+          {stage === "intro" ? (
+            <div className="mt-3 w-full text-center">
+              <h1 className="text-[25px] font-medium leading-[30px] tracking-[-0.6px]">{exercise.name}</h1>
+              <p className="mt-2 text-[14px] text-white/60 tabular-nums">
+                {rhythm} s · {config.sessionDuration || item.duration_seconds ? `${Math.max(1, Math.round(total / 60))} min` : `${cycles} ${plural(cycles, "oddech", "oddechy", "oddechów")}`}
+              </p>
+              {exercise.description ? (
+                <p className="mt-4 whitespace-pre-line text-left text-[14.5px] leading-[22px] text-white/70">{exercise.description}</p>
+              ) : null}
+              {item.notes ? (
+                <div className="mt-4 rounded-[14px] bg-white/[0.06] px-4 py-3 text-left">
+                  <p className="text-[12px] font-semibold text-white/60">Wskazówka od fizjoterapeuty</p>
+                  <p className="mt-1 whitespace-pre-line text-[14.5px] leading-[21px] text-white/90">{item.notes}</p>
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <div className="mt-5 h-[118px] text-center">
+              {stage === "done" ? (
+                <>
+                  <p className="text-[30px] font-semibold tracking-[-0.6px]">Gotowe</p>
+                  <p className="mt-1.5 text-[15px] text-white/65">Wróć do zwykłego oddechu i wstań powoli.</p>
+                </>
+              ) : leadIn ? (
+                <>
+                  <p className="text-[30px] font-semibold tracking-[-0.6px]">Przygotuj się</p>
+                  <p className="mt-1.5 text-[15px] text-white/65">Usiądź wygodnie i spokojnie wypuść powietrze</p>
+                </>
+              ) : (
+                <>
+                  <p className="text-[30px] font-semibold leading-none tracking-[-0.6px]" aria-live="polite">{phase.label}</p>
+                  <p className="mt-1.5 h-[22px] text-[15px] text-white/65">{phase.cue}</p>
+                  <p className="mt-1 text-[38px] font-semibold leading-none tabular-nums" aria-hidden>{left}</p>
+                </>
+              )}
+            </div>
           )}
-        </div>
-
-        {/* Cycle badge */}
-        <div className={`text-xs font-semibold px-2.5 py-1 rounded-full ${palette.badge}`}>
-          {useCycles
-            ? `${cycle}/${totalCycles}`
-            : fmt(sessionRemaining)
-          }
         </div>
       </div>
 
-      {/* Main breathing area */}
-      <div className="flex-1 flex flex-col items-center justify-center gap-8 px-6">
-
-        {/* ── Glowing circle ── */}
-        <div className="relative flex items-center justify-center" style={{ width: 260, height: 260 }}>
-          {/* Outer ring — subtle ambient glow */}
-          <div
-            className="absolute rounded-full transition-all"
-            style={{
-              width: 260,
-              height: 260,
-              background: palette.ring,
-              transform: `scale(${started ? (scale * 1.15 + 0.1) : 0.9})`,
-              transition: currentIsHold
-                ? "transform 0.3s ease-in-out"
-                : `transform ${transitionDuration} ease-in-out`,
-            }}
-          />
-
-          {/* Main circle */}
-          <div
-            className="absolute rounded-full"
-            style={{
-              width: 220,
-              height: 220,
-              background: `radial-gradient(circle at 40% 40%, ${palette.hex}cc, ${palette.hex}88)`,
-              boxShadow: `0 0 60px 20px ${palette.glow}, 0 0 120px 40px ${palette.glow.replace("0.35", "0.15").replace("0.4", "0.12")}`,
-              transform: `scale(${started ? scale : 0.6})`,
-              transition: currentIsHold
-                ? "transform 0.3s ease-in-out"
-                : `transform ${transitionDuration} ease-in-out`,
-            }}
-          />
-
-          {/* Hold pulse ring — only when holding */}
-          {started && currentIsHold && (
-            <div
-              className="absolute rounded-full animate-ping"
-              style={{
-                width: 220,
-                height: 220,
-                border: `2px solid ${palette.hex}66`,
-                animationDuration: "2s",
-              }}
-            />
-          )}
-
-          {/* Circle content */}
-          <div className="relative z-10 text-center">
-            {!started && !finished ? (
-              <div className="text-white/60 text-sm">Gotowy?</div>
-            ) : finished ? (
-              <div className="text-white text-center">
-                <div className="text-4xl mb-1">✓</div>
-                <div className="text-sm text-white/80">Ukończono!</div>
-              </div>
-            ) : (
-              <>
-                <p className="text-white text-2xl font-bold leading-none">
-                  {currentPhase?.label}
-                </p>
-                {currentPhase?.cue && (
-                  <p className="text-white/60 text-xs mt-1">{currentPhase.cue}</p>
-                )}
-                <p className={`text-3xl font-mono font-bold mt-2 ${palette.text}`}>
-                  {Math.ceil(phaseRemaining)}
-                </p>
-              </>
-            )}
-          </div>
-        </div>
-
-        {/* Phase indicator dots */}
-        {started && !finished && (
-          <div className="flex items-center gap-2">
-            {phases.map((p, i) => (
-              <div
-                key={i}
-                className="transition-all duration-300"
-                style={{
-                  width: i === phaseIdx ? 24 : 8,
-                  height: 8,
-                  borderRadius: 4,
-                  backgroundColor: i === phaseIdx ? palette.hex : `${palette.hex}44`,
-                }}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Phase labels row */}
-        {started && !finished && (
-          <div className="flex items-center gap-3">
-            {phases.map((p, i) => (
-              <span
-                key={i}
-                className="text-xs font-medium transition-all duration-300"
-                style={{ color: i === phaseIdx ? palette.hex : "rgba(255,255,255,0.25)" }}
-              >
-                {p.label}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Description / instructions before start */}
-        {!started && !finished && exercise.description && (
-          <div className="max-w-xs text-center">
-            <p className="text-white/50 text-sm leading-relaxed">{exercise.description}</p>
-          </div>
-        )}
-
-        {/* Session info before start */}
-        {!started && !finished && (
-          <div className="flex items-center gap-4">
-            {useCycles ? (
-              <div className="text-center">
-                <p className="text-white font-semibold text-lg">{totalCycles}</p>
-                <p className="text-white/40 text-xs">cykli</p>
-              </div>
-            ) : (
-              <div className="text-center">
-                <p className="text-white font-semibold text-lg">{fmt(totalSeconds)}</p>
-                <p className="text-white/40 text-xs">sesja</p>
-              </div>
-            )}
-            <div className="w-px h-8 bg-white/10" />
-            <div className="text-center">
-              <p className="text-white font-semibold text-lg">{totalPhaseDuration}s</p>
-              <p className="text-white/40 text-xs">cykl</p>
+      <div className="mx-auto w-full max-w-[480px] shrink-0 space-y-2 px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-3">
+        {stage === "intro" ? (
+          <>
+            <button type="button" onClick={start} className={`${primary} bg-white text-black`}><Wind size={19} /> Zacznij oddychać</button>
+            {!preview && !isDone ? (
+              <button type="button" onClick={onMark} className={secondary}>Już zrobione, oznacz jako ukończone</button>
+            ) : null}
+          </>
+        ) : stage === "run" ? (
+          <>
+            <div className="h-[3px] overflow-hidden rounded-full bg-white/10">
+              <div className="h-full rounded-full bg-white" style={{ width: `${Math.max(0, elapsed / total) * 100}%` }} />
             </div>
-            <div className="w-px h-8 bg-white/10" />
-            <div className="text-center">
-              <p className="text-white font-semibold text-lg">{phases.length}</p>
-              <p className="text-white/40 text-xs">fazy</p>
+            <div className="flex justify-between pb-2 text-[13px] tabular-nums text-white/60">
+              <span>Oddech {Math.min(now.round + 1, cycles)} z {cycles}</span>
+              <span>{clock(total - Math.max(0, elapsed))}</span>
             </div>
-          </div>
-        )}
-      </div>
-
-      {/* Bottom controls */}
-      <div className="shrink-0 px-6 pb-10 pt-4 space-y-3">
-
-        {/* Progress bar */}
-        {started && (
-          <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
-            <div
-              className={`h-full ${palette.bar} rounded-full transition-all duration-300`}
-              style={{ width: `${progress * 100}%` }}
-            />
-          </div>
-        )}
-
-        {/* Time remaining */}
-        {started && !finished && (
-          <p className="text-center text-white/40 text-xs">
-            {useCycles
-              ? `Cykl ${cycle} z ${totalCycles}`
-              : `${fmt(sessionRemaining)} pozostało`}
-          </p>
-        )}
-
-        {/* Notes from physio */}
-        {item.notes && (
-          <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5">
-            <p className="text-white/50 text-xs font-medium mb-0.5">Wskazówka od fizjoterapeuty</p>
-            <p className="text-white/70 text-sm">{item.notes}</p>
-          </div>
-        )}
-
-        {/* Action buttons */}
-        {!started && !finished && (
-          <div className="space-y-2">
-            <button
-              onClick={handleStart}
-              className={`w-full h-14 rounded-2xl ${palette.btn} text-white font-bold text-base flex items-center justify-center gap-2.5 transition-all shadow-lg`}
-              style={{ boxShadow: `0 4px 24px ${palette.glow}` }}
-            >
-              <Wind size={20} />
-              Rozpocznij ćwiczenie
+            <button type="button" onClick={togglePause} className={`${primary} bg-white/12 text-white`}>
+              {paused ? <><Play size={18} className="fill-white" /> Wznów</> : <><Pause size={18} className="fill-white" /> Pauza</>}
             </button>
-            {!isDone && (
-              <button
-                onClick={onMark}
-                className="w-full h-10 rounded-xl border border-white/15 text-white/40 text-sm hover:bg-white/5 hover:text-white/60 transition-colors"
-              >
-                Już wykonałem — oznacz jako ukończone
-              </button>
+          </>
+        ) : (
+          <>
+            {preview ? (
+              <button type="button" onClick={onClose} className={`${primary} bg-white text-black`}>Zamknij podgląd</button>
+            ) : !isDone ? (
+              <button type="button" onClick={onMark} className={`${primary} bg-white text-black`}><CheckCircle2 size={19} /> Zrobione</button>
+            ) : hasNext ? (
+              <button type="button" onClick={onNext} className={`${primary} bg-white text-black`}>Następne ćwiczenie</button>
+            ) : (
+              <button type="button" onClick={onClose} className={`${primary} bg-white text-black`}>Wróć do programu</button>
             )}
-          </div>
-        )}
-
-        {started && !finished && (
-          <button
-            onClick={onClose}
-            className="w-full h-11 rounded-xl border border-white/15 text-white/50 text-sm hover:bg-white/5 transition-colors"
-          >
-            Zakończ sesję
-          </button>
-        )}
-
-        {finished && (
-          <div className="space-y-2">
-            {!isDone && (
-              <button
-                onClick={onMark}
-                className={`w-full h-14 rounded-2xl ${palette.btn} text-white font-bold text-base flex items-center justify-center gap-2.5 transition-all shadow-lg`}
-                style={{ boxShadow: `0 4px 24px ${palette.glow}` }}
-              >
-                <CheckCircle2 size={20} />
-                Zrobione!
-              </button>
-            )}
-            {isDone && hasNext && (
-              <button
-                onClick={onNext}
-                className="w-full h-14 rounded-2xl bg-green-500 hover:bg-green-400 text-white font-bold text-base flex items-center justify-center gap-2 transition-all"
-              >
-                Następne ćwiczenie
-              </button>
-            )}
-            {isDone && !hasNext && (
-              <button
-                onClick={onClose}
-                className="w-full h-14 rounded-2xl bg-green-500 hover:bg-green-400 text-white font-bold text-base flex items-center justify-center gap-2 transition-all"
-              >
-                <CheckCircle2 size={20} />
-                Koniec programu!
-              </button>
-            )}
-            <button
-              onClick={handleStart}
-              className="w-full h-10 rounded-xl border border-white/15 text-white/40 text-sm hover:bg-white/5 transition-colors"
-            >
-              Powtórz sesję
-            </button>
-          </div>
+            <button type="button" onClick={start} className={secondary}>Powtórz</button>
+          </>
         )}
       </div>
     </div>

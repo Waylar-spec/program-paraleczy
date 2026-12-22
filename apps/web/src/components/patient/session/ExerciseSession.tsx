@@ -13,7 +13,7 @@ import { DescriptionFormatter } from "./DescriptionFormatter"
 import { ExerciseRow } from "./ExerciseRow"
 import { ExerciseThumb } from "./ExerciseThumb"
 import { BottomActionBar, Collapsible, DarkBackdrop, PillButton, Prose, SectionTitle, TopBar, useScrolledPast } from "./primitives"
-import { exOf, type ExerciseItem, type PhaseInfo } from "./model"
+import { exOf, formatParams, specialKind, specialSeconds, type ExerciseItem, type PhaseInfo } from "./model"
 
 interface Props {
   item: ExerciseItem
@@ -78,35 +78,78 @@ export function ExerciseSession({
 
   const backBar = <TopBar title={ex?.name ?? ""} solid={scrolled} back={{ label: "Wróć do listy", onClick: onClose }} />
 
-  // Running / aerobic: the timed card does the work.
-  const isTimedSession = ex?.exercise_type === "running_intervals" || ex?.exercise_type === "aerobic_session"
-  if (isTimedSession && ex?.running_config) {
+  const complete = () => (showVasOnComplete ? setShowVas(true) : onMark(null))
+  const vasModal = showVas ? <VasPainModal onSubmit={(pain) => { setShowVas(false); onMark(pain) }} /> : null
+  const bottomBar = (
+    <BottomActionBar>
+      {!isDone ? (
+        <PillButton onClick={complete}>
+          <Check size={18} strokeWidth={2.6} /> Zrobione
+        </PillButton>
+      ) : nextItem ? (
+        <PillButton onClick={onNext}>
+          Następne ćwiczenie <ChevronRight size={18} />
+        </PillButton>
+      ) : (
+        <PillButton onClick={onClose}>Wróć do programu</PillButton>
+      )}
+    </BottomActionBar>
+  )
+  const nextSection = nextItem ? (
+    <section className="mt-9">
+      <SectionTitle title="Następne" />
+      <div className="px-5 mt-2">
+        <ExerciseRow item={nextItem} done={nextDone} onClick={onNext} />
+      </div>
+    </section>
+  ) : null
+
+  // Marsz, bieg, rower i porady: jeden układ — plan z programu, timer, kroki, opis.
+  const kind = specialKind(ex)
+  if (ex && kind) {
     return (
       <>
         <DarkBackdrop />
+        {vasModal}
         {backBar}
-        <div className="relative mx-auto max-w-[480px] pb-10">
+        <div className="relative mx-auto max-w-[480px] pb-[112px]">
           <div className="relative h-[220px] overflow-hidden">
-            <ExerciseThumb ex={ex} iconSize={40} />
+            <ExerciseThumb ex={ex} iconSize={44} />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0d0f1a]" />
           </div>
           <div className="px-5 pt-2">
-            <p className="text-[13px] text-[#9a9a9a]">Ćwiczenie {index + 1} z {total}</p>
+            <p className="text-[13px] text-[#9a9a9a]">{kind === "advice" ? "Porada" : "Aktywność"} · {index + 1} z {total}</p>
             <h1 className="mt-3 text-[28px] leading-[32px] font-medium tracking-[-1px] text-white">{ex.name}</h1>
-            {ex.description ? <p className="mt-3 text-[14.5px] leading-[22px] text-[#a3a3a3]">{ex.description}</p> : null}
-            <div className="mt-6 rounded-[18px] bg-white p-5">
-              <TimedSessionCard config={ex.running_config} onMark={() => onMark(null)} />
-            </div>
-          </div>
-          {nextItem ? (
-            <section className="mt-9">
-              <SectionTitle title="Następne" />
-              <div className="px-5 mt-2">
-                <ExerciseRow item={nextItem} done={nextDone} onClick={onNext} />
+            <p className="mt-2 text-[17px] tracking-[-0.3px] text-[#8a8a8a]">
+              {[ex.body_part, kind === "advice" && !item.reps ? null : formatParams(item)].filter(Boolean).join(" · ")}
+            </p>
+
+            {item.notes ? (
+              <div className="mt-6 rounded-[14px] bg-[#171a2b] border-l-2 border-[#2d6ae0] px-4 py-3.5">
+                <p className="text-[13px] font-semibold text-[#9a9a9a]">Twój plan od fizjoterapeuty</p>
+                <p className="mt-1.5 text-[15px] leading-[23px] text-white/90 whitespace-pre-line">{item.notes}</p>
               </div>
-            </section>
-          ) : null}
+            ) : null}
+
+            <div className="mt-6 empty:hidden">
+              <TimedSessionCard
+                steps={ex.running_config?.steps}
+                howTo={ex.running_config?.howTo}
+                color={ex.running_config?.color}
+                seconds={specialSeconds(item)}
+              />
+            </div>
+
+            {ex.description ? <div className="mt-7"><DescriptionFormatter text={ex.description} /></div> : null}
+            {kod ? (
+              <div className="mt-7 flex justify-center">
+                <ExerciseFlagButton kod={kod} programItemId={item.id} exerciseName={ex.name} appearance="pill" />
+              </div>
+            ) : null}
+          </div>
+          {nextSection}
         </div>
+        {bottomBar}
       </>
     )
   }
@@ -179,12 +222,10 @@ export function ExerciseSession({
     })
   }
 
-  const complete = () => (showVasOnComplete ? setShowVas(true) : onMark(null))
-
   return (
     <>
       <DarkBackdrop />
-      {showVas && <VasPainModal onSubmit={(pain) => { setShowVas(false); onMark(pain) }} />}
+      {vasModal}
       {backBar}
 
       <div className="relative mx-auto max-w-[480px] pb-[112px]">
@@ -274,29 +315,10 @@ export function ExerciseSession({
           </div>
         ) : null}
 
-        {nextItem ? (
-          <section className="mt-9">
-            <SectionTitle title="Następne" />
-            <div className="px-5 mt-2">
-              <ExerciseRow item={nextItem} done={nextDone} onClick={onNext} />
-            </div>
-          </section>
-        ) : null}
+        {nextSection}
       </div>
 
-      <BottomActionBar>
-        {!isDone ? (
-          <PillButton onClick={complete}>
-            <Check size={18} strokeWidth={2.6} /> Zrobione
-          </PillButton>
-        ) : nextItem ? (
-          <PillButton onClick={onNext}>
-            Następne ćwiczenie <ChevronRight size={18} />
-          </PillButton>
-        ) : (
-          <PillButton onClick={onClose}>Wróć do programu</PillButton>
-        )}
-      </BottomActionBar>
+      {bottomBar}
     </>
   )
 }

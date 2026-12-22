@@ -7,6 +7,7 @@ import { toggleFavorite, deleteExercise } from "@/lib/actions/exercises"
 import { toast } from "sonner"
 import { useProgramBuilder } from "@/store/programBuilder"
 import { ExerciseDetailModal } from "./ExerciseDetailModal"
+import type { BreathingConfig } from "@/components/patient/BreathingPlayer"
 import { useVimeoThumbnail } from "@/lib/hooks/useVimeoThumbnail"
 
 type Exercise = {
@@ -27,6 +28,10 @@ type Exercise = {
   is_public: boolean
   practitioner_id: string | null
   migration_status?: string | null
+  /** "breathing" | "running_intervals" | "aerobic_session" — ćwiczenia z własnym ekranem u pacjenta. */
+  exercise_type?: string | null
+  breathing_config?: BreathingConfig | null
+  running_config?: { steps?: string[] | null; totalMinutes?: number } | null
 }
 
 

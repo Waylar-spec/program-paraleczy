@@ -72,13 +72,28 @@ export function contentOf(pc: ContentItem): EducationalContent | null {
   return Array.isArray(pc.educational_content) ? pc.educational_content[0] ?? null : pc.educational_content
 }
 
-export type SpecialKind = "breathing" | "running" | "aerobic" | null
+/** "advice" = porada (np. PEACE & LOVE): kroki do przeczytania, bez timera. */
+export type SpecialKind = "breathing" | "running" | "aerobic" | "advice" | null
 
 export function specialKind(ex: ExerciseData | null): SpecialKind {
   if (ex?.exercise_type === "breathing") return "breathing"
-  if (ex?.exercise_type === "running_intervals") return "running"
-  if (ex?.exercise_type === "aerobic_session") return "aerobic"
-  return null
+  if (ex?.exercise_type !== "running_intervals" && ex?.exercise_type !== "aerobic_session") return null
+  if (ex.running_config && !ex.running_config.totalMinutes) return "advice"
+  return ex.exercise_type === "running_intervals" ? "running" : "aerobic"
+}
+
+/** Długość oddechówki, marszu czy biegu: najpierw czas z programu pacjenta,
+ * potem domyślny z ćwiczenia. Porady nie mają czasu (0). */
+export function specialSeconds(item: ExerciseItem): number {
+  const ex = exOf(item)
+  const kind = specialKind(ex)
+  if (!kind || kind === "advice") return 0
+  if (item.duration_seconds && item.duration_seconds > 0) return item.duration_seconds
+  if (kind !== "breathing") return (ex?.running_config?.totalMinutes ?? 5) * 60
+  const cfg = ex?.breathing_config
+  if (cfg?.sessionDuration) return cfg.sessionDuration
+  const cycle = ((cfg?.phases ?? []) as { duration: number }[]).reduce((s, p) => s + p.duration, 0)
+  return cycle && cfg?.sessionCycles ? Math.round(cycle * cfg.sessionCycles) : 300
 }
 
 /** "45 s", "2 min", "1:30 min". */
@@ -94,16 +109,8 @@ export function formatSeconds(sec: number): string {
 export function formatParams(item: ExerciseItem): string {
   const ex = exOf(item)
   const kind = specialKind(ex)
-  if (kind === "breathing") {
-    const cfg = ex?.breathing_config
-    if (cfg?.sessionDuration) return `${Math.round(cfg.sessionDuration / 60)} min`
-    if (cfg?.sessionCycles) return `${cfg.sessionCycles} cykli`
-    return "Oddychanie"
-  }
-  if (kind) {
-    const min = ex?.running_config?.totalMinutes
-    return min ? `${min} min` : kind === "running" ? "Bieganie" : "Cardio"
-  }
+  if (kind === "advice") return item.reps ? `${item.sets && item.sets > 1 ? `${item.sets} × ` : ""}${item.reps}` : "Porada"
+  if (kind) return `${Math.max(1, Math.round(specialSeconds(item) / 60))} min`
   const reps = item.reps && item.reps > 0 ? item.reps : null
   const dur = item.duration_seconds && item.duration_seconds > 0 ? item.duration_seconds : null
   const parts: string[] = []
@@ -123,13 +130,12 @@ export function formatParams(item: ExerciseItem): string {
  *   the hold time for timed sets, or the time the reps take (player/tempo),
  * - rest between sets: the program's rest, else the exercise default,
  *   else 30 s (capped at 3 min).
- * Breathing and cardio use their configured length (5 min if missing).
+ * Breathing and cardio use specialSeconds(); advice takes no time.
  */
 export function estimateItemSeconds(item: ExerciseItem): number {
   const ex = exOf(item)
   const kind = specialKind(ex)
-  if (kind === "breathing") return ex?.breathing_config?.sessionDuration ?? 300
-  if (kind) return (ex?.running_config?.totalMinutes ?? 5) * 60
+  if (kind) return specialSeconds(item)
 
   const sets = Math.max(1, item.sets ?? 1)
   const reps = item.reps && item.reps > 0 ? item.reps : null

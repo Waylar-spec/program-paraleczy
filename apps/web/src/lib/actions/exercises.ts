@@ -11,7 +11,7 @@ async function _fetchExercises(userId: string, bodyPart?: string, search?: strin
   const sb = createServiceClient()
   let query = sb
     .from("exercises")
-    .select("id, name, name_en, description, body_part, category, difficulty, default_sets, default_reps, default_duration_seconds, thumbnail_url, animated_gif_url, video_url, is_favorite, is_public, practitioner_id, migration_status")
+    .select("id, name, name_en, description, body_part, category, difficulty, default_sets, default_reps, default_duration_seconds, thumbnail_url, animated_gif_url, video_url, is_favorite, is_public, practitioner_id, migration_status, exercise_type, breathing_config, running_config")
     // Staged = imported by migrate-media.mjs and not published yet; shown here
     // for review, invisible to the version currently in production.
     .or(`practitioner_id.eq.${userId},is_public.eq.true,migration_status.eq.staged`)
@@ -29,7 +29,7 @@ async function _fetchExercises(userId: string, bodyPart?: string, search?: strin
 
 const _cachedFetchExercises = unstable_cache(
   _fetchExercises,
-  ["exercises-v2"],
+  ["exercises-v3"],
   { tags: ["exercises"], revalidate: 120 },
 )
 

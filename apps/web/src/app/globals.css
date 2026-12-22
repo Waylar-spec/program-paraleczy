@@ -283,3 +283,16 @@ html:has(.clinician-dark) {
   .pl-logo-in, .pl-ring, .pl-word-in, .pl-float, .pl-ring-loop, .pl-breathe { animation: none; }
   .pl-loader-in { animation-duration: .01s; }
 }
+
+/* Oddechówka: logo oddycha razem z pacjentem. --o (0 = po wydechu, 1 = pełny wdech)
+   ustawia BreathingPlayer w każdej klatce. */
+.pl-oddech-aura { transform: scale(calc(.72 + .5 * var(--o))); opacity: calc(.45 + .55 * var(--o)); }
+.pl-oddech-fala { transform: scale(calc(.66 + .5 * var(--o))); opacity: calc(.25 + .6 * var(--o)); }
+.pl-oddech-kula { transform: scale(calc(.68 + .34 * var(--o))); }
+.pl-oddech-logo { transform: scale(calc(.72 + .34 * var(--o))); }
+.pl-oddech-lewe { transform-origin: 45.7% 27%; transform: rotate(calc(-15deg + 23deg * var(--o))); }
+.pl-oddech-prawe { transform-origin: 54.3% 27%; transform: rotate(calc(15deg - 23deg * var(--o))); }
+@media (prefers-reduced-motion: reduce) {
+  .pl-oddech-aura, .pl-oddech-fala, .pl-oddech-kula, .pl-oddech-logo, .pl-oddech-lewe, .pl-oddech-prawe { transform: none; }
+  .pl-oddech-kula { opacity: calc(.45 + .55 * var(--o)); }
+}

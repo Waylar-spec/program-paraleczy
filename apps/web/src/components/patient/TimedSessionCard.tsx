@@ -1,147 +1,103 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
-import { Play, Pause, RotateCcw, CheckCircle2, Timer } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Pause, Play, RotateCcw } from "lucide-react"
 
-type SessionConfig = {
-  color: "emerald" | "sky" | "orange" | "violet"
-  totalMinutes: number
-  howTo?: string          // step-by-step or bullet info
-  steps?: string[]        // optional structured steps
+const HEX: Record<string, string> = {
+  emerald: "#10b981",
+  sky: "#0ea5e9",
+  orange: "#f97316",
+  violet: "#8b5cf6",
 }
 
-const COLOR: Record<string, { bg: string; text: string; ring: string; light: string }> = {
-  emerald: { bg: "bg-emerald-500", text: "text-emerald-600", ring: "ring-emerald-200", light: "bg-emerald-50" },
-  sky:     { bg: "bg-sky-500",     text: "text-sky-600",     ring: "ring-sky-200",     light: "bg-sky-50"     },
-  orange:  { bg: "bg-orange-500",  text: "text-orange-600",  ring: "ring-orange-200",  light: "bg-orange-50"  },
-  violet:  { bg: "bg-violet-500",  text: "text-violet-600",  ring: "ring-violet-200",  light: "bg-violet-50"  },
-}
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 
-interface Props {
-  config: SessionConfig
-  onMark: () => void
-}
-
-export function TimedSessionCard({ config, onMark }: Props) {
-  const hasTimer = (config.totalMinutes ?? 0) > 0
-  const totalSeconds = (config.totalMinutes ?? 0) * 60
-  const [timeLeft, setTimeLeft] = useState(totalSeconds)
-  const [running, setRunning] = useState(false)
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
-  const c = COLOR[config.color] ?? COLOR.emerald
-  const progress = totalSeconds > 0 ? 1 - timeLeft / totalSeconds : 0
+/** Kroki aktywności lub porady oraz (gdy ma czas) timer. Czas liczony jest
+ * z godziny zakończenia, więc nie gubi się po zablokowaniu telefonu. */
+export function TimedSessionCard({ steps, howTo, color, seconds }: {
+  steps?: string[] | null
+  howTo?: string | null
+  color?: string
+  /** 0 = porada bez timera. */
+  seconds: number
+}) {
+  const hex = HEX[color ?? "sky"] ?? HEX.sky
+  const [endsAt, setEndsAt] = useState<number | null>(null)
+  const [left, setLeft] = useState(seconds)
 
   useEffect(() => {
-    if (!running) {
-      if (intervalRef.current) clearInterval(intervalRef.current)
-      return
+    if (endsAt === null) return
+    const sync = () => {
+      const s = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000))
+      setLeft(s)
+      if (s === 0) setEndsAt(null)
     }
-    intervalRef.current = setInterval(() => {
-      setTimeLeft((t) => {
-        if (t <= 1) {
-          clearInterval(intervalRef.current!)
-          setRunning(false)
-          return 0
-        }
-        return t - 1
-      })
-    }, 1000)
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current) }
-  }, [running])
+    const id = setInterval(sync, 500)
+    document.addEventListener("visibilitychange", sync)
+    return () => { clearInterval(id); document.removeEventListener("visibilitychange", sync) }
+  }, [endsAt])
 
-  function fmt(s: number) {
-    const m = Math.floor(s / 60)
-    const sec = s % 60
-    return `${m}:${sec.toString().padStart(2, "0")}`
-  }
+  const running = endsAt !== null
+  const finished = seconds > 0 && left === 0
+  const toggle = () => (running ? setEndsAt(null) : setEndsAt(Date.now() + (finished ? seconds : left) * 1000))
+  const reset = () => { setEndsAt(null); setLeft(seconds) }
+  const R = 2 * Math.PI * 45
 
-  function reset() {
-    setRunning(false)
-    setTimeLeft(totalSeconds)
-  }
+  if (!seconds && !steps?.length && !howTo) return null
 
   return (
-    <div className="space-y-4">
-      {/* How-to */}
-      {(config.howTo || config.steps) && (
-        <div className={`rounded-xl ${c.light} p-4`}>
-          <p className={`text-xs font-semibold uppercase tracking-wide ${c.text} mb-2`}>Jak to zrobić</p>
-          {config.steps ? (
-            <ul className="space-y-1.5">
-              {config.steps.map((step, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                  <span className={`shrink-0 w-5 h-5 rounded-full ${c.bg} text-white text-xs flex items-center justify-center font-bold mt-0.5`}>
-                    {i + 1}
-                  </span>
-                  {step}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-sm text-gray-700 whitespace-pre-line leading-relaxed">{config.howTo}</p>
-          )}
-        </div>
-      )}
-
-      {/* Timer — only when totalMinutes > 0 */}
-      {hasTimer && (
-        <div className="flex flex-col items-center gap-4 py-4">
-          {/* Circle timer */}
-          <div className="relative w-36 h-36">
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="44" fill="none" stroke="#f3f4f6" strokeWidth="8" />
+    <div className="space-y-7">
+      {seconds > 0 ? (
+        <div className="flex items-center gap-5 rounded-[18px] bg-[#171a2b] p-5">
+          <div className="relative h-[104px] w-[104px] shrink-0">
+            <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100" aria-hidden>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="6" />
               <circle
-                cx="50" cy="50" r="44"
-                fill="none"
-                strokeWidth="8"
-                strokeLinecap="round"
-                stroke="currentColor"
-                className={c.text}
-                strokeDasharray={`${2 * Math.PI * 44}`}
-                strokeDashoffset={`${2 * Math.PI * 44 * (1 - progress)}`}
-                style={{ transition: running ? "stroke-dashoffset 1s linear" : "none" }}
+                cx="50" cy="50" r="45" fill="none" stroke={hex} strokeWidth="6" strokeLinecap="round"
+                strokeDasharray={R} strokeDashoffset={R * (left / seconds)}
+                style={{ transition: running ? "stroke-dashoffset .5s linear" : "none" }}
               />
             </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <Timer size={16} className="text-gray-400 mb-0.5" />
-              <span className="text-2xl font-bold tabular-nums text-gray-900">{fmt(timeLeft)}</span>
-              <span className="text-xs text-gray-400">{config.totalMinutes} min</span>
+            <span className="absolute inset-0 flex items-center justify-center text-[23px] font-semibold tabular-nums text-white">
+              {finished ? "✓" : fmt(left)}
+            </span>
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[14px] leading-[20px] text-white/70">
+              {finished ? "Czas minął. Dobra robota!" : running ? "Możesz schować telefon, czas liczy się dalej." : "Timer pomoże Ci pilnować czasu."}
+            </p>
+            <div className="mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggle}
+                className="flex h-[42px] items-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold text-black transition-opacity active:opacity-80"
+              >
+                {running ? <><Pause size={15} className="fill-black" /> Pauza</> : <><Play size={15} className="fill-black" /> {finished ? "Od nowa" : left < seconds ? "Wznów" : "Start"}</>}
+              </button>
+              {left < seconds && !finished ? (
+                <button type="button" onClick={reset} aria-label="Zacznij od nowa" className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white/10 text-white/80">
+                  <RotateCcw size={16} />
+                </button>
+              ) : null}
             </div>
           </div>
-
-          {/* Timer controls */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={reset}
-              className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors"
-            >
-              <RotateCcw size={14} />
-            </button>
-            <button
-              onClick={() => setRunning((r) => !r)}
-              className={`w-14 h-14 rounded-full ${c.bg} text-white flex items-center justify-center shadow-md hover:opacity-90 transition-all`}
-            >
-              {running
-                ? <Pause size={22} className="fill-white" />
-                : <Play size={22} className="fill-white ml-0.5" />}
-            </button>
-            <div className="w-9 h-9" /> {/* spacer */}
-          </div>
-
-          <p className="text-xs text-gray-400">
-            {running ? "Timer działa — możesz odłożyć telefon" : timeLeft === totalSeconds ? "Opcjonalny timer" : "Wstrzymano"}
-          </p>
         </div>
-      )}
+      ) : null}
 
-      {/* Done button — always visible */}
-      <button
-        onClick={onMark}
-        className={`w-full h-13 py-3.5 rounded-xl ${c.bg} text-white font-semibold text-base flex items-center justify-center gap-2 shadow-sm hover:opacity-90 transition-all`}
-      >
-        <CheckCircle2 size={18} />
-        Zrobione!
-      </button>
+      {steps?.length ? (
+        <ol className="space-y-3.5">
+          {steps.map((step, i) => (
+            <li key={i} className="flex items-start gap-3">
+              <span className="mt-px flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full text-[12px] font-semibold tabular-nums text-white" style={{ backgroundColor: `${hex}59` }}>
+                {i + 1}
+              </span>
+              <p className="flex-1 text-[15px] leading-[23px] text-[#d4d4d4]">{step}</p>
+            </li>
+          ))}
+        </ol>
+      ) : howTo ? (
+        <p className="whitespace-pre-line text-[15px] leading-[23px] text-[#d4d4d4]">{howTo}</p>
+      ) : null}
     </div>
   )
 }

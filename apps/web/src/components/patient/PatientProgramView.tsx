@@ -6,7 +6,7 @@
 // and a white "start" pill pinned at the bottom.
 
 import { useLayoutEffect, useRef, useState } from "react"
-import { Check, Play } from "lucide-react"
+import { Check, ChevronRight, Play } from "lucide-react"
 import { toast } from "sonner"
 import { logExercise } from "@/lib/actions/patient-portal"
 import { WorkoutPlayer, isGuidedExercise } from "./WorkoutPlayer"
@@ -43,6 +43,8 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
   const allDone = items.length > 0 && doneCount === items.length
   const guidedItems = items.filter(isGuidedExercise)
   const guidedUndone = guidedItems.filter((i) => !done.has(i.id))
+  // Oddechówki, marsz i porady nie wchodzą do treningu prowadzonego — po nim prowadzimy do nich osobno.
+  const soloUndone = items.find((i) => !isGuidedExercise(i) && !done.has(i.id)) ?? null
 
   // Exercise and list are separate "pages" of one route: start each exercise
   // at the top, and come back to where the patient was in the list.
@@ -132,7 +134,7 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
     ? [phaseInfo.protocolName, phaseInfo.name].filter(Boolean).join(" · ")
     : "Program"
   const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0
-  const hasBar = guidedItems.length > 0
+  const hasBar = guidedItems.length > 0 || !!soloUndone
 
   return (
     <>
@@ -217,12 +219,18 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
 
       {hasBar ? (
         <BottomActionBar>
-          <PillButton onClick={() => startGuided(guidedUndone.length > 0 ? guidedUndone : guidedItems)}>
-            <Play size={15} className="fill-black" />
-            {guidedUndone.length > 0 && guidedUndone.length < guidedItems.length
-              ? `Kontynuuj · zostało ${guidedUndone.length}`
-              : allDone || guidedUndone.length === 0 ? "Powtórz trening" : "Rozpocznij trening"}
-          </PillButton>
+          {guidedUndone.length === 0 && soloUndone ? (
+            <PillButton onClick={() => open(soloUndone)}>
+              <span className="truncate">Teraz: {exOf(soloUndone)?.name}</span> <ChevronRight size={18} className="shrink-0" />
+            </PillButton>
+          ) : (
+            <PillButton onClick={() => startGuided(guidedUndone.length > 0 ? guidedUndone : guidedItems)}>
+              <Play size={15} className="fill-black" />
+              {guidedUndone.length > 0 && guidedUndone.length < guidedItems.length
+                ? `Kontynuuj · zostało ${guidedUndone.length}`
+                : allDone || guidedUndone.length === 0 ? "Powtórz trening" : "Rozpocznij trening"}
+            </PillButton>
+          )}
         </BottomActionBar>
       ) : null}
     </>
