@@ -168,7 +168,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
           {/* Checkbox top-left */}
           <button
             onClick={handleCheckbox}
-            className={`absolute top-2 left-2 z-10 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
+            className={`absolute top-2 left-2 z-10 w-6 h-6 rounded-full border-2 after:absolute after:-inset-2.5 flex items-center justify-center transition-colors ${
               inProgram
                 ? "bg-navy-500 border-navy-500"
                 : "bg-white/80 border-gray-300 hover:border-navy-400"

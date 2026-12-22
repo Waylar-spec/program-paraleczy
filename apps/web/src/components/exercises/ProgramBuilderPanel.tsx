@@ -28,110 +28,116 @@ const timedOf = (ex: BuilderExercise): TimedItem => ({
 
 // ── Mini card inside builder ──────────────────────────────────────────────────
 
+const paramInput = "w-full min-w-0 h-11 sm:h-6 px-3 sm:px-1.5 text-sm sm:text-xs border border-gray-200 rounded-xl sm:rounded focus:outline-none focus:ring-2 focus:ring-navy-300"
+
+/** Pole liczbowe, które można wyczyścić i wpisać od nowa; pusta wartość wymaganego pola wraca po wyjściu. */
+function NumberField({ label, value, min = 1, required = false, placeholder = "—", onChange }: {
+  label: string
+  value: number | null
+  min?: number
+  required?: boolean
+  placeholder?: string
+  onChange: (value: number | null) => void
+}) {
+  const [draft, setDraft] = useState<string | null>(null)
+  return (
+    <label className="block min-w-0">
+      <span className="mb-0.5 block text-sm sm:text-xs text-gray-500">{label}</span>
+      <input
+        type="number" inputMode="numeric" min={min} placeholder={placeholder}
+        value={draft ?? value ?? ""}
+        onFocus={(e) => e.target.select()}
+        onChange={(e) => {
+          const text = e.target.value
+          setDraft(text)
+          if (text === "") { if (!required) onChange(null) }
+          else if (Number(text) >= min) onChange(Number(text))
+        }}
+        onBlur={() => setDraft(null)}
+        className={paramInput}
+      />
+    </label>
+  )
+}
+
+/** Telefon: wiersz ze zdjęciem po lewej i widocznym „Usuń”. Komputer: kafelek. */
 function BuilderCard({ item, onPreview }: { item: BuilderExercise; onPreview: (item: BuilderExercise) => void }) {
   const { removeExercise, updateExercise } = useProgramBuilder()
   const [expanded, setExpanded] = useState(false)
 
   const mediaSrc = item.thumbnailUrl ?? item.animatedGifUrl
   const minutes = itemMinutes(timedOf(item))
+  const Chevron = expanded ? ChevronUp : ChevronDown
 
   return (
     <div className="relative bg-white rounded-[20px] border border-gray-200 overflow-hidden group/card">
-      {/* Remove button */}
-      <button
-        onClick={(e) => { e.stopPropagation(); removeExercise(item.itemId) }}
-        className="absolute top-2 left-2 z-10 w-6 h-6 bg-white/90 shadow-sm rounded-full flex items-center justify-center text-gray-500 hover:text-red-500 hover:bg-red-50 transition-all opacity-0 group-hover/card:opacity-100"
-      >
-        <X size={12} />
-      </button>
+      <div className="flex items-center sm:block">
+        <button
+          type="button"
+          onClick={() => onPreview(item)}
+          aria-label={`Podgląd: ${item.name}`}
+          className="relative ml-2 my-2 size-16 shrink-0 overflow-hidden rounded-xl bg-gray-100 sm:m-0 sm:block sm:h-auto sm:w-full sm:aspect-[4/3] sm:rounded-none"
+        >
+          {mediaSrc ? (
+            <img src={mediaSrc} alt="" className="w-full h-full object-cover sm:object-contain" />
+          ) : (
+            <span className="w-full h-full flex items-center justify-center">
+              <Dumbbell size={20} className="text-gray-300" />
+            </span>
+          )}
+          <span className="absolute top-2 right-2 hidden size-6 items-center justify-center rounded-full bg-white/90 text-gray-500 opacity-0 shadow-sm transition-opacity group-hover/card:opacity-100 sm:flex">
+            <Eye size={11} />
+          </span>
+        </button>
 
-      {/* Preview button */}
-      <button
-        onClick={() => onPreview(item)}
-        className="absolute top-2 right-2 z-10 w-6 h-6 bg-white/90 shadow-sm rounded-full flex items-center justify-center text-gray-500 hover:text-navy-600 hover:bg-navy-50 transition-all opacity-0 group-hover/card:opacity-100"
-        title="Podgląd"
-      >
-        <Eye size={11} />
-      </button>
+        {/* Kliknięcie w nazwę rozwija serie, powtórzenia, przerwę i notatkę */}
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+          className="block min-w-0 flex-1 px-3 py-2 text-left sm:w-full sm:p-2"
+        >
+          <span className="line-clamp-2 text-[15px] font-medium leading-tight text-gray-900 sm:text-xs">{item.name}</span>
+          <span className="mt-1 flex items-center justify-between gap-1">
+            <span className="min-w-0 truncate text-sm sm:text-xs text-gray-600">
+              {minutes && `${minutes} min, `}
+              {item.sets} {plural(item.sets, "seria", "serie", "serii")}
+              {item.reps ? `, ${item.reps} powt.` : ""}
+              {item.durationSeconds ? `, ${item.durationSeconds}s` : ""}
+            </span>
+            <Chevron size={14} className="shrink-0 text-gray-400" />
+          </span>
+        </button>
 
-      {/* Thumbnail / GIF */}
-      <div
-        className="w-full aspect-[4/3] bg-gray-100 overflow-hidden cursor-pointer"
-        onClick={() => onPreview(item)}
-      >
-        {mediaSrc ? (
-          <img src={mediaSrc} alt={item.name} className="w-full h-full object-contain" />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <Dumbbell size={20} className="text-gray-300" />
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => removeExercise(item.itemId)}
+          aria-label={`Usuń: ${item.name}`}
+          className="mr-1 flex size-11 shrink-0 items-center justify-center rounded-full text-gray-400 transition-all hover:bg-red-50 hover:text-red-500 sm:absolute sm:left-2 sm:top-2 sm:z-10 sm:mr-0 sm:size-6 sm:bg-white/90 sm:text-gray-500 sm:opacity-0 sm:shadow-sm sm:focus-visible:opacity-100 sm:group-hover/card:opacity-100 sm:[@media(hover:none)]:size-9 sm:[@media(hover:none)]:opacity-100"
+        >
+          <X className="size-[18px] sm:size-3" />
+        </button>
       </div>
 
-      {/* Info row — click to expand params */}
-      <div className="p-2 cursor-pointer select-none" onClick={() => setExpanded(!expanded)}>
-        <p className="text-xs font-medium text-gray-900 leading-tight line-clamp-2">{item.name}</p>
-        <div className="flex items-center justify-between mt-1">
-          <p className="text-xs text-gray-600 truncate">
-            {minutes && `${minutes} min, `}
-            {item.sets} {plural(item.sets, "seria", "serie", "serii")}
-            {item.reps ? `, ${item.reps} powt.` : ""}
-            {item.durationSeconds ? `, ${item.durationSeconds}s` : ""}
-          </p>
-          {expanded
-            ? <ChevronUp size={11} className="text-gray-400 shrink-0 ml-1" />
-            : <ChevronDown size={11} className="text-gray-400 shrink-0 ml-1" />
-          }
-        </div>
-      </div>
-
-      {/* Expanded params */}
       {expanded && (
-        <div className="px-2 pb-2 border-t border-gray-100 pt-2 grid grid-cols-2 gap-1.5">
-          <div>
-            <p className="text-xs text-gray-500 mb-0.5">Serie</p>
-            <input
-              type="number" min="1" value={item.sets}
-              onChange={(e) => updateExercise(item.itemId, { sets: Number(e.target.value) || 1 })}
-              className="w-full h-6 px-1.5 text-xs border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-navy-300"
-            />
-          </div>
-          <div>
-            <p className="text-xs text-gray-500 mb-0.5">Powt.</p>
-            <input
-              type="number" min="1" value={item.reps ?? ""}
-              onChange={(e) => updateExercise(item.itemId, { reps: e.target.value ? Number(e.target.value) : null })}
-              className="w-full h-6 px-1.5 text-xs border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-navy-300"
-              placeholder="—"
-            />
-          </div>
-          <div>
-            <p className="text-xs text-gray-500 mb-0.5">Czas (s)</p>
-            <input
-              type="number" min="1" value={item.durationSeconds ?? ""}
-              onChange={(e) => updateExercise(item.itemId, { durationSeconds: e.target.value ? Number(e.target.value) : null })}
-              className="w-full h-6 px-1.5 text-xs border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-navy-300"
-              placeholder="—"
-            />
-          </div>
-          <div>
-            <p className="text-xs text-gray-500 mb-0.5">Przerwa (s)</p>
-            <input
-              type="number" min="0" value={item.restSeconds ?? ""}
-              onChange={(e) => updateExercise(item.itemId, { restSeconds: e.target.value !== "" ? Number(e.target.value) : null })}
-              className="w-full h-6 px-1.5 text-xs border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-navy-300"
-              placeholder={String(restSecondsOf({ ...timedOf(item), rest_seconds: null }))}
-            />
-          </div>
-          <div className="col-span-2">
-            <p className="text-xs text-gray-500 mb-0.5">Notatka dla pacjenta</p>
+        <div className="grid grid-cols-2 gap-3 border-t border-gray-100 p-3 sm:gap-1.5 sm:p-2">
+          <NumberField label="Serie" value={item.sets} required onChange={(v) => updateExercise(item.itemId, { sets: v ?? 1 })} />
+          <NumberField label="Powt." value={item.reps} onChange={(reps) => updateExercise(item.itemId, { reps })} />
+          <NumberField label="Czas (s)" value={item.durationSeconds} onChange={(durationSeconds) => updateExercise(item.itemId, { durationSeconds })} />
+          <NumberField
+            label="Przerwa (s)" value={item.restSeconds} min={0}
+            placeholder={String(restSecondsOf({ ...timedOf(item), rest_seconds: null }))}
+            onChange={(restSeconds) => updateExercise(item.itemId, { restSeconds })}
+          />
+          <label className="col-span-2 block min-w-0">
+            <span className="mb-0.5 block text-sm sm:text-xs text-gray-500">Notatka dla pacjenta</span>
             <input
               type="text" value={item.notes}
               onChange={(e) => updateExercise(item.itemId, { notes: e.target.value })}
-              className="w-full h-6 px-1.5 text-xs border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-navy-300"
+              className={paramInput}
               placeholder="np. Wykonuj powoli, trzymaj 3s"
             />
-          </div>
+          </label>
         </div>
       )}
     </div>
@@ -180,7 +186,7 @@ function ExercisePreviewModal({ item, onClose }: { item: BuilderExercise; onClos
             {item.sets} {item.sets === 1 ? "seria" : item.sets < 5 ? "serie" : "serii"}
             {item.reps ? `, ${item.reps} powt.` : ""}
             {item.durationSeconds ? `, ${item.durationSeconds}s` : ""}
-            {item.notes && <span className="block text-xs text-gray-400 mt-1 italic">"{item.notes}"</span>}
+            {item.notes && <span className="block text-sm sm:text-xs text-gray-400 mt-1 italic">„{item.notes}”</span>}
           </p>
         </div>
       </div>
@@ -285,9 +291,26 @@ export function ProgramBuilderPanel() {
     }
   }, [isOpen])
 
+  // Strona pod edytorem nie przewija się razem z nim
+  useEffect(() => {
+    if (!isOpen) return
+    const root = document.documentElement
+    const before = root.style.overflow
+    root.style.overflow = "hidden"
+    return () => { root.style.overflow = before }
+  }, [isOpen])
+
   if (!isOpen) return null
 
+  // Na dotyku klawiatura zasłoniłaby listę od razu po otwarciu
+  const isTouch = window.matchMedia("(pointer: coarse)").matches
+
   const time = timeLabel(exercises.map(timedOf))
+  const extras = [
+    contentItems.length > 0 && `, ${contentItems.length} ${plural(contentItems.length, "materiał", "materiały", "materiałów")}`,
+    surveyItems.length > 0 && `, ${surveyItems.length} ${plural(surveyItems.length, "kwestionariusz", "kwestionariusze", "kwestionariuszy")}`,
+    supplementItems.length > 0 && `, ${supplementItems.length} ${plural(supplementItems.length, "suplement", "suplementy", "suplementów")}`,
+  ].filter(Boolean).join("")
   const hasItems = exercises.length > 0 || contentItems.length > 0 || surveyItems.length > 0 || supplementItems.length > 0
   const selectedPatientObj = patients.find((p) => p.id === selectedPatient)
 
@@ -325,6 +348,12 @@ export function ProgramBuilderPanel() {
     } finally {
       setSaving(false)
     }
+  }
+
+  function handleClear() {
+    const before = { programName, exercises, contentItems, surveyItems, supplementItems }
+    clearAll()
+    toast("Program wyczyszczony", { action: { label: "Cofnij", onClick: () => useProgramBuilder.setState(before) } })
   }
 
   function handlePrint() {
@@ -408,39 +437,41 @@ export function ProgramBuilderPanel() {
   // Portal to <body>: the sidebar uses backdrop-blur, which would trap a `fixed` overlay inside it.
   return createPortal(
     <>
-      <div className="fixed inset-0 z-[60] bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div className="bg-gray-50 w-full sm:max-w-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-screen sm:max-h-[90vh]">
+      <div className="fixed inset-0 z-[60] flex justify-center overflow-hidden bg-black/40 sm:items-center sm:p-4">
+        {/* Pola na telefonie mają 16 px, bo przy mniejszych iPhone sam przybliża stronę */}
+        <div className="flex h-full w-full min-w-0 flex-col bg-gray-50 shadow-2xl max-sm:[&_input]:text-[16px] max-sm:[&_select]:text-[16px] sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl">
 
           {/* ── EDITOR VIEW ──────────────────────────────────────── */}
           {view === "editor" && (
             <>
               {/* Header */}
-              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-3.5 bg-white sm:rounded-t-2xl border-b border-gray-200">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))] sm:px-5 sm:py-3.5 bg-white sm:rounded-t-2xl border-b border-gray-200">
                 <div className="flex flex-1 basis-full items-center gap-3 min-w-0 sm:basis-0">
-                  <button onClick={close} className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors shrink-0">
-                    <X size={16} />
+                  <button onClick={close} aria-label="Zamknij edytor" className="-ml-2 flex size-11 shrink-0 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 sm:ml-0 sm:size-7">
+                    <X size={18} />
                   </button>
                   <div className="flex flex-1 items-center gap-1.5 min-w-0">
                     <input
                       value={programName}
                       onChange={(e) => setProgramName(e.target.value)}
-                      className="font-semibold text-gray-900 bg-transparent focus:outline-none focus:bg-gray-100 focus:px-2 rounded text-sm min-w-0 flex-1 transition-all"
+                      className="font-semibold text-gray-900 bg-transparent focus:outline-none focus:bg-gray-100 focus:px-2 rounded text-sm max-sm:h-11 min-w-0 flex-1 transition-all"
                       placeholder="Nazwa programu"
                     />
                     <Pencil size={12} className="text-gray-300 shrink-0" />
                   </div>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-2 max-sm:w-full sm:shrink-0">
                   <button
-                    onClick={clearAll}
-                    className="h-8 px-3 rounded-full text-xs font-medium text-red-600 hover:bg-red-50 transition-colors"
+                    onClick={handleClear}
+                    disabled={!hasItems}
+                    className="max-sm:order-last max-sm:ml-auto disabled:opacity-40 h-10 sm:h-8 px-3.5 sm:px-3 rounded-full text-sm sm:text-xs font-medium text-red-600 hover:bg-red-50 transition-colors"
                   >
                     Wyczyść
                   </button>
                   <button
                     onClick={handlePrint}
                     disabled={!exercises.length}
-                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 transition-colors"
+                    className="inline-flex items-center gap-1.5 h-10 sm:h-8 px-3.5 sm:px-3 rounded-full border border-gray-300 bg-white text-sm sm:text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 transition-colors"
                     title="Drukuj / PDF"
                   >
                     <Printer size={13} />
@@ -449,7 +480,7 @@ export function ProgramBuilderPanel() {
                   <button
                     onClick={handleSaveTemplate}
                     disabled={saving || !exercises.length}
-                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 transition-colors"
+                    className="inline-flex items-center gap-1.5 h-10 sm:h-8 px-3.5 sm:px-3 rounded-full border border-gray-300 bg-white text-sm sm:text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 transition-colors"
                   >
                     <Save size={13} />
                     Szablon
@@ -457,7 +488,7 @@ export function ProgramBuilderPanel() {
                   <button
                     onClick={() => setView("assign")}
                     disabled={!hasItems}
-                    className="hidden sm:inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-navy-600 hover:bg-navy-700 disabled:opacity-40 text-white text-xs font-medium transition-colors"
+                    className="hidden sm:inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-navy-600 hover:bg-navy-700 disabled:opacity-40 text-white text-sm sm:text-xs font-medium transition-colors"
                   >
                     <Send size={13} />
                     Przypisz
@@ -466,18 +497,18 @@ export function ProgramBuilderPanel() {
               </div>
 
               {/* Content */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 max-sm:pb-8">
                 {!hasItems ? (
                   <div className="flex flex-col items-center justify-center py-16 text-center">
                     <Dumbbell size={32} className="text-gray-300 mb-3" />
                     <p className="text-sm text-gray-400">Zaznacz ćwiczenia z biblioteki</p>
-                    <p className="text-xs text-gray-300 mt-1">lub kliknij ćwiczenie → "Dodaj do programu"</p>
+                    <p className="text-sm sm:text-xs text-gray-300 mt-1">lub kliknij ćwiczenie → „Dodaj do programu”</p>
                   </div>
                 ) : (
                   <>
                     {/* Exercise grid */}
                     {exercises.length > 0 && (
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
                         {exercises.map((item) => (
                           <BuilderCard key={item.itemId} item={item} onPreview={setPreviewItem} />
                         ))}
@@ -486,16 +517,16 @@ export function ProgramBuilderPanel() {
 
                     {/* Educational materials */}
                     <div>
-                      <div className="flex items-center justify-between mb-1.5">
+                      <div className="flex items-center justify-between gap-2 sm:mb-1.5">
                         <div className="flex items-center gap-2">
                           <BookOpen size={12} className="text-gray-400" />
-                          <span className="text-xs font-medium text-gray-500">
+                          <span className="text-sm sm:text-xs font-medium text-gray-500">
                             Materiały edukacyjne {contentItems.length > 0 && `(${contentItems.length})`}
                           </span>
                         </div>
                         <button
                           onClick={() => setContentPickerOpen(!contentPickerOpen)}
-                          className={`flex items-center gap-1 text-xs px-2 py-1 rounded-lg transition-colors ${contentPickerOpen ? "bg-navy-100 text-navy-700" : "text-navy-500 hover:bg-navy-50"}`}
+                          className={`flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm sm:text-xs transition-colors sm:min-h-0 sm:py-1 ${contentPickerOpen ? "bg-navy-100 text-navy-700" : "text-navy-500 hover:bg-navy-50"}`}
                         >
                           <Plus size={11} /> Dodaj materiał
                         </button>
@@ -508,8 +539,8 @@ export function ProgramBuilderPanel() {
                               <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${c.type === "pdf" ? "bg-red-50" : "bg-navy-50"}`}>
                                 {c.type === "pdf" ? <FileText size={13} className="text-red-500" /> : <ExternalLink size={13} className="text-navy-500" />}
                               </div>
-                              <span className="text-xs text-gray-800 flex-1 truncate">{c.name}</span>
-                              <button onClick={() => removeContent(c.contentId)} className="p-1 rounded-lg hover:bg-red-50 text-gray-300 hover:text-red-500 transition-colors">
+                              <span className="text-sm sm:text-xs text-gray-800 flex-1 truncate">{c.name}</span>
+                              <button onClick={() => removeContent(c.contentId)} aria-label="Usuń" className="-my-1 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-red-50 text-gray-400 sm:m-0 sm:size-6 hover:text-red-500 transition-colors">
                                 <Trash2 size={13} />
                               </button>
                             </div>
@@ -526,27 +557,27 @@ export function ProgramBuilderPanel() {
                                 value={contentSearch}
                                 onChange={(e) => setContentSearch(e.target.value)}
                                 placeholder="Szukaj materiałów..."
-                                className="w-full h-7 pl-7 pr-2 text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
-                                autoFocus
+                                className="w-full h-11 sm:h-7 pl-8 sm:pl-7 pr-2 text-sm sm:text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
+                                autoFocus={!isTouch}
                               />
                             </div>
                           </div>
-                          <div className="max-h-48 overflow-y-auto">
+                          <div className="max-h-72 overflow-y-auto overscroll-contain sm:max-h-48">
                             {filteredContent.length === 0 ? (
-                              <p className="text-xs text-gray-400 text-center py-4">Brak wyników</p>
+                              <p className="text-sm sm:text-xs text-gray-400 text-center py-4">Brak wyników</p>
                             ) : filteredContent.map((c) => {
                               const selected = hasContent(c.id)
                               return (
                                 <button
                                   key={c.id}
                                   onClick={() => selected ? removeContent(c.id) : addContent({ contentId: c.id, name: c.name, type: c.type, fileUrl: c.file_url, externalUrl: c.external_url })}
-                                  className={`w-full flex items-center gap-2.5 px-3 py-2 text-left border-b border-gray-50 last:border-0 transition-colors ${selected ? "bg-navy-50" : "hover:bg-gray-50"}`}
+                                  className={`w-full flex min-h-12 items-center gap-2.5 px-3 py-2 text-left sm:min-h-0 border-b border-gray-50 last:border-0 transition-colors ${selected ? "bg-navy-50" : "hover:bg-gray-50"}`}
                                 >
                                   <div className={`w-6 h-6 rounded flex items-center justify-center shrink-0 ${c.type === "pdf" ? "bg-red-50" : "bg-navy-50"}`}>
                                     {c.type === "pdf" ? <FileText size={11} className="text-red-500" /> : <ExternalLink size={11} className="text-navy-500" />}
                                   </div>
-                                  <span className="text-xs text-gray-800 flex-1 truncate">{c.name}</span>
-                                  {selected ? <span className="text-xs text-navy-500 shrink-0">✓</span> : <Plus size={11} className="text-gray-400 shrink-0" />}
+                                  <span className="text-sm sm:text-xs text-gray-800 flex-1 truncate">{c.name}</span>
+                                  {selected ? <span className="text-sm sm:text-xs text-navy-500 shrink-0">✓</span> : <Plus size={11} className="text-gray-400 shrink-0" />}
                                 </button>
                               )
                             })}
@@ -557,16 +588,16 @@ export function ProgramBuilderPanel() {
 
                     {/* Supplements */}
                     <div>
-                      <div className="flex items-center justify-between mb-1.5">
+                      <div className="flex items-center justify-between gap-2 sm:mb-1.5">
                         <div className="flex items-center gap-2">
                           <ShoppingCart size={12} className="text-gray-400" />
-                          <span className="text-xs font-medium text-gray-500">
+                          <span className="text-sm sm:text-xs font-medium text-gray-500">
                             Suplementy {supplementItems.length > 0 && `(${supplementItems.length})`}
                           </span>
                         </div>
                         <button
                           onClick={() => setSuppPickerOpen(!suppPickerOpen)}
-                          className={`flex items-center gap-1 text-xs px-2 py-1 rounded-lg transition-colors ${suppPickerOpen ? "bg-navy-100 text-navy-700" : "text-navy-500 hover:bg-navy-50"}`}
+                          className={`flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm sm:text-xs transition-colors sm:min-h-0 sm:py-1 ${suppPickerOpen ? "bg-navy-100 text-navy-700" : "text-navy-500 hover:bg-navy-50"}`}
                         >
                           <Plus size={11} /> Dodaj suplement
                         </button>
@@ -581,9 +612,9 @@ export function ProgramBuilderPanel() {
                                   ? <img src={s.imageUrl} alt={s.name} className="w-full h-full object-cover" />
                                   : <ShoppingCart size={13} className="text-gray-300" />}
                               </div>
-                              <span className="text-xs text-gray-800 flex-1 truncate">{s.name}</span>
-                              {s.price !== null && <span className="text-xs text-gray-400 shrink-0">{s.price} zł</span>}
-                              <button onClick={() => removeSupplement(s.supplementId)} className="p-1 rounded-lg hover:bg-red-50 text-gray-300 hover:text-red-500 transition-colors">
+                              <span className="text-sm sm:text-xs text-gray-800 flex-1 truncate">{s.name}</span>
+                              {s.price !== null && <span className="text-sm sm:text-xs text-gray-400 shrink-0">{s.price} zł</span>}
+                              <button onClick={() => removeSupplement(s.supplementId)} aria-label="Usuń" className="-my-1 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-red-50 text-gray-400 sm:m-0 sm:size-6 hover:text-red-500 transition-colors">
                                 <Trash2 size={13} />
                               </button>
                             </div>
@@ -600,14 +631,14 @@ export function ProgramBuilderPanel() {
                                 value={suppSearch}
                                 onChange={(e) => setSuppSearch(e.target.value)}
                                 placeholder="Szukaj suplementów..."
-                                className="w-full h-7 pl-7 pr-2 text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
-                                autoFocus
+                                className="w-full h-11 sm:h-7 pl-8 sm:pl-7 pr-2 text-sm sm:text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
+                                autoFocus={!isTouch}
                               />
                             </div>
                           </div>
-                          <div className="max-h-48 overflow-y-auto">
+                          <div className="max-h-72 overflow-y-auto overscroll-contain sm:max-h-48">
                             {filteredSupplements.length === 0 ? (
-                              <p className="text-xs text-gray-400 text-center py-4">Brak wyników</p>
+                              <p className="text-sm sm:text-xs text-gray-400 text-center py-4">Brak wyników</p>
                             ) : filteredSupplements.map((s) => {
                               const selected = hasSupplement(s.id)
                               return (
@@ -616,7 +647,7 @@ export function ProgramBuilderPanel() {
                                   onClick={() => selected
                                     ? removeSupplement(s.id)
                                     : addSupplement({ supplementId: s.id, name: s.name, imageUrl: s.image_url, price: s.price, formedsHandle: s.formeds_handle, notes: "" })}
-                                  className={`w-full flex items-center gap-2.5 px-3 py-2 text-left border-b border-gray-50 last:border-0 transition-colors ${selected ? "bg-navy-50" : "hover:bg-gray-50"}`}
+                                  className={`w-full flex min-h-12 items-center gap-2.5 px-3 py-2 text-left sm:min-h-0 border-b border-gray-50 last:border-0 transition-colors ${selected ? "bg-navy-50" : "hover:bg-gray-50"}`}
                                 >
                                   <div className="w-7 h-7 rounded-lg overflow-hidden bg-gray-100 shrink-0 flex items-center justify-center">
                                     {s.image_url
@@ -624,10 +655,10 @@ export function ProgramBuilderPanel() {
                                       : <ShoppingCart size={11} className="text-gray-300" />}
                                   </div>
                                   <div className="flex-1 min-w-0">
-                                    <span className="text-xs text-gray-800 truncate block">{s.name}</span>
-                                    {s.price !== null && <span className="text-xs text-gray-400">{s.price} zł</span>}
+                                    <span className="text-sm sm:text-xs text-gray-800 truncate block">{s.name}</span>
+                                    {s.price !== null && <span className="text-sm sm:text-xs text-gray-400">{s.price} zł</span>}
                                   </div>
-                                  {selected ? <span className="text-xs text-navy-500 shrink-0">✓</span> : <Plus size={11} className="text-gray-400 shrink-0" />}
+                                  {selected ? <span className="text-sm sm:text-xs text-navy-500 shrink-0">✓</span> : <Plus size={11} className="text-gray-400 shrink-0" />}
                                 </button>
                               )
                             })}
@@ -638,16 +669,16 @@ export function ProgramBuilderPanel() {
 
                     {/* Surveys */}
                     <div>
-                      <div className="flex items-center justify-between mb-1.5">
+                      <div className="flex items-center justify-between gap-2 sm:mb-1.5">
                         <div className="flex items-center gap-2">
                           <ClipboardList size={12} className="text-gray-400" />
-                          <span className="text-xs font-medium text-gray-500">
+                          <span className="text-sm sm:text-xs font-medium text-gray-500">
                             Kwestionariusze {surveyItems.length > 0 && `(${surveyItems.length})`}
                           </span>
                         </div>
                         <button
                           onClick={() => setSurveyPickerOpen(!surveyPickerOpen)}
-                          className={`flex items-center gap-1 text-xs px-2 py-1 rounded-lg transition-colors ${surveyPickerOpen ? "bg-navy-100 text-navy-700" : "text-navy-500 hover:bg-navy-50"}`}
+                          className={`flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm sm:text-xs transition-colors sm:min-h-0 sm:py-1 ${surveyPickerOpen ? "bg-navy-100 text-navy-700" : "text-navy-500 hover:bg-navy-50"}`}
                         >
                           <Plus size={11} /> Dodaj kwestionariusz
                         </button>
@@ -662,9 +693,9 @@ export function ProgramBuilderPanel() {
                                 <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-navy-50">
                                   <ClipboardList size={13} className="text-navy-500" />
                                 </div>
-                                <span className="text-xs text-gray-800 flex-1 truncate">{s.name}</span>
-                                <span className="text-xs text-gray-400 shrink-0">{scheduleLabel}</span>
-                                <button onClick={() => removeSurvey(s.surveyId)} className="p-1 rounded-lg hover:bg-red-50 text-gray-300 hover:text-red-500 transition-colors">
+                                <span className="text-sm sm:text-xs text-gray-800 flex-1 truncate">{s.name}</span>
+                                <span className="text-sm sm:text-xs text-gray-400 shrink-0">{scheduleLabel}</span>
+                                <button onClick={() => removeSurvey(s.surveyId)} aria-label="Usuń" className="-my-1 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-red-50 text-gray-400 sm:m-0 sm:size-6 hover:text-red-500 transition-colors">
                                   <Trash2 size={13} />
                                 </button>
                               </div>
@@ -682,35 +713,35 @@ export function ProgramBuilderPanel() {
                                 value={surveySearch}
                                 onChange={(e) => setSurveySearch(e.target.value)}
                                 placeholder="Szukaj kwestionariuszy..."
-                                className="w-full h-7 pl-7 pr-2 text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
-                                autoFocus
+                                className="w-full h-11 sm:h-7 pl-8 sm:pl-7 pr-2 text-sm sm:text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
+                                autoFocus={!isTouch}
                               />
                             </div>
                           </div>
-                          <div className="max-h-48 overflow-y-auto">
+                          <div className="max-h-72 overflow-y-auto overscroll-contain sm:max-h-48">
                             {filteredSurveys.length === 0 ? (
-                              <p className="text-xs text-gray-400 text-center py-4">Brak wyników</p>
+                              <p className="text-sm sm:text-xs text-gray-400 text-center py-4">Brak wyników</p>
                             ) : filteredSurveys.map((s) => {
                               const selected = hasSurvey(s.id)
                               return (
-                                <div key={s.id} className={`flex items-center gap-2.5 px-3 py-2 border-b border-gray-50 last:border-0 ${selected ? "bg-navy-50" : ""}`}>
+                                <div key={s.id} className={`flex flex-wrap items-center gap-2.5 px-3 py-2 border-b sm:flex-nowrap border-gray-50 last:border-0 ${selected ? "bg-navy-50" : ""}`}>
                                   <div className="w-6 h-6 rounded flex items-center justify-center shrink-0 bg-navy-50">
                                     <ClipboardList size={11} className="text-navy-500" />
                                   </div>
                                   <div className="flex-1 min-w-0">
-                                    <span className="text-xs text-gray-800 truncate block">{s.name}</span>
+                                    <span className="text-sm sm:text-xs text-gray-800 truncate block">{s.name}</span>
                                     {s.question_count !== undefined && (
-                                      <span className="text-xs text-gray-400">{s.question_count} {s.question_count === 1 ? "pytanie" : s.question_count < 5 ? "pytania" : "pytań"}</span>
+                                      <span className="text-sm sm:text-xs text-gray-400">{s.question_count} {s.question_count === 1 ? "pytanie" : s.question_count < 5 ? "pytania" : "pytań"}</span>
                                     )}
                                   </div>
                                   {selected ? (
-                                    <span className="text-xs text-navy-500 shrink-0">✓</span>
+                                    <span className="text-sm sm:text-xs text-navy-500 shrink-0">✓</span>
                                   ) : (
-                                    <div className="flex items-center gap-1 shrink-0">
+                                    <div className="flex shrink-0 items-center gap-2 max-sm:w-full sm:gap-1">
                                       <select
                                         value={surveySchedules[s.id] ?? "on_start"}
                                         onChange={(e) => setSurveySchedules((prev) => ({ ...prev, [s.id]: e.target.value }))}
-                                        className="h-6 text-xs border border-gray-200 rounded px-1 bg-white focus:outline-none"
+                                        className="h-11 min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-2 text-sm sm:text-xs sm:h-6 sm:flex-none sm:rounded sm:px-1 focus:outline-none"
                                         onClick={(e) => e.stopPropagation()}
                                       >
                                         <option value="on_start">Na start programu</option>
@@ -719,7 +750,7 @@ export function ProgramBuilderPanel() {
                                       </select>
                                       <button
                                         onClick={() => addSurvey({ surveyId: s.id, name: s.name, schedule: surveySchedules[s.id] ?? "on_start" })}
-                                        className="h-6 px-2 text-xs bg-navy-500 hover:bg-navy-600 text-white rounded-full transition-colors"
+                                        className="h-11 px-4 text-sm sm:text-xs sm:h-6 sm:px-2 bg-navy-500 hover:bg-navy-600 text-white rounded-full transition-colors"
                                       >
                                         Dodaj
                                       </button>
@@ -738,16 +769,14 @@ export function ProgramBuilderPanel() {
 
               {/* Footer */}
               {hasItems && (
-                <div className="px-5 py-3 bg-white sm:rounded-b-2xl border-t border-gray-200 flex items-center justify-between">
-                  <p className="text-sm text-gray-600" aria-live="polite">
+                <div className="flex items-center justify-between gap-3 border-t border-gray-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:rounded-b-2xl sm:px-5 sm:pb-3">
+                  <p className="min-w-0 text-sm text-gray-600" aria-live="polite">
                     {exercises.length} {plural(exercises.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}{time && `, ${time}`}
-                    {contentItems.length > 0 && `, ${contentItems.length} materiałów`}
-                    {surveyItems.length > 0 && `, ${surveyItems.length} kwestionariuszy`}
-                    {supplementItems.length > 0 && `, ${supplementItems.length} suplementów`}
+                    <span className="hidden sm:inline">{extras}</span>
                   </p>
                   <button
                     onClick={() => setView("assign")}
-                    className="inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-navy-600 hover:bg-navy-700 text-white text-xs font-medium transition-colors sm:hidden"
+                    className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-navy-600 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-navy-700 sm:hidden"
                   >
                     <Send size={13} />
                     Przypisz
@@ -761,18 +790,19 @@ export function ProgramBuilderPanel() {
           {view === "assign" && (
             <>
               {/* Header */}
-              <div className="flex items-center gap-3 px-5 py-3.5 bg-white sm:rounded-t-2xl border-b border-gray-200">
+              <div className="flex items-center gap-3 px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))] sm:px-5 sm:py-3.5 bg-white sm:rounded-t-2xl border-b border-gray-200">
                 <button
                   onClick={() => setView("editor")}
-                  className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors shrink-0"
+                  aria-label="Wróć do edytora"
+                  className="-ml-2 flex size-11 shrink-0 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 sm:ml-0 sm:size-7"
                 >
-                  <ArrowLeft size={16} />
+                  <ArrowLeft size={18} />
                 </button>
-                <h2 className="text-sm font-semibold text-gray-900">Przypisz program pacjentowi</h2>
+                <h2 className="text-base sm:text-sm font-semibold text-gray-900">Przypisz program pacjentowi</h2>
               </div>
 
               {/* Form */}
-              <div className="flex-1 overflow-y-auto p-5 space-y-5">
+              <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-4 max-sm:pb-8 sm:p-5">
 
                 {/* Program name — editable before sending */}
                 <div className="space-y-1.5">
@@ -834,27 +864,27 @@ export function ProgramBuilderPanel() {
                   {!showNewPatient ? (
                     <button
                       onClick={() => setShowNewPatient(true)}
-                      className="flex items-center gap-1.5 text-xs text-navy-600 hover:text-navy-700 hover:underline mt-1 transition-colors"
+                      className="flex items-center gap-1.5 text-sm sm:text-xs text-navy-600 hover:text-navy-700 hover:underline mt-1 transition-colors"
                     >
                       <UserPlus size={12} />
                       Dodaj nowego pacjenta
                     </button>
                   ) : (
                     <div className="mt-2 p-3 rounded-xl border border-navy-200 bg-navy-50/40 space-y-2">
-                      <p className="text-xs font-medium text-gray-700">Nowy pacjent</p>
+                      <p className="text-sm sm:text-xs font-medium text-gray-700">Nowy pacjent</p>
                       <div className="grid grid-cols-2 gap-2">
                         <input
                           value={newFirst}
                           onChange={(e) => setNewFirst(e.target.value)}
                           placeholder="Imię *"
-                          className="h-11 px-3 text-sm border border-gray-200 rounded-[14px] bg-white focus:outline-none focus:ring-2 focus:ring-navy-300"
+                          className="min-w-0 h-11 px-3 text-sm border border-gray-200 rounded-[14px] bg-white focus:outline-none focus:ring-2 focus:ring-navy-300"
                           autoFocus
                         />
                         <input
                           value={newLast}
                           onChange={(e) => setNewLast(e.target.value)}
                           placeholder="Nazwisko *"
-                          className="h-11 px-3 text-sm border border-gray-200 rounded-[14px] bg-white focus:outline-none focus:ring-2 focus:ring-navy-300"
+                          className="min-w-0 h-11 px-3 text-sm border border-gray-200 rounded-[14px] bg-white focus:outline-none focus:ring-2 focus:ring-navy-300"
                         />
                       </div>
                       <input
@@ -873,12 +903,12 @@ export function ProgramBuilderPanel() {
                         }}
                         placeholder="E-mail (do powiadomienia o programie)"
                         onKeyDown={(e) => e.key === "Enter" && handleCreatePatient()}
-                        className={`w-full h-9 px-3 text-sm border rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-navy-400 ${emailDuplicate ? "border-amber-400" : "border-gray-200"}`}
+                        className={`w-full h-11 px-3 text-sm border rounded-[14px] bg-white focus:outline-none focus:ring-1 focus:ring-navy-400 ${emailDuplicate ? "border-amber-400" : "border-gray-200"}`}
                       />
                       {emailDuplicate && (
                         <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-amber-50 border border-amber-200">
                           <AlertTriangle size={13} className="text-amber-500 shrink-0" />
-                          <span className="text-xs text-amber-800">Już istnieje: </span>
+                          <span className="text-sm sm:text-xs text-amber-800">Już istnieje: </span>
                           <button
                             type="button"
                             onClick={() => {
@@ -887,7 +917,7 @@ export function ProgramBuilderPanel() {
                               setNewFirst(""); setNewLast(""); setNewEmail("")
                               setEmailDuplicate(null)
                             }}
-                            className="text-xs font-semibold text-amber-700 hover:underline"
+                            className="text-sm sm:text-xs font-semibold text-amber-700 hover:underline"
                           >
                             {emailDuplicate.first_name} {emailDuplicate.last_name} — wybierz
                           </button>
@@ -896,14 +926,14 @@ export function ProgramBuilderPanel() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => { setShowNewPatient(false); setNewFirst(""); setNewLast(""); setNewEmail("") }}
-                          className="flex-1 h-8 text-xs text-gray-600 border border-gray-300 rounded-full hover:bg-gray-50 transition-colors"
+                          className="flex-1 h-11 sm:h-8 text-sm sm:text-xs text-gray-600 border border-gray-300 rounded-full hover:bg-gray-50 transition-colors"
                         >
                           Anuluj
                         </button>
                         <button
                           onClick={handleCreatePatient}
                           disabled={!newFirst.trim() || !newLast.trim() || creatingPatient}
-                          className="flex-1 h-8 text-xs bg-navy-600 hover:bg-navy-700 disabled:opacity-50 text-white rounded-full flex items-center justify-center gap-1.5 transition-colors"
+                          className="flex-1 h-11 sm:h-8 text-sm sm:text-xs bg-navy-600 hover:bg-navy-700 disabled:opacity-50 text-white rounded-full flex items-center justify-center gap-1.5 transition-colors"
                         >
                           {creatingPatient ? <Loader2 size={11} className="animate-spin" /> : <UserPlus size={11} />}
                           Utwórz i wybierz
@@ -915,13 +945,13 @@ export function ProgramBuilderPanel() {
 
                 {/* Date + duration */}
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 space-y-1.5">
                     <label className="text-sm font-medium text-gray-700">Data rozpoczęcia</label>
                     <input
                       type="date"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
-                      className="w-full h-11 px-3 text-sm border border-gray-200 rounded-[14px] bg-white focus:outline-none focus:ring-2 focus:ring-navy-400/40 focus:border-navy-400"
+                      className="block w-full min-w-0 appearance-none h-11 px-3 text-sm border border-gray-200 rounded-[14px] bg-white focus:outline-none focus:ring-2 focus:ring-navy-400/40 focus:border-navy-400"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -939,7 +969,7 @@ export function ProgramBuilderPanel() {
                       ))}
                     </select>
                     {durationWeeks !== "0" && (
-                      <p className="text-xs text-gray-400">Koniec: {endDateLabel(startDate, durationWeeks)}</p>
+                      <p className="text-sm sm:text-xs text-gray-400">Koniec: {endDateLabel(startDate, durationWeeks)}</p>
                     )}
                   </div>
                 </div>
@@ -951,12 +981,10 @@ export function ProgramBuilderPanel() {
                     className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 transition-colors"
                   >
                     <div>
-                      <p className="text-xs font-medium text-gray-500">Program zawiera</p>
+                      <p className="text-sm sm:text-xs font-medium text-gray-500">Program zawiera</p>
                       <p className="text-sm text-gray-700 mt-0.5">
                         {exercises.length} {plural(exercises.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}{time && `, ${time}`}
-                        {contentItems.length > 0 && `, ${contentItems.length} materiałów`}
-                        {surveyItems.length > 0 && `, ${surveyItems.length} kwestionariuszy`}
-                        {supplementItems.length > 0 && `, ${supplementItems.length} suplementów`}
+                        {extras}
                       </p>
                     </div>
                     {exercises.length > 0 && (
@@ -972,7 +1000,7 @@ export function ProgramBuilderPanel() {
                         const mediaSrc = ex.thumbnailUrl ?? ex.animatedGifUrl
                         return (
                           <div key={ex.itemId} className="flex items-center gap-2.5 px-4 py-2">
-                            <span className="text-xs text-gray-400 w-4 shrink-0">{i + 1}.</span>
+                            <span className="text-sm sm:text-xs text-gray-400 w-4 shrink-0">{i + 1}.</span>
                             {mediaSrc ? (
                               <img src={mediaSrc} alt={ex.name} className="w-8 h-8 rounded object-contain bg-gray-50 shrink-0" />
                             ) : (
@@ -980,8 +1008,8 @@ export function ProgramBuilderPanel() {
                                 <Dumbbell size={12} className="text-gray-300" />
                               </div>
                             )}
-                            <span className="text-xs text-gray-800 flex-1 truncate">{ex.name}</span>
-                            <span className="text-xs text-gray-400 shrink-0">
+                            <span className="text-sm sm:text-xs text-gray-800 flex-1 truncate">{ex.name}</span>
+                            <span className="text-sm sm:text-xs text-gray-400 shrink-0">
                               {ex.sets}×{ex.reps ? ex.reps : ex.durationSeconds ? `${ex.durationSeconds}s` : "—"}
                             </span>
                           </div>
@@ -1004,17 +1032,17 @@ export function ProgramBuilderPanel() {
               </div>
 
               {/* Footer */}
-              <div className="px-5 py-4 bg-white sm:rounded-b-2xl border-t border-gray-200 flex items-center justify-end gap-3">
+              <div className="flex items-center justify-end gap-3 border-t border-gray-200 bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:rounded-b-2xl sm:px-5 sm:py-4">
                 <button
                   onClick={() => setView("editor")}
-                  className="h-9 px-4 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                  className="h-11 sm:h-9 px-5 sm:px-4 rounded-full border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                 >
                   Wróć
                 </button>
                 <button
                   onClick={handleAssign}
                   disabled={saving || !selectedPatient || exercises.length === 0}
-                  className="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-navy-600 hover:bg-navy-700 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                  className="inline-flex max-sm:flex-1 justify-center items-center gap-1.5 h-11 sm:h-9 px-5 rounded-full bg-navy-600 hover:bg-navy-700 disabled:opacity-50 text-white text-sm font-medium transition-colors"
                 >
                   {saving ? <><Loader2 size={14} className="animate-spin" /> Wysyłam...</> : <><Send size={14} /> Wyślij</>}
                 </button>
