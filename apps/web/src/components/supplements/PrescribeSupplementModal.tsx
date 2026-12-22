@@ -74,9 +74,9 @@ export function PrescribeSupplementModal({ patientId, supplements, prescribedIds
 
   return (
     <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setSelected({}); setSearch("") } }}>
-      <DialogTrigger className="h-8 px-3 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium flex items-center gap-1.5 transition-colors">
-        <Plus size={13} />
-        Przepisz suplement
+      <DialogTrigger aria-label="Przepisz suplement" className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+        <Plus size={15} />
+        Przepisz
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>

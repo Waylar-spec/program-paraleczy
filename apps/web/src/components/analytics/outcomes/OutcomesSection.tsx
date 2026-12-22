@@ -1,16 +1,21 @@
-import { Suspense } from "react"
-import { Activity, Sparkles } from "lucide-react"
+import { cache, Suspense } from "react"
+import { Activity } from "lucide-react"
 import { getPatientOutcomes } from "@/lib/analytics/outcomes-data"
+import { ProfileSection } from "@/components/patients/ProfileSection"
 import { PainTrendChart } from "./PainTrendChart"
 import { PainKpis } from "./PainKpis"
 import { QuestionnaireOutcomes } from "./QuestionnaireOutcomes"
+
+// Podsumowanie i rozwinięta treść korzystają z tego samego zapytania.
+const loadOutcomes = cache(getPatientOutcomes)
+const num = (n: number) => n.toLocaleString("pl-PL", { maximumFractionDigits: 1 })
 
 /**
  * Sekcja „Miary wyników” w profilu pacjenta (Server Component):
  * trend bólu z KPI i MCID, wyniki kwestionariuszy w czasie, krótkie podsumowanie.
  */
 export async function OutcomesSection({ patientId }: { patientId: string }) {
-  const data = await getPatientOutcomes(patientId)
+  const data = await loadOutcomes(patientId)
   if (!data) return null
   const { pain, instruments, markers, summary } = data
 
@@ -20,12 +25,7 @@ export async function OutcomesSection({ patientId }: { patientId: string }) {
   const nothing = pain.status === "empty" && instruments.length === 0
 
   return (
-    <div className="border-t border-gray-200 pt-6 space-y-5">
-      <div>
-        <h2 className="text-[19px] font-semibold text-gray-900">Miary wyników</h2>
-        <p className="text-xs text-gray-400 mt-0.5">Ból po sesjach (0–10) i wyniki kwestionariuszy w czasie</p>
-      </div>
-
+    <div className="space-y-5">
       {nothing ? (
         <div className="text-center py-8 text-gray-400">
           <Activity size={24} className="mx-auto mb-2 text-gray-300" aria-hidden />
@@ -37,13 +37,10 @@ export async function OutcomesSection({ patientId }: { patientId: string }) {
       ) : (
         <>
           {summary.length > 0 && (
-            <div className="flex gap-2.5 rounded-lg bg-navy-50/60 border border-navy-100 px-3.5 py-2.5">
-              <Sparkles size={15} className="text-navy-600 mt-0.5 shrink-0" aria-hidden />
-              <div className="space-y-0.5 text-sm text-gray-700">
-                {summary.map((s, i) => (
-                  <p key={i}>{s}</p>
-                ))}
-              </div>
+            <div className="space-y-0.5 text-sm text-gray-700">
+              {summary.map((s, i) => (
+                <p key={i}>{s}</p>
+              ))}
             </div>
           )}
 
@@ -73,8 +70,7 @@ export async function OutcomesSection({ patientId }: { patientId: string }) {
 /** Szkielet na czas ładowania (do użycia w <Suspense>). */
 export function OutcomesSectionSkeleton() {
   return (
-    <div className="border-t border-gray-200 pt-6 space-y-4 animate-pulse">
-      <div className="h-4 w-32 bg-gray-100 rounded" />
+    <div className="space-y-4 animate-pulse">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="h-16 bg-gray-50 rounded-lg" />
@@ -88,8 +84,25 @@ export function OutcomesSectionSkeleton() {
 /** Sekcja z własnym <Suspense> — reszta profilu renderuje się bez czekania na analizę. */
 export function OutcomesPanel({ patientId }: { patientId: string }) {
   return (
-    <Suspense fallback={<OutcomesSectionSkeleton />}>
-      <OutcomesSection patientId={patientId} />
-    </Suspense>
+    <ProfileSection title="Miary wyników" summary={<OutcomesSummary patientId={patientId} />}>
+      <Suspense fallback={<OutcomesSectionSkeleton />}>
+        <OutcomesSection patientId={patientId} />
+      </Suspense>
+    </ProfileSection>
   )
+}
+
+async function OutcomesSummary({ patientId }: { patientId: string }) {
+  const data = await loadOutcomes(patientId)
+  if (!data) return "Brak danych"
+  const { pain, instruments } = data
+  const parts: string[] = []
+  if (pain.current) {
+    const before = pain.status !== "single" && pain.baseline ? `, na początku ${num(pain.baseline.mean)}` : ""
+    parts.push(`Ból ${num(pain.current.mean)}/10${before}`)
+  }
+  if (instruments.length > 0) parts.push(`wyniki: ${instruments.map((i) => (i.instrument.key === "generic" ? i.surveyName : i.instrument.label)).join(", ")}`)
+  if (parts.length === 0) return "Brak ocen bólu i wyników kwestionariuszy"
+  const text = parts.join("; ")
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }

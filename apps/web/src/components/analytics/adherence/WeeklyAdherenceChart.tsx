@@ -7,7 +7,7 @@ import { NAVY, formatDay, formatPct, formatUnits, plural } from "./format"
 const H = 140
 const TOP = 8
 const BOTTOM = 20
-const LEFT = 30
+const LEFT = 38
 const TARGET = 70
 
 function weekLabel(w: WeekStat): string {
@@ -33,7 +33,7 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
 
   return (
     <div className="min-w-0">
-      <p className="text-xs text-gray-400 mb-2">Zaangażowanie tygodniowe</p>
+      <p className="text-sm text-gray-600 mb-2">Zaangażowanie tygodniowe</p>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto max-h-[180px]"
@@ -50,7 +50,7 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
           </g>
         ))}
         <line x1={LEFT} x2={W - 4} y1={y(TARGET)} y2={y(TARGET)} stroke="#6C6F81" strokeWidth={1} strokeDasharray="3 3" />
-        <text x={W - 6} y={y(TARGET) - 3} textAnchor="end" fontSize={11} fill="#6C6F81">
+        <text x={LEFT + 4} y={y(TARGET) - 3} fontSize={11} fill="#6C6F81">
           cel {TARGET}%
         </text>
 

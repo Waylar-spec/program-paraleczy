@@ -60,22 +60,30 @@ export function AdherencePanel({ data }: { data: PatientAdherence }) {
         </Note>
       )}
 
-      <AdherenceKpis report={report} />
+      {/* Bez ani jednego ćwiczenia wykresy byłyby puste — wystarczy zdanie. */}
+      {!report.hasPlan && !report.hasActivity && upcoming.length === 0 && (
+        <p className="text-sm text-gray-600">Statystyki pojawią się po pierwszym zapisanym treningu.</p>
+      )}
+      {report.hasActivity && (
+        <>
+          <AdherenceKpis report={report} />
 
-      <div className="grid md:grid-cols-[auto_minmax(0,1fr)] gap-6 items-start">
-        <ActivityHeatmap days={report.heatmap} />
-        <WeeklyAdherenceChart weeks={report.weeks} />
-      </div>
+          <div className="grid md:grid-cols-[auto_minmax(0,1fr)] gap-6 items-start">
+            <ActivityHeatmap days={report.heatmap} />
+            <WeeklyAdherenceChart weeks={report.weeks} />
+          </div>
 
-      <ExerciseAdherenceTable exercises={report.exercises} showProgram={scope === ALL && multi} />
+          <ExerciseAdherenceTable exercises={report.exercises} showProgram={scope === ALL && multi} />
 
-      {scope === ALL && multi && <ProgramAdherenceList programs={report.programs} onSelect={setScope} />}
+          {scope === ALL && multi && <ProgramAdherenceList programs={report.programs} onSelect={setScope} />}
 
-      <p className="flex items-start gap-1.5 text-xs text-gray-400 leading-snug">
-        <Info size={12} className="mt-px shrink-0" aria-hidden />
-        Plan = każde ćwiczenie raz dziennie od startu do końca programu. Dzisiejszy dzień liczy się dopiero po pierwszym
-        zapisanym ćwiczeniu. Sesja = ćwiczenia z przerwami do 90 min.
-      </p>
+          <p className="flex items-start gap-1.5 text-xs text-gray-400 leading-snug">
+            <Info size={12} className="mt-px shrink-0" aria-hidden />
+            Plan = każde ćwiczenie raz dziennie od startu do końca programu. Dzisiejszy dzień liczy się dopiero po pierwszym
+            zapisanym ćwiczeniu. Sesja = ćwiczenia z przerwami do 90 min.
+          </p>
+        </>
+      )}
     </div>
   )
 }

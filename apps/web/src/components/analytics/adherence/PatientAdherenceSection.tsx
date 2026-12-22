@@ -1,6 +1,11 @@
-import { Suspense } from "react"
+import { cache, Suspense } from "react"
 import { getPatientAdherenceStats } from "@/lib/analytics/adherence-data"
+import { ProfileSection } from "@/components/patients/ProfileSection"
 import { AdherencePanel } from "./AdherencePanel"
+import { formatDaysAgo, formatPct, pctTextClass } from "./format"
+
+// Podsumowanie i rozwinięta treść korzystają z tego samego zapytania.
+const loadStats = cache(getPatientAdherenceStats)
 
 /**
  * Sekcja „Współpraca z programem” na profilu pacjenta (panel klinicysty).
@@ -8,17 +13,28 @@ import { AdherencePanel } from "./AdherencePanel"
  */
 export function PatientAdherenceSection({ patientId }: { patientId: string }) {
   return (
-    <div className="border-t border-gray-200 pt-6">
-      <h2 className="text-[19px] font-semibold text-gray-900 mb-4">Współpraca z programem</h2>
+    <ProfileSection title="Współpraca z programem" summary={<AdherenceSummary patientId={patientId} />}>
       <Suspense fallback={<AdherenceSkeleton />}>
         <AdherenceContent patientId={patientId} />
       </Suspense>
-    </div>
+    </ProfileSection>
+  )
+}
+
+async function AdherenceSummary({ patientId }: { patientId: string }) {
+  const report = (await loadStats(patientId))?.all
+  if (!report?.hasActivity) return "Brak zapisanych ćwiczeń"
+  const last = `ostatnie ćwiczenia: ${formatDaysAgo(report.daysInactive)}`
+  if (report.last7.pct === null) return `Bez planu w tym tygodniu, ${last}`
+  return (
+    <>
+      <span className={`font-semibold ${pctTextClass(report.last7.pct)}`}>{formatPct(report.last7.pct)}</span> planu w 7 dni, {last}
+    </>
   )
 }
 
 async function AdherenceContent({ patientId }: { patientId: string }) {
-  const data = await getPatientAdherenceStats(patientId)
+  const data = await loadStats(patientId)
   if (!data) return <p className="text-sm text-gray-400 text-center py-6">Nie udało się wczytać statystyk</p>
   return <AdherencePanel data={data} />
 }

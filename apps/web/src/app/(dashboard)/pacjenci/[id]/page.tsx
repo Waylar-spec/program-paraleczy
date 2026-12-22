@@ -21,6 +21,8 @@ import { PatientSupplementsSection } from "@/components/supplements/PatientSuppl
 import { PrescribeSupplementModal } from "@/components/supplements/PrescribeSupplementModal"
 import { PatientFeedbackSection } from "@/components/feedback/PatientFeedbackSection"
 import { PatientReportMenu } from "@/components/reports/PatientReportMenu"
+import { ProfileSection } from "@/components/patients/ProfileSection"
+import { plural } from "@/components/analytics/adherence/format"
 import { loadPendingEasierRequests } from "@/lib/phase-requests"
 
 export default async function PatientPage({ params }: { params: Promise<{ id: string }> }) {
@@ -38,6 +40,12 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
 
   if (!patient) notFound()
   const easierRequests = await loadPendingEasierRequests([id]).catch(() => [])
+
+  const unfilled = patientSurveys.filter((s) => !s.last_response_at).length
+  const surveysSummary =
+    patientSurveys.length === 0
+      ? "Brak przypisanych kwestionariuszy"
+      : `${patientSurveys.length} ${plural(patientSurveys.length, "przypisany", "przypisane", "przypisanych")}, ${unfilled === 0 ? "wszystkie wypełnione" : `${unfilled} bez odpowiedzi`}`
 
   const fullName = `${patient.first_name} ${patient.last_name}`
 
@@ -124,50 +132,58 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
             />
           </div>
 
-          {/* Współpraca z programem (adherencja) */}
-          <PatientAdherenceSection patientId={id} />
+          {/* Reszta zwinięta: tytuł z krótkim podsumowaniem, szczegóły po kliknięciu */}
+          <div className="border-b border-gray-200">
+            {/* Współpraca z programem (adherencja) */}
+            <PatientAdherenceSection patientId={id} />
 
-          {/* Miary wyników: ból (VAS) + kwestionariusze w czasie */}
-          <OutcomesPanel patientId={id} />
+            {/* Miary wyników: ból (VAS) + kwestionariusze w czasie */}
+            <OutcomesPanel patientId={id} />
 
-          {/* Informacja zwrotna po sesjach */}
-          <PatientFeedbackSection patientId={id} />
+            {/* Informacja zwrotna po sesjach */}
+            <PatientFeedbackSection patientId={id} />
 
-          {/* Kwestionariusze */}
-          <div className="border-t border-gray-200 pt-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-[19px] font-semibold text-gray-900">Kwestionariusze</h2>
-              <AssignSurveyModal
-                patientId={id}
-                surveys={surveys}
-                programs={(patient.patient_programs ?? []).map((p: { id: string; name: string }) => ({ id: p.id, name: p.name }))}
+            {/* Kwestionariusze */}
+            <ProfileSection
+              title="Kwestionariusze"
+              summary={surveysSummary}
+              action={
+                <AssignSurveyModal
+                  patientId={id}
+                  surveys={surveys}
+                  programs={(patient.patient_programs ?? []).map((p: { id: string; name: string }) => ({ id: p.id, name: p.name }))}
+                />
+              }
+            >
+              <PatientSurveysSection
+                assignments={patientSurveys}
+                responses={surveyResponses}
+                email={patient.email}
+                phone={patient.phone}
               />
-            </div>
-            <PatientSurveysSection
-              assignments={patientSurveys}
-              responses={surveyResponses}
-              email={patient.email}
-              phone={patient.phone}
-            />
-          </div>
+            </ProfileSection>
 
-          {/* Suplementy */}
-          <div className="border-t border-gray-200 pt-6">
-            <div className="flex items-start justify-between mb-4">
-              <div>
-                <h2 className="text-[19px] font-semibold text-gray-900">Suplementacja</h2>
-                <p className="text-xs text-gray-400 mt-0.5">Przepisane suplementy z linkami Formeds</p>
-              </div>
-              <PrescribeSupplementModal
+            {/* Suplementy */}
+            <ProfileSection
+              title="Suplementacja"
+              summary={
+                patientSupplements.length > 0
+                  ? `${patientSupplements.length} ${plural(patientSupplements.length, "przepisany suplement", "przepisane suplementy", "przepisanych suplementów")}`
+                  : "Brak przepisanych suplementów"
+              }
+              action={
+                <PrescribeSupplementModal
+                  patientId={id}
+                  supplements={allSupplements}
+                  prescribedIds={patientSupplements.map((ps) => ps.supplement_id)}
+                />
+              }
+            >
+              <PatientSupplementsSection
+                supplements={patientSupplements}
                 patientId={id}
-                supplements={allSupplements}
-                prescribedIds={patientSupplements.map((ps) => ps.supplement_id)}
               />
-            </div>
-            <PatientSupplementsSection
-              supplements={patientSupplements}
-              patientId={id}
-            />
+            </ProfileSection>
           </div>
         </div>
 

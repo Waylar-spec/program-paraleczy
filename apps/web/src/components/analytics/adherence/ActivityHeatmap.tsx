@@ -58,9 +58,9 @@ export function ActivityHeatmap({ days }: { days: DayCell[] }) {
 
   return (
     <div>
-      <p className="text-xs text-gray-400 mb-2">Kalendarz aktywności — ostatnie {weeks.length} tygodni</p>
+      <p className="text-sm text-gray-600 mb-2">Kalendarz aktywności, ostatnie {weeks.length} tygodni</p>
       <div className="inline-flex gap-1.5">
-        <div className="flex flex-col pt-4" style={{ gap: GAP }} aria-hidden>
+        <div className="flex flex-col pt-5" style={{ gap: GAP }} aria-hidden>
           {ROW_LABELS.map((l, i) => (
             <span key={i} className="text-xs text-gray-400 leading-none flex items-center" style={{ height: CELL }}>
               {l}
@@ -68,7 +68,7 @@ export function ActivityHeatmap({ days }: { days: DayCell[] }) {
           ))}
         </div>
         <div>
-          <div className="flex text-xs text-gray-400 h-4" style={{ gap: GAP }} aria-hidden>
+          <div className="flex h-5 text-xs leading-none text-gray-500" style={{ gap: GAP }} aria-hidden>
             {monthLabels.map((m, i) => (
               <span key={i} style={{ width: CELL }} className="whitespace-nowrap overflow-visible">
                 {m}

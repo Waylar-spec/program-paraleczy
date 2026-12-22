@@ -78,9 +78,9 @@ export function AssignSurveyModal({ patientId, surveys, programs = [] }: Props) 
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      <DialogTrigger aria-label="Przypisz kwestionariusz" className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
         <Plus size={15} />
-        Przypisz kwestionariusz
+        Przypisz
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
