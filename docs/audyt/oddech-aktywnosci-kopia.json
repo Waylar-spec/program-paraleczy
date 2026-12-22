@@ -1,0 +1,380 @@
+[
+ {
+  "t": "exercises",
+  "id": "750c80a8-c789-4340-bcdb-6b7bb676173e",
+  "przed": {
+   "name": "Koherencja HRV",
+   "name_en": null,
+   "description": "Oddychanie koherencyjne 5.5 oddechów/min — optymalne dla regulacji HRV i układu nerwowego.",
+   "default_sets": null,
+   "default_duration_seconds": null,
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "name": "Oddech koherencyjny (koherencja serca)",
+   "name_en": "HRV Coherence Breathing",
+   "description": "Spokojny, równy oddech nosem: 5,5 sekundy wdechu i 5,5 sekundy wydechu, czyli 5–6 oddechów na minutę. Pomaga się wyciszyć i zwiększa zmienność rytmu zatokowego (HRV) w trakcie ćwiczenia.\n\n• Usiądź wygodnie lub połóż się, rozluźnij barki i szczękę\n• Oddychaj cicho, dolną częścią klatki i brzuchem\n• Nie nabieraj powietrza na siłę\n\nPrzerwij i oddychaj normalnie, jeśli poczujesz zawroty głowy, duszność lub mrowienie.",
+   "default_sets": 1,
+   "default_duration_seconds": 300,
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-750c80a8-c789-4340-bcdb-6b7bb676173e.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "e8e2a114-fa39-4234-af89-182f31b6fe59",
+  "przed": {
+   "name": "Box Breathing",
+   "name_en": null,
+   "description": "Oddech pudełkowy — równe fazy wdechu, zatrzymania, wydechu i pauzy. Uspokaja układ nerwowy.",
+   "default_sets": null,
+   "default_duration_seconds": null,
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "name": "Oddech pudełkowy 4-4-4-4",
+   "name_en": "Box Breathing",
+   "description": "Cztery równe części po 4 sekundy: wdech, zatrzymanie, wydech, zatrzymanie. Uspokaja i pomaga się skupić.\n\n• Usiądź prosto, stopy oprzyj o podłogę\n• Przy zatrzymaniu nie napinaj gardła ani barków\n\nPrzerwij i oddychaj normalnie, jeśli poczujesz zawroty głowy, duszność lub mrowienie.\nUwaga: przy ciąży, chorobie serca, nieuregulowanym ciśnieniu lub padaczce nie wstrzymuj oddechu bez zgody lekarza.",
+   "default_sets": 1,
+   "default_duration_seconds": 300,
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-e8e2a114-fa39-4234-af89-182f31b6fe59.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "24ecc75b-0314-4e20-9dfe-9e89b9fedecb",
+  "przed": {
+   "name": "4-7-8 Oddychanie",
+   "name_en": null,
+   "description": "Technika relaksacyjna — długie zatrzymanie i powolny wydech aktywują nerw błędny.",
+   "default_sets": null,
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "name": "Oddech 4-7-8",
+   "name_en": "4-7-8 Breathing",
+   "description": "Wdech nosem 4 sekundy, zatrzymanie 7, długi wydech ustami 8. Cztery oddechy wystarczą. Dobry wieczorem, przed snem.\n\n• Wydychaj powoli przez lekko ściągnięte usta\n• Jeśli to za długo, oddychaj w swoim tempie, ale wydech niech będzie dłuższy niż wdech\n\nPrzerwij i oddychaj normalnie, jeśli poczujesz zawroty głowy, duszność lub mrowienie.\nUwaga: przy ciąży, chorobie serca, nieuregulowanym ciśnieniu lub padaczce nie wstrzymuj oddechu bez zgody lekarza.",
+   "default_sets": 1,
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-24ecc75b-0314-4e20-9dfe-9e89b9fedecb.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "18ee9738-bcd4-48e9-8e1c-c0de1c88bef7",
+  "przed": {
+   "name": "Oddech redukcyjny",
+   "name_en": null,
+   "description": "Technika Buteyko — delikatny, spłycony oddech przez nos. Poprawia tolerancję CO₂.",
+   "default_sets": null,
+   "default_duration_seconds": null,
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "name": "Oddech redukcyjny (Buteyko)",
+   "name_en": "Buteyko Reduced Breathing",
+   "description": "Bardzo lekki, cichy oddech nosem z krótką pauzą po wydechu. Uczy oddychać spokojniej i płycej, bez nabierania powietrza na zapas.\n\n• Możesz czuć lekki niedosyt powietrza, ale nigdy duszność\n• Usta zamknięte, barki luźne\n\nPrzerwij i oddychaj normalnie, jeśli poczujesz zawroty głowy, duszność lub mrowienie.\nUwaga: przy ciąży, chorobie serca, nieuregulowanym ciśnieniu lub padaczce nie wstrzymuj oddechu bez zgody lekarza.\nPrzy astmie nie odstawiaj leków i miej inhalator pod ręką.",
+   "default_sets": 1,
+   "default_duration_seconds": 300,
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-18ee9738-bcd4-48e9-8e1c-c0de1c88bef7.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "19147595-6a8b-4aea-abd1-80de7839f9ae",
+  "przed": {
+   "exercise_type": "standard",
+   "default_sets": null,
+   "default_duration_seconds": null,
+   "breathing_config": null
+  },
+  "nowe": {
+   "exercise_type": "breathing",
+   "default_sets": 1,
+   "default_duration_seconds": 120,
+   "breathing_config": {
+    "color": "emerald",
+    "pattern": "humming",
+    "sessionDuration": 120,
+    "phases": [
+     {
+      "label": "Wdech",
+      "cue": "nosem",
+      "duration": 4
+     },
+     {
+      "label": "Wydech",
+      "cue": "nuć „mmm” z zamkniętymi ustami",
+      "duration": 6
+     }
+    ]
+   }
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "08bc7e59-d592-4e76-b66f-8cff17e9aedb",
+  "przed": {
+   "exercise_type": "standard",
+   "running_config": null,
+   "default_sets": null,
+   "default_reps": null,
+   "default_duration_seconds": 1800
+  },
+  "nowe": {
+   "exercise_type": "aerobic_session",
+   "running_config": {
+    "color": "sky",
+    "totalMinutes": 30
+   },
+   "default_sets": 1,
+   "default_reps": null,
+   "default_duration_seconds": 1800
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "f14adfeb-464e-474e-96b9-9f65dd21d67c",
+  "przed": {
+   "exercise_type": "standard",
+   "running_config": null,
+   "default_sets": null,
+   "default_reps": null,
+   "default_duration_seconds": 1800
+  },
+  "nowe": {
+   "exercise_type": "aerobic_session",
+   "running_config": {
+    "color": "sky",
+    "totalMinutes": 30
+   },
+   "default_sets": 1,
+   "default_reps": null,
+   "default_duration_seconds": 1800
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "61ae7646-661d-498b-9794-dd84999e65b4",
+  "przed": {
+   "exercise_type": "standard",
+   "running_config": null,
+   "default_sets": 3,
+   "default_reps": 12,
+   "default_duration_seconds": null,
+   "name": "Water walking / pływanie (jeśli dostępne)",
+   "name_en": null,
+   "thumbnail_url": "https://s3.eu-central-1.amazonaws.com/media.physitrack.com/exercise-images/fd821ab1-eb8d-40fe-a627-b2960acde052/medium_line-drawing-adt1twby.jpg"
+  },
+  "nowe": {
+   "exercise_type": "aerobic_session",
+   "running_config": {
+    "color": "sky",
+    "totalMinutes": 20
+   },
+   "default_sets": 1,
+   "default_reps": null,
+   "default_duration_seconds": 1200,
+   "name": "Chodzenie w wodzie / pływanie",
+   "name_en": "Water walking / swimming",
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-61ae7646-661d-498b-9794-dd84999e65b4.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "66c8256d-16b3-4d55-8511-e50f65ce7275",
+  "przed": {
+   "exercise_type": "standard",
+   "running_config": null,
+   "default_sets": 3,
+   "default_reps": 12,
+   "default_duration_seconds": null,
+   "name": "Stationary Bike (niski opór)",
+   "name_en": null
+  },
+  "nowe": {
+   "exercise_type": "aerobic_session",
+   "running_config": {
+    "color": "sky",
+    "totalMinutes": 15
+   },
+   "default_sets": 1,
+   "default_reps": null,
+   "default_duration_seconds": 900,
+   "name": "Rower stacjonarny (niski opór)",
+   "name_en": "Stationary Bike"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "1c216c78-b225-427f-9c16-69491a347faf",
+  "przed": {
+   "default_sets": null,
+   "default_duration_seconds": null,
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "default_sets": 1,
+   "default_duration_seconds": 1800,
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-1c216c78-b225-427f-9c16-69491a347faf.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "d2c11f7c-a35f-4441-b26e-4e952efec025",
+  "przed": {
+   "default_sets": null,
+   "default_duration_seconds": null,
+   "running_config": {
+    "color": "emerald",
+    "steps": [
+     "Marsz 5 min — rozgrzewka, spokojne tempo",
+     "Lekki trucht 1 min → marsz 2 min — powtórz 5 razy",
+     "Marsz 5 min — schłodzenie",
+     "Oddychaj swobodnie przez cały czas — jeśli nie możesz mówić zdań, zwolnij",
+     "Ląduj na śródstopiu, nie na pięcie"
+    ],
+    "totalMinutes": 23
+   },
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "default_sets": 1,
+   "default_duration_seconds": 1500,
+   "running_config": {
+    "color": "emerald",
+    "steps": [
+     "Marsz 5 min — rozgrzewka, spokojne tempo",
+     "Lekki trucht 1 min → marsz 2 min — powtórz 5 razy",
+     "Marsz 5 min — schłodzenie",
+     "Oddychaj swobodnie przez cały czas — jeśli nie możesz mówić zdań, zwolnij",
+     "Ląduj na śródstopiu, nie na pięcie"
+    ],
+    "totalMinutes": 25
+   },
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-d2c11f7c-a35f-4441-b26e-4e952efec025.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "27f589c6-10be-4c10-b01b-4bd99649fbc8",
+  "przed": {
+   "default_duration_seconds": 1200,
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "default_duration_seconds": 600,
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-27f589c6-10be-4c10-b01b-4bd99649fbc8.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "ff8ec800-3b79-467c-b3e7-b3acf144301b",
+  "przed": {
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-ff8ec800-3b79-467c-b3e7-b3acf144301b.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "51e47188-9a66-482d-a267-43fea05c0cfb",
+  "przed": {
+   "default_sets": null,
+   "default_reps": null,
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "default_sets": 3,
+   "default_reps": 8,
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-51e47188-9a66-482d-a267-43fea05c0cfb.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "32a0b7d1-1968-407b-abc6-434553e32f4c",
+  "przed": {
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-32a0b7d1-1968-407b-abc6-434553e32f4c.webp"
+  }
+ },
+ {
+  "t": "exercises",
+  "id": "6588fb25-ca6e-491f-af94-2389737b8cc2",
+  "przed": {
+   "name_en": "PRICE Protocol — First Aid After Ankle Injury",
+   "running_config": {
+    "color": "sky",
+    "steps": [
+     "P — Protection (Ochrona): Załóż bandaż elastyczny lub stabilizator na staw skokowy. Ogranicz obciążanie nogi.",
+     "R — Rest (Odpoczynek): Odciąż nogę przez pierwsze 24–48h. Kule jeśli ból przy chodzeniu.",
+     "I — Ice (Lód): Przykładaj lód owinięty w ściereczkę na 15–20 minut co 2 godziny przez pierwsze 48–72 godziny. Nie przykładaj lodu bezpośrednio na skórę.",
+     "C — Compression (Ucisk): Bandaż elastyczny na stopę i kostkę — od palców w górę. Nie za ciasno — sprawdź, czy palce się nie siniaczą.",
+     "E — Elevation (Uniesienie): Unieś nogę powyżej poziomu serca — opierając o poduszki lub uniesioną część łóżka. Zmniejsza obrzęk.",
+     "⚠️ Uwaga: jeśli ból uniemożliwia chodzenie lub podejrzewasz złamanie — konieczna diagnostyka (RTG)."
+    ],
+    "totalMinutes": 0
+   },
+   "thumbnail_url": null
+  },
+  "nowe": {
+   "name_en": "PEACE & LOVE — Ankle Sprain Advice",
+   "running_config": {
+    "color": "violet",
+    "totalMinutes": 0
+   },
+   "thumbnail_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/exercise-media/brand/miniatura-6588fb25-ca6e-491f-af94-2389737b8cc2.webp"
+  }
+ },
+ {
+  "t": "program_template_items",
+  "id": "1effc900-28b4-4eaf-8610-c75dc511d2a7",
+  "przed": {
+   "notes": "Protokół PRICE. Protection (bandaż/stabilizator). Rest (odciążenie jeśli boli przy chodzeniu). Ice — 15 minut co 2 godziny przez pierwsze 48–72h. Compression — bandaż elastyczny. Elevation — noga uniesiona powyżej poziomu serca."
+  },
+  "nowe": {
+   "notes": "Zasady na pierwsze dni i dalszy powrót po skręceniu. Zaglądaj tu w razie wątpliwości. Bez długiego chłodzenia: obrzęk zmniejszaj uniesieniem nogi i opaską, a obciążaj stopniowo, gdy ból nie przekracza 3/10."
+  }
+ },
+ {
+  "t": "patient_program_items",
+  "id": "a12a5cb8-dddb-4034-bac1-a86a53630db8",
+  "przed": {
+   "notes": "Protokół PRICE. Protection (bandaż/stabilizator). Rest (odciążenie jeśli boli przy chodzeniu). Ice — 15 minut co 2 godziny przez pierwsze 48–72h. Compression — bandaż elastyczny. Elevation — noga uniesiona powyżej poziomu serca."
+  },
+  "nowe": {
+   "notes": "Zasady na pierwsze dni i dalszy powrót po skręceniu. Zaglądaj tu w razie wątpliwości. Bez długiego chłodzenia: obrzęk zmniejszaj uniesieniem nogi i opaską, a obciążaj stopniowo, gdy ból nie przekracza 3/10."
+  }
+ },
+ {
+  "t": "patient_program_items",
+  "id": "574c9986-a574-4720-9917-6ed1a438a3fe",
+  "przed": {
+   "notes": "Protokół PRICE. Protection (bandaż/stabilizator). Rest (odciążenie jeśli boli przy chodzeniu). Ice — 15 minut co 2 godziny przez pierwsze 48–72h. Compression — bandaż elastyczny. Elevation — noga uniesiona powyżej poziomu serca."
+  },
+  "nowe": {
+   "notes": "Zasady na pierwsze dni i dalszy powrót po skręceniu. Zaglądaj tu w razie wątpliwości. Bez długiego chłodzenia: obrzęk zmniejszaj uniesieniem nogi i opaską, a obciążaj stopniowo, gdy ból nie przekracza 3/10."
+  }
+ },
+ {
+  "t": "program_template_items",
+  "id": "18239e21-2b01-483c-a3b2-0222e1dbd15a",
+  "przed": {
+   "duration_seconds": 1200
+  },
+  "nowe": {
+   "duration_seconds": 1500
+  }
+ },
+ {
+  "t": "program_template_items",
+  "id": "aa608149-0a61-412d-88a5-72a697db16e6",
+  "przed": {
+   "duration_seconds": 1200
+  },
+  "nowe": {
+   "duration_seconds": 1500
+  }
+ }
+]
