@@ -24,6 +24,7 @@ import { PatientReportMenu } from "@/components/reports/PatientReportMenu"
 import { ProfileSection } from "@/components/patients/ProfileSection"
 import { plural } from "@/components/analytics/adherence/format"
 import { loadPendingEasierRequests } from "@/lib/phase-requests"
+import { loadProgramMinutes } from "@/lib/program-minutes"
 
 export default async function PatientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -39,7 +40,10 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
   ])
 
   if (!patient) notFound()
-  const easierRequests = await loadPendingEasierRequests([id]).catch(() => [])
+  const [easierRequests, programMinutes] = await Promise.all([
+    loadPendingEasierRequests([id]).catch(() => []),
+    loadProgramMinutes((patient.patient_programs ?? []).map((p: { id: string }) => p.id)).catch(() => ({})),
+  ])
 
   const unfilled = patientSurveys.filter((s) => !s.last_response_at).length
   const surveysSummary =
@@ -129,6 +133,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
             <PatientProgramsSection
               programs={patient.patient_programs ?? []}
               patientId={id}
+              minutes={programMinutes}
             />
           </div>
 

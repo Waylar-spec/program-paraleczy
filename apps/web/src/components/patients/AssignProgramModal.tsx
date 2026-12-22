@@ -14,6 +14,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { minutesLabel } from "@/lib/workout-time"
+import { plural } from "@/components/patient/session/model"
 import { toast } from "sonner"
 
 type ExerciseItem = {
@@ -38,6 +40,7 @@ type Template = {
   name: string
   description?: string | null
   body_part: string | null
+  minutes: number | null
   program_template_items: TemplateItem[]
 }
 
@@ -261,9 +264,10 @@ export function AssignProgramModal({ patientId }: Props) {
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium text-gray-900 leading-tight">{tpl.name}</p>
-                            <p className="text-xs text-gray-400 mt-0.5">
+                            <p className="text-xs text-gray-600 mt-0.5">
                               {tpl.body_part && `${tpl.body_part}, `}
-                              {count} {count === 1 ? "ćwiczenie" : count < 5 ? "ćwiczenia" : "ćwiczeń"}
+                              {count} {plural(count, "ćwiczenie", "ćwiczenia", "ćwiczeń")}
+                              {tpl.minutes && `, ${minutesLabel(tpl.minutes)}`}
                             </p>
                           </div>
                           {/* Mini thumbnail strip */}

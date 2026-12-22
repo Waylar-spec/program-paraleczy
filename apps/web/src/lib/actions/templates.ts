@@ -4,6 +4,8 @@ import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import type { PhaseLink } from "@/lib/template-groups"
+import { estimateMinutes } from "@/components/patient/session/model"
+import { trainsBothSides } from "@/components/patient/player/tempo"
 
 // ─── Cached query ─────────────────────────────────────────────────────────────
 
@@ -28,19 +30,33 @@ async function _fetchTemplates(userId: string) {
           id,
           name,
           body_part,
+          description,
           thumbnail_url,
-          animated_gif_url
+          animated_gif_url,
+          exercise_type,
+          breathing_config,
+          running_config,
+          default_rest_seconds
         )
       )
     `)
     .or(`practitioner_id.eq.${userId},is_public.eq.true`)
     .order("created_at", { ascending: false })
-  return data ?? []
+  // Opisy ćwiczeń zostają na serwerze: do liczenia czasu wystarcza informacja o obu stronach
+  return (data ?? []).map((t) => {
+    const items = t.program_template_items.map((item) => {
+      const found = Array.isArray(item.exercises) ? item.exercises[0] : item.exercises
+      if (!found) return { ...item, exercises: null }
+      const { description, ...ex } = found as Omit<typeof item.exercises[number], never>
+      return { ...item, exercises: { ...ex, both_sides: trainsBothSides({ name: ex.name, description }) } }
+    })
+    return { ...t, program_template_items: items, minutes: items.length ? estimateMinutes(items) : null }
+  })
 }
 
 const _cachedFetchTemplates = unstable_cache(
   _fetchTemplates,
-  ["templates"],
+  ["templates-v2"],
   { tags: ["templates"], revalidate: 120 },
 )
 
@@ -197,7 +213,7 @@ export async function addExerciseToTemplate(templateId: string, exerciseId: stri
       sets: params.sets || null,
       reps: params.reps || null,
       duration_seconds: params.duration || null,
-      rest_seconds: params.rest || null,
+      rest_seconds: params.rest ?? null,
       notes: params.notes || null,
     })
 

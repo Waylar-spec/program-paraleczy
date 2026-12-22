@@ -1,4 +1,5 @@
 import { create } from "zustand"
+import type { TimedExercise } from "@/components/patient/session/model"
 
 export type BuilderExercise = {
   itemId: string
@@ -9,6 +10,10 @@ export type BuilderExercise = {
   sets: number
   reps: number | null
   durationSeconds: number | null
+  /** null = domyślna przerwa ćwiczenia */
+  restSeconds: number | null
+  /** Dane ćwiczenia potrzebne do policzenia czasu. */
+  timing: TimedExercise
   notes: string
 }
 

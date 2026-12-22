@@ -15,10 +15,16 @@ import { assignSurveyToProgram, getSurveys, type Survey, type SurveySchedule } f
 import { getPatientsList, createPatient, findPatientByEmail } from "@/lib/actions/patients"
 import { getEducationalContent } from "@/lib/actions/education"
 import { getSupplements, type Supplement } from "@/lib/actions/supplements"
+import { itemMinutes, timeLabel } from "@/lib/workout-time"
+import { plural, restSecondsOf, type TimedItem } from "@/components/patient/session/model"
 import { toast } from "sonner"
 
 type Patient = { id: string; first_name: string; last_name: string }
 type ContentItem = { id: string; name: string; type: string; file_url: string | null; external_url: string | null; body_part: string | null }
+
+const timedOf = (ex: BuilderExercise): TimedItem => ({
+  sets: ex.sets, reps: ex.reps, duration_seconds: ex.durationSeconds, rest_seconds: ex.restSeconds, notes: ex.notes || null, exercises: ex.timing,
+})
 
 // ── Mini card inside builder ──────────────────────────────────────────────────
 
@@ -27,6 +33,7 @@ function BuilderCard({ item, onPreview }: { item: BuilderExercise; onPreview: (i
   const [expanded, setExpanded] = useState(false)
 
   const mediaSrc = item.thumbnailUrl ?? item.animatedGifUrl
+  const minutes = itemMinutes(timedOf(item))
 
   return (
     <div className="relative bg-white rounded-[20px] border border-gray-200 overflow-hidden group/card">
@@ -65,8 +72,9 @@ function BuilderCard({ item, onPreview }: { item: BuilderExercise; onPreview: (i
       <div className="p-2 cursor-pointer select-none" onClick={() => setExpanded(!expanded)}>
         <p className="text-xs font-medium text-gray-900 leading-tight line-clamp-2">{item.name}</p>
         <div className="flex items-center justify-between mt-1">
-          <p className="text-xs text-gray-400 truncate">
-            {item.sets} {item.sets === 1 ? "seria" : item.sets < 5 ? "serie" : "serii"}
+          <p className="text-xs text-gray-600 truncate">
+            {minutes && `${minutes} min, `}
+            {item.sets} {plural(item.sets, "seria", "serie", "serii")}
             {item.reps ? `, ${item.reps} powt.` : ""}
             {item.durationSeconds ? `, ${item.durationSeconds}s` : ""}
           </p>
@@ -79,7 +87,7 @@ function BuilderCard({ item, onPreview }: { item: BuilderExercise; onPreview: (i
 
       {/* Expanded params */}
       {expanded && (
-        <div className="px-2 pb-2 border-t border-gray-100 pt-2 grid grid-cols-3 gap-1.5">
+        <div className="px-2 pb-2 border-t border-gray-100 pt-2 grid grid-cols-2 gap-1.5">
           <div>
             <p className="text-xs text-gray-500 mb-0.5">Serie</p>
             <input
@@ -106,7 +114,16 @@ function BuilderCard({ item, onPreview }: { item: BuilderExercise; onPreview: (i
               placeholder="—"
             />
           </div>
-          <div className="col-span-3">
+          <div>
+            <p className="text-xs text-gray-500 mb-0.5">Przerwa (s)</p>
+            <input
+              type="number" min="0" value={item.restSeconds ?? ""}
+              onChange={(e) => updateExercise(item.itemId, { restSeconds: e.target.value !== "" ? Number(e.target.value) : null })}
+              className="w-full h-6 px-1.5 text-xs border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-navy-300"
+              placeholder={String(restSecondsOf({ ...timedOf(item), rest_seconds: null }))}
+            />
+          </div>
+          <div className="col-span-2">
             <p className="text-xs text-gray-500 mb-0.5">Notatka dla pacjenta</p>
             <input
               type="text" value={item.notes}
@@ -270,6 +287,7 @@ export function ProgramBuilderPanel() {
 
   if (!isOpen) return null
 
+  const time = timeLabel(exercises.map(timedOf))
   const hasItems = exercises.length > 0 || contentItems.length > 0 || surveyItems.length > 0 || supplementItems.length > 0
   const selectedPatientObj = patients.find((p) => p.id === selectedPatient)
 
@@ -291,6 +309,7 @@ export function ProgramBuilderPanel() {
           sets: ex.sets,
           reps: ex.reps,
           durationSeconds: ex.durationSeconds,
+          restSeconds: ex.restSeconds,
           notes: ex.notes,
         })),
       })
@@ -318,6 +337,7 @@ export function ProgramBuilderPanel() {
         sets: ex.sets,
         reps: ex.reps,
         durationSeconds: ex.durationSeconds,
+        restSeconds: ex.restSeconds,
         notes: ex.notes,
       })),
       contentItems: contentItems.map((c) => ({
@@ -344,6 +364,7 @@ export function ProgramBuilderPanel() {
           sets: ex.sets,
           reps: ex.reps ?? undefined,
           duration: ex.durationSeconds ?? undefined,
+          rest: ex.restSeconds ?? undefined,
           notes: ex.notes || undefined,
         })
       }
@@ -394,16 +415,16 @@ export function ProgramBuilderPanel() {
           {view === "editor" && (
             <>
               {/* Header */}
-              <div className="flex items-center justify-between px-5 py-3.5 bg-white sm:rounded-t-2xl border-b border-gray-200">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-3.5 bg-white sm:rounded-t-2xl border-b border-gray-200">
+                <div className="flex flex-1 basis-full items-center gap-3 min-w-0 sm:basis-0">
                   <button onClick={close} className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors shrink-0">
                     <X size={16} />
                   </button>
-                  <div className="flex items-center gap-1.5 min-w-0">
+                  <div className="flex flex-1 items-center gap-1.5 min-w-0">
                     <input
                       value={programName}
                       onChange={(e) => setProgramName(e.target.value)}
-                      className="font-semibold text-gray-900 bg-transparent focus:outline-none focus:bg-gray-100 focus:px-2 rounded text-sm min-w-0 w-44 transition-all"
+                      className="font-semibold text-gray-900 bg-transparent focus:outline-none focus:bg-gray-100 focus:px-2 rounded text-sm min-w-0 flex-1 transition-all"
                       placeholder="Nazwa programu"
                     />
                     <Pencil size={12} className="text-gray-300 shrink-0" />
@@ -436,7 +457,7 @@ export function ProgramBuilderPanel() {
                   <button
                     onClick={() => setView("assign")}
                     disabled={!hasItems}
-                    className="inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-navy-600 hover:bg-navy-700 disabled:opacity-40 text-white text-xs font-medium transition-colors"
+                    className="hidden sm:inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-navy-600 hover:bg-navy-700 disabled:opacity-40 text-white text-xs font-medium transition-colors"
                   >
                     <Send size={13} />
                     Przypisz
@@ -718,8 +739,8 @@ export function ProgramBuilderPanel() {
               {/* Footer */}
               {hasItems && (
                 <div className="px-5 py-3 bg-white sm:rounded-b-2xl border-t border-gray-200 flex items-center justify-between">
-                  <p className="text-xs text-gray-400">
-                    {exercises.length} {exercises.length === 1 ? "ćwiczenie" : exercises.length < 5 ? "ćwiczenia" : "ćwiczeń"}
+                  <p className="text-sm text-gray-600" aria-live="polite">
+                    {exercises.length} {plural(exercises.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}{time && `, ${time}`}
                     {contentItems.length > 0 && `, ${contentItems.length} materiałów`}
                     {surveyItems.length > 0 && `, ${surveyItems.length} kwestionariuszy`}
                     {supplementItems.length > 0 && `, ${supplementItems.length} suplementów`}
@@ -932,7 +953,7 @@ export function ProgramBuilderPanel() {
                     <div>
                       <p className="text-xs font-medium text-gray-500">Program zawiera</p>
                       <p className="text-sm text-gray-700 mt-0.5">
-                        {exercises.length} {exercises.length === 1 ? "ćwiczenie" : exercises.length < 5 ? "ćwiczenia" : "ćwiczeń"}
+                        {exercises.length} {plural(exercises.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}{time && `, ${time}`}
                         {contentItems.length > 0 && `, ${contentItems.length} materiałów`}
                         {surveyItems.length > 0 && `, ${surveyItems.length} kwestionariuszy`}
                         {supplementItems.length > 0 && `, ${supplementItems.length} suplementów`}

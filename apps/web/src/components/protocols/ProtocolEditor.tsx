@@ -7,12 +7,15 @@ import { addPhase, updatePhase, deletePhase } from "@/lib/actions/protocols"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { minutesLabel } from "@/lib/workout-time"
+import { plural } from "@/components/patient/session/model"
 import { toast } from "sonner"
 
 type Template = {
   id: string
   name: string
   body_part: string | null
+  minutes: number | null
   program_template_items: { id: string }[]
 }
 
@@ -170,14 +173,19 @@ function PhaseCard({
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-gray-900 truncate">{phase.name}</p>
-          <div className="flex items-center gap-2 mt-0.5">
-            <span className="flex items-center gap-1 text-xs text-gray-400">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0.5">
+            <span className="flex items-center gap-1 text-xs text-gray-600">
               <Clock size={11} />
               {phase.duration_weeks} {phase.duration_weeks === 1 ? "tydzień" : phase.duration_weeks < 5 ? "tygodnie" : "tygodni"}
             </span>
             {assignedTemplate && (
               <span className="text-xs text-navy-600 bg-navy-50 px-2 py-0.5 rounded-full">
                 {assignedTemplate.name}
+              </span>
+            )}
+            {assignedTemplate?.minutes && (
+              <span className="text-xs text-gray-600">
+                {assignedTemplate.program_template_items.length} {plural(assignedTemplate.program_template_items.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}, {minutesLabel(assignedTemplate.minutes)}
               </span>
             )}
           </div>
@@ -263,7 +271,7 @@ function PhaseCard({
                   >
                     <option value="">— brak —</option>
                     {templates.map((t) => (
-                      <option key={t.id} value={t.id}>{t.name}</option>
+                      <option key={t.id} value={t.id}>{t.name}{t.minutes ? ` (${t.minutes} min)` : ""}</option>
                     ))}
                   </select>
                 </div>
@@ -397,7 +405,7 @@ function AddPhaseForm({
             >
               <option value="">— brak —</option>
               {templates.map((t) => (
-                <option key={t.id} value={t.id}>{t.name}</option>
+                <option key={t.id} value={t.id}>{t.name}{t.minutes ? ` (${t.minutes} min)` : ""}</option>
               ))}
             </select>
           </div>

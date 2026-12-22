@@ -149,6 +149,7 @@ export async function createQuickProgram(params: {
     sets: number
     reps: number | null
     durationSeconds: number | null
+    restSeconds?: number | null
     notes: string
   }[]
   contentIds?: string[]
@@ -179,6 +180,7 @@ export async function createQuickProgram(params: {
       sets: ex.sets,
       reps: ex.reps,
       duration_seconds: ex.durationSeconds,
+      rest_seconds: ex.restSeconds ?? null,
       notes: ex.notes || null,
     }))
     await supabase.from("program_template_items").insert(tplItems)
@@ -207,6 +209,7 @@ export async function createQuickProgram(params: {
     sets: ex.sets,
     reps: ex.reps,
     duration_seconds: ex.durationSeconds,
+    rest_seconds: ex.restSeconds ?? null,
     notes: ex.notes || null,
   }))
 
@@ -252,7 +255,7 @@ export async function getPatientProgramWithItems(programId: string) {
       id, name, status, start_date, end_date,
       patient_program_items(
         id, order, sets, reps, duration_seconds, rest_seconds, notes,
-        exercises(id, name, thumbnail_url, body_part, default_sets, default_reps, default_duration_seconds, exercise_type, breathing_config, running_config)
+        exercises(id, name, description, thumbnail_url, body_part, default_sets, default_reps, default_duration_seconds, default_rest_seconds, exercise_type, breathing_config, running_config)
       ),
       patient_program_content(
         id, order, content_id,
@@ -308,6 +311,7 @@ export async function addExerciseToPatientProgram(programId: string, patientId: 
   sets: number
   reps: number | null
   durationSeconds: number | null
+  restSeconds?: number | null
   notes: string
 }) {
   const supabase = await createClient()
@@ -332,16 +336,17 @@ export async function addExerciseToPatientProgram(programId: string, patientId: 
       sets: exercise.sets,
       reps: exercise.reps,
       duration_seconds: exercise.durationSeconds,
+      rest_seconds: exercise.restSeconds ?? null,
       notes: exercise.notes || null,
     })
-    .select(`id, order, sets, reps, duration_seconds, notes`)
+    .select(`id, order, sets, reps, duration_seconds, rest_seconds, notes`)
     .single()
 
   if (error) throw new Error(error.message)
   // Przez klienta serwisowego: RLS ukrywa ćwiczenia z biblioteki ogólnej.
   const { data: ex } = await createServiceClient()
     .from("exercises")
-    .select("id, name, thumbnail_url, body_part")
+    .select("id, name, description, thumbnail_url, body_part, default_rest_seconds, exercise_type, breathing_config, running_config")
     .eq("id", exercise.exerciseId)
     .maybeSingle()
   revalidatePath(`/pacjenci/${patientId}`)
@@ -495,7 +500,7 @@ export async function endPatientProgram(programId: string, patientId: string) {
 export async function updatePatientProgramItem(
   itemId: string,
   patientId: string,
-  data: { sets?: number | null; reps?: number | null; durationSeconds?: number | null; notes?: string | null }
+  data: { sets?: number | null; reps?: number | null; durationSeconds?: number | null; restSeconds?: number | null; notes?: string | null }
 ) {
   const supabase = await createClient()
   const user = await getAuthUser()
@@ -507,6 +512,7 @@ export async function updatePatientProgramItem(
       ...(data.sets !== undefined && { sets: data.sets }),
       ...(data.reps !== undefined && { reps: data.reps }),
       ...(data.durationSeconds !== undefined && { duration_seconds: data.durationSeconds }),
+      ...(data.restSeconds !== undefined && { rest_seconds: data.restSeconds }),
       ...(data.notes !== undefined && { notes: data.notes || null }),
     })
     .eq("id", itemId)

@@ -9,8 +9,12 @@ import { updateTemplate, deleteTemplate } from "@/lib/actions/templates"
 import { toast } from "sonner"
 import { BODY_PARTS } from "@/lib/exercise-taxonomy"
 import { plural } from "@/lib/analytics/alerts"
+import { minutesLabel, minutesRange } from "@/lib/workout-time"
+import type { TimedExercise } from "@/components/patient/session/model"
 import { groupTemplates, type PhaseLink, type TemplateGroup } from "@/lib/template-groups"
 
+
+type ItemExercise = TimedExercise & { id: string; name: string; thumbnail_url: string | null; animated_gif_url?: string | null }
 
 type TemplateItem = {
   id: string
@@ -20,7 +24,7 @@ type TemplateItem = {
   duration_seconds: number | null
   rest_seconds: number | null
   notes: string | null
-  exercises: { id: string; name: string; thumbnail_url: string | null; animated_gif_url?: string | null } | { id: string; name: string; thumbnail_url: string | null; animated_gif_url?: string | null }[] | null
+  exercises: ItemExercise | ItemExercise[] | null
 }
 
 type Template = {
@@ -28,6 +32,8 @@ type Template = {
   name: string
   description: string | null
   body_part: string | null
+  /** Czas treningu z przerwami, policzony na serwerze. */
+  minutes: number | null
   program_template_items: TemplateItem[]
 }
 
@@ -137,6 +143,7 @@ function GroupCard({ group, open, selected, onToggle }: { group: TemplateGroup<T
   }
   const bodyPart = group.phases.map((p) => p.template.body_part).find(Boolean)
   const n = group.phases.length
+  const time = minutesRange(group.phases.map((p) => p.template.minutes))
   const modules = group.phases[0].label.startsWith("Moduł")
   return (
     <button
@@ -159,7 +166,7 @@ function GroupCard({ group, open, selected, onToggle }: { group: TemplateGroup<T
           <span className="block text-[17px] font-semibold leading-snug text-gray-900">{group.name}</span>
           {group.subtitle && <span className="mt-0.5 line-clamp-1 text-sm text-gray-500">{group.subtitle}</span>}
           <span className="mt-2 block text-sm text-gray-600">
-            {bodyPart ? `${bodyPart}, ` : ""}{n} {modules ? plural(n, "moduł", "moduły", "modułów") : plural(n, "faza", "fazy", "faz")}
+            {bodyPart ? `${bodyPart}, ` : ""}{n} {modules ? plural(n, "moduł", "moduły", "modułów") : plural(n, "faza", "fazy", "faz")}{time && `, ${time}`}
           </span>
         </span>
         <ChevronDown size={20} aria-hidden className={`mt-0.5 shrink-0 text-gray-500 transition-transform ${open ? "rotate-180" : ""}`} />
@@ -244,6 +251,8 @@ export function TemplateSelector({ templates: initialTemplates, phaseLinks = [] 
         sets: item.sets ?? 3,
         reps: item.reps ?? null,
         durationSeconds: item.duration_seconds ?? null,
+        restSeconds: item.rest_seconds,
+        timing: ex,
         notes: item.notes ?? "",
       })
     }
@@ -364,7 +373,7 @@ export function TemplateSelector({ templates: initialTemplates, phaseLinks = [] 
               : <span className="text-xs text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full">Brak okolicy</span>
             }
             <span className="text-sm text-gray-600">
-              {itemCount === 0 ? "Brak ćwiczeń" : exercisesLabel(itemCount)}
+              {itemCount === 0 ? "Brak ćwiczeń" : [exercisesLabel(itemCount), minutesLabel(template.minutes)].filter(Boolean).join(", ")}
             </span>
           </div>
         </div>

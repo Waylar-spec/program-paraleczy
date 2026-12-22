@@ -621,6 +621,8 @@ export function ExerciseDetailModal({ exercise: initialExercise, onClose }: Prop
         sets: exercise.default_sets ?? 3,
         reps: exercise.default_reps ?? null,
         durationSeconds: exercise.default_duration_seconds ?? null,
+        restSeconds: exercise.default_rest_seconds ?? null,
+        timing: exercise,
         notes: "",
       })
       toast.success("Dodano do programu")

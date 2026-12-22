@@ -20,6 +20,21 @@ export type ExerciseData = {
   default_rest_seconds?: number | null
 }
 
+/** Tyle z ćwiczenia wystarczy, żeby policzyć czas treningu. */
+export type TimedExercise = Partial<Pick<ExerciseData, "name" | "description" | "exercise_type" | "breathing_config" | "running_config" | "default_rest_seconds">> & {
+  /** Zamiast opisu, gdy lista szablonów go nie przesyła. */
+  both_sides?: boolean
+}
+
+export type TimedItem = {
+  sets: number | null
+  reps: number | null
+  duration_seconds: number | null
+  rest_seconds?: number | null
+  notes: string | null
+  exercises: TimedExercise | TimedExercise[] | null
+}
+
 export type ExerciseItem = {
   id: string
   order: number
@@ -65,7 +80,7 @@ export type PhaseInfo = {
   protocolName: string
 } | null
 
-export function exOf(item: ExerciseItem): ExerciseData | null {
+export function exOf<T>(item: { exercises: T | T[] | null }): T | null {
   return Array.isArray(item.exercises) ? item.exercises[0] ?? null : item.exercises
 }
 
@@ -76,7 +91,7 @@ export function contentOf(pc: ContentItem): EducationalContent | null {
 /** "advice" = porada (np. PEACE & LOVE): kroki do przeczytania, bez timera. */
 export type SpecialKind = "breathing" | "running" | "aerobic" | "advice" | null
 
-export function specialKind(ex: ExerciseData | null): SpecialKind {
+export function specialKind(ex: TimedExercise | null): SpecialKind {
   if (ex?.exercise_type === "breathing") return "breathing"
   if (ex?.exercise_type !== "running_intervals" && ex?.exercise_type !== "aerobic_session") return null
   if (ex.running_config && !ex.running_config.totalMinutes) return "advice"
@@ -85,7 +100,7 @@ export function specialKind(ex: ExerciseData | null): SpecialKind {
 
 /** Długość oddechówki, marszu czy biegu: najpierw czas z programu pacjenta,
  * potem domyślny z ćwiczenia. Porady nie mają czasu (0). */
-export function specialSeconds(item: ExerciseItem): number {
+export function specialSeconds(item: TimedItem): number {
   const ex = exOf(item)
   const kind = specialKind(ex)
   if (!kind || kind === "advice") return 0
@@ -123,6 +138,11 @@ export function formatParams(item: ExerciseItem): string {
   return parts.join(" × ")
 }
 
+/** Rest between sets: the program's own (0 = none), else the exercise default, else 30 s. */
+export function restSecondsOf(item: TimedItem): number {
+  return Math.min(180, Math.max(0, item.rest_seconds ?? exOf(item)?.default_rest_seconds ?? 30))
+}
+
 /**
  * Rough session length in seconds, mirroring how the guided WorkoutPlayer
  * paces a session so the two screens agree:
@@ -133,7 +153,7 @@ export function formatParams(item: ExerciseItem): string {
  *   else 30 s (capped at 3 min).
  * Breathing and cardio use specialSeconds(); advice takes no time.
  */
-export function estimateItemSeconds(item: ExerciseItem): number {
+export function estimateItemSeconds(item: TimedItem): number {
   const ex = exOf(item)
   const kind = specialKind(ex)
   if (kind) return specialSeconds(item)
@@ -141,7 +161,7 @@ export function estimateItemSeconds(item: ExerciseItem): number {
   const sets = Math.max(1, item.sets ?? 1)
   const reps = item.reps && item.reps > 0 ? item.reps : null
   const hold = item.duration_seconds && item.duration_seconds > 0 ? item.duration_seconds : null
-  const rest = Math.min(180, Math.max(0, item.rest_seconds ?? ex?.default_rest_seconds ?? 30))
+  const rest = restSecondsOf(item)
   let perSet: number
   if (reps && hold && reps > 1) perSet = reps * hold + (reps - 1) * (hold >= 10 ? 3 : 2)
   else if (hold) perSet = hold
@@ -149,7 +169,7 @@ export function estimateItemSeconds(item: ExerciseItem): number {
   return 10 + sets * perSet + (sets - 1) * rest
 }
 
-export function estimateMinutes(items: ExerciseItem[]): number {
+export function estimateMinutes(items: TimedItem[]): number {
   const sec = items.reduce((sum, it) => sum + estimateItemSeconds(it), 0)
   return Math.max(1, Math.round(sec / 60))
 }

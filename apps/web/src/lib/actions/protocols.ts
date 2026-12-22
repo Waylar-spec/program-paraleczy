@@ -4,6 +4,7 @@ import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { loadTemplateMinutes } from "@/lib/program-minutes"
 import { loadProtocolProgress, summarizeProgress, type ProtocolProgressSummary } from "@/lib/analytics/protocol-progress"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -39,7 +40,7 @@ async function _fetchProtocols(userId: string) {
   const sb = createServiceClient()
   const { data } = await sb
     .from("rehabilitation_protocols")
-    .select("id, name, description, indication, total_weeks, body_part, is_public, practitioner_id, created_at, protocol_phases(id, order, name, duration_weeks)")
+    .select("id, name, description, indication, total_weeks, body_part, is_public, practitioner_id, created_at, protocol_phases(id, order, name, duration_weeks, template_id)")
     .or(`practitioner_id.eq.${userId},is_public.eq.true`)
     .order("created_at", { ascending: false })
   return data ?? []
@@ -47,7 +48,7 @@ async function _fetchProtocols(userId: string) {
 
 const _cachedFetchProtocols = unstable_cache(
   _fetchProtocols,
-  ["protocols"],
+  ["protocols-v2"],
   { tags: ["protocols"], revalidate: 120 },
 )
 
@@ -56,7 +57,11 @@ const _cachedFetchProtocols = unstable_cache(
 export async function getProtocols() {
   const user = await getAuthUser()
   if (!user) return []
-  return _cachedFetchProtocols(user.id)
+  const [protocols, minutes] = await Promise.all([_cachedFetchProtocols(user.id), loadTemplateMinutes(user.id)])
+  return protocols.map((p) => ({
+    ...p,
+    protocol_phases: p.protocol_phases.map((ph) => ({ ...ph, minutes: ph.template_id ? minutes[ph.template_id] ?? null : null })),
+  }))
 }
 
 export async function getProtocol(id: string) {

@@ -4,6 +4,7 @@ import { useState, useMemo } from "react"
 import Link from "next/link"
 import { ChevronRight, LayoutGrid, List } from "lucide-react"
 import type { getProtocols } from "@/lib/actions/protocols"
+import { minutesRange } from "@/lib/workout-time"
 import { AssignProtocolFromLibraryButton } from "@/components/protocols/AssignProtocolFromLibraryButton"
 import { DeleteProtocolButton } from "@/components/protocols/DeleteProtocolButton"
 import { EditProtocolModal } from "@/components/protocols/EditProtocolModal"
@@ -108,6 +109,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
           {filtered.map((protocol) => {
             const phaseCount = protocol.protocol_phases?.length ?? 0
             const isOwn = !!protocol.practitioner_id
+            const time = minutesRange(protocol.protocol_phases?.map((ph) => ph.minutes) ?? [])
             return (
               <div
                 key={protocol.id}
@@ -129,6 +131,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
                       isOwn ? null : "systemowy",
                     ].filter(Boolean).join(", ")}
                   </p>
+                  {time && <p className="mt-0.5 text-sm text-gray-700">Trening {time}</p>}
                 </div>
 
                 <div className="px-4 pb-4 flex gap-2">
@@ -159,6 +162,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
           {filtered.map((protocol) => {
             const phaseCount = protocol.protocol_phases?.length ?? 0
             const isOwn = !!protocol.practitioner_id
+            const time = minutesRange(protocol.protocol_phases?.map((ph) => ph.minutes) ?? [])
             return (
               <div
                 key={protocol.id}
@@ -181,6 +185,7 @@ export function ProtocolLibraryClient({ protocols }: Props) {
                     {protocol.total_weeks && (
                       <span className="text-xs text-gray-400">{protocol.total_weeks} tyg.</span>
                     )}
+                    {time && <span className="text-xs text-gray-600">trening {time}</span>}
                   </div>
                 </div>
 

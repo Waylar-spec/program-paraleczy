@@ -21,6 +21,7 @@ type Exercise = {
   default_sets: number | null
   default_reps: number | null
   default_duration_seconds: number | null
+  default_rest_seconds?: number | null
   thumbnail_url: string | null
   animated_gif_url?: string | null
   video_url: string | null
@@ -99,6 +100,8 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
         sets: exercise.default_sets ?? 3,
         reps: exercise.default_reps ?? null,
         durationSeconds: exercise.default_duration_seconds ?? null,
+        restSeconds: exercise.default_rest_seconds ?? null,
+        timing: exercise,
         notes: "",
       })
     }

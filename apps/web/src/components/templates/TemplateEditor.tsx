@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation"
 import { X, GripVertical, Dumbbell, Plus, Search, ChevronDown, ChevronUp, FileText, ExternalLink, BookOpen, Trash2, ClipboardList, ShoppingCart } from "lucide-react"
 import { addExerciseToTemplate, removeExerciseFromTemplate, updateTemplateItem, addContentToTemplate, removeContentFromTemplate, addSurveyToTemplate, removeSurveyFromTemplate, addSupplementToTemplate, removeSupplementFromTemplate } from "@/lib/actions/templates"
 import { Input } from "@/components/ui/input"
+import { doseLabel, itemMinutes, timeLabel } from "@/lib/workout-time"
+import { restSecondsOf, type TimedExercise } from "@/components/patient/session/model"
 import { toast } from "sonner"
 import type { Survey } from "@/lib/actions/surveys"
 
-type Exercise = {
+type Exercise = TimedExercise & {
   id: string
   name: string
   body_part: string | null
@@ -71,6 +73,8 @@ type SupplementOption = {
   price: number | null
 }
 
+type ItemParams = Pick<TemplateItem, "sets" | "reps" | "duration_seconds" | "rest_seconds" | "notes">
+
 interface Props {
   templateId: string
   items: TemplateItem[]
@@ -86,6 +90,8 @@ interface Props {
 export function TemplateEditor({ templateId, items, exercises, allContent, templateContent, allSurveys = [], templateSurveys = [], allSupplements = [], templateSupplements = [] }: Props) {
   const router = useRouter()
   const [search, setSearch] = useState("")
+  /** Niezapisane zmiany parametrów, żeby czas całości zmieniał się od razu. */
+  const [drafts, setDrafts] = useState<Record<string, ItemParams>>({})
   const [contentSearch, setContentSearch] = useState("")
   const [expandedItem, setExpandedItem] = useState<string | null>(null)
   const [adding, setAdding] = useState<string | null>(null)
@@ -227,19 +233,26 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
     }
   }
 
+  const total = timeLabel(items.map((item) => ({ ...item, ...drafts[item.id] })))
+
   const alreadyAdded = new Set(items.map((item) => item.exercises?.id).filter(Boolean))
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
       {/* Left: current items */}
       <div className="lg:col-span-2 space-y-3 min-w-0">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-x-3">
           <h2 className="text-[19px] font-semibold text-gray-900">
             Ćwiczenia w programie
             {items.length > 0 && (
               <span className="ml-2 text-sm font-normal text-gray-400">({items.length})</span>
             )}
           </h2>
+          {total && (
+            <p className="text-sm text-gray-600" aria-live="polite">
+              <span className="font-semibold text-gray-900">{total}</span> z przerwami
+            </p>
+          )}
         </div>
 
         {items.length === 0 ? (
@@ -255,6 +268,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
                 item={item}
                 index={index}
                 templateId={templateId}
+                onDraft={(params) => setDrafts((d) => ({ ...d, [item.id]: params }))}
                 expanded={expandedItem === item.id}
                 onToggleExpand={() => setExpandedItem(expandedItem === item.id ? null : item.id)}
                 onRemove={() => handleRemove(item.id)}
@@ -558,6 +572,7 @@ function ExerciseItem({
   item,
   index,
   templateId,
+  onDraft,
   expanded,
   onToggleExpand,
   onRemove,
@@ -566,6 +581,7 @@ function ExerciseItem({
   item: TemplateItem
   index: number
   templateId: string
+  onDraft: (params: ItemParams) => void
   expanded: boolean
   onToggleExpand: () => void
   onRemove: () => void
@@ -581,15 +597,28 @@ function ExerciseItem({
   })
   const [saving, setSaving] = useState(false)
 
+  function valuesOf(p: typeof params): ItemParams {
+    return {
+      sets: p.sets ? Number(p.sets) : null,
+      reps: p.reps ? Number(p.reps) : null,
+      duration_seconds: p.duration ? Number(p.duration) : null,
+      rest_seconds: p.rest !== "" ? Number(p.rest) : null, // 0 = bez przerwy
+      notes: p.notes || null,
+    }
+  }
+
+  function change(key: keyof typeof params, value: string) {
+    const next = { ...params, [key]: value }
+    setParams(next)
+    onDraft(valuesOf(next))
+  }
+
   async function handleSave() {
     setSaving(true)
     try {
+      const v = valuesOf(params)
       await updateTemplateItem(item.id, templateId, {
-        sets: params.sets ? Number(params.sets) : null,
-        reps: params.reps ? Number(params.reps) : null,
-        duration: params.duration ? Number(params.duration) : null,
-        rest: params.rest ? Number(params.rest) : null,
-        notes: params.notes || null,
+        sets: v.sets, reps: v.reps, duration: v.duration_seconds, rest: v.rest_seconds, notes: v.notes,
       })
       toast.success("Zapisano")
       router.refresh()
@@ -600,12 +629,9 @@ function ExerciseItem({
     }
   }
 
-  const summary = [
-    params.sets && `${params.sets} serie`,
-    params.reps && `${params.reps} powt.`,
-    params.duration && `${params.duration}s`,
-    params.rest && `przerwa ${params.rest}s`,
-  ].filter(Boolean).join(", ")
+  const live = { ...item, ...valuesOf(params) }
+  const summary = doseLabel(live)
+  const minutes = itemMinutes(live)
 
   return (
     <div className="bg-white rounded-[20px] overflow-hidden">
@@ -616,6 +642,7 @@ function ExerciseItem({
           <p className="text-sm font-medium text-gray-900 truncate">{item.exercises?.name ?? "Nieznane"}</p>
           {summary && <p className="text-xs text-gray-400 mt-0.5">{summary}</p>}
         </div>
+        {minutes && <span className="shrink-0 text-sm tabular-nums text-gray-600">{minutes} min</span>}
         <button
           onClick={onToggleExpand}
           className="p-1 rounded hover:bg-gray-100 text-gray-400 transition-colors"
@@ -638,15 +665,15 @@ function ExerciseItem({
               { label: "Serie", key: "sets" as const, placeholder: "3" },
               { label: "Powt.", key: "reps" as const, placeholder: "12" },
               { label: "Czas (s)", key: "duration" as const, placeholder: "—" },
-              { label: "Przerwa (s)", key: "rest" as const, placeholder: "60" },
+              { label: "Przerwa (s)", key: "rest" as const, placeholder: String(restSecondsOf({ ...item, rest_seconds: null })) },
             ].map(({ label, key, placeholder }) => (
               <div key={key} className="space-y-1">
                 <label className="text-xs text-gray-500">{label}</label>
                 <Input
                   type="number"
-                  min="1"
+                  min={key === "rest" ? "0" : "1"}
                   value={params[key]}
-                  onChange={(e) => setParams((p) => ({ ...p, [key]: e.target.value }))}
+                  onChange={(e) => change(key, e.target.value)}
                   placeholder={placeholder}
                   className="h-8 text-sm"
                 />
@@ -657,7 +684,7 @@ function ExerciseItem({
             <label className="text-xs text-gray-500">Notatka dla pacjenta</label>
             <Input
               value={params.notes}
-              onChange={(e) => setParams((p) => ({ ...p, notes: e.target.value }))}
+              onChange={(e) => change("notes", e.target.value)}
               placeholder="Dodatkowe wskazówki..."
               className="h-8 text-sm"
             />

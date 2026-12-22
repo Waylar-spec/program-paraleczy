@@ -18,7 +18,16 @@ import {
 } from "@/lib/actions/patient-programs"
 import { getExercises } from "@/lib/actions/exercises"
 import { getEducationalContent } from "@/lib/actions/education"
+import { doseLabel, itemMinutes, timeLabel } from "@/lib/workout-time"
+import { plural, restSecondsOf, type TimedExercise } from "@/components/patient/session/model"
 import { toast } from "sonner"
+
+type ItemExercise = TimedExercise & {
+  id: string
+  name: string
+  thumbnail_url: string | null
+  body_part: string | null
+}
 
 type ProgramItem = {
   id: string
@@ -26,18 +35,9 @@ type ProgramItem = {
   sets: number | null
   reps: number | null
   duration_seconds: number | null
+  rest_seconds: number | null
   notes: string | null
-  exercises: {
-    id: string
-    name: string
-    thumbnail_url: string | null
-    body_part: string | null
-  } | {
-    id: string
-    name: string
-    thumbnail_url: string | null
-    body_part: string | null
-  }[] | null
+  exercises: ItemExercise | ItemExercise[] | null
 }
 
 type ContentItem = {
@@ -55,7 +55,7 @@ type ProgramContent = {
   educational_content: ContentItem | ContentItem[] | null
 }
 
-type Exercise = {
+type Exercise = TimedExercise & {
   id: string
   name: string
   thumbnail_url: string | null
@@ -97,7 +97,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
 
   // ── Item editing ──────────────────────────────────────────────────────────
   const [editingItemId, setEditingItemId] = useState<string | null>(null)
-  const [editDraft, setEditDraft] = useState({ sets: "", reps: "", duration: "", notes: "" })
+  const [editDraft, setEditDraft] = useState({ sets: "", reps: "", duration: "", rest: "", notes: "" })
   const [savingItem, setSavingItem] = useState(false)
   const [removingId, setRemovingId] = useState<string | null>(null)
   /** Ćwiczenie z historią wykonań czeka na potwierdzenie usunięcia. */
@@ -168,8 +168,20 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
       sets: item.sets?.toString() ?? "",
       reps: item.reps?.toString() ?? "",
       duration: item.duration_seconds?.toString() ?? "",
+      rest: item.rest_seconds?.toString() ?? "",
       notes: item.notes ?? "",
     })
+  }
+
+  function draftValues() {
+    const num = (v: string) => (v !== "" ? Number(v) : null)
+    return {
+      sets: num(editDraft.sets),
+      reps: num(editDraft.reps),
+      duration_seconds: num(editDraft.duration),
+      rest_seconds: num(editDraft.rest),
+      notes: editDraft.notes || null,
+    }
   }
 
   function cancelEditItem() {
@@ -179,21 +191,14 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
   async function saveEditItem() {
     if (!editingItemId) return
     setSavingItem(true)
+    const draft = draftValues()
     const payload = {
-      sets: editDraft.sets !== "" ? Number(editDraft.sets) : null,
-      reps: editDraft.reps !== "" ? Number(editDraft.reps) : null,
-      durationSeconds: editDraft.duration !== "" ? Number(editDraft.duration) : null,
-      notes: editDraft.notes || null,
+      sets: draft.sets, reps: draft.reps, notes: draft.notes,
+      durationSeconds: draft.duration_seconds, restSeconds: draft.rest_seconds,
     }
     try {
       await updatePatientProgramItem(editingItemId, patientId, payload)
-      setItems((prev) =>
-        prev.map((i) =>
-          i.id === editingItemId
-            ? { ...i, sets: payload.sets, reps: payload.reps, duration_seconds: payload.durationSeconds, notes: payload.notes }
-            : i
-        )
-      )
+      setItems((prev) => prev.map((i) => (i.id === editingItemId ? { ...i, ...draft } : i)))
       setEditingItemId(null)
       toast.success("Zapisano zmiany")
     } catch {
@@ -211,6 +216,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
         sets: ex.default_sets ?? 3,
         reps: ex.default_reps ?? null,
         durationSeconds: ex.default_duration_seconds ?? null,
+        restSeconds: ex.default_rest_seconds ?? null,
         notes: "",
       })
       setItems((prev) => [...prev, newItem as unknown as ProgramItem])
@@ -301,6 +307,10 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
     onClose()
   }
 
+  // Czas liczymy też z niezapisanej edycji, żeby od razu było widać, ile zmienia
+  const liveItems = items.map((i) => (i.id === editingItemId ? { ...i, ...draftValues() } : i))
+  const total = timeLabel(liveItems)
+
   return (
     <div
       className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4"
@@ -309,7 +319,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
       <div className="bg-white rounded-[24px] shadow-xl w-full max-w-lg flex flex-col max-h-[85vh]">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0 gap-3">
+        <div className="flex flex-wrap items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0 gap-x-3 gap-y-1">
           <div className="flex-1 min-w-0">
             {editingName ? (
               <div className="flex items-center gap-1.5">
@@ -343,11 +353,10 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                 className="group flex items-center gap-1.5 max-w-full text-left"
                 title="Kliknij aby zmienić nazwę"
               >
-                <h2 className="text-[19px] font-semibold text-gray-900 truncate text-sm">{displayName}</h2>
+                <h2 className="text-[17px] leading-snug font-semibold text-gray-900 line-clamp-2">{displayName}</h2>
                 <Pencil size={12} className="text-gray-300 group-hover:text-navy-500 shrink-0 transition-colors" />
               </button>
             )}
-            <p className="text-xs text-gray-400 mt-0.5">{items.length} ćwiczeń, {programContent.length} materiałów</p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -361,12 +370,16 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
               }`}
             >
               {ending ? <Loader2 size={12} className="animate-spin" /> : <AlertCircle size={12} />}
-              {confirmEnd ? "Potwierdź zakończenie" : "Zakończ program"}
+              {confirmEnd ? "Na pewno?" : <>Zakończ<span className="hidden sm:inline"> program</span></>}
             </button>
             <button onClick={tryClose} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
               <X size={16} className="text-gray-500" />
             </button>
           </div>
+          <p className="text-sm basis-full text-gray-600" aria-live="polite">
+            {items.length} {plural(items.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}
+            {total && <>, <span className="font-semibold text-gray-900">{total}</span> z przerwami</>}
+          </p>
         </div>
 
         {/* Body */}
@@ -383,9 +396,10 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                   Brak ćwiczeń. Dodaj z biblioteki poniżej.
                 </div>
               ) : (
-                items.map((item) => {
+                liveItems.map((item) => {
                   const ex = Array.isArray(item.exercises) ? item.exercises[0] : item.exercises
                   const isEditing = editingItemId === item.id
+                  const minutes = itemMinutes(item)
 
                   return (
                     <div
@@ -406,18 +420,14 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
 
                         {/* Name + params (non-edit) */}
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-gray-900 truncate">{ex?.name ?? "Ćwiczenie"}</p>
-                          {!isEditing && (
-                            <p className="text-xs text-gray-400 mt-0.5">
-                              {[
-                                item.sets != null && `${item.sets} serii`,
-                                item.reps != null && `${item.reps} powt.`,
-                                item.duration_seconds != null && `${item.duration_seconds}s`,
-                              ].filter(Boolean).join(", ") || "Brak parametrów"}
-                              {item.notes && (
-                                <span className="ml-1.5 italic text-gray-400">{item.notes}</span>
-                              )}
-                            </p>
+                          <p className="text-sm font-medium text-gray-900 line-clamp-2">{ex?.name ?? "Ćwiczenie"}</p>
+                          <p className="text-xs text-gray-600 mt-0.5">
+                            {minutes && <span className="font-semibold text-gray-900">{minutes} min</span>}
+                            {minutes && ": "}
+                            {doseLabel(item) || "Brak parametrów"}
+                          </p>
+                          {!isEditing && item.notes && (
+                            <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{item.notes}</p>
                           )}
                         </div>
 
@@ -427,7 +437,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                             <button
                               onClick={() => startEditItem(item)}
                               title="Edytuj parametry"
-                              className="p-1.5 rounded-lg hover:bg-navy-100 text-gray-300 hover:text-navy-600 transition-colors"
+                              className="p-1.5 rounded-lg hover:bg-navy-100 text-gray-400 hover:text-navy-600 transition-colors"
                             >
                               <Pencil size={13} />
                             </button>
@@ -436,7 +446,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                             onClick={() => handleRemove(item.id)}
                             disabled={isEditing || removingId !== null}
                             title="Usuń z programu"
-                            className="p-1.5 rounded-lg hover:bg-red-50 text-gray-300 hover:text-red-500 transition-colors disabled:opacity-30"
+                            className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors disabled:opacity-30"
                           >
                             {removingId === item.id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
                           </button>
@@ -470,7 +480,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                       {/* Inline edit form */}
                       {isEditing && (
                         <div className="mt-3 space-y-2">
-                          <div className="grid grid-cols-3 gap-2">
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             <div>
                               <label className="text-xs font-medium text-gray-500">Serie</label>
                               <input
@@ -501,6 +511,17 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                                 value={editDraft.duration}
                                 onChange={(e) => setEditDraft((d) => ({ ...d, duration: e.target.value }))}
                                 placeholder="–"
+                                className="mt-0.5 w-full h-8 px-2 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-xs font-medium text-gray-500">Przerwa (s)</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={editDraft.rest}
+                                onChange={(e) => setEditDraft((d) => ({ ...d, rest: e.target.value }))}
+                                placeholder={String(restSecondsOf({ ...item, rest_seconds: null }))}
                                 className="mt-0.5 w-full h-8 px-2 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
                               />
                             </div>
@@ -631,7 +652,11 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
 
           {searchResults.length > 0 && (
             <div className="border border-gray-200 rounded-xl overflow-hidden max-h-44 overflow-y-auto">
-              {searchResults.map((ex) => (
+              {searchResults.map((ex) => {
+                const minutes = itemMinutes({
+                  sets: ex.default_sets ?? 3, reps: ex.default_reps, duration_seconds: ex.default_duration_seconds, notes: null, exercises: ex,
+                })
+                return (
                 <button
                   key={ex.id}
                   onClick={() => handleAdd(ex)}
@@ -648,9 +673,11 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                     <p className="text-sm font-medium text-gray-900 truncate">{ex.name}</p>
                     {ex.body_part && <p className="text-xs text-gray-400">{ex.body_part}</p>}
                   </div>
+                  {minutes && <span className="shrink-0 text-sm tabular-nums text-gray-600">+{minutes} min</span>}
                   <Plus size={14} className="text-navy-500 shrink-0" />
                 </button>
-              ))}
+                )
+              })}
             </div>
           )}
         </div>

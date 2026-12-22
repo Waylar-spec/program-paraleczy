@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { minutesRange } from "@/lib/workout-time"
 import { toast } from "sonner"
 
 type Phase = {
@@ -20,6 +21,7 @@ type Phase = {
   order: number
   name: string
   duration_weeks: number
+  minutes?: number | null
 }
 
 type Protocol = {
@@ -184,6 +186,7 @@ export function AssignProtocolModal({ patientId, protocols }: Props) {
                 )}
                 {filtered.map((proto) => {
                   const phaseCount = proto.protocol_phases?.length ?? 0
+                  const time = minutesRange(proto.protocol_phases?.map((ph) => ph.minutes) ?? [])
                   return (
                     <label
                       key={proto.id}
@@ -203,10 +206,11 @@ export function AssignProtocolModal({ patientId, protocols }: Props) {
                       />
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-gray-900">{proto.name}</p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-gray-600">
                           {proto.body_part && `${proto.body_part}, `}
                           {phaseCount} {phaseCount === 1 ? "faza" : phaseCount < 5 ? "fazy" : "faz"}
                           {proto.total_weeks && `, ${proto.total_weeks} tyg.`}
+                          {time && `, trening ${time}`}
                         </p>
                       </div>
                     </label>

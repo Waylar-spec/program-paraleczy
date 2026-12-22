@@ -12,6 +12,7 @@ type StoredExercise = {
   sets: number
   reps: number | null
   durationSeconds: number | null
+  restSeconds?: number | null
   notes: string
 }
 
@@ -107,7 +108,7 @@ export default function DrukujBuilderPage() {
       sets: ex.sets,
       reps: ex.reps,
       duration_seconds: ex.durationSeconds,
-      rest_seconds: null,
+      rest_seconds: ex.restSeconds ?? null,
       notes: ex.notes || null,
       exercises: det
         ? {

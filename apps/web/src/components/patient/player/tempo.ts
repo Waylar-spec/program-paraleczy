@@ -1,7 +1,7 @@
 /** How long a set counted in repetitions takes, so the player can run it on the
  * clock instead of asking for a tap after every set. */
 
-type RepExercise = { name?: string | null; description?: string | null } | null | undefined
+type RepExercise = { name?: string | null; description?: string | null; both_sides?: boolean } | null | undefined
 
 /** Both legs/arms/sides are trained within one set. */
 const BOTH_SIDES = /jednostronne|jednonóż|na (każdą |obie |drugą )?(stron[ęy]|nog[ęi]|rękę|ręce)|zmień (stronę|nogę|rękę)/i
@@ -22,7 +22,10 @@ export function secondsPerRep(ex: RepExercise, notes?: string | null): number {
   return BREATH.test(name) ? 8 : SLOW.test(name) || BIG_MOVE.test(name) ? 6 : 4
 }
 
+/** Czy z nazwy lub opisu ćwiczenia wynika, że w serii ćwiczą obie strony. */
+export const trainsBothSides = (ex: RepExercise) => BOTH_SIDES.test(`${ex?.name ?? ""} ${ex?.description ?? ""}`)
+
 export function repSetSeconds(reps: number | null | undefined, ex: RepExercise, notes?: string | null): number {
-  const sides = BOTH_SIDES.test(`${ex?.name ?? ""} ${notes ?? ""} ${ex?.description ?? ""}`) ? 2 : 1
+  const sides = ex?.both_sides || BOTH_SIDES.test(`${ex?.name ?? ""} ${notes ?? ""} ${ex?.description ?? ""}`) ? 2 : 1
   return (reps && reps > 0 ? reps : 10) * secondsPerRep(ex, notes) * sides
 }

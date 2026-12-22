@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Printer, Trash2 } from "lucide-react"
+import { minutesLabel } from "@/lib/workout-time"
 import { toast } from "sonner"
 import { PatientProgramEditModal } from "./PatientProgramEditModal"
 import { deletePatientProgram, updatePatientProgramFrequency } from "@/lib/actions/patient-programs"
@@ -18,9 +19,11 @@ type Program = {
 interface Props {
   programs: Program[]
   patientId: string
+  /** Czas treningu (min) po id programu. */
+  minutes?: Record<string, number>
 }
 
-export function PatientProgramsSection({ programs, patientId }: Props) {
+export function PatientProgramsSection({ programs, patientId, minutes = {} }: Props) {
   const [editingProgram, setEditingProgram] = useState<Program | null>(null)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
   const [deleting, setDeleting] = useState(false)
@@ -63,6 +66,7 @@ export function PatientProgramsSection({ programs, patientId }: Props) {
                     {program.end_date && (
                       <>, kończy się {new Date(program.end_date).toLocaleDateString("pl-PL", { day: "numeric", month: "short" })}</>
                     )}
+                    {minutes[program.id] && `, trening ${minutesLabel(minutes[program.id])}`}
                   </p>
                   {program.status === "active" && (
                     <select
