@@ -97,3 +97,18 @@ Liczby z dwóch prac open access, które go cytują:
 
 ## Bez badań (praktyczne)
 Krok po kroku, schody, sen, powrót do sportu, dawki ćwiczeń, skala bólu i próg 4 na 10 (ze starej ulotki: 3–4), objawy alarmowe. Dodane względem starej ulotki: trzask z brakiem siły i podejrzenie zakrzepu.
+
+## 18. Busse 2020, Ann Intern Med, DOI 10.7326/m19-3601 (streszczenie)
+- > Topical NSAIDs proved to have the greatest net benefit … Effects of these agents on pain were modest (around 1 cm on a 10-cm visual analogue scale)
+
+## 19. French 2006, Cochrane, DOI 10.1002/14651858.cd004750.pub2 (streszczenie)
+- > heat wrap therapy significantly reduced pain after five days (weighted mean difference (WMD) 1.06, 95% CI 0.68 to 1.45, scale range 0 to 5) compared to oral placebo.
+- > the addition of exercise further reduces pain and improves function
+- Uwagi: dowody ograniczone, 258 i 100 osób, ból świeży i podostry. Czas grzania praktyczny.
+
+## 20. Wang 2021, Phys Ther Sport, DOI 10.1016/j.ptsp.2021.01.004 (streszczenie)
+- > Both cold and heat showed effect in reducing pain … no significant difference between cold and heat group
+- Uwagi: zakwasy, nie urazy. Dla ciepła przy świeżym skręceniu nie znaleziono badań; rada praktyczna.
+
+## Pokazane od dobrej strony
+67–95 na 100 bez bólu = 100 minus 5–33; 78 i 67 na 100 bez ponownego skręcenia = 100 minus 22 i 33.

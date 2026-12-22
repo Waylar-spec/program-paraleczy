@@ -2,39 +2,39 @@
 export default {
   slug: "sen-a-bol",
   tytul: "Sen a ból",
-  wstep: "Ból psuje sen, a zły sen nasila ból. Zobacz, co mówią badania i jak możesz przerwać to koło.",
+  wstep: "Dobry sen wycisza układ nerwowy. Zobacz, jak go odzyskać krok po kroku.",
   strony: [
     [
       { h: "W skrócie" },
       { kroki: [
-        ["To działa w obie strony", "Po złej nocy ciało jest wrażliwsze na ból, a ból utrudnia sen."],
-        ["Bezsenność da się leczyć", "Na pierwszym miejscu jest terapia CBT-I. Same „zasady higieny snu” to zwykle za mało."],
+        ["To działa w obie strony", "Po złej nocy ciało jest wrażliwsze na ból. Dlatego warto zadbać o jedno i drugie."],
+        ["Bezsenność da się leczyć", "I to skutecznie. Na pierwszym miejscu jest terapia CBT-I."],
         ["Zacznij od pobudki", "Wstawaj codziennie o tej samej porze. To prosty pierwszy krok."],
       ] },
+      { sytuacja: "Zrób to dziś", rady: ["Ustal jedną godzinę pobudki na cały tydzień.", "Odłóż telefon pół godziny przed snem.", "W łóżku weź 5 spokojnych oddechów z długim wydechem."] },
     ],
     [
-      { h: "Zły sen często idzie w parze z bólem" },
+      { h: "Nie tylko Ty źle śpisz" },
       { slupki: "Ile osób na 100 miało dane zaburzenie w badaniach osób z bólem przewlekłym", max: 100, dane: [["Bezsenność", 72, "72"], ["Zespół niespokojnych nóg", 32, "32"], ["Bezdech senny", 32, "32"]] },
       { p: "Jedna osoba może mieć więcej niż jedno zaburzenie, dlatego liczby nie sumują się do 100." },
-      { wniosek: "Bezdech i niespokojne nogi leczy się inaczej niż bezsenność. Jeśli je podejrzewasz, powiedz o tym lekarzowi." },
+      { wniosek: "Każde z nich da się leczyć, ale każde inaczej. Podejrzewasz bezdech albo niespokojne nogi? Powiedz lekarzowi." },
       { uwaga: "Przegląd 37 badań. Liczby dotyczą badanych pacjentów, a nie wszystkich ludzi z bólem. Źródło 1." },
     ],
     [
-      { h: "Po krótkiej nocy boli szybciej" },
+      { h: "Mocniej boli po złej nocy? To alarm" },
       { p: "W laboratorium zdrowe osoby spędziły w łóżku 4 godziny zamiast 8. Następnego dnia sprawdzano, po jakim czasie cofną palec od gorąca." },
       { liczba: "25%", opis: "o tyle krócej wytrzymywały gorąco po krótkiej nocy." },
       { p: "To było małe badanie, tylko 7 osób. Większy przegląd, 31 badań, wskazuje na to samo: zdrowi ludzie po niedospaniu są wrażliwsi na ból." },
       { p: "U osób z bólem przewlekłym takich eksperymentów jest jeszcze mało." },
-      { wniosek: "Boli mocniej po złej nocy? To nie musi znaczyć, że coś się uszkodziło." },
+      { wniosek: "Po złej nocy alarm jest czulszy. To nie znaczy, że coś się popsuło, i kolejna dobra noc działa na Twoją korzyść." },
       { uwaga: "Źródła 2 i 3." },
     ],
     [
-      { h: "A co po latach?" },
+      { h: "Dbanie o sen to dbanie o plecy, kark i stawy" },
       { liczba: "2–3×", opis: "większe ryzyko bólu miały osoby, którym sen się pogorszył." },
       { p: "Tak wyszło w przeglądzie 16 badań, w których obserwowano łącznie 61 tysięcy osób." },
-      { p: "To związek, a nie dowód, że sam sen był przyczyną. Nie wszystkie badania go potwierdziły." },
-      { wniosek: "Nie czekaj ze snem, aż ból minie. Zajmij się jednym i drugim naraz." },
-      { uwaga: "Źródło 4." },
+      { wniosek: "Sen to coś, na co masz wpływ już dziś wieczorem." },
+      { uwaga: "To związek, a nie dowód, że sam sen był przyczyną. Nie wszystkie badania go potwierdziły. Źródło 4." },
     ],
     [
       { h: "Ile snu potrzebujesz?" },
@@ -45,12 +45,12 @@ export default {
       { uwaga: "Przy bezsenności lepiej trzymać stałą porę pobudki także w weekend. Godziny: źródło 5. Regularność i dosypianie: źródło 6. Plan tygodnia to moja praktyczna propozycja." },
     ],
     [
-      { h: "Co naprawdę działa na bezsenność" },
+      { h: "Bezsenność można pokonać" },
       { p: "Terapia poznawczo-behawioralna bezsenności, w skrócie **CBT-I**. To kilka spotkań, na których zmieniasz nawyki i myśli wokół snu." },
       { slupki: "Ile osób na 100 uwalnia się od bezsenności po leczeniu", max: 100, dane: [["Sama edukacja o śnie", 14, "14"], ["Najskuteczniejszy zestaw CBT-I", 47, "47"]] },
-      { p: "**A ból?** W badaniach osób z bólem przewlekłym sen po CBT-I poprawiał się wyraźnie, a ból tylko trochę albo wcale." },
-      { wniosek: "Lepszy sen to dobry cel sam w sobie. Nie zastąpi pracy nad bólem." },
-      { uwaga: "Wyliczenie z analizy 241 badań, spotkania na żywo (źródło 7). Sen i ból po CBT-I: źródła 8 i 9." },
+      { p: "U osób z bólem przewlekłym sen też poprawiał się **wyraźnie**." },
+      { wniosek: "Lepszy sen daje siłę do ruchu i pracy nad bólem. Najlepiej robić jedno i drugie." },
+      { uwaga: "Wyliczenie z analizy 241 badań, spotkania na żywo (źródło 7). Sam ból zmniejszał się po CBT-I niewiele lub wcale, dlatego pracujemy nad nim osobno (źródła 8 i 9)." },
     ],
     [
       { h: "Ruch też pomaga spać" },
@@ -70,7 +70,7 @@ export default {
     ],
     [
       { h: "Łóżko ma znaczyć sen" },
-      { p: "To jedna z części CBT-I, które prawdopodobnie działają. Możesz zacząć od dziś." },
+      { p: "To ważna część CBT-I. Uczysz układ nerwowy, że łóżko oznacza odpoczynek. Możesz zacząć od dziś." },
       { kroki: [
         ["Wstawaj o tej samej porze", "Codziennie, także po złej nocy."],
         ["Kładź się, gdy czujesz senność", "Nie wcześniej „na zapas”."],
@@ -97,7 +97,7 @@ export default {
     ],
     [
       { h: "Sen i układ nerwowy" },
-      { neuro: ["Niewyspany układ nerwowy jest czujniejszy. Szybciej włącza ochronę, czyli napięcie i ból.", "Na wizycie szukam metodą **P-DTR** miejsc, które tę ochronę podtrzymują: starych urazów, blizn, przeciążeń.", "Ćwiczenia utrwalają zmianę, a sen daje ciału czas na odpoczynek. Dlatego pytam Cię też o noce."] },
+      { neuro: ["Noc to czas, gdy układ nerwowy może zejść z posterunku. Wyspany rzadziej włącza ochronę, czyli napięcie i ból.", "Na wizycie szukam metodą **P-DTR** miejsc, które tę ochronę podtrzymują: starych urazów, blizn, przeciążeń.", "Ćwiczenia utrwalają zmianę, a sen daje ciału czas na odpoczynek. Dlatego pytam Cię też o noce."] },
       { alarm: "Porozmawiaj z lekarzem, jeśli masz:", objawy: ["głośne chrapanie z przerwami w oddychaniu w nocy", "dużą senność w ciągu dnia, zasypianie w nieodpowiednich momentach", "ból, który budzi Cię w nocy niezależnie od pozycji", "niepokój nóg wieczorem, który nie pozwala zasnąć"] },
       { uwaga: "Do bólu nocnego dochodzi gorączka, chudnięcie bez przyczyny albo narastające osłabienie ręki lub nogi? Zgłoś się pilnie." },
     ],

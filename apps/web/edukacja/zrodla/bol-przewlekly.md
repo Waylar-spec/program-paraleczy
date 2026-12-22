@@ -17,3 +17,15 @@
 
 ## Bez źródła badawczego (praktyka gabinetu)
 Progi skali bólu, spacer 10 minut na start, dawki dwóch ćwiczeń, zmniejszanie dawki o połowę, spokojny oddech, objawy opisane na stronie o alarmie, opis P-DTR. Objawy alarmowe przeniesione w całości ze starej ulotki.
+
+## 11. Kanto 2025, BMJ, DOI 10.1136/bmj-2025-086201 (streszczenie)
+- > ASD offered no benefit over placebo surgery or exercise therapy during 10 year follow-up.
+
+## 12. Vandvik 2019, BMJ, DOI 10.1136/bmj.l294 (streszczenie)
+- > The guideline panel makes a strong recommendation against surgery.
+
+## 13. Sihvonen 2020, Br J Sports Med, DOI 10.1136/bjsports-2020-102813 (streszczenie)
+- > There were no relevant between-group differences in the three patient-reported outcomes
+
+## Tło (nie w poradniku)
+Wartolowska 2014, BMJ, DOI 10.1136/bmj.g3253: w 27 z 53 badań (51%) operacja nie różniła się od placebo, w 26 (49%) była lepsza, zwykle niewiele. Nie wolno więc pisać, że wszystkie operacje to placebo.

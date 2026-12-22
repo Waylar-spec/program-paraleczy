@@ -2,16 +2,18 @@
 export default {
   slug: "kifoza",
   tytul: "Zaokrąglone plecy i głowa z przodu",
-  wstep: "Co mówią badania, co naprawdę działa i co możesz robić na co dzień.",
+  wstep: "Twoje plecy potrafią się zmieniać. Zobacz, co im pomaga i od czego zacząć.",
   rysunek: true,
   strony: [
     [
       { h: "W skrócie" },
       { kroki: [
         ["Kifoza jest normalna", "Każdy ma wygięte plecy na wysokości klatki piersiowej. Różnimy się tylko tym, jak mocno."],
-        ["Postaw na wzmacnianie", "Silne plecy i łopatki mogą dać więcej niż samo rozciąganie."],
+        ["Ciało się uczy", "Postawę ustawia układ nerwowy, a on uczy się przez całe życie."],
+        ["Postaw na wzmacnianie", "Silne plecy i łopatki to najlepszy kierunek."],
         ["Liczy się regularność", "W badaniu nawet 2 minuty ćwiczeń dziennie zmniejszyły ból karku i barków."],
       ] },
+      { sytuacja: "Zrób to dziś", rady: ["Zrób 10 razy ściągnięcie łopatek, powoli.", "Podnieś telefon na wysokość oczu.", "Weź 5 spokojnych oddechów z długim wydechem."] },
     ],
     [
       { h: "Z wiekiem plecy zwykle się zaokrąglają" },
@@ -21,10 +23,10 @@ export default {
     ],
     [
       { h: "Czy taka postawa boli?" },
-      { p: "Czasem idzie w parze z bólem, ale nie zawsze." },
+      { p: "Wiele osób z zaokrąglonymi plecami nic nie boli. Kształt pleców to nie wyrok." },
       { liczba: "5°", opis: "o tyle bardziej wysuniętą głowę mieli średnio **dorośli** z bólem szyi niż dorośli bez bólu." },
       { p: "U **nastolatków** takiej różnicy nie znaleziono." },
-      { p: "Badania pokazują związek, ale nie dowodzą, że to postawa powoduje ból. Wiele osób z zaokrąglonymi plecami nic nie boli." },
+      { p: "To mała różnica i nie dowodzi, że postawa powoduje ból. Dobra wiadomość: na ból można wpływać, nawet gdy kształt pleców zostaje podobny." },
       { uwaga: "Przegląd 15 badań. Źródło 2." },
     ],
     [
@@ -36,10 +38,10 @@ export default {
     ],
     [
       { h: "Czy plecy się wyprostują?" },
-      { p: "Trochę tak. Nie obiecuję cudów, bo badania ich nie pokazują." },
+      { p: "Mogą się wyprostować, także po 60. roku życia. Sprawdzono to w badaniu." },
       { liczba: "3°", opis: "o tyle mniejszą kifozę mieli po pół roku ćwiczący niż osoby bez ćwiczeń." },
       { p: "Brały w tym udział osoby po 60. roku życia z dużą kifozą, średnio 57°. Ćwiczyły godzinę, 3 razy w tygodniu. Były też bardziej zadowolone ze swojego wyglądu." },
-      { wniosek: "Celem nie jest idealna linia na zdjęciu. Celem są plecy, które mają siłę, ruszają się i mniej bolą." },
+      { wniosek: "Nie musisz mieć pleców jak od linijki. Celem są plecy silne, ruchome i spokojne." },
       { uwaga: "Źródło 4. Przegląd 10 badań (źródło 5) też wskazuje, że wzmacnianie może dawać więcej niż rozciąganie." },
     ],
     [
@@ -74,7 +76,7 @@ export default {
       { sytuacja: "Kładziesz się spać", rady: ["Na boku: poduszka wypełnia miejsce między barkiem a głową.", "Na plecach: niższa poduszka, żeby broda nie szła do klatki."] },
       { sytuacja: "Trenujesz na siłowni", rady: ["Na każde ćwiczenie pchania zrób co najmniej jedno przyciągania.", "Zacznij od lżejszego ciężaru i pełnego ruchu."] },
       { sytuacja: "Masz stresujący dzień", rady: ["Zrób 5 spokojnych oddechów z długim wydechem.", "Opuść barki i rozluźnij szczękę."] },
-      { uwaga: "To wskazówki praktyczne. Dowody na same przerwy w pracy są słabe (źródło 7), więc zostaw to, co Tobie pomaga." },
+      { uwaga: "To wskazówki praktyczne. Przerwy w pracy są wciąż słabo zbadane (źródło 7), więc zostaw to, co Tobie pomaga." },
     ],
     [
       { h: "Twój program krok po kroku" },
@@ -83,8 +85,8 @@ export default {
       { bol: true },
     ],
     [
-      { h: "Dlaczego samo prostowanie się nie wystarcza" },
-      { neuro: ["Napięcie mięśni ustawia układ nerwowy. Po urazie, przy bliźnie albo przeciążeniu potrafi trzymać ochronę dłużej, niż trzeba, czasem w zupełnie innym miejscu.", "Na wizycie szukam takich miejsc metodą **P-DTR** i wyciszam niepotrzebną ochronę.", "Ćwiczenia utrwalają zmianę. Dlatego łączę jedno z drugim."] },
+      { h: "Postawę ustawia układ nerwowy" },
+      { neuro: ["Napięcie mięśni to ochrona. Po urazie, przy bliźnie albo przeciążeniu układ nerwowy potrafi trzymać ją dłużej, niż trzeba. Nie trzeba więc pilnować się na siłę.", "Na wizycie szukam takich miejsc metodą **P-DTR** i wyciszam niepotrzebną ochronę.", "Ćwiczenia utrwalają zmianę. Dlatego łączę jedno z drugim."] },
       { alarm: "Zgłoś się pilnie do lekarza, jeśli pojawi się:", objawy: ["nagły, silny ból pleców po upadku albo przy osteoporozie", "narastające osłabienie lub drętwienie rąk albo nóg", "chwiejny chód, kłopot z oddawaniem moczu lub stolca", "gorączka, niewyjaśnione chudnięcie, ból budzący w nocy", "duszność albo ból w klatce piersiowej"] },
       { uwaga: "Masz osteoporozę albo wyraźnie ubyło Ci wzrostu? Powiedz mi o tym, zanim zaczniesz ćwiczyć." },
     ],

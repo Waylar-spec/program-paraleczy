@@ -24,3 +24,6 @@ Tydzień, liczba powtórzeń, technika ślizgu na siedząco, „Co robić, gdy�
 
 ## Nie udało się odczytać
 Strona NICE NG59 odrzuca automatyczne pobieranie (403). Zalecenia oparto na przeglądach wytycznych i adaptacji NG59.
+
+## Pokazane od dobrej strony
+61% bez operacji = 100 minus 39% (Peul 2007).

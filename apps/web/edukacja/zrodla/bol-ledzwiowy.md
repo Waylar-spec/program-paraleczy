@@ -20,3 +20,8 @@ Tydzień i tempo dodawania minut, mini-zestaw i liczba powtórzeń, „Co robić
 
 ## Nie udało się odczytać
 Strona NICE NG59 odrzuca automatyczne pobieranie (403). Nie obchodzono tego i nie przypisano NICE żadnego zdania w tym poradniku.
+
+## 11. French 2006, Cochrane, DOI 10.1002/14651858.cd004750.pub2 (streszczenie)
+- > heat wrap therapy significantly reduced pain after five days (weighted mean difference (WMD) 1.06, 95% CI 0.68 to 1.45, scale range 0 to 5) compared to oral placebo.
+- > the addition of exercise further reduces pain and improves function
+- Uwagi: dowody ograniczone, 258 i 100 osób, ból świeży i podostry. Czas grzania praktyczny.
