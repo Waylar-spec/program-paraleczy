@@ -134,7 +134,7 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
 
   const groups = groupConsecutive(items)
   const minutes = estimateMinutes(items)
-  const photo = photoExercise(items.map(exOf))
+  const photo = photoExercise(program.name, items.map(exOf))
   const areas = [...new Set(items.map((i) => exOf(i)?.body_part?.trim()).filter((b): b is string => !!b))]
   const hasBar = guidedItems.length > 0 || !!soloUndone
 

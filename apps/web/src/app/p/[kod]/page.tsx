@@ -81,7 +81,7 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
       }),
       doneIds: items.filter((i) => doneIds.has(i.id)).map((i) => i.id),
       minutes: estimateMinutes(items),
-      photo: photoExercise(items.map(exOf)),
+      photo: photoExercise(p.name, items.map(exOf)),
     }
   })
 
