@@ -261,16 +261,8 @@ html:has(.clinician-dark) {
   font-family: var(--font-outfit), var(--font-dmsans), system-ui, sans-serif;
 }
 
-/* Wejście logo przed treningiem: logo wyskakuje, błyska pierścień, całość się rozpływa. */
-@keyframes pl-splash-out { 0%, 70% { opacity: 1 } 100% { opacity: 0; visibility: hidden } }
-@keyframes pl-logo-in { 0% { opacity: 0; transform: scale(.55) rotate(-8deg) } 55% { opacity: 1; transform: scale(1.06) rotate(0) } 100% { transform: scale(1) } }
 @keyframes pl-ring { 0% { opacity: .55; transform: scale(.6) } 100% { opacity: 0; transform: scale(2.4) } }
-@keyframes pl-word-in { 0% { opacity: 0; transform: translateY(8px); letter-spacing: .3em } 100% { opacity: 1; transform: none; letter-spacing: -.01em } }
 @keyframes pl-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
-.pl-splash { animation: pl-splash-out 1.5s ease-in forwards; }
-.pl-logo-in { animation: pl-logo-in .7s cubic-bezier(.2,.9,.3,1.2) both; }
-.pl-ring { animation: pl-ring 1.1s ease-out both; }
-.pl-word-in { animation: pl-word-in .6s .25s ease-out both; }
 .pl-float { animation: pl-float 3.2s ease-in-out infinite; }
 /* Ekran ładowania: pierścienie w pętli + oddychające logo; wejście opóźnione, żeby nie migało. */
 @keyframes pl-fade-in { from { opacity: 0 } to { opacity: 1 } }
@@ -279,8 +271,7 @@ html:has(.clinician-dark) {
 .pl-ring-loop { animation: pl-ring 1.4s ease-out infinite; }
 .pl-breathe { animation: pl-breathe 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .pl-splash { animation-duration: .01s; }
-  .pl-logo-in, .pl-ring, .pl-word-in, .pl-float, .pl-ring-loop, .pl-breathe { animation: none; }
+  .pl-float, .pl-ring-loop, .pl-breathe { animation: none; }
   .pl-loader-in { animation-duration: .01s; }
 }
 

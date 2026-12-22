@@ -9,7 +9,8 @@ import { VasPainModal } from "./VasPainModal"
 import { voiceUrlOf } from "./VoiceCueButton"
 import { LoopMedia, stillOf } from "./player/LoopMedia"
 import { ExerciseCarousel, type ActiveCardView, type CarouselItem } from "./player/ExerciseCarousel"
-import { PlayerIntro } from "./player/PlayerIntro"
+import { playerAudio, playerAudioReady } from "./player/quickStart"
+import { SettingSwitch } from "./player/SettingSwitch"
 import { PlayerFinish } from "./player/PlayerFinish"
 import { EasierPhaseRequest } from "./EasierPhaseRequest"
 import { SessionFeedbackForm } from "@/components/feedback/SessionFeedbackForm"
@@ -139,14 +140,6 @@ function buildSteps(items: PlayerItem[], auto: boolean, voice: boolean): Step[] 
   return steps
 }
 
-function estimateTotalSec(steps: Step[], voice: boolean) {
-  return steps.reduce((sum, s) => {
-    const d = stepDur(s, voice)
-    if (d !== null) return sum + d
-    return sum + (s.kind === "work" && s.mode === "reps" ? s.est : 0)
-  }, 0)
-}
-
 /** "3 serie · 10 powt." — what the clinician prescribed, in words. */
 function doseOf(item: PlayerItem) {
   const sets = Math.max(1, item.sets ?? 1)
@@ -191,11 +184,7 @@ const TONES: readonly SystemSound[] = ["chime", "koniec-sesji"]
 /** Plain <audio> elements rather than Web Audio: they ignore the iPhone's
  * silent switch the same way a video does, and need no CORS for the cue CDN.
  * iOS only lets an element play from code once it has played inside a tap, so
- * the Start button "unlocks" both players — with a clip of silence, so a slow
- * phone can never blurt out a real sound over the welcome. One player for the
- * short system sounds, one for the spoken instructions. */
-const SILENCE = "/audio/system/cisza.mp3"
-
+ * the button that opens the player unlocks both (see player/quickStart.ts). */
 function useSounds(voiceAtMount: boolean) {
   const ref = useRef<{ sfx: HTMLAudioElement; cue: HTMLAudioElement; cache: HTMLAudioElement[] } | null>(null)
   /** The voice only. */
@@ -213,23 +202,9 @@ function useSounds(voiceAtMount: boolean) {
         a.preload = "auto"
         return a
       })
-      const sfx = new Audio()
-      const cue = new Audio()
-      sfx.preload = cue.preload = "auto"
-      ref.current = { sfx, cue, cache }
+      ref.current = { ...playerAudio(), cache }
     }
     return ref.current
-  }
-
-  const unlock = async () => {
-    const { sfx, cue } = get()
-    await Promise.race([
-      Promise.all([sfx, cue].map(async (a) => {
-        a.src = SILENCE
-        try { await a.play() } catch { /* unlock is best-effort */ }
-      })),
-      new Promise((r) => setTimeout(r, 1500)),
-    ])
   }
 
   const play = (name: SystemSound) => {
@@ -308,7 +283,7 @@ function useSounds(voiceAtMount: boolean) {
 
   const voiceOn = () => enabledRef.current
 
-  return { unlock, play, playCue, stopCue, pause, resume, setEnabled, voiceOn, cueLeft, expectCue }
+  return { play, playCue, stopCue, pause, resume, setEnabled, voiceOn, cueLeft, expectCue }
 }
 
 // ─── Player ───────────────────────────────────────────────────────────────────
@@ -325,33 +300,27 @@ interface Props {
   easier?: { patientProtocolId: string; firstPhase: boolean; pendingSince: string | null } | null
 }
 
-type Phase = "intro" | "running" | "finished"
+type Phase = "running" | "finished"
 
 export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, easier }: Props) {
   // The player only ever mounts after a tap, so localStorage is safe to read here.
   const [autoTempo, setAutoTempo] = useState(() => {
     try { return localStorage.getItem(AUTO_KEY) !== "0" } catch { return true }
   })
-  const toggleAutoTempo = () => {
-    const next = !autoTempo
-    setAutoTempo(next)
-    try { localStorage.setItem(AUTO_KEY, next ? "1" : "0") } catch { /* only a preference */ }
-  }
   const [voiceOn, setVoiceOn] = useState(() => {
     try { return localStorage.getItem(VOICE_KEY) !== "0" } catch { return true }
   })
   /** The voice setting the session started with: switching it mid-session must
    * not reshuffle the steps under the patient. */
-  const [plannedVoice, setPlannedVoice] = useState(voiceOn)
+  const [plannedVoice] = useState(voiceOn)
   const steps = useMemo(() => buildSteps(items, autoTempo, plannedVoice), [items, autoTempo, plannedVoice])
-  const totalEstimate = useMemo(() => estimateTotalSec(steps, plannedVoice), [steps, plannedVoice])
   const sounds = useSounds(voiceOn)
   // Read through a ref: the parent passes a fresh callback on every render,
   // and the tick effect would otherwise restart (and drop time) each time.
   const onDoneRef = useRef(onExerciseDone)
   useEffect(() => { onDoneRef.current = onExerciseDone }, [onExerciseDone])
 
-  const [phase, setPhase] = useState<Phase>("intro")
+  const [phase, setPhase] = useState<Phase>("running")
   const [stepIdx, setStepIdx] = useState(0)
   const [elapsed, setElapsed] = useState(0)
   const [playing, setPlaying] = useState(true)
@@ -362,8 +331,6 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   const [showFeedback, setShowFeedback] = useState(false)
   /** Mirrors pendingFinalRef for rendering. */
   const [hasPendingFinal, setHasPendingFinal] = useState(false)
-  /** Audio unlock on the start tap can take up to 1.5 s. */
-  const [starting, setStarting] = useState(false)
   /** The pain answer, echoed on the summary once given. */
   const [painGiven, setPainGiven] = useState<number | null>(null)
   /** Seconds actually spent training (pauses excluded), for the summary. */
@@ -372,7 +339,6 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   /** A sheet paused the session; closing it resumes only if it was playing. */
   const resumeAfterSheetRef = useRef(false)
   const landscape = useIsLandscape()
-  const startedRef = useRef(false)
 
   // The clock lives in refs so the 200 ms tick never has to re-subscribe.
   const stepIdxRef = useRef(0)
@@ -556,16 +522,13 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   }, [phase, steps, goTo])
 
   // ── Controls ──
-  const start = async () => {
-    if (startedRef.current) return
-    startedRef.current = true
-    setStarting(true)
-    await sounds.unlock()
-    setPhase("running")
-    playingRef.current = true
-    setPlaying(true)
-    goTo(0, false)
-  }
+  // Trening rusza od razu po otwarciu: kliknięcie, które go otworzyło, odblokowało też dźwięk.
+  useEffect(() => {
+    let alive = true
+    playerAudioReady().then(() => { if (alive) goTo(0, false) })
+    return () => { alive = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const togglePlay = () => {
     const next = !playingRef.current
@@ -576,12 +539,24 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     else sounds.pause()
   }
 
+  const toggleAutoTempo = () => {
+    const next = !autoTempo
+    setAutoTempo(next)
+    // Zmiana w trakcie serii: zegar tej serii rusza od nowa, żeby nie skończyła się od razu.
+    const s = steps[stepIdxRef.current]
+    if (s?.kind === "work" && s.mode === "reps") {
+      delete prepDurRef.current[stepIdxRef.current]
+      elapsedRef.current = 0
+      setElapsed(0)
+    }
+    try { localStorage.setItem(AUTO_KEY, next ? "1" : "0") } catch { /* only a preference */ }
+  }
+
   const toggleVoice = () => {
     const next = !voiceOn
     setVoiceOn(next)
     sounds.setEnabled(next)
     try { localStorage.setItem(VOICE_KEY, next ? "1" : "0") } catch { /* only a preference */ }
-    if (phase === "intro") { setPlannedVoice(next); return }
     // Switching back on should be audible straight away.
     if (next && step?.kind === "talk" && playingRef.current) sounds.playCue(TALK[step.talk].url)
     if (next && (step?.kind === "prep" || (step?.kind === "work" && step.set === 1)) && playingRef.current) sounds.playCue(ex ? voiceUrlOf(ex) : null)
@@ -679,23 +654,6 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
 
 
   const doneCount = doneIds.length + (hasPendingFinal ? 1 : 0)
-
-  // ═══ Intro ═══
-  if (phase === "intro") {
-    return (
-      <PlayerIntro
-        rows={exerciseCards.map((c) => ({ id: c.id, name: c.name, still: c.still, dose: c.idleLabel }))}
-        minutes={Math.max(1, Math.round(totalEstimate / 60))}
-        starting={starting}
-        autoTempo={autoTempo}
-        onToggleAutoTempo={toggleAutoTempo}
-        voiceOn={voiceOn}
-        onToggleVoice={toggleVoice}
-        onStart={start}
-        onClose={onClose}
-      />
-    )
-  }
 
   // ═══ Finished ═══
   if (phase === "finished") {
@@ -1022,6 +980,16 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
             <p className="mt-3 text-[14.5px] leading-[1.45] whitespace-pre-line" style={{ color: P.text2 }}>
               {ex?.description?.trim() || "Opis tego ćwiczenia pojawi się wkrótce. Na razie kieruj się nagraniem i przerwij, jeśli poczujesz ostry ból."}
             </p>
+            <div className="mt-5 border-t border-white/10 pt-4">
+              <SettingSwitch
+                title="Sam przechodź dalej"
+                text={autoTempo
+                  ? "Kolejne serie i ćwiczenia włączają się same."
+                  : "Po każdej serii klikasz „Seria zrobiona”."}
+                on={autoTempo}
+                onToggle={toggleAutoTempo}
+              />
+            </div>
           </div>
         </Sheet>
       )}

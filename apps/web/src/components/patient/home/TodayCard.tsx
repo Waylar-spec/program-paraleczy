@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useRef, useState } from "react"
 import { Check, ChevronLeft, ChevronRight, Dumbbell, Play } from "lucide-react"
+import { clearQuickStart, requestQuickStart } from "../player/quickStart"
 import { Ring } from "./Ring"
 import { HOME, exercisesWord, plural } from "./format"
 
@@ -178,53 +179,63 @@ function ProgramCard({ kod, p }: { kod: string; p: TodayProgram }) {
 
   return (
     <div className="overflow-hidden rounded-[26px]" style={{ background: HOME.card }}>
-      <div className="flex items-center gap-4 p-5 pb-4">
-        <Ring size={64} stroke={5} progress={p.total ? done / p.total : 0} color={allDone ? HOME.success : HOME.accent}>
-          <span className="text-[15px] font-semibold tabular-nums text-white">
-            {done}
-            <span style={{ color: HOME.text3 }}>/{p.total}</span>
-          </span>
-        </Ring>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: HOME.text3 }}>
-            {p.subtitle ?? "Dziś"}
-          </p>
-          <h2 className="mt-1 line-clamp-2 text-[17px] font-semibold leading-tight tracking-[-0.02em] text-white">{p.name}</h2>
-          <p className="mt-1 text-[13px]" style={{ color: HOME.text2 }}>
-            {allDone
-              ? "Wszystko zrobione — do jutra!"
-              : done === 0
-                ? `${p.total} ${exercisesWord(p.total)} na dziś`
-                : `Zostało ${left} ${exercisesWord(left)}`}
-          </p>
+      <Link
+        href={`/p/${kod}/program/${p.id}`}
+        prefetch={false}
+        onClick={clearQuickStart}
+        className="block transition-colors hover:bg-white/[0.03]"
+      >
+        <div className="flex items-center gap-4 p-5 pb-4">
+          <Ring size={64} stroke={5} progress={p.total ? done / p.total : 0} color={allDone ? HOME.success : HOME.accent}>
+            <span className="text-[15px] font-semibold tabular-nums text-white">
+              {done}
+              <span style={{ color: HOME.text3 }}>/{p.total}</span>
+            </span>
+          </Ring>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: HOME.text3 }}>
+              {p.subtitle ?? "Dziś"}
+            </p>
+            <h2 className="mt-1 line-clamp-2 text-[17px] font-semibold leading-tight tracking-[-0.02em] text-white">{p.name}</h2>
+            <p className="mt-1 text-[13px]" style={{ color: HOME.text2 }}>
+              {allDone
+                ? "Wszystko zrobione — do jutra!"
+                : done === 0
+                  ? `${p.total} ${exercisesWord(p.total)} na dziś`
+                  : `Zostało ${left} ${exercisesWord(left)}`}
+            </p>
+          </div>
+          {allDone ? (
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4ADE80]/15">
+              <Check size={15} color={HOME.success} strokeWidth={3} />
+            </span>
+          ) : (
+            <ChevronRight size={18} color={HOME.text3} className="shrink-0" aria-hidden />
+          )}
         </div>
-        {allDone && (
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4ADE80]/15">
-            <Check size={15} color={HOME.success} strokeWidth={3} />
-          </span>
-        )}
-      </div>
 
-      {p.thumbnails.length > 0 && (
-        <div className="flex gap-2 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {p.thumbnails.map((t, i) => (
-            // eslint-disable-next-line @next/next/no-img-element -- miniatury z różnych hostów (Supabase/CDN mediów)
-            <img
-              key={i}
-              src={t.url}
-              alt={t.name}
-              loading="lazy"
-              className="h-16 w-16 shrink-0 rounded-xl object-cover"
-              style={{ background: HOME.cardSoft }}
-            />
-          ))}
-        </div>
-      )}
+        {p.thumbnails.length > 0 && (
+          <div className="flex gap-2 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {p.thumbnails.map((t, i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- miniatury z różnych hostów (Supabase/CDN mediów)
+              <img
+                key={i}
+                src={t.url}
+                alt={t.name}
+                loading="lazy"
+                className="h-16 w-16 shrink-0 rounded-xl object-cover"
+                style={{ background: HOME.cardSoft }}
+              />
+            ))}
+          </div>
+        )}
+      </Link>
 
       <div className="p-4 pt-0">
         <Link
           href={`/p/${kod}/program/${p.id}`}
           prefetch={false}
+          onClick={() => (allDone ? clearQuickStart() : requestQuickStart(p.id))}
           className="flex h-12 items-center justify-center gap-2 rounded-full text-[15px] font-semibold text-white transition-transform active:scale-[0.98]"
           style={{ background: allDone ? HOME.cardSoft : HOME.accent }}
         >

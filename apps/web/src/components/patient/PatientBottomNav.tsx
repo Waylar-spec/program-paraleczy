@@ -1,6 +1,6 @@
 "use client"
 
-import { House, MessageCircle, CalendarDays, Phone, Pill } from "lucide-react"
+import { BookOpen, House, MessageCircle, CalendarDays, Phone, Pill } from "lucide-react"
 import { useParams, usePathname } from "next/navigation"
 import Link from "next/link"
 
@@ -18,9 +18,10 @@ export function PatientBottomNav() {
 
   const items = [
     { href: `/p/${kod}`, icon: House, label: "Start", exact: true },
+    { href: `/p/${kod}/edukacja`, icon: BookOpen, label: "Edukacja", exact: false },
     { href: `/p/${kod}/suplementy`, icon: Pill, label: "Suplementy", exact: false },
     { href: `/p/${kod}/czat`, icon: MessageCircle, label: "Czat", exact: false },
-    { href: `/p/${kod}/wizyta`, icon: CalendarDays, label: "Umów wizytę", exact: false, highlight: true },
+    { href: `/p/${kod}/wizyta`, icon: CalendarDays, label: "Umów wizytę", short: "Wizyta", exact: false, highlight: true },
   ]
 
   return (
@@ -34,7 +35,7 @@ export function PatientBottomNav() {
         </p>
         <p className="mt-0.5 text-[12px] text-[#8a8a8a]">Twoja rehabilitacja</p>
       </div>
-      {items.map(({ href, icon: Icon, label, exact, highlight }) => {
+      {items.map(({ href, icon: Icon, label, short, exact, highlight }) => {
         const isActive = exact ? pathname === href : pathname.startsWith(href)
         return (
           <Link
@@ -48,7 +49,10 @@ export function PatientBottomNav() {
             style={isActive ? { color: ACCENT } : undefined}
           >
             <Icon size={20} strokeWidth={isActive ? 2.4 : 2} />
-            <span className={`text-[11px] lg:text-[14px] ${isActive || highlight ? "font-semibold" : "font-medium"}`}>{label}</span>
+            {/* Sześć pozycji na wąskim telefonie: krótsza etykieta, pełna w menu bocznym */}
+            <span className={`text-[10.5px] lg:text-[14px] ${isActive || highlight ? "font-semibold" : "font-medium"}`}>
+              {short ? <><span className="lg:hidden">{short}</span><span className="hidden lg:inline">{label}</span></> : label}
+            </span>
           </Link>
         )
       })}
@@ -57,7 +61,7 @@ export function PatientBottomNav() {
         className="flex flex-1 flex-col items-center justify-center gap-0.5 text-[#8a8a8a] transition-colors hover:bg-white/[0.04] lg:mt-auto lg:flex-none lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-3 lg:py-2.5"
       >
         <Phone size={20} />
-        <span className="text-[11px] font-medium lg:text-[14px]">Zadzwoń</span>
+        <span className="text-[10.5px] font-medium lg:text-[14px]">Zadzwoń</span>
       </a>
     </nav>
   )

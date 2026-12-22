@@ -5,7 +5,7 @@ import { useParams, usePathname } from "next/navigation"
 const DARK_BG = "#0d0f1a"
 
 /**
- * Tło portalu pacjenta. Ekran startowy i ekran programu są ciemne (Fizjofy),
+ * Tło portalu pacjenta. Start, program, rehabilitacja i edukacja są ciemne (Fizjofy),
  * pozostałe (czat, suplementy, wizyta, kwestionariusze) zostają jasne.
  * Bez tego pasek pb-16 pod ciemną stroną prześwitywał na szaro nad nawigacją,
  * a przewinięcie poza treść pokazywało jasne tło.
@@ -14,7 +14,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
   const params = useParams()
   const pathname = usePathname()
   const base = `/p/${params?.kod as string}`
-  const dark = pathname === base || pathname.startsWith(`${base}/program`)
+  const dark = pathname === base || ["program", "rehabilitacja", "edukacja"].some((s) => pathname.startsWith(`${base}/${s}`))
 
   return (
     <div

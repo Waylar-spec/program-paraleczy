@@ -5,11 +5,12 @@
 // glass back button, kicker + big title + subtitle, a compact routine list,
 // and a white "start" pill pinned at the bottom.
 
-import { useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Check, ChevronRight, Play } from "lucide-react"
 import { toast } from "sonner"
 import { logExercise } from "@/lib/actions/patient-portal"
 import { WorkoutPlayer, isGuidedExercise } from "./WorkoutPlayer"
+import { clearQuickStart, unlockPlayerAudio, wantsQuickStart } from "./player/quickStart"
 import { PhaseHelp } from "./session/PhaseHelp"
 import { ExerciseSession } from "./session/ExerciseSession"
 import { ExerciseRow } from "./session/ExerciseRow"
@@ -33,8 +34,6 @@ interface Props {
 
 export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easier }: Props) {
   const [done, setDone] = useState<Set<string>>(new Set(doneTodayIds))
-  const [active, setActive] = useState<ExerciseItem | null>(null)
-  const [guided, setGuided] = useState<ExerciseItem[] | null>(null)
   const listScroll = useRef(0)
   const scrolled = useScrolledPast(270)
 
@@ -45,6 +44,12 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
   const guidedUndone = guidedItems.filter((i) => !done.has(i.id))
   // Oddechówki, marsz i porady nie wchodzą do treningu prowadzonego — po nim prowadzimy do nich osobno.
   const soloUndone = items.find((i) => !isGuidedExercise(i) && !done.has(i.id)) ?? null
+
+  // „Ćwicz teraz" na ekranie startowym otwiera program od razu w treningu.
+  const [quick] = useState(() => wantsQuickStart(program.id))
+  useEffect(clearQuickStart, [])
+  const [guided, setGuided] = useState<ExerciseItem[] | null>(quick && guidedUndone.length > 0 ? guidedUndone : null)
+  const [active, setActive] = useState<ExerciseItem | null>(quick && guidedUndone.length === 0 ? soloUndone : null)
 
   // Exercise and list are separate "pages" of one route: start each exercise
   // at the top, and come back to where the patient was in the list.
@@ -59,6 +64,7 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
   }
 
   function startGuided(list: ExerciseItem[]) {
+    unlockPlayerAudio()
     if (!active && !guided) listScroll.current = window.scrollY
     setActive(null)
     setGuided(list)

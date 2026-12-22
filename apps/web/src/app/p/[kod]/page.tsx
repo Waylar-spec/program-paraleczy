@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { Brain, ChevronRight, ClipboardList } from "lucide-react"
+import { ChevronRight, ClipboardList } from "lucide-react"
 import { getPatientByCode, getPatientPrograms, getPatientProtocolsForPortal } from "@/lib/actions/patient-portal"
 import { getPatientSurveysForPortal } from "@/lib/actions/surveys"
 import { SurveyPopup } from "@/components/patient/SurveyPopup"
@@ -19,6 +19,8 @@ import {
 import { getProgressLogs } from "@/components/patient/home/get-progress-logs"
 import { HomeHeader } from "@/components/patient/home/HomeHeader"
 import { TodayCard, type TodayProgram } from "@/components/patient/home/TodayCard"
+import { MaterialsCard } from "@/components/patient/home/MaterialsCard"
+import { METHOD, materialsOf } from "@/components/patient/home/materials"
 import { WeekCard } from "@/components/patient/home/WeekCard"
 import { StreakCard } from "@/components/patient/home/StreakCard"
 import { PainCard } from "@/components/patient/home/PainCard"
@@ -147,6 +149,11 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
             {/* Ankiety do wypełnienia są pilne → zaraz pod planem dnia */}
             {pendingSurveys.length > 0 && surveysCard}
 
+            <section className="pt-4 lg:pt-2">
+              <SectionTitle>Do poczytania</SectionTitle>
+              <MaterialsCard materials={[...materialsOf(active), METHOD]} />
+            </section>
+
             {patientProtocols.length > 0 && (
               <section className="pt-4 lg:pt-2">
                 <SectionTitle>Twoja droga rehabilitacji</SectionTitle>
@@ -182,7 +189,6 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
             {(hasPlan || activeDays.size > 0) && <StreakCard streak={streak} weeks={calendar} />}
             {(hasPlan || pain.length > 0) && <PainCard series={pain} trend={trend} today={today} kod={kod} />}
             {pendingSurveys.length === 0 && surveysCard}
-            <MethodCard />
           </aside>
         </div>
       </div>
@@ -228,32 +234,5 @@ function SurveysCard({ kod, pending }: { kod: string; pending: number }) {
       </span>
       <ChevronRight size={18} color={HOME.text3} className="shrink-0" />
     </Link>
-  )
-}
-
-const METHOD_PDF =
-  "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/jak-pracuje.pdf"
-
-/** Stała karta dla każdego pacjenta: jak działa P-DTR i po co są ćwiczenia (źródło: apps/web/edukacja/teksty.mjs). */
-function MethodCard() {
-  return (
-    <a
-      href={METHOD_PDF}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex items-center gap-3 rounded-[22px] p-4 transition-colors hover:bg-white/[0.04]"
-      style={{ background: HOME.card }}
-    >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={{ background: "rgba(45,106,224,0.15)" }}>
-        <Brain size={18} color={HOME.accent} />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold text-white">Jak pracuję — i dlaczego to działa</span>
-        <span className="mt-0.5 block text-[13px]" style={{ color: HOME.text2 }}>
-          Metoda P-DTR, układ nerwowy i po co są ćwiczenia · 3 min czytania
-        </span>
-      </span>
-      <ChevronRight size={18} color={HOME.text3} className="shrink-0" />
-    </a>
   )
 }
