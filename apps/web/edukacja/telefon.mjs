@@ -1,14 +1,11 @@
 // Poradniki pacjenta w układzie na telefon: strona ma szerokość ekranu (390 px), tekst 17 px,
 // jedna myśl na stronę, wysokość strony dopasowana do treści. Wymaga Chrome (różne rozmiary stron w jednym PDF).
 //   node edukacja/telefon.mjs [slug ...]     -> ../../PDF/edukacja-telefon/<slug>.pdf
-// Treść: PORADNIKI niżej, każdy w osobnym pliku. Liczby tylko z przeczytanych źródeł, z podanym źródłem na końcu.
+// Treść: telefon-<slug>.mjs, jeden plik na poradnik. Liczby tylko z przeczytanych źródeł, z podanym źródłem na końcu.
 import { execFile } from "node:child_process"
 import { promisify } from "node:util"
-import { mkdirSync, writeFileSync, readFileSync } from "node:fs"
+import { mkdirSync, writeFileSync, readFileSync, readdirSync } from "node:fs"
 import { fileURLToPath } from "node:url"
-import kifoza from "./telefon-kifoza.mjs"
-
-const PORADNIKI = [kifoza]
 const OUT = fileURLToPath(new URL("../../../PDF/edukacja-telefon/", import.meta.url))
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 const plik = (n, typ) => `data:image/${typ};base64,` + readFileSync(fileURLToPath(new URL(`./assets/${n}`, import.meta.url))).toString("base64")
@@ -49,7 +46,7 @@ ${b.dane.map(([n, m, a, z], i) => `<text x="${X(0)}" y="${i * 58 + 17}" class="e
 <p class="klucz"><i class="kr"></i> średnia <i class="pa"></i> typowy zakres</p></figure>`
   },
   tydzien: (b) => `<figure><figcaption>${t(b.tydzien)}</figcaption><table class="tyd"><tr><td></td>${["P", "W", "Ś", "C", "P", "S", "N"].map((d) => `<th>${d}</th>`).join("")}</tr>${b.wiersze.map(([n, dni]) => `<tr><td>${t(n)}</td>${[...dni].map((x) => `<th><i class="${x === "x" ? "on" : ""}"></i></th>`).join("")}</tr>`).join("")}</table></figure>`,
-  os: (b) => { const s = b.os.reduce((a, x) => a + x[1], 0); return `<figure><figcaption>${t(b.tytul)}</figcaption><div class="osc">${b.os.map(([, w], i) => `<u class="f${i}" style="flex:${w}">${w}</u>`).join("")}</div>${b.os.map(([n, , d], i) => `<div class="faza"><i class="f${i}"></i><div><b>${esc(n)}</b>${t(d)}</div></div>`).join("")}<p class="klucz">Razem ${s} tygodnie. O zmianie etapu decyduje fizjoterapeuta.</p></figure>` },
+  os: (b) => { const s = b.os.reduce((a, x) => a + x[1], 0); return `<figure><figcaption>${t(b.tytul)}</figcaption><div class="osc">${b.os.map(([, w], i) => `<u class="f${i}" style="flex:${w}">${w}</u>`).join("")}</div>${b.os.map(([n, , d], i) => `<div class="faza"><i class="f${i}"></i><div><b>${esc(n)}</b>${t(d)}</div></div>`).join("")}<p class="klucz">Razem ${s} ${s % 10 > 1 && s % 10 < 5 && (s < 10 || s > 20) ? "tygodnie" : "tygodni"}. O zmianie etapu decyduje fizjoterapeuta.</p></figure>` },
   cwiczenia: (b) => b.cwiczenia.map(([img, n, ile, d]) => `<div class="cw"><img src="${plik(img, "jpeg")}" alt=""><div><b>${esc(n)}</b><em>${esc(ile)}</em><span>${t(d)}</span></div></div>`).join(""),
   sytuacja: (b) => `<div class="syt"><b>${esc(b.sytuacja)}</b><ul>${b.rady.map((x) => `<li>${t(x)}</li>`).join("")}</ul></div>`,
   bol: () => `<div class="bol"><div class="g"><b>0–2 na 10</b>Bezpiecznie. Ćwicz dalej.</div><div class="y"><b>3–5 na 10</b>W porządku, jeśli do rana wraca do normy.</div><div class="r"><b>Powyżej 5</b>Za dużo. Zmniejsz zakres albo opór i napisz do mnie w aplikacji.</div></div>`,
@@ -102,8 +99,10 @@ document.fonts.ready.then(() => { let css = ""; document.querySelectorAll("secti
 </script></body></html>`
 
 mkdirSync(OUT, { recursive: true })
-const slugi = process.argv.slice(2)
-await Promise.all(PORADNIKI.filter((d) => !slugi.length || slugi.includes(d.slug)).map(async (d) => {
+const TU = fileURLToPath(new URL("./", import.meta.url))
+const slugi = process.argv.length > 2 ? process.argv.slice(2) : readdirSync(TU).map((f) => f.match(/^telefon-(.+)\.mjs$/)?.[1]).filter(Boolean)
+const PORADNIKI = await Promise.all(slugi.map(async (s) => (await import(`./telefon-${s}.mjs`)).default))
+await Promise.all(PORADNIKI.map(async (d) => {
   writeFileSync(`${OUT}${d.slug}.html`, html(d))
   await promisify(execFile)(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", `--print-to-pdf=${OUT}${d.slug}.pdf`, `file://${OUT}${d.slug}.html`])
   console.log("PDF:", `${OUT}${d.slug}.pdf`)
