@@ -4,6 +4,7 @@ import { loadExtraAlerts } from "@/lib/analytics/extra-alerts"
 import { loadTodo } from "@/lib/analytics/todo"
 import { TodoPanel } from "@/components/dashboard/TodoPanel"
 import { getAuthUser } from "@/lib/supabase/server"
+import { InstallApp } from "@/components/app/InstallApp"
 import { KpiRow } from "@/components/dashboard/KpiRow"
 import { AlertList } from "@/components/dashboard/AlertList"
 import { ActivityFeed } from "@/components/dashboard/ActivityFeed"
@@ -33,6 +34,8 @@ export default async function DzisPage() {
         <h1 className="text-[40px] font-semibold leading-[1.05] text-gray-900">Dziś</h1>
         <p className="mt-1.5 text-[16px] text-gray-600 first-letter:uppercase">{dateLabel}</p>
       </div>
+
+      <InstallApp app="panel" />
 
       <KpiRow kpis={data.kpis} sessionsPerWeek={data.config.expectedSessionsPerWeek} />
 

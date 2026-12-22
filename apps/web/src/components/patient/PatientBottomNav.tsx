@@ -8,7 +8,7 @@ const PHONE = "665064377"
 
 /**
  * Nawigacja pacjenta: same słowa, bez ikon. Na telefonie dolny pasek, od lg menu z boku.
- * Wysokość zostaje h-14 — czat liczy na nią w calc(100vh - 3.5rem).
+ * Wysokość to 3.5rem + pasek „home” iPhone'a; czat i --nav w PatientShell liczą tak samo.
  */
 export function PatientBottomNav() {
   const params = useParams()
@@ -27,7 +27,7 @@ export function PatientBottomNav() {
   return (
     <nav
       aria-label="Nawigacja pacjenta"
-      className="fixed inset-x-0 bottom-0 z-30 flex h-14 border-t border-gray-200 bg-white px-1.5 lg:right-auto lg:top-0 lg:h-screen lg:w-60 lg:flex-col lg:gap-1 lg:border-r lg:border-t-0 lg:px-4 lg:py-8"
+      className="fixed inset-x-0 bottom-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-bottom))] border-t border-gray-200 bg-white px-1.5 pb-[env(safe-area-inset-bottom)] lg:right-auto lg:top-0 lg:h-screen lg:w-60 lg:flex-col lg:gap-1 lg:border-r lg:border-t-0 lg:px-4 lg:py-8"
     >
       <Link href={base} prefetch={false} className="mb-8 hidden items-center gap-2.5 px-4 lg:flex">
         <Image src="/logo.png" alt="" width={32} height={32} />

@@ -129,7 +129,7 @@ export const MessageComposer = forwardRef<ComposerHandle, Props>(function Messag
               }
             }}
             placeholder={placeholder}
-            className="block w-full resize-none bg-transparent px-4 py-2.5 text-sm leading-relaxed focus:outline-none"
+            className="block w-full resize-none bg-transparent px-4 py-2.5 text-[16px] leading-relaxed md:text-sm focus:outline-none"
           />
           {toolbar && (
             <div className="flex items-center gap-1 px-2 pb-1.5">

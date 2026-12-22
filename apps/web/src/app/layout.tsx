@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans, Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 
@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   description: "Platforma rehabilitacyjna dla fizjoterapeutów",
   robots: { index: false, follow: false },
 };
+
+// cover = strona sięga pod pasek „home” iPhone'a, a dolne menu samo zostawia na niego miejsce
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#F5F5F7" };
 
 export default function RootLayout({
   children,

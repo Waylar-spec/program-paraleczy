@@ -113,7 +113,7 @@ export function NotesWidget() {
   }
 
   return (
-    <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50">
+    <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-6 z-50">
       {open && (
         <div
           ref={panelRef}

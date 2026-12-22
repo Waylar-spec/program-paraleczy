@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { getPatientByCode, getPatientPrograms, getPatientProtocolsForPortal } from "@/lib/actions/patient-portal"
 import { getPatientSurveysForPortal } from "@/lib/actions/surveys"
+import { InstallApp } from "@/components/app/InstallApp"
 import { SurveyPopup } from "@/components/patient/SurveyPopup"
 import { ProtocolSummary } from "@/components/patient/ProtocolJourney"
 import {
@@ -131,6 +132,8 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
 
           {/* Ankiety do wypełnienia są pilne → zaraz pod planem dnia */}
           {pendingSurveys.length > 0 && <div className="mt-8">{surveys}</div>}
+
+          <InstallApp app="pacjent" className="mt-8" />
 
           <Section title="Do poczytania">
             <div className="max-lg:rounded-[24px] max-lg:bg-white max-lg:px-5 lg:border-y lg:border-gray-200">

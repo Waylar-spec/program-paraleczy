@@ -1,0 +1,17 @@
+{
+  "id": "/dzis",
+  "name": "Para Leczy — panel",
+  "short_name": "PL Panel",
+  "description": "Panel fizjoterapeuty",
+  "lang": "pl",
+  "start_url": "/dzis",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "/app/panel-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app/panel-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app/panel-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

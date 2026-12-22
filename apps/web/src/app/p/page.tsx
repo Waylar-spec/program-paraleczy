@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
+import { OpenRememberedCode } from "@/components/app/RememberCode"
 import { CARD } from "@/components/patient/card"
 import { verifyAccessCode } from "@/lib/actions/patient-portal"
 
@@ -37,6 +38,7 @@ export default function PatientLoginPage() {
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-10">
+      <OpenRememberedCode />
       <div className="flex items-center gap-2.5">
         <Image src="/logo.png" alt="" width={40} height={40} />
         <span className="font-brand text-[22px] font-semibold tracking-[-0.02em] text-gray-900">Para Leczy</span>
