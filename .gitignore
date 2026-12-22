@@ -6,3 +6,5 @@ dist/
 drizzle/
 *.tsbuildinfo
 seed-surveys*.mjs
+# generowane: protocols-v2/build-guides.mjs, wersje dla pacjentów są w Supabase Storage
+PDF/przewodniki-v2/

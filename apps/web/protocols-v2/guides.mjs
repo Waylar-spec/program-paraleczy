@@ -74,7 +74,120 @@ export const REGION = {
   },
 }
 
+// Bóle po operacji: brak bólu NIE oznacza, że można przyspieszać.
+const BOL_PO_OPERACJI = [
+  ["0–3 / 10 · w porządku", "Ćwicz dalej zgodnie z planem. Brak bólu nie znaczy, że tkanka już się zrosła, więc nie przyspieszaj."],
+  ["4–5 / 10 · zwolnij", "Zmniejsz zakres i liczbę powtórzeń. Jeśli ból nie wróci do normy do rana, napisz do mnie."],
+  ["powyżej 5 / 10 · przerwij", "Odpuść ćwiczenia tego dnia i zgłoś to w aplikacji."],
+]
+const ALARM_BARK = [
+  "gorączka, wyciek lub narastające zaczerwienienie rany",
+  "silny ból, który nie słabnie po lekach",
+  "drętwienie lub osłabienie ręki, które nie mija po ustąpieniu znieczulenia",
+  "nagły ból lub „strzał” w barku po szarpnięciu albo upadku",
+  "obrzęk i ból łydki albo całej ręki; przy duszności lub bólu w klatce dzwoń pod 112",
+]
+
 export const GUIDES = [
+  // ── PO OPERACJI (własne zasady bólu, tabela ograniczeń i lista potrzebnych rzeczy) ──
+  {
+    match: "Szycie Stożka Rotatorów",
+    region: "bark",
+    prom: "spadi",
+    pdfs: [],
+    about:
+      "Podczas operacji zerwane ścięgno zostało przymocowane do kości ramiennej, zwykle na małych kotwicach. Kotwice trzymają je na miejscu, ale ścięgno musi jeszcze przyrosnąć, a to trwa miesiące. Dlatego najpierw je chronimy, potem odzyskujemy ruch, a dopiero na końcu siłę.",
+    facts: [
+      "Przez pierwsze 6 tygodni operowana ręka nie unosi się sama, nawet jeśli nic nie boli.",
+      "Trening siły stożka zaczyna się najwcześniej w 13. tygodniu i za zgodą operatora.",
+      "Zalecenia z Twojej karty wypisowej są zawsze ważniejsze niż ten przewodnik.",
+    ],
+    limits: [
+      ["Tyg. 0–3", "Dłoń, nadgarstek, spacery. Barkiem rusza tylko fizjoterapeuta.", "Unoszenia ręki, podnoszenia czegokolwiek, podpierania się, sięgania za plecy. Temblak w dzień i w nocy."],
+      ["Tyg. 4–6", "Ruch z pomocą zdrowej ręki: unoszenie do 90°, obrót na zewnątrz do 20°.", "Samodzielnego unoszenia ręki i dźwigania. Temblak zostaje."],
+      ["Tyg. 7–12", "Samodzielny ruch, zakres rośnie co 2 tygodnie. Lekka guma na łopatkę.", "Dźwigania powyżej ok. 4 kg i podnoszenia na wyprostowanej ręce."],
+      ["Tyg. 13–24", "Trening siły, po zgodzie operatora.", "Szarpania, rzucania i unoszenia ciężaru bokiem na prostej ręce."],
+    ],
+    limitsNote: "Terminy dotyczą zerwań do ok. 3 cm. Przy większych, przy szyciu kilku ścięgien lub mięśnia podłopatkowego i przy zabiegu na ścięgnie bicepsa plan jest inny i ustalam go z Tobą osobno.",
+    pain: BOL_PO_OPERACJI,
+    needs: ["dodatkowa poduszka pod łokieć do spania", "kij lub parasol do ćwiczeń z pomocą zdrowej ręki", "miękka piłeczka do ściskania", "guma oporowa, najlżejsza (od 7. tygodnia)"],
+    redFlags: ALARM_BARK,
+  },
+  {
+    match: "Stabilizacja (Bankart)",
+    region: "bark",
+    prom: "spadi",
+    pdfs: [],
+    about:
+      "Po zwichnięciach obrąbek, czyli chrząstkowy brzeg panewki, oderwał się i przestał stabilizować bark. Podczas operacji został przymocowany z powrotem. Naprawę najmocniej rozciąga obrót ręki na zewnątrz, dlatego ten ruch odzyskujemy powoli i nigdy na siłę.",
+    facts: [
+      "Najgorsza dla barku pozycja to ręka uniesiona w bok i odchylona do tyłu, jak do rzutu.",
+      "Pełny zakres ruchu wraca zwykle ok. 12. tygodnia. Nie trzeba się z nim ścigać.",
+      "Do sportów kontaktowych i rzutów wracasz najwcześniej po ok. 5 miesiącach, za zgodą operatora.",
+    ],
+    limits: [
+      ["Tyg. 0–3", "Dłoń, nadgarstek, łokieć. Od 2. tygodnia unoszenie z pomocą do 90°.", "Obracania ręki na zewnątrz poza pozycję „dłoń na wprost”, sięgania w bok i do tyłu, dźwigania. Temblak."],
+      ["Tyg. 4–6", "Obrót na zewnątrz do 20°, potem do 40°. Lekka guma na łopatkę.", "Pozycji „do rzutu”, podpierania się i dociągania na siłę."],
+      ["Tyg. 7–15", "Pełny ruch i trening siły.", "Sportów kontaktowych, rzucania, zwisów na drążku."],
+      ["Tyg. 16–24", "Pompki, praca nad głową, rzuty piłką etapami.", "Sportu kontaktowego bez zgody operatora."],
+    ],
+    limitsNote: "Zalecenia z Twojej karty wypisowej są zawsze ważniejsze niż ta tabela.",
+    pain: BOL_PO_OPERACJI,
+    needs: ["dodatkowa poduszka pod łokieć do spania", "kij lub parasol do ćwiczeń z pomocą zdrowej ręki", "miękka piłeczka do ściskania", "guma oporowa, najlżejsza (od 4. tygodnia)"],
+    redFlags: ["uczucie „wyskoczenia” barku lub jego zniekształcenie", ...ALARM_BARK],
+  },
+  {
+    match: "Odbarczenie Podbarkowe",
+    region: "bark",
+    prom: "spadi",
+    pdfs: [],
+    about:
+      "Podczas zabiegu operator oczyścił przestrzeń nad ścięgnami barku. Żadne ścięgno nie było szyte, więc możesz ruszać ręką od pierwszych dni. Ruch zmniejsza sztywność i ból, a siłę odbudowujemy, gdy bark porusza się swobodnie.",
+    facts: [
+      "Temblak służy tylko do wygody. Odkładasz go, gdy ból na to pozwala.",
+      "Krótkie ćwiczenia 2–3 razy dziennie działają lepiej niż jedna długa sesja.",
+      "Bark może pobolewać przez kilka tygodni, także w nocy. To zwykle mija stopniowo.",
+    ],
+    limits: [
+      ["Do 6. tygodnia", "Codzienne czynności i coraz większy zakres ruchu.", "Ciężkiego dźwigania i pracy powyżej barku."],
+      ["Do 8. tygodnia", "Ruch w zakresie bez bólu.", "Pozycji „do rzutu”. Po usunięciu końca obojczyka także ruchu ręki w poprzek klatki."],
+      ["Od 7. tygodnia", "Trening siły z gumą, stopniowo praca fizyczna.", "Nagłego powrotu do pełnych obciążeń."],
+      ["Od 12. tygodnia", "Powrót do sportów rakietowych, zaczynając od połowy intensywności.", "Gry mimo bólu, który zostaje na następny dzień."],
+    ],
+    limitsNote: "Jeśli podczas tej samej operacji szyto ścięgno lub obrąbek, ten przewodnik nie jest dla Ciebie. Napisz do mnie.",
+    pain: BOL_PO_OPERACJI,
+    needs: ["kij lub parasol do ćwiczeń z pomocą zdrowej ręki", "guma oporowa w 2–3 oporach", "ściana i blat", "zimny okład i ściereczka"],
+    redFlags: ALARM_BARK,
+  },
+  {
+    match: "Szycie Łąkotki",
+    region: "kolano",
+    prom: "KOOS — Wyniki leczenia kolana",
+    pdfs: ["Pekniecie Lakotki"],
+    about:
+      "Łąkotka to amortyzator między udem a podudziem. Operator jej nie usunął, tylko zszył, dzięki czemu kolano zachowuje naturalną ochronę. Ceną jest dłuższa rehabilitacja, bo łąkotka jest słabo ukrwiona i goi się powoli.",
+    facts: [
+      "Pełny wyprost kolana to cel numer jeden na pierwsze tygodnie. Poduszkę kładź pod piętę, nigdy pod kolano.",
+      "Do 12. tygodnia bez głębokich przysiadów, kucania i klęczenia na piętach.",
+      "Powrót do pełnego sportu najwcześniej po 6 miesiącach i po testach siły.",
+    ],
+    limits: [
+      ["Tyg. 0–3", "Napinanie uda, wyprost, zginanie z pomocą rąk do 90°.", "Chodzenia bez kul i ortezy, zginania siłą własnych mięśni, skrętów na operowanej nodze."],
+      ["Tyg. 4–6", "Stopniowe obciążanie nogi, tyle ile pozwolił operator.", "Przysiadów, kucania i klękania."],
+      ["Tyg. 7–12", "Chód bez kul, płytkie przysiady do ok. 60°, rower bez oporu.", "Biegania, skoków, pływania żabką i głębokiego zgięcia."],
+      ["Tyg. 13–20", "Mocniejszy trening. Bieganie po teście siły.", "Nagłych zmian kierunku i skrętów na jednej nodze."],
+    ],
+    limitsNote: "Po szyciu rozdarcia promienistego zwykle nie obciąża się nogi przez 6 tygodni. Obciążanie, ortezę i kąt zgięcia zawsze ustala operator, a jego zalecenia są ważniejsze niż ta tabela.",
+    pain: BOL_PO_OPERACJI,
+    needs: ["ręcznik: wałek pod piętę i pomoc przy zginaniu", "zimny okład i ściereczka", "stabilny blat lub krzesło do podparcia", "guma oporowa i niski stopień (od 7. tygodnia)"],
+    redFlags: [
+      "gorączka, wyciek lub narastające zaczerwienienie rany",
+      "ból, obrzęk i ocieplenie łydki; przy duszności lub bólu w klatce dzwoń pod 112",
+      "kolano zablokowane — nie da się go wyprostować",
+      "nagły duży obrzęk kolana lub „strzał” w kolanie",
+      "silny ból, który nie słabnie po lekach",
+    ],
+  },
   // ── BARK ────────────────────────────────────────────────────────────────
   {
     match: "Impingement + Tendinopatia Stożka",
