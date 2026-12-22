@@ -155,7 +155,7 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
         {phaseInfo ? <p className="mt-2 text-[16px] leading-[23px] text-gray-600">{phaseInfo.name}</p> : null}
         <p className="mt-2 text-[16px] leading-[23px] text-gray-600 tabular-nums">
           {items.length} {plural(items.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}, {minutes} min,{" "}
-          {program.sessions_per_week ? `${program.sessions_per_week} razy w tygodniu` : "codziennie"}
+          {program.sessions_per_week && program.sessions_per_week < 7 ? `${program.sessions_per_week} razy w tygodniu` : "codziennie"}
         </p>
         {phaseInfo ? <div className="mt-4"><PhaseHelp phase={phaseInfo} /></div> : null}
 

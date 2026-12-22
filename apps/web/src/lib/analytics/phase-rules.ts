@@ -80,3 +80,67 @@ export function phaseCriteria(phase: { rules?: string | null; description?: stri
     ? { rules: fromRules.rules, criteriaTitle: fromDesc.criteriaTitle, criteria: fromDesc.criteria }
     : fromRules
 }
+
+// ─── Zasady jako sekcje (wydruk) ──────────────────────────────────────────────
+
+export type PhaseSection = {
+  title: string | null
+  kind: "rules" | "criteria" | "alarm"
+  items: string[]
+}
+
+const KEEP_UPPER = new Set(["PRICE", "ACL", "PCL", "MCL", "TKA", "TEP", "RTG", "RTM", "HSR", "PFP", "LCS"])
+
+/** „KRYTERIA PRZEJŚCIA DO FAZY 2” → „Kryteria przejścia do fazy 2”; skróty zostają. */
+function calmTitle(raw: string): string {
+  const words = raw.replace(/:\s*$/, "").trim().split(/\s+/).map((w) => {
+    const bare = w.replace(/[^\p{L}]/gu, "")
+    return bare.length > 1 && bare === bare.toLocaleUpperCase("pl-PL") && !KEEP_UPPER.has(bare) ? w.toLocaleLowerCase("pl-PL") : w
+  }).join(" ").replace(/alfredson/g, "Alfredson")
+  return words.charAt(0).toLocaleUpperCase("pl-PL") + words.slice(1)
+}
+
+function sectionKind(title: string): PhaseSection["kind"] {
+  if (/^kryteri/i.test(title)) return "criteria"
+  if (/alarm|pilnie|natychmiast|napisz do mnie/i.test(title)) return "alarm"
+  return "rules"
+}
+
+/** Cały tekst zasad fazy podzielony na sekcje, bez gubienia żadnej linii. */
+export function phaseSections(rules: string | null | undefined): PhaseSection[] {
+  const out: PhaseSection[] = []
+  const open = (title: string | null) => {
+    out.push({ title, kind: title ? sectionKind(title) : "rules", items: [] })
+    return out[out.length - 1]
+  }
+  for (const raw of (rules ?? "").split("\n")) {
+    const line = raw.trim()
+    if (!line) continue
+    const text = line.replace(/^[\s•·\-–—*]+/, "").replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, "").replace(/[\s✓✔]+$/u, "").trim()
+    if (!text) continue
+    const bullet = /^[•·\-–—*]/.test(line)
+    const pictured = /^\p{Extended_Pictographic}/u.test(line)
+    // „UNIKAJ: głęboki przysiad…” — nagłówek i treść w jednej linii.
+    const inline = bullet ? null : text.match(/^([\p{Lu}\d /(),–-]{4,}):\s+(.+)$/u)
+    if (inline) {
+      open(calmTitle(inline[1])).items.push(...inline[2].split(/\s·\s/).map((x) => x.trim()).filter(Boolean))
+    } else if (!bullet && (/^NAPISZ DO MNIE/.test(text) || (/^[⚠🚨]/u.test(line) && /\.$/.test(text)))) {
+      // Całe zdanie ostrzeżenia, nie nagłówek — trafia do alarmów.
+      let alarm = out.find((x) => x.kind === "alarm")
+      if (!alarm) out.unshift((alarm = { title: "Sygnały alarmowe", kind: "alarm", items: [] }))
+      alarm.items.push(text.replace(/^NAPISZ DO MNIE,?\s*(gdy|jeśli)?\s*(poczujesz\s+)?/, ""))
+    } else if (!bullet && !/\.$/.test(text) && (pictured || /:$/.test(text))) {
+      open(calmTitle(text))
+    } else {
+      (out[out.length - 1] ?? open(null)).items.push(text)
+    }
+  }
+  // Nagłówek bez punktów („W drugiej połowie fazy:” tuż przed „Uwaga”) dokleja się do następnej sekcji.
+  return out.flatMap((x, i) => {
+    if (x.items.length > 0) return [x]
+    const next = out[i + 1]
+    if (next?.title && x.title) next.title = `${x.title}: ${next.title.charAt(0).toLocaleLowerCase("pl-PL")}${next.title.slice(1)}`
+    else if (next) next.title = x.title
+    return []
+  })
+}

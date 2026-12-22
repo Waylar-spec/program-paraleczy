@@ -51,7 +51,7 @@ export function TopBar({
   back: { label: string; href?: string; onClick?: () => void }
 }) {
   return (
-    <div className={`fixed inset-x-0 top-0 z-20 pointer-events-none transition-colors duration-200 lg:left-60 ${solid ? "border-b border-gray-200 bg-white" : "border-b border-transparent"}`}>
+    <div className={`fixed right-0 left-(--side,0px) top-0 z-20 pointer-events-none transition-colors duration-200 ${solid ? "border-b border-gray-200 bg-white" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-2xl items-center gap-2 px-3">
         <RoundButton icon={ChevronLeft} label={back.label} href={back.href} onClick={back.onClick} />
         <p
@@ -89,7 +89,7 @@ export function PillButton({
 /** Przycisk przyklejony nad dolnym menu (h-14); lista znika pod nim. */
 export function BottomActionBar({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-14 z-20 lg:bottom-0 lg:left-60">
+    <div className="pointer-events-none fixed right-0 left-(--side,0px) bottom-(--nav,0px) z-20">
       <div className="mx-auto max-w-2xl bg-gradient-to-b from-white/0 to-white to-40% px-5 pb-3.5 pt-9 lg:pb-6">
         <div className="pointer-events-auto flex flex-col gap-2.5">{children}</div>
       </div>

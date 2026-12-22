@@ -226,7 +226,7 @@ export async function getExercisesByIds(ids: string[]) {
   const sb = createServiceClient()
   const { data } = await sb
     .from("exercises")
-    .select("id, name, description, body_part, thumbnail_url, animated_gif_url, video_url, step_images, default_sets, default_reps, default_duration_seconds, default_rest_seconds")
+    .select("id, name, description, body_part, thumbnail_url, animated_gif_url, video_url, exercise_type, running_config, breathing_config, step_images, default_sets, default_reps, default_duration_seconds, default_rest_seconds")
     .in("id", ids)
   return data ?? []
 }

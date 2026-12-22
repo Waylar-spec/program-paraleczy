@@ -1,15 +1,20 @@
-import { FileText } from "lucide-react"
+/* eslint-disable @next/next/no-img-element -- wydruk: zwykłe obrazki ładują się od razu, zanim otworzy się okno druku */
+import { ExerciseThumb } from "@/components/patient/session/ExerciseThumb"
+import { isHeaderLine, sentenceCase } from "@/components/patient/session/DescriptionFormatter"
+import { estimateMinutes, formatSeconds, plural, specialKind, specialSeconds, type ExerciseData } from "@/components/patient/session/model"
+import { nameWithoutPhase } from "@/components/patient/home/format"
+import { phaseSections, type PhaseSection } from "@/lib/analytics/phase-rules"
+import type { PrintPhase } from "@/lib/print/phase"
+import { QrCode } from "./QrCode"
 
-type Exercise = {
+type Exercise = Partial<ExerciseData> & {
   id: string
   name: string
   thumbnail_url: string | null
   body_part: string | null
-  description?: string | null
   default_sets?: number | null
   default_reps?: number | null
   default_duration_seconds?: number | null
-  default_rest_seconds?: number | null
   step_images?: string[] | null
 }
 
@@ -24,13 +29,7 @@ type Item = {
   exercises: Exercise | Exercise[] | null
 }
 
-type ContentItem = {
-  id: string
-  name: string
-  type: string
-  file_url: string | null
-  external_url: string | null
-}
+type ContentItem = { id: string; name: string }
 
 type Practitioner = {
   first_name: string
@@ -38,197 +37,262 @@ type Practitioner = {
   practice_name: string | null
   practice_address: string | null
   practice_city: string | null
-  practice_postal_code: string | null
-  logo_url: string | null
 } | null
 
 interface Props {
   title: string
-  subtitle?: string
+  /** Krótki opis, gdy zestaw nie należy do fazy protokołu. */
+  intro?: string | null
+  phase?: PrintPhase | null
   patientName?: string
   practitioner: Practitioner
   items: Item[]
   content?: ContentItem[]
+  sessionsPerWeek?: number | null
+  /** Dokąd prowadzi kod QR i co pod nim napisać. */
+  qr?: { url: string; title: string; text: string } | null
   printedAt: string
 }
 
-function paramLabel(sets: number | null | undefined, reps: number | null | undefined, duration: number | null | undefined, rest: number | null | undefined) {
-  const parts: string[] = []
-  if (sets) parts.push(`Serie: ${sets}`)
-  if (reps) parts.push(`Powtórzenia: ${reps}`)
-  if (duration) {
-    if (duration >= 60) {
-      const m = Math.floor(duration / 60)
-      const s = duration % 60
-      parts.push(`Czas trwania: ${m}min${s ? ` ${s}s` : ""}`)
-    } else {
-      parts.push(`Czas trwania: ${duration}s`)
-    }
+const PHONE = "665 064 377"
+const DAYS = ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"]
+
+const full = (ex: Exercise): ExerciseData => ({ video_url: null, description: null, ...ex })
+
+/** „3 serie po 12 powtórzeń, każde trzymaj 5 s, przerwa 60 s” */
+function dose(item: Item, ex: Exercise | null): string {
+  if (ex) {
+    const data = full(ex)
+    const kind = specialKind(data)
+    if (kind === "advice") return ""
+    if (kind) return `${Math.max(1, Math.round(specialSeconds({ ...item, exercises: data }) / 60))} min`
   }
-  if (rest) parts.push(`Przerwa: ${rest}s`)
-  return parts.join(" · ")
+  const sets = item.sets ?? ex?.default_sets
+  const reps = item.reps ?? ex?.default_reps
+  const sec = item.duration_seconds ?? ex?.default_duration_seconds
+  const rest = item.rest_seconds ?? ex?.default_rest_seconds
+  const repsText = reps ? `${reps} ${plural(reps, "powtórzenie", "powtórzenia", "powtórzeń")}` : null
+  const one = repsText && sec && reps! > 1 ? `${repsText}, każde trzymaj ${formatSeconds(sec)}` : sec ? formatSeconds(sec) : repsText
+  const parts = [
+    sets && sets > 1 ? `${sets} ${plural(sets, "seria", "serie", "serii")}${one ? ` po ${one}` : ""}` : one,
+    sets && sets > 1 && rest ? `przerwa ${formatSeconds(rest)}` : null,
+  ]
+  return parts.filter(Boolean).join(", ")
 }
 
-export function PrintPage({ title, subtitle, patientName, practitioner, items, content, printedAt }: Props) {
-  const practName = practitioner
-    ? `mgr ${practitioner.first_name} ${practitioner.last_name}`
-    : "Para Leczy"
-
-  const practAddress = practitioner?.practice_city
-    ? [practitioner.practice_address, `${practitioner.practice_postal_code ?? ""} ${practitioner.practice_city}`.trim()]
-        .filter(Boolean).join(", ")
-    : null
+export function PrintPage({ title, intro, phase, patientName, practitioner, items, content, sessionsPerWeek, qr, printedAt }: Props) {
+  const heading = phase ? nameWithoutPhase(patientName ? title : phase.protocolName, phase.name) : title
+  const lead = phase?.patient_intro || phase?.description || intro
+  const goals = lines(phase?.goals)
+  const sections = phaseSections(phase?.rules)
+  const alarms = sections.filter((s) => s.kind === "alarm")
+  const rules = sections.filter((s) => s.kind !== "alarm")
+  const minutes = estimateMinutes(items.map((i) => {
+    const ex = Array.isArray(i.exercises) ? i.exercises[0] : i.exercises
+    return { ...i, exercises: ex ? full(ex) : null }
+  }))
+  const trimmed = !!qr && items.some((i) => {
+    const text = (Array.isArray(i.exercises) ? i.exercises[0] : i.exercises)?.description
+    return !!text && forPaper(text) !== text
+  })
+  const weeks = Math.min(6, Math.max(2, phase?.duration_weeks ?? 4))
+  const name = practitioner ? `mgr ${practitioner.first_name} ${practitioner.last_name}` : null
+  const address = [practitioner?.practice_address, practitioner?.practice_city].filter(Boolean).join(", ")
 
   return (
-    <div className="bg-white min-h-screen">
-      <div className="max-w-[800px] mx-auto px-10 py-8 font-sans text-gray-900">
-
-        {/* ── Header ─────────────────────────────────────────────────────────── */}
-        <div className="flex items-start justify-between mb-1">
-          {/* Left: clinic */}
-          <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Para Leczy" className="w-9 h-9 rounded-lg object-cover" />
-            <div>
-              <p className="font-bold text-[13px] text-gray-900 leading-tight">
-                {practitioner?.practice_name ?? "Para Leczy"}
-              </p>
-              <p className="text-[11px] text-gray-500 leading-tight">{practName}</p>
-              {practAddress && (
-                <p className="text-[11px] text-gray-400 leading-tight">{practAddress}</p>
-              )}
-            </div>
+    <div className="min-h-screen bg-white">
+      <article className="mx-auto max-w-[760px] px-8 py-10 text-[13.5px] leading-[1.5] text-gray-900 print:max-w-none print:p-0 print:text-[10pt]">
+        <header className="flex items-end justify-between border-b-2 border-navy-500 pb-2">
+          <div className="flex items-center gap-2">
+            <img src="/logo.png" alt="" className="h-7 w-7 object-contain" />
+            <span className="font-brand text-[17px] font-semibold">{practitioner?.practice_name ?? "Para Leczy"}</span>
           </div>
+          <span className="text-gray-600">{patientName ?? "Program ćwiczeń"}</span>
+        </header>
 
-          {/* Right: patient if any */}
-          {patientName && (
-            <div className="text-right">
-              <p className="text-[11px] text-gray-400">Pacjent</p>
-              <p className="text-[13px] font-semibold text-gray-800">{patientName}</p>
-            </div>
-          )}
-        </div>
-
-        {/* Program title accent bar */}
-        <div className="border-t-2 border-[#2d6ae0] mt-3 pt-2 mb-6">
-          <p className="text-[15px] font-bold text-[#2d6ae0]">{title}</p>
-          {subtitle && <p className="text-[11px] text-gray-400 mt-0.5">{subtitle}</p>}
-        </div>
-
-        {/* ── Exercises ──────────────────────────────────────────────────────── */}
-        <div>
-          {items.map((item, idx) => {
-            const ex = Array.isArray(item.exercises) ? item.exercises[0] : item.exercises
-            const sets = item.sets ?? ex?.default_sets
-            const reps = item.reps ?? ex?.default_reps
-            const duration = item.duration_seconds ?? ex?.default_duration_seconds
-            const rest = item.rest_seconds ?? ex?.default_rest_seconds
-            const params = paramLabel(sets, reps, duration, rest)
-
-            return (
-              <div
-                key={item.id}
-                className="break-inside-avoid border-b border-gray-100 last:border-0"
-                style={{ paddingTop: "14px", paddingBottom: "14px" }}
-              >
-                {/* Params right-aligned */}
-                {params && (
-                  <p className="text-right text-[11px] text-[#2d6ae0] font-medium mb-1">{params}</p>
-                )}
-
-                <div className="flex gap-4">
-                  {/* Images — step grid or single thumbnail */}
-                  {(() => {
-                    const imgs = (ex?.step_images ?? []).filter(Boolean)
-                    if (imgs.length > 0) {
-                      const cols = imgs.length <= 2 ? imgs.length : 2
-                      return (
-                        <div
-                          className="shrink-0"
-                          style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 4, width: cols === 1 ? 120 : 220 }}
-                        >
-                          {imgs.map((url, i) => (
-                            <div key={i} className="relative rounded overflow-hidden bg-gray-100" style={{ height: imgs.length > 2 ? 80 : 100 }}>
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={url} alt={`${i + 1}`} className="w-full h-full object-cover" />
-                              <span className="absolute bottom-0.5 left-0.5 w-4 h-4 rounded bg-black/50 text-white text-[9px] font-bold flex items-center justify-center">{i + 1}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )
-                    }
-                    return (
-                      <div className="shrink-0 rounded overflow-hidden bg-gray-100 flex items-center justify-center" style={{ width: 120, height: 100 }}>
-                        {ex?.thumbnail_url ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={ex.thumbnail_url} alt={ex?.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <span className="text-[40px] text-gray-200">○</span>
-                        )}
-                      </div>
-                    )
-                  })()}
-
-                  {/* Text */}
-                  <div className="flex-1 min-w-0">
-                    <p className="font-bold text-[13px] text-gray-900 leading-snug">
-                      {idx + 1}. {ex?.name ?? "Ćwiczenie"}
-                    </p>
-
-                    {ex?.body_part && (
-                      <p className="text-[11px] text-gray-400 mt-0.5">{ex.body_part}</p>
-                    )}
-
-                    {ex?.description && (
-                      <p className="text-[12px] text-gray-600 mt-1.5 leading-relaxed">{ex.description}</p>
-                    )}
-
-                    {item.notes && (
-                      <p className="text-[12px] text-gray-500 italic mt-1.5 leading-relaxed border-l-2 border-[#2d6ae0] pl-2">
-                        {item.notes}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-
-        {/* ── Educational content ────────────────────────────────────────────── */}
-        {content && content.length > 0 && (
-          <div className="mt-6 pt-4 border-t border-gray-200 break-inside-avoid">
-            <p className="text-[11px] font-bold text-gray-500 mb-2">
-              Materiały edukacyjne
+        <div className="mt-5 flex items-start gap-7">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-[29px] font-semibold leading-[1.1]">{heading}</h1>
+            {phase ? <p className="mt-1.5 text-[16px] font-medium text-gray-700">{phase.name}</p> : null}
+            <p className="mt-1.5 text-gray-600">
+              {items.length} {plural(items.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}, około {minutes} min,{" "}
+              {sessionsPerWeek && sessionsPerWeek < 7 ? `${sessionsPerWeek} razy w tygodniu` : "codziennie"}
+              {phase?.duration_weeks ? `, przez ${phase.duration_weeks} ${plural(phase.duration_weeks, "tydzień", "tygodnie", "tygodni")}` : ""}
             </p>
-            <div className="space-y-1">
-              {content.map((c) => (
-                <div key={c.id} className="flex items-center gap-2">
-                  <FileText size={11} className="text-[#2d6ae0] shrink-0" />
-                  <span className="text-[12px] text-gray-700">{c.name}</span>
-                  {(c.file_url || c.external_url) && (
-                    <span className="text-[11px] text-gray-400">— {c.file_url ?? c.external_url}</span>
-                  )}
-                </div>
-              ))}
-            </div>
+            {lead ? <p className="mt-3 whitespace-pre-line text-[14.5px] leading-[1.5] text-gray-700 print:text-[10.8pt]">{lead}</p> : null}
           </div>
-        )}
-
-        {/* ── Footer ─────────────────────────────────────────────────────────── */}
-        <div className="mt-8 pt-3 border-t border-gray-200 flex items-center justify-between">
-          <p className="text-[11px] text-[#2d6ae0] font-medium">{title}</p>
-          <p className="text-[11px] text-gray-400">wydrukowane dnia {printedAt}</p>
+          {qr ? (
+            <div className="w-[128px] shrink-0">
+              <QrCode value={qr.url} className="block h-[128px] w-[128px]" />
+              <p className="mt-2 font-semibold leading-[1.25]">{qr.title}</p>
+              <p className="mt-0.5 text-[12px] leading-[1.35] text-gray-600">{qr.text}</p>
+            </div>
+          ) : null}
         </div>
-      </div>
+
+        {goals.length > 0 ? (
+          <section className="mt-5 break-inside-avoid rounded-xl bg-navy-50 px-4 py-3">
+            <h2 className="text-[15px] font-semibold text-navy-600">Cele</h2>
+            <ul className="mt-1 grid grid-cols-2 gap-x-6">
+              {goals.map((g, i) => <Dot key={i}>{g}</Dot>)}
+            </ul>
+          </section>
+        ) : null}
+
+        <Heading>Ćwiczenia</Heading>
+        <ol className="divide-y divide-gray-200">
+          {items.map((item, i) => <ExerciseBlock key={item.id} item={item} n={i + 1} short={!!qr} />)}
+        </ol>
+        {trimmed ? <p className="mt-2 text-gray-600">Oddech, najczęstsze błędy oraz łatwiejsze i trudniejsze wersje znajdziesz na telefonie, pod kodem z pierwszej strony.</p> : null}
+
+        <section className="inline-block w-full break-inside-avoid align-top">
+          <Heading>Ile bólu przy ćwiczeniach jest w porządku?</Heading>
+          <div className="grid grid-cols-3 gap-2">
+            <Light tone="bg-[#e3f9e5]" title="0–2 na 10: bezpiecznie">Ćwicz dalej, możesz stopniowo dokładać.</Light>
+            <Light tone="bg-[#fff3c4]" title="3–5 na 10: akceptowalne">W porządku, jeśli do następnego ranka wraca do normy.</Light>
+            <Light tone="bg-[#ffe3e3]" title="Powyżej 5: za dużo">Zmniejsz zakres, powtórzenia lub opór i daj mi znać.</Light>
+          </div>
+          {rules.length > 0 ? <p className="mt-2 text-gray-600">Jeśli zasady poniżej podają inną granicę bólu, trzymaj się zasad.</p> : null}
+        </section>
+
+        {rules.map((s, i) => <RuleSection key={i} section={s} />)}
+
+        <section className="mt-5 break-inside-avoid rounded-xl border-[1.5px] border-[#e12d39] px-4 py-3">
+          <h2 className="text-[15px] font-semibold text-[#c81d25]">Kiedy przerwać i od razu zgłosić się po pomoc</h2>
+          <ul className="mt-1">
+            {alarms.flatMap((s) => s.items).map((t, i) => <Dot key={i}>{t}</Dot>)}
+            <Dot>nowe drętwienie, osłabienie ręki lub nogi albo problem z kontrolą pęcherza lub jelit</Dot>
+            <Dot>gorący, zaczerwieniony staw, gorączka albo bolesny obrzęk łydki</Dot>
+            <Dot>ból w klatce piersiowej, duszność lub omdlenie — dzwoń pod 112</Dot>
+          </ul>
+        </section>
+
+        <section className="inline-block w-full break-inside-avoid align-top">
+          <Heading>Odhaczaj treningi</Heading>
+          <p className="text-gray-600">Po treningu wpisz w kratkę ból od 0 do 10. Na wizycie zobaczymy, czy idzie w dobrą stronę.</p>
+          <table className="mt-2 w-full table-fixed border-collapse">
+            <thead>
+              <tr>
+                <th className="w-[19%]" />
+                {DAYS.map((d) => <th key={d} className="pb-1 font-medium text-gray-600">{d}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: weeks }, (_, w) => (
+                <tr key={w}>
+                  <th className="text-left font-medium">Tydzień {w + 1}</th>
+                  {DAYS.map((d) => <td key={d} className="h-8 border border-gray-300" />)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        {content && content.length > 0 ? (
+          <section className="inline-block w-full break-inside-avoid align-top">
+            <Heading>Do poczytania</Heading>
+            <ul>{content.map((c) => <Dot key={c.id}>{c.name}</Dot>)}</ul>
+            {qr ? <p className="mt-1 text-gray-600">Otworzysz je na telefonie po zeskanowaniu kodu z pierwszej strony.</p> : null}
+          </section>
+        ) : null}
+
+        <footer className="mt-7 flex break-inside-avoid items-end justify-between gap-6 border-t border-gray-200 pt-2.5 text-[11.5px] leading-[1.45] text-gray-600">
+          <p>
+            <b className="font-semibold text-gray-900">{practitioner?.practice_name ?? "Para Leczy"}</b>{name ? `, ${name}` : ""}<br />
+            {[address, `tel. ${PHONE}`, "paraleczy.pl"].filter(Boolean).join(", ")}
+          </p>
+          <p className="shrink-0">Wydrukowano {printedAt}</p>
+        </footer>
+      </article>
 
       <style>{`
         @media print {
-          @page { margin: 1.5cm 1.5cm; size: A4; }
+          @page { size: A4; margin: 14mm 15mm 15mm; }
           body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-          .print\\:hidden { display: none !important; }
         }
       `}</style>
     </div>
   )
 }
+
+function ExerciseBlock({ item, n, short }: { item: Item; n: number; short: boolean }) {
+  const ex = Array.isArray(item.exercises) ? item.exercises[0] ?? null : item.exercises
+  const params = dose(item, ex)
+  const steps = (ex?.step_images ?? []).filter(Boolean)
+  return (
+    <li className="flex break-inside-avoid gap-5 py-3">
+      {steps.length > 0 ? (
+        <div className="grid w-[176px] shrink-0 grid-cols-2 gap-1 self-start">
+          {steps.map((url, i) => <img key={i} src={url} alt="" className="aspect-square w-full rounded-lg object-cover" />)}
+        </div>
+      ) : (
+        <div className="h-[106px] w-[176px] shrink-0 overflow-hidden rounded-xl bg-gray-100">
+          <ExerciseThumb ex={ex ? full(ex) : null} iconSize={26} eager />
+        </div>
+      )}
+      <div className="min-w-0 flex-1">
+        <h3 className="text-[16px] font-semibold leading-[1.25]">{n}. {ex?.name ?? "Ćwiczenie"}</h3>
+        {params ? <p className="mt-0.5 font-semibold text-navy-600">{params}</p> : null}
+        {item.notes ? <p className="mt-1.5 whitespace-pre-line rounded-lg bg-navy-50 px-2.5 py-1.5"><b className="font-semibold">Wskazówka:</b> {item.notes}</p> : null}
+        {ex?.description ? <Description text={short ? forPaper(ex.description) : ex.description} /> : null}
+      </div>
+    </li>
+  )
+}
+
+const LABEL = /^(oddech|co czujesz|najczęstsze błędy|łatwiej|trudniej|wskazówka|uwaga|ważne)\b/i
+
+/** Długi opis z krokami skraca do wstępu, kroków i ostrzeżeń — reszta jest pod kodem QR. Zwykłe opisy zostają w całości. */
+function forPaper(text: string): string {
+  const all = lines(text, true)
+  if (all.filter((l) => /^\d+[.)]\s/.test(l)).length < 2) return text
+  let keep = true
+  return all.filter((l) => {
+    const label = l.match(LABEL)?.[1].toLowerCase()
+    if (label) keep = ["wskazówka", "uwaga", "ważne"].includes(label)
+    else if (/^\d+[.)]\s/.test(l)) keep = true
+    return keep
+  }).join("\n")
+}
+
+function Description({ text }: { text: string }) {
+  return (
+    <div className="mt-1.5 text-gray-700">
+      {lines(text, true).map((l, i) =>
+        isHeaderLine(l)
+          ? <p key={i} className="mt-1 font-semibold text-gray-900">{sentenceCase(l.replace(/:$/, ""))}</p>
+          : <p key={i}>{l}</p>,
+      )}
+    </div>
+  )
+}
+
+function RuleSection({ section }: { section: PhaseSection }) {
+  return (
+    <section className="inline-block w-full break-inside-avoid align-top">
+      <Heading>{section.title ?? "Zasady"}</Heading>
+      <ul>{section.items.map((t, i) => <Dot key={i}>{t}</Dot>)}</ul>
+      {section.kind === "criteria" ? <p className="mt-1 text-gray-600">O przejściu dalej decydujemy razem, po rozmowie lub na wizycie.</p> : null}
+    </section>
+  )
+}
+
+function Heading({ children }: { children: React.ReactNode }) {
+  return <h2 className="mb-1.5 mt-6 break-after-avoid border-l-[3px] border-navy-500 pl-2.5 text-[17px] font-semibold leading-[1.25]">{children}</h2>
+}
+
+function Dot({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="flex break-inside-avoid gap-2 py-[1.5px]">
+      <span className="mt-[0.55em] h-[5px] w-[5px] shrink-0 rounded-full bg-gray-900" />
+      <span>{children}</span>
+    </li>
+  )
+}
+
+function Light({ tone, title, children }: { tone: string; title: string; children: React.ReactNode }) {
+  return <div className={`rounded-lg px-3 py-2 ${tone}`}><b className="block font-semibold">{title}</b>{children}</div>
+}
+
+const lines = (text: string | null | undefined, keepBullets = false) =>
+  (text ?? "").split("\n").map((l) => (keepBullets ? l : l.replace(/^[\s•\-–]+/, "")).trim()).filter(Boolean)

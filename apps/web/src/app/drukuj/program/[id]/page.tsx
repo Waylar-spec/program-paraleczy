@@ -1,13 +1,25 @@
+import { cache } from "react"
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getPatientProgramForPrint } from "@/lib/actions/patient-programs"
 import { getPractitionerProfile } from "@/lib/actions/practitioner"
-import { PrintButton } from "@/components/print/PrintButton"
+import { getPhaseForTemplate, patientUrl } from "@/lib/print/phase"
+import { PrintBar } from "@/components/print/PrintBar"
 import { PrintPage } from "@/components/print/PrintPage"
+
+const load = cache(getPatientProgramForPrint)
+
+/** Tytuł strony to też proponowana nazwa zapisywanego PDF-a. */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const program = await load((await params).id)
+  return { title: program?.name ?? "Program ćwiczeń" }
+}
 
 export default async function DrukujProgramPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const [program, practitioner] = await Promise.all([getPatientProgramForPrint(id), getPractitionerProfile()])
+  const [program, practitioner] = await Promise.all([load(id), getPractitionerProfile()])
   if (!program) notFound()
+  const phase = await getPhaseForTemplate(program.template_id)
 
   const patient = Array.isArray(program.patients) ? program.patients[0] : program.patients
   const patientName = patient ? `${patient.first_name} ${patient.last_name}` : undefined
@@ -26,18 +38,16 @@ export default async function DrukujProgramPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <div className="print:hidden fixed top-4 right-4 flex gap-2 z-50">
-        <a
-          href="javascript:history.back()"
-          className="h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors inline-flex items-center"
-        >
-          ← Wróć
-        </a>
-        <PrintButton />
-      </div>
-
+      <PrintBar />
       <PrintPage
         title={program.name}
+        phase={phase}
+        sessionsPerWeek={program.sessions_per_week}
+        qr={patient ? {
+          url: patientUrl(patient.access_code),
+          title: "Twoja aplikacja",
+          text: `Filmy, odhaczanie i czat. Kod dostępu: ${patient.access_code}`,
+        } : null}
         patientName={patientName}
         practitioner={practitioner}
         items={items as Parameters<typeof PrintPage>[0]["items"]}

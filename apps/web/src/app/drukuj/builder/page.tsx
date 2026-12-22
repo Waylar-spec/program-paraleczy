@@ -27,6 +27,11 @@ type ExerciseDetail = {
   description: string | null
   body_part: string | null
   thumbnail_url: string | null
+  animated_gif_url: string | null
+  video_url: string | null
+  exercise_type: string | null
+  running_config: unknown
+  breathing_config: unknown
   step_images: string[] | null
   default_sets: number | null
   default_reps: number | null
@@ -106,16 +111,8 @@ export default function DrukujBuilderPage() {
       notes: ex.notes || null,
       exercises: det
         ? {
-            id: det.id,
-            name: det.name,
-            description: det.description,
-            body_part: det.body_part,
+            ...det,
             thumbnail_url: det.thumbnail_url ?? ex.thumbnailUrl,
-            step_images: det.step_images,
-            default_sets: det.default_sets,
-            default_reps: det.default_reps,
-            default_duration_seconds: det.default_duration_seconds,
-            default_rest_seconds: det.default_rest_seconds,
           }
         : { id: ex.exerciseId, name: ex.name, description: null, body_part: null, thumbnail_url: ex.thumbnailUrl, step_images: null },
     }
@@ -138,7 +135,7 @@ export default function DrukujBuilderPage() {
           onClick={() => window.close()}
           className="h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
         >
-          ← Zamknij
+          Zamknij
         </button>
         <button
           onClick={() => window.print()}

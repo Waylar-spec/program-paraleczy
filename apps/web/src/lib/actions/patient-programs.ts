@@ -397,11 +397,11 @@ export async function getPatientProgramForPrint(programId: string) {
   const { data } = await sb
     .from("patient_programs")
     .select(`
-      id, name, status, start_date, end_date,
-      patients(first_name, last_name),
+      id, name, status, start_date, end_date, template_id, sessions_per_week,
+      patients(first_name, last_name, access_code),
       patient_program_items(
         id, order, sets, reps, duration_seconds, rest_seconds, notes,
-        exercises(id, name, description, thumbnail_url, step_images, body_part, default_sets, default_reps, default_duration_seconds, default_rest_seconds, exercise_type, breathing_config, running_config)
+        exercises(id, name, description, thumbnail_url, animated_gif_url, video_url, step_images, body_part, default_sets, default_reps, default_duration_seconds, default_rest_seconds, exercise_type, breathing_config, running_config)
       ),
       patient_program_content(
         id, order, content_id,

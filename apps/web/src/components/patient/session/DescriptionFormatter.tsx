@@ -1,9 +1,10 @@
 // Turns a clinician's plain-text exercise description into readable blocks
 // (headers, bullets, numbered steps, tips) on the exercise screen.
 
-function isHeaderLine(line: string): boolean {
+export function isHeaderLine(line: string): boolean {
   const t = line.trim()
-  if (!t || t.length < 5) return false
+  // Całe zdanie („Ćwiczenie funkcjonalne wzmacniające…”) to nie nagłówek.
+  if (!t || t.length < 5 || t.length > 70 || /[.!?]$/.test(t)) return false
   if (/^(ĆWICZENIE|PROGRAM|JAK |PRZY |ZASADA|KROK\s)/i.test(t) && t.length > 6) return true
   const letters = t.replace(/[^a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, "")
   const upper = t.replace(/[^ĄĆĘŁŃÓŚŹŻABCDEFGHIJKLMNOPQRSTUVWXYZ]/g, "")
@@ -11,7 +12,7 @@ function isHeaderLine(line: string): boolean {
 }
 
 /** Opisy mają nagłówki pisane WERSALIKAMI — pokazujemy je zwykłą pisownią. */
-function sentenceCase(t: string): string {
+export function sentenceCase(t: string): string {
   if (t !== t.toLocaleUpperCase("pl-PL")) return t
   const low = t.toLocaleLowerCase("pl-PL")
   return low.charAt(0).toLocaleUpperCase("pl-PL") + low.slice(1)
