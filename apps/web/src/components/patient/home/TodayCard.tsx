@@ -170,14 +170,21 @@ function Carousel({ kod, programs, hello, active, setActive }: {
         onPointerLeave={(e) => drag.current && onPointerUp(e)}
         onClickCapture={onClickCapture}
         onDragStart={(e) => e.preventDefault()}
-        className="-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(hover:hover)]:cursor-grab"
+        className={`-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(hover:hover)]:cursor-grab ${
+          active < ordered.length - 1
+            ? "lg:[mask-image:linear-gradient(to_right,black_calc(100%-88px),transparent)]"
+            : "lg:[mask-image:linear-gradient(to_left,black_calc(100%-88px),transparent)]"
+        }`}
       >
         {ordered.map((p, i) => (
           <div key={p.id} className="flex w-[88%] shrink-0 snap-start flex-col" aria-roledescription="slajd" aria-label={`${i + 1} z ${ordered.length}`}>
             <Photo p={p} className="aspect-[4/3] w-full rounded-[24px] sm:aspect-video" />
-            <h2 className="mt-4 text-[24px] font-semibold leading-[1.15] text-gray-900 lg:text-[28px]">{p.name}</h2>
-            <Meta p={p} label={p.phase} />
-            <div className="mt-auto"><Start kod={kod} p={p} /></div>
+            {/* Z boku wystaje tylko zdjęcie następnego treningu — przecięty tytuł i przycisk wyglądałyby jak błąd. */}
+            <div inert={i !== active} className={`flex flex-1 flex-col transition-opacity duration-200 ${i === active ? "" : "opacity-0"}`}>
+              <h2 className="mt-4 text-[24px] font-semibold leading-[1.15] text-gray-900 lg:text-[28px]">{p.name}</h2>
+              <Meta p={p} label={p.phase} />
+              <div className="mt-auto"><Start kod={kod} p={p} /></div>
+            </div>
           </div>
         ))}
       </div>

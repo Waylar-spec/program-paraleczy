@@ -120,7 +120,7 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
     <div className="mx-auto max-w-2xl px-5 pb-12 lg:max-w-6xl lg:px-10 lg:pt-10">
       <SurveyPopup pending={pendingSurveys} kod={kod} />
 
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-16">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start lg:gap-12">
         {/* Co robić */}
         <div className="min-w-0">
           <TodayCard kod={kod} programs={todayPrograms} hello={hello} />
@@ -149,9 +149,9 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
 
         {/* Jak idzie */}
         {(hasPlan || activeDays.size > 0) && (
-          <aside className="mt-12 min-w-0 space-y-9 lg:sticky lg:top-10 lg:mt-0">
+          <aside className="mt-12 min-w-0 space-y-9 lg:mt-0 lg:rounded-[28px] lg:bg-gray-50 lg:p-7">
             <div>
-              <h2 className="mb-5 text-[24px] font-semibold text-gray-900">Twoje postępy</h2>
+              <h2 className="text-[24px] font-semibold text-gray-900">Twoje postępy</h2>
               <StatsLine streak={streak} adherence={adherence} trend={trend} />
             </div>
             <WeekCard adherence={adherence} today={today} />

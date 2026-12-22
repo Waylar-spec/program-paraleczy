@@ -17,7 +17,7 @@ export default async function EdukacjaPage({ params }: { params: Promise<{ kod: 
   const earlier = materialsOf(programs.filter((p) => p.status !== "active")).filter((m) => !seen.has(m.id))
 
   return (
-    <PatientPage title="Edukacja" lead="Przewodniki do Twojej rehabilitacji. Otwierają się w nowej karcie.">
+    <PatientPage title="Edukacja" lead="Przewodniki do Twojej rehabilitacji.">
       <div className="space-y-10">
         {current.length > 0 && <Section title="Do Twojego programu"><MaterialsCard materials={current} /></Section>}
         {earlier.length > 0 && <Section title="Z poprzednich programów"><MaterialsCard materials={earlier} /></Section>}

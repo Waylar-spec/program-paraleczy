@@ -6,7 +6,7 @@ export type Material = { id: string; name: string; kind: string; url: string }
 export const METHOD: Material = {
   id: "jak-pracuje",
   name: "Jak pracuję — i dlaczego to działa",
-  kind: "PDF · 3 min czytania",
+  kind: "PDF, 3 min czytania",
   url: "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/jak-pracuje.pdf",
 }
 

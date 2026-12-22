@@ -1,20 +1,24 @@
 import type { CalendarCell, PainTrend, Streak, WeekAdherence } from "@/lib/analytics/patient-progress"
 import { daysWord, formatVas } from "./format"
 
-/** Trzy liczby w jednej linijce, bez kafelków: dni z rzędu, ten tydzień, ból. */
+/** Liczby w jednej linijce: dni z rzędu, ten tydzień, ból. Pokazujemy tylko te, które już coś mówią. */
 export function StatsLine({ streak, adherence, trend }: { streak: Streak; adherence: WeekAdherence; trend: PainTrend }) {
+  const stats = [
+    streak.current > 0 && { value: String(streak.current), label: `${daysWord(streak.current)} z rzędu` },
+    !!adherence.percent && { value: `${adherence.percent}%`, label: "planu tygodnia" },
+    trend.recent !== null && { value: `${formatVas(trend.recent)}/10`, label: "średni ból" },
+  ].filter((s) => s !== false)
+  if (stats.length === 0) return null
   return (
-    <dl className="grid grid-cols-3 divide-x divide-gray-200">
-      <Stat value={String(streak.current)} label={`${daysWord(streak.current)} z rzędu`} />
-      <Stat value={adherence.percent === null ? "–" : `${adherence.percent}%`} label="planu tygodnia" />
-      <Stat value={trend.recent === null ? "–" : `${formatVas(trend.recent)}/10`} label="średni ból" />
+    <dl className="mt-5 flex divide-x divide-gray-200">
+      {stats.map((s) => <Stat key={s.label} {...s} />)}
     </dl>
   )
 }
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="flex flex-col-reverse justify-end px-4 first:pl-0 last:pr-0">
+    <div className="flex flex-1 flex-col-reverse justify-end px-4 first:pl-0 last:pr-0">
       <dt className="mt-1 text-[14px] leading-[18px] text-gray-600">{label}</dt>
       <dd className="font-brand text-[26px] font-semibold leading-none tracking-[-0.02em] text-gray-900 tabular-nums">{value}</dd>
     </div>
@@ -35,7 +39,7 @@ export function MonthCalendar({ streak, weeks }: { streak: Streak; weeks: Calend
     <div>
       <h3 className="text-[17px] font-semibold text-gray-900">Ostatnie 4 tygodnie</h3>
       <p className="mt-1 text-[15px] leading-[21px] text-gray-600">
-        Ćwiczenia w {days} {days === 1 ? "dniu" : "dniach"}. {streakMessage(streak)}
+        {days > 0 && `Ćwiczenia w ${days} ${days === 1 ? "dniu" : "dniach"}. `}{streakMessage(streak)}
       </p>
       <div className="mt-4 space-y-1" aria-hidden>
         {weeks.map((row) => (
