@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { advancePhase } from "@/lib/actions/protocols"
+import { EASIER_DONE_LINE, EASIER_MARKER } from "@/lib/phase-requests"
+import { createServiceClient } from "@/lib/supabase/service"
 
 type PpRef = { patientProtocolId: string; patientId: string }
 
@@ -54,6 +56,36 @@ export async function completeProtocols(refs: PpRef[]): Promise<{ ok: number }> 
   }
   revalidatePath("/dzis")
   return { ok }
+}
+
+/** Odhacza prośbę pacjenta o łatwiejszy etap (np. po ręcznej zmianie ćwiczeń) albo cofa odhaczenie. */
+export async function setEasierRequestDone(messageId: string, done: boolean) {
+  const user = await getAuthUser()
+  if (!user) throw new Error("Brak autoryzacji")
+  const sb = createServiceClient()
+  const { data: msg } = await sb
+    .from("messages")
+    .select("content, patient_id, read_at")
+    .eq("id", messageId)
+    .eq("practitioner_id", user.id)
+    .eq("sender_type", "patient")
+    .is("deleted_at", null)
+    .maybeSingle()
+  if (!msg?.content.startsWith(EASIER_MARKER)) throw new Error("Nie znaleziono prośby")
+
+  const isDone = msg.content.endsWith(EASIER_DONE_LINE)
+  if (isDone !== done) {
+    const { error } = await sb
+      .from("messages")
+      .update({
+        content: done ? msg.content + EASIER_DONE_LINE : msg.content.slice(0, -EASIER_DONE_LINE.length),
+        read_at: msg.read_at ?? new Date().toISOString(),
+      })
+      .eq("id", messageId)
+    if (error) throw new Error(error.message)
+  }
+  revalidatePath("/dzis")
+  revalidatePath(`/pacjenci/${msg.patient_id}`)
 }
 
 /** Przedłuża program po terminie o N tygodni (od dziś). */

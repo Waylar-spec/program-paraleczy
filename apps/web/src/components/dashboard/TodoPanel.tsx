@@ -3,9 +3,9 @@
 import Link from "next/link"
 import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowRight, CalendarClock, CheckCheck, Archive, Loader2, AlertTriangle, MessageCircle, Undo2 } from "lucide-react"
+import { ArrowRight, CalendarClock, CheckCheck, Archive, Loader2, AlertTriangle, MessageCircle, Undo2, Check } from "lucide-react"
 import { toast } from "sonner"
-import { advancePhases, completeProtocols, extendProgram, finishProgram } from "@/lib/actions/dashboard-tasks"
+import { advancePhases, completeProtocols, extendProgram, finishProgram, setEasierRequestDone } from "@/lib/actions/dashboard-tasks"
 import { movePatientProtocolPhase } from "@/lib/actions/protocol-progress"
 
 export type TodoPhase = {
@@ -25,6 +25,7 @@ export type TodoPhase = {
 }
 export type TodoStale = { patientProtocolId: string; patientId: string; patientName: string; protocolName: string }
 export type TodoEasier = {
+  messageId: string
   patientProtocolId: string
   patientId: string
   patientName: string
@@ -53,6 +54,24 @@ export function TodoPanel({ phases, stale, expired, easier = [] }: { phases: Tod
       try {
         await fn()
         toast.success(done)
+        router.refresh()
+      } catch {
+        toast.error("Nie udało się — spróbuj ponownie")
+      } finally {
+        setBusy(null)
+      }
+    })
+  }
+
+  function markDone(messageId: string) {
+    const key = `d-${messageId}`
+    setBusy(key)
+    start(async () => {
+      try {
+        await setEasierRequestDone(messageId, true)
+        toast.success("Prośba odhaczona", {
+          action: { label: "Cofnij", onClick: () => run(key, () => setEasierRequestDone(messageId, false), "Prośba wróciła na listę") },
+        })
         router.refresh()
       } catch {
         toast.error("Nie udało się — spróbuj ponownie")
@@ -110,7 +129,16 @@ export function TodoPanel({ phases, stale, expired, easier = [] }: { phases: Tod
                 {e.comment && <span className="">, „{e.comment}”</span>}
               </p>
             </div>
-            <div className="flex gap-2 shrink-0">
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={pending}
+                onClick={() => markDone(e.messageId)}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+              >
+                {busy === `d-${e.messageId}` ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
+                Załatwione
+              </button>
               {e.prevPhaseName && (
                 <button
                   type="button"

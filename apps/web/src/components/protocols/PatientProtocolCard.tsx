@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ChevronRight, Clock, CheckCircle2, Circle, MoreVertical, Trash2, Pencil, Check, X, AlertTriangle, MessageCircle, Undo2 } from "lucide-react"
 import { advancePhase, setPatientPhase, removePatientProtocol, updatePatientProtocol } from "@/lib/actions/protocols"
+import { setEasierRequestDone } from "@/lib/actions/dashboard-tasks"
 import type { ProtocolProgressSummary, ReadinessLevel } from "@/lib/analytics/protocol-progress"
 import { toast } from "sonner"
 
@@ -32,7 +33,7 @@ type PatientProtocol = {
   progress?: ProtocolProgressSummary | null
 }
 
-type EasierRequest = { reason: string; pain: number | null; comment: string | null; createdAt: string }
+type EasierRequest = { messageId: string; reason: string; pain: number | null; comment: string | null; createdAt: string }
 
 interface Props {
   patientProtocol: PatientProtocol
@@ -110,6 +111,20 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
       router.refresh()
     } catch {
       toast.error("Błąd zmiany fazy")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function handleEasierDone() {
+    if (!easierRequest) return
+    setLoading(true)
+    try {
+      await setEasierRequestDone(easierRequest.messageId, true)
+      toast.success("Prośba odhaczona")
+      router.refresh()
+    } catch {
+      toast.error("Nie udało się odhaczyć prośby")
     } finally {
       setLoading(false)
     }
@@ -321,6 +336,15 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
               <MessageCircle size={12} />
               {currentPhaseIndex > 0 ? "Zostaw, odpiszę" : "Odpisz i zmniejsz dawki"}
             </Link>
+            <button
+              type="button"
+              onClick={handleEasierDone}
+              disabled={loading}
+              className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-white border border-amber-300 text-xs font-medium text-amber-800 hover:bg-amber-100 disabled:opacity-50"
+            >
+              <Check size={12} />
+              Załatwione
+            </button>
           </div>
         </div>
       )}

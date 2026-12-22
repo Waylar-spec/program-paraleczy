@@ -4,9 +4,11 @@ import { createServiceClient } from "@/lib/supabase/service"
 // Prośba pacjenta o łatwiejszy etap. Zapisywana jako wiadomość pacjenta w czacie
 // (fizjoterapeuta widzi ją w rozmowie), z pierwszą linią-znacznikiem i polami do odczytu.
 // Prośba jest „oczekująca”, dopóki fizjoterapeuta nie odpisze pacjentowi w czacie
-// albo nie zmieni fazy tego protokołu.
+// nie zmieni fazy tego protokołu albo nie odhaczy jej jako załatwionej (dopisek w wiadomości).
 
 export const EASIER_MARKER = "🔻 Prośba o łatwiejszy etap"
+/** Ostatnia linia wiadomości po odhaczeniu; widać ją też w czacie. */
+export const EASIER_DONE_LINE = "\nStatus: załatwione"
 export const EASIER_REASONS = [
   "Ból w trakcie lub po ćwiczeniach",
   "Obrzęk albo sztywność",
@@ -91,7 +93,7 @@ export async function loadPendingEasierRequests(patientIds: string[]): Promise<E
     const moved = (events ?? []).some(
       (e) => e.patient_protocol_id === pp.id && new Date(e.occurred_at as string).getTime() > created,
     )
-    if (answered || moved) {
+    if (answered || moved || r.content.endsWith(EASIER_DONE_LINE)) {
       out.delete(pp.id)
       continue
     }

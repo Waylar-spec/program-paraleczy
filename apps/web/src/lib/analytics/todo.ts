@@ -74,6 +74,7 @@ export async function loadTodo(practitionerId: string): Promise<{ phases: TodoPh
       painAvg7: t.painAvg7,
     })),
     easier: easierRows.map(({ req, prevPhaseName }) => ({
+      messageId: req.messageId,
       patientProtocolId: req.patientProtocolId,
       patientId: req.patientId,
       patientName: nameOf(req.patientId),

@@ -222,7 +222,8 @@
     inset 0 1px 0 rgb(255 255 255 / .95),
     inset 0 0 0 1px rgb(255 255 255 / .55),
     0 0 0 .5px rgb(26 26 46 / .10),
-    0 10px 30px rgb(26 26 46 / .16);
+    /* Krótki cień: Safari ucina go na dole paska, gdy adres strony jest zwinięty */
+    0 2px 9px rgb(26 26 46 / .16);
 }
 .pl-szklo-wybor {
   background: rgb(45 106 224 / .13);
