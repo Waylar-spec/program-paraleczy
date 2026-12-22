@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- exercise media comes from several CDNs (Supabase, Physitrack, YouTube, Vimeo); plain <img> keeps onError fallbacks simple */
 
 import { useEffect, useRef, useState } from "react"
-import { Check, ChevronRight, Clock, ListChecks, Play, RotateCcw, ShieldCheck, Target } from "lucide-react"
+import { Check, ListChecks } from "lucide-react"
 import { BreathingPlayer } from "../BreathingPlayer"
 import { TimedSessionCard } from "../TimedSessionCard"
 import { VoiceCueButton, voiceUrlOf } from "../VoiceCueButton"
@@ -12,7 +12,7 @@ import { ExerciseFlagButton } from "@/components/feedback/ExerciseFlagButton"
 import { DescriptionFormatter } from "./DescriptionFormatter"
 import { ExerciseRow } from "./ExerciseRow"
 import { ExerciseThumb } from "./ExerciseThumb"
-import { BottomActionBar, Collapsible, DarkBackdrop, PillButton, Prose, SectionTitle, TopBar, useScrolledPast } from "./primitives"
+import { BottomActionBar, Collapsible, PillButton, Prose, SectionTitle, TherapistNote, TopBar, useScrolledPast } from "./primitives"
 import { exOf, formatParams, specialKind, specialSeconds, type ExerciseItem, type PhaseInfo } from "./model"
 
 interface Props {
@@ -84,11 +84,11 @@ export function ExerciseSession({
     <BottomActionBar>
       {!isDone ? (
         <PillButton onClick={complete}>
-          <Check size={18} strokeWidth={2.6} /> Zrobione
+          Zrobione
         </PillButton>
       ) : nextItem ? (
         <PillButton onClick={onNext}>
-          Następne ćwiczenie <ChevronRight size={18} />
+          Następne ćwiczenie
         </PillButton>
       ) : (
         <PillButton onClick={onClose}>Wróć do programu</PillButton>
@@ -96,11 +96,9 @@ export function ExerciseSession({
     </BottomActionBar>
   )
   const nextSection = nextItem ? (
-    <section className="mt-9">
-      <SectionTitle title="Następne" />
-      <div className="px-5 mt-2">
-        <ExerciseRow item={nextItem} done={nextDone} onClick={onNext} />
-      </div>
+    <section className="mt-10">
+      <SectionTitle>Następne</SectionTitle>
+      <div className="mt-2"><ExerciseRow item={nextItem} done={nextDone} onClick={onNext} /></div>
     </section>
   ) : null
 
@@ -109,43 +107,22 @@ export function ExerciseSession({
   if (ex && kind) {
     return (
       <>
-        <DarkBackdrop />
         {vasModal}
         {backBar}
-        <div className="relative mx-auto max-w-[480px] pb-[112px]">
-          <div className="relative h-[220px] overflow-hidden">
-            <ExerciseThumb ex={ex} iconSize={44} />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0d0f1a]" />
+        <div className="mx-auto max-w-2xl px-5 pb-28">
+          <div className="-mx-5 h-[240px] w-[calc(100%+2.5rem)] overflow-hidden rounded-b-[32px] bg-gray-100">
+            <ExerciseThumb ex={ex} iconSize={56} />
           </div>
-          <div className="px-5 pt-2">
-            <p className="text-[13px] text-[#9a9a9a]">{kind === "advice" ? "Porada" : "Aktywność"} · {index + 1} z {total}</p>
-            <h1 className="mt-3 text-[28px] leading-[32px] font-medium tracking-[-1px] text-white">{ex.name}</h1>
-            <p className="mt-2 text-[17px] tracking-[-0.3px] text-[#8a8a8a]">
-              {[ex.body_part, kind === "advice" && !item.reps ? null : formatParams(item)].filter(Boolean).join(" · ")}
-            </p>
+          <h1 className="mt-6 text-[30px] font-semibold leading-[1.1] text-gray-900">{ex.name}</h1>
+          <p className="mt-2 text-[16px] text-gray-600">
+            {kind === "advice" && !item.reps ? "Porada" : formatParams(item) || ex.body_part}
+          </p>
 
-            {item.notes ? (
-              <div className="mt-6 rounded-[14px] bg-[#171a2b] border-l-2 border-[#2d6ae0] px-4 py-3.5">
-                <p className="text-[13px] font-semibold text-[#9a9a9a]">Twój plan od fizjoterapeuty</p>
-                <p className="mt-1.5 text-[15px] leading-[23px] text-white/90 whitespace-pre-line">{item.notes}</p>
-              </div>
-            ) : null}
-
-            <div className="mt-6 empty:hidden">
-              <TimedSessionCard
-                steps={ex.running_config?.steps}
-                howTo={ex.running_config?.howTo}
-                color={ex.running_config?.color}
-                seconds={specialSeconds(item)}
-              />
-            </div>
-
-            {ex.description ? <div className="mt-7"><DescriptionFormatter text={ex.description} /></div> : null}
-            {kod ? (
-              <div className="mt-7 flex justify-center">
-                <ExerciseFlagButton kod={kod} programItemId={item.id} exerciseName={ex.name} appearance="pill" />
-              </div>
-            ) : null}
+          <div className="mt-6 space-y-7">
+            {item.notes ? <TherapistNote title="Twój plan od fizjoterapeuty">{item.notes}</TherapistNote> : null}
+            <TimedSessionCard steps={ex.running_config?.steps} howTo={ex.running_config?.howTo} seconds={specialSeconds(item)} />
+            {ex.description ? <DescriptionFormatter text={ex.description} /> : null}
+            {kod ? <ExerciseFlagButton kod={kod} programItemId={item.id} exerciseName={ex.name} /> : null}
           </div>
           {nextSection}
         </div>
@@ -187,12 +164,9 @@ export function ExerciseSession({
       <img src={ex.thumbnail_url} alt="" className="w-full h-full object-cover" onError={() => setMediaError(true)} />
     ) : (
       <div
-        className="w-full h-full flex items-center justify-center"
-        style={{ background: "radial-gradient(circle at 50% 60%, rgba(45,106,224,0.18), transparent 60%), #141727" }}
+        className="w-full h-full flex items-center justify-center bg-navy-50"
       >
-        <span className="w-16 h-16 rounded-full bg-white/[0.06] flex items-center justify-center">
-          <ListChecks size={26} className="text-white/60" />
-        </span>
+        <ListChecks size={40} className="text-navy-600" />
       </div>
     )
   } else if (embedUrl) {
@@ -224,94 +198,62 @@ export function ExerciseSession({
 
   return (
     <>
-      <DarkBackdrop />
       {vasModal}
       {backBar}
 
-      <div className="relative mx-auto max-w-[480px] pb-[112px]">
-        <div className={`relative w-full h-[300px] overflow-hidden ${hasMedia ? "bg-black" : ""}`}>
+      <div className="mx-auto max-w-2xl px-5 pb-28">
+        {/* Filmy bywają poziome i pionowe, więc nie przycinamy ich — tło jest spokojne, szare. */}
+        <div className="relative -mx-5 aspect-video w-[calc(100%+2.5rem)] overflow-hidden rounded-b-[32px] bg-gray-100">
           {media}
           {hasMedia && <Watermark />}
-          {!hasMedia ? <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0d0f1a] pointer-events-none" /> : null}
         </div>
 
-        <div className="px-5 pt-5">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-[13px] text-[#9a9a9a]">Ćwiczenie {index + 1} z {total}</p>
-            {isDone ? (
-              <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#4ADE80]">
-                <Check size={13} strokeWidth={3} /> Zrobione dziś
-              </span>
-            ) : null}
-          </div>
-          <h1 className="mt-3 text-[28px] leading-[32px] font-medium tracking-[-1px] text-white">{ex?.name}</h1>
-          {ex?.body_part ? <p className="mt-2 text-[17px] tracking-[-0.3px] text-[#8a8a8a]">{ex.body_part}</p> : null}
-
-          {stats.length > 0 ? (
-            <div className="mt-6 flex gap-2.5">
-              {stats.map((s) => (
-                <div key={s.label} className="flex-1 rounded-[14px] bg-[#171a2b] px-3 py-3.5 text-center">
-                  <p className={`text-[26px] leading-none font-semibold tabular-nums tracking-[-0.5px] ${s.live ? "text-[#4ADE80]" : "text-white"}`}>
-                    {s.value}
-                  </p>
-                  <p className="mt-1.5 text-[12px] text-[#888]">{s.label}</p>
-                </div>
-              ))}
-            </div>
+        <div className="mt-6 flex items-baseline justify-between gap-3 text-[15px] text-gray-600">
+          <p>Ćwiczenie {index + 1} z {total}</p>
+          {isDone ? (
+            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+              <Check size={16} strokeWidth={2.8} aria-hidden /> Zrobione dziś
+            </span>
           ) : null}
+        </div>
+        <h1 className="mt-1.5 text-[30px] font-semibold leading-[1.1] text-gray-900">{ex?.name}</h1>
 
-          <div className="mt-3 flex flex-col gap-2.5">
-            {ex && voiceUrlOf(ex) ? (
-              <div className="[&_button]:h-[46px] [&_button]:rounded-full [&_button]:bg-[#222639] [&_button]:text-white [&_button:hover]:bg-[#2c2c2c]">
-                <VoiceCueButton url={voiceUrlOf(ex)!} />
+        {stats.length > 0 ? (
+          <dl className="mt-5 flex divide-x divide-gray-200">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse px-6 first:pl-0">
+                <dt className="mt-1 text-[15px] text-gray-600">{s.label}</dt>
+                <dd className={`font-brand text-[36px] font-semibold leading-none tracking-[-0.02em] tabular-nums ${s.live ? "text-navy-600" : "text-gray-900"}`}>{s.value}</dd>
               </div>
-            ) : null}
-            {dur && !timerActive && !isDone ? (
-              <PillButton variant="dark" height={46} onClick={startTimer} className="text-[14px] font-medium">
-                {timerDone ? <><RotateCcw size={15} /> Ponów timer</> : <><Clock size={15} /> Uruchom timer</>}
-              </PillButton>
-            ) : null}
-            {onStartGuided ? (
-              <PillButton variant="dark" height={46} onClick={onStartGuided} className="text-[14px] font-medium">
-                <Play size={14} className="fill-white" /> Ćwicz z prowadzeniem
-              </PillButton>
-            ) : null}
-            {kod && ex ? (
-              <div className="flex justify-center pt-1">
-                <ExerciseFlagButton kod={kod} programItemId={item.id} exerciseName={ex.name} appearance="pill" />
-              </div>
-            ) : null}
-          </div>
+            ))}
+          </dl>
+        ) : null}
+
+        {item.notes ? <div className="mt-6"><TherapistNote title="Wskazówka od fizjoterapeuty">{item.notes}</TherapistNote></div> : null}
+
+        <div className="mt-6 flex flex-col gap-2.5">
+          {onStartGuided ? <PillButton variant="outline" onClick={onStartGuided}>Ćwicz z prowadzeniem</PillButton> : null}
+          {dur && !timerActive && !isDone ? (
+            <PillButton variant="outline" onClick={startTimer}>{timerDone ? "Włącz timer jeszcze raz" : "Włącz timer"}</PillButton>
+          ) : null}
+          {ex && voiceUrlOf(ex) ? <VoiceCueButton url={voiceUrlOf(ex)!} /> : null}
         </div>
 
         {ex?.description ? (
-          <section className="mt-9">
-            <SectionTitle title="Jak wykonać" />
-            <div className="px-5 mt-4">
-              <DescriptionFormatter text={ex.description} />
-            </div>
+          <section className="mt-10">
+            <SectionTitle>Jak wykonać</SectionTitle>
+            <div className="mt-3"><DescriptionFormatter text={ex.description} /></div>
           </section>
         ) : null}
 
-        {item.notes ? (
-          <div className="mx-5 mt-7 rounded-[14px] bg-[#171a2b] border-l-2 border-[#2d6ae0] px-4 py-3.5">
-            <p className="text-[10px] font-semibold uppercase tracking-[1.4px] text-[#888]">Wskazówka od fizjoterapeuty</p>
-            <p className="mt-1.5 text-[14.5px] leading-[21px] text-white/90 whitespace-pre-line">{item.notes}</p>
-          </div>
+        {kod && ex ? (
+          <div className="mt-8"><ExerciseFlagButton kod={kod} programItemId={item.id} exerciseName={ex.name} /></div>
         ) : null}
 
         {phaseInfo && (phaseInfo.goals || phaseInfo.rules) ? (
-          <div className="px-5 mt-7 space-y-2.5">
-            {phaseInfo.goals ? (
-              <Collapsible icon={Target} title="Cele fazy" subtitle={phaseInfo.name}>
-                <Prose>{phaseInfo.goals}</Prose>
-              </Collapsible>
-            ) : null}
-            {phaseInfo.rules ? (
-              <Collapsible icon={ShieldCheck} title="Zasady fazy" iconColor="#2d6ae0">
-                <Prose>{phaseInfo.rules}</Prose>
-              </Collapsible>
-            ) : null}
+          <div className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+            {phaseInfo.goals ? <Collapsible title="Cele tej fazy"><Prose>{phaseInfo.goals}</Prose></Collapsible> : null}
+            {phaseInfo.rules ? <Collapsible title="Zasady tej fazy"><Prose>{phaseInfo.rules}</Prose></Collapsible> : null}
           </div>
         ) : null}
 

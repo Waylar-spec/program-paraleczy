@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { Minus, TrendingDown, TrendingUp, Activity } from "lucide-react"
 import { addDays, daysBetween, type DayKey, type PainPoint, type PainTrend } from "@/lib/analytics/patient-progress"
 import { HOME, formatVas, shortDayLabel } from "./format"
 
@@ -16,35 +15,27 @@ function trendCopy(trend: PainTrend, points: number) {
   switch (direction) {
     case "down":
       return {
-        Icon: TrendingDown,
-        color: HOME.success,
         title: "Ból spada",
-        text: `Średnio ${formatVas(earlier!)} → ${formatVas(recent!)} w ostatnim tygodniu. Tak trzymaj!`,
+        text: `Średnio ${formatVas(recent!)}/10 w ostatnim tygodniu, wcześniej ${formatVas(earlier!)}. Tak trzymaj!`,
       }
     case "up":
       return {
-        Icon: TrendingUp,
-        color: "#F5A524",
         title: "Ból jest ostatnio wyższy",
-        text: `Średnio ${formatVas(earlier!)} → ${formatVas(recent!)} w ostatnim tygodniu. Jeśli Cię to niepokoi, napisz do fizjoterapeuty.`,
+        text: `Średnio ${formatVas(recent!)}/10 w ostatnim tygodniu, wcześniej ${formatVas(earlier!)}. Jeśli Cię to niepokoi, napisz do fizjoterapeuty.`,
         chat: true,
       }
     case "stable":
       return {
-        Icon: Minus,
-        color: HOME.text2,
         title: "Ból na podobnym poziomie",
-        text: `Średnio ${formatVas(recent!)}/10 w ostatnim tygodniu — bez wyraźnej zmiany.`,
+        text: `Średnio ${formatVas(recent!)}/10 w ostatnim tygodniu, bez wyraźnej zmiany.`,
       }
     default:
       return {
-        Icon: Activity,
-        color: HOME.text2,
         title: points === 0 ? "Jeszcze bez ocen bólu" : "Za mało ocen na trend",
         text:
           points === 0
             ? "Po każdej sesji oceniasz ból w skali 0–10. Tutaj zobaczysz, jak zmienia się z tygodnia na tydzień."
-            : "Oceniaj ból po każdej sesji — po dwóch tygodniach pokażemy kierunek zmian.",
+            : "Oceniaj ból po każdej sesji, a po dwóch tygodniach pokażemy kierunek zmian.",
       }
   }
 }
@@ -73,31 +64,21 @@ export function PainCard({
       ? `${line} L${pts[pts.length - 1][0].toFixed(1)},${H - PAD_BOTTOM} L${pts[0][0].toFixed(1)},${H - PAD_BOTTOM} Z`
       : ""
   const copy = trendCopy(trend, series.length)
-  const latest = trend.latest
 
   return (
-    <section className="rounded-[26px] p-5" style={{ background: HOME.card }} aria-labelledby="pain-title">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p id="pain-title" className="text-[10.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: HOME.text3 }}>
-            Ból po ćwiczeniach
-          </p>
-          <p className="mt-1 text-[12px]" style={{ color: HOME.text3 }}>
-            Ostatnie 4 tygodnie · skala 0–10
-          </p>
-        </div>
-        {latest && (
-          <div className="text-right">
-            <p className="text-[34px] leading-none tracking-[-0.04em] text-white tabular-nums">
-              {formatVas(latest.value)}
-              <span className="text-[16px]" style={{ color: HOME.text2 }}>/10</span>
-            </p>
-            <p className="mt-1.5 text-[11.5px]" style={{ color: HOME.text3 }}>
-              {latest.day === today ? "dziś" : shortDayLabel(latest.day)}
-            </p>
-          </div>
+    <section aria-labelledby="pain-title">
+      <h3 id="pain-title" className="text-[17px] font-semibold text-gray-900">Ból po ćwiczeniach</h3>
+      <p className="mt-1 text-[15px] leading-[21px] text-gray-600">
+        <span className="font-medium text-gray-900">{copy.title}.</span> {copy.text}
+        {"chat" in copy && copy.chat && (
+          <>
+            {" "}
+            <Link href={`/p/${kod}/czat`} prefetch={false} className="font-medium text-navy-600 underline-offset-2 hover:underline">
+              Napisz na czacie
+            </Link>
+          </>
         )}
-      </div>
+      </p>
 
       {series.length > 0 && (
         <div className="mt-4">
@@ -107,15 +88,9 @@ export function PainCard({
             role="img"
             aria-label={`Wykres bólu: ${series.map((p) => `${shortDayLabel(p.day)} ${formatVas(p.value)}`).join(", ")}`}
           >
-            <defs>
-              <linearGradient id="painFill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor={HOME.accent} stopOpacity="0.28" />
-                <stop offset="100%" stopColor={HOME.accent} stopOpacity="0" />
-              </linearGradient>
-            </defs>
             {[0, 5, 10].map((v) => (
               <g key={v}>
-                <text x={0} y={y(v) + 3.5} fontSize={10} fill={HOME.text3}>
+                <text x={0} y={y(v) + 3.5} fontSize={11} fill={HOME.text3}>
                   {v}
                 </text>
                 <line
@@ -123,13 +98,12 @@ export function PainCard({
                   x2={W}
                   y1={y(v)}
                   y2={y(v)}
-                  stroke="#fff"
-                  strokeOpacity={v === 0 ? 0.1 : 0.05}
+                  stroke={HOME.line}
                   strokeDasharray={v === 0 ? undefined : "2 4"}
                 />
               </g>
             ))}
-            {area && <path d={area} fill="url(#painFill)" />}
+            {area && <path d={area} fill={HOME.accent} fillOpacity={0.1} />}
             {pts.length > 1 && (
               <path d={line} fill="none" stroke={HOME.accent} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
             )}
@@ -141,39 +115,20 @@ export function PainCard({
                   cx={px}
                   cy={py}
                   r={last ? 4.5 : 2.5}
-                  fill={last ? HOME.accent : HOME.card}
+                  fill={last ? HOME.accent : HOME.bg}
                   stroke={HOME.accent}
                   strokeWidth={last ? 0 : 1.5}
                 />
               )
             })}
           </svg>
-          <div className="mt-1 flex justify-between pl-[7%] text-[11px]" style={{ color: HOME.text3 }}>
+          <div className="mt-1 flex justify-between pl-[7%] text-[13px] text-gray-500">
             <span>{shortDayLabel(from)}</span>
             <span>dziś</span>
           </div>
         </div>
       )}
 
-      <div className="mt-4 flex gap-3 rounded-2xl p-3.5" style={{ background: HOME.cardSoft }}>
-        <copy.Icon size={18} color={copy.color} className="mt-0.5 shrink-0" />
-        <div className="min-w-0">
-          <p className="text-[14px] font-semibold text-white">{copy.title}</p>
-          <p className="mt-0.5 text-[13px] leading-snug" style={{ color: HOME.text2 }}>
-            {copy.text}
-          </p>
-          {"chat" in copy && copy.chat && (
-            <Link
-              href={`/p/${kod}/czat`}
-              prefetch={false}
-              className="mt-2 inline-block text-[13px] font-semibold underline-offset-2 hover:underline"
-              style={{ color: HOME.accent }}
-            >
-              Napisz na czacie →
-            </Link>
-          )}
-        </div>
-      </div>
     </section>
   )
 }

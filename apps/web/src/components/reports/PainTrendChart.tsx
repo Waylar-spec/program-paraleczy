@@ -38,14 +38,14 @@ export function PainTrendChart({ data, from, to }: { data: PainDay[]; from: stri
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Ból w czasie, skala 0–10">
         {[0, 2, 4, 6, 8, 10].map((v) => (
           <g key={v}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#d1d5db" : "#f0f0f0"} strokeWidth={1} />
-            <text x={PAD.left - 6} y={y(v) + 3} textAnchor="end" fontSize={9} fill="#9ca3af">
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#d1d5db" : "#E1E2E8"} strokeWidth={1} />
+            <text x={PAD.left - 6} y={y(v) + 3} textAnchor="end" fontSize={11} fill="#6C6F81">
               {v}
             </text>
           </g>
         ))}
         {ticks.map((t) => (
-          <text key={t} x={x(t)} y={H - 6} textAnchor={t === from ? "start" : t === to ? "end" : "middle"} fontSize={9} fill="#9ca3af">
+          <text key={t} x={x(t)} y={H - 6} textAnchor={t === from ? "start" : t === to ? "end" : "middle"} fontSize={11} fill="#6C6F81">
             {shortDate(t)}
           </text>
         ))}
@@ -61,7 +61,7 @@ export function PainTrendChart({ data, from, to }: { data: PainDay[]; from: stri
           </rect>
         ))}
       </svg>
-      <div className="flex gap-4 text-[10px] text-gray-500 mt-1">
+      <div className="flex gap-4 text-xs text-gray-500 mt-1">
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block w-3 h-[2px]" style={{ background: NAVY }} /> Średni ból po sesji ćwiczeń
         </span>

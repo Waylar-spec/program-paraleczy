@@ -22,7 +22,7 @@ function TrendTooltip({ active, payload }: { active?: boolean; payload?: { paylo
     <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 shadow-sm text-xs space-y-0.5">
       <p className="text-gray-500">
         {formatDate(p.date)}
-        {p.programName ? ` · ${p.programName}` : ""}
+        {p.programName ? `, ${p.programName}` : ""}
       </p>
       <p className="font-semibold text-gray-900">
         {p.difficulty}/5 — {difficultyLabel(p.difficulty)}
@@ -38,13 +38,13 @@ export function DifficultyTrendChart({ data }: { data: DifficultyPoint[] }) {
     <div className="h-40">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E1E2E8" vertical={false} />
           <ReferenceArea y1={2.5} y2={3.5} fill="#22c55e" fillOpacity={0.08} />
-          <XAxis dataKey="date" tickFormatter={formatDate} tick={{ fontSize: 11, fill: "#94a3b8" }} axisLine={false} tickLine={false} />
+          <XAxis dataKey="date" tickFormatter={formatDate} tick={{ fontSize: 11, fill: "#6C6F81" }} axisLine={false} tickLine={false} />
           <YAxis
             domain={[1, 5]}
             ticks={[1, 2, 3, 4, 5]}
-            tick={{ fontSize: 11, fill: "#94a3b8" }}
+            tick={{ fontSize: 11, fill: "#6C6F81" }}
             axisLine={false}
             tickLine={false}
           />
@@ -52,9 +52,9 @@ export function DifficultyTrendChart({ data }: { data: DifficultyPoint[] }) {
           <Line
             type="linear"
             dataKey="difficulty"
-            stroke="#1e3a5f"
+            stroke="#2D6AE0"
             strokeWidth={2}
-            dot={{ r: 3.5, fill: "#1e3a5f" }}
+            dot={{ r: 3.5, fill: "#2D6AE0" }}
             activeDot={{ r: 5 }}
             isAnimationActive={false}
           />

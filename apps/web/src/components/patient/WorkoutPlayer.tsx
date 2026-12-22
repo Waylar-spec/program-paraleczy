@@ -14,7 +14,6 @@ import { SettingSwitch } from "./player/SettingSwitch"
 import { PlayerFinish } from "./player/PlayerFinish"
 import { EasierPhaseRequest } from "./EasierPhaseRequest"
 import { SessionFeedbackForm } from "@/components/feedback/SessionFeedbackForm"
-import { Backdrop } from "./player/Backdrop"
 import { GhostAction, PrimaryPill, Sheet, SheetClose } from "./player/Sheet"
 import { fmt, setsWord } from "./player/format"
 import { repSetSeconds } from "./player/tempo"
@@ -140,13 +139,13 @@ function buildSteps(items: PlayerItem[], auto: boolean, voice: boolean): Step[] 
   return steps
 }
 
-/** "3 serie · 10 powt." — what the clinician prescribed, in words. */
+/** "3 serie, 10 powt." — what the clinician prescribed, in words. */
 function doseOf(item: PlayerItem) {
   const sets = Math.max(1, item.sets ?? 1)
   const reps = item.reps && item.reps > 0 ? item.reps : null
   const hold = item.duration_seconds && item.duration_seconds > 0 ? item.duration_seconds : null
   const work = reps && hold && reps > 1 ? `${reps} × ${hold} s` : hold ? `${hold} s` : reps ? `${reps} powt.` : null
-  return [`${sets} ${setsWord(sets)}`, work].filter(Boolean).join(" · ")
+  return [`${sets} ${setsWord(sets)}`, work].filter(Boolean).join(", ")
 }
 
 /** The short figure inside an idle card's ring: the time of one set, or the
@@ -710,7 +709,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   let view: ActiveCardView
   if (step.kind === "talk") {
     view = {
-      label: step.talk === "welcome" ? (voiceOn ? "Wstęp · posłuchaj" : "Wstęp") : "Koniec treningu",
+      label: step.talk === "welcome" ? (voiceOn ? "Wstęp, posłuchaj" : "Wstęp") : "Koniec treningu",
       labelColor: step.talk === "welcome" ? P.accent : P.success,
       ringProgress: frac,
       ringColor: step.talk === "welcome" ? "#fff" : P.success,
@@ -726,7 +725,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     }
   } else if (step.kind === "rest") {
     view = {
-      label: `Przerwa · dalej seria ${step.nextSet}`,
+      label: `Przerwa, dalej seria ${step.nextSet}`,
       labelColor: P.success,
       ringProgress: frac,
       ringColor: P.success,
@@ -735,7 +734,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
   } else if (step.mode === "hold" && holdInfo) {
     const phaseLen = holdInfo.holding ? step.hold : step.relax
     view = {
-      label: `${setLabel(step)} · ${holdInfo.rep}/${step.reps}`,
+      label: `${setLabel(step)}, ${holdInfo.rep}/${step.reps}`,
       labelColor: P.accent,
       ringProgress: 1 - holdInfo.left / phaseLen,
       ringColor: holdInfo.holding ? P.accent : P.success,
@@ -743,7 +742,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
     }
   } else if (step.mode === "reps") {
     view = {
-      label: dur !== null && step.reps ? `${setLabel(step)} · ${step.reps} powt.` : setLabel(step),
+      label: dur !== null && step.reps ? `${setLabel(step)}, ${step.reps} powt.` : setLabel(step),
       labelColor: P.accent,
       ringProgress: dur !== null ? frac : step.set / step.sets,
       ringColor: P.accent,
@@ -876,7 +875,6 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
 
   return (
     <div className={`fixed inset-0 z-[60] bg-black text-white flex select-none ${landscape ? "flex-row" : "flex-col"}`}>
-      <Backdrop />
 
       <div className="relative flex-1 min-h-0 min-w-0 flex flex-col">
         {/* Top bar */}
@@ -900,8 +898,8 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
 
           {step.kind === "prep" && (
             <div className="absolute top-2 inset-x-0 flex justify-center pointer-events-none">
-              <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur text-[11px] font-semibold uppercase tracking-[0.12em]">
-                Przygotuj się · <span className="tabular-nums">{Math.ceil(left)}</span>
+              <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur text-[15px] font-semibold">
+                Przygotuj się <span className="tabular-nums">{Math.ceil(left)}</span>
               </span>
             </div>
           )}
@@ -910,7 +908,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
             <div className="absolute inset-0 bg-black/70 backdrop-blur-[4px] flex flex-col items-center justify-center text-center px-8 pointer-events-none animate-in fade-in duration-300">
               {step.talk === "welcome" ? (
                 <>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: P.accent }}>Wstęp</p>
+                  <p className="text-[15px] font-semibold" style={{ color: P.accent }}>Wstęp</p>
                   <p className="mt-3 text-[28px] font-semibold tracking-[-0.03em] leading-tight">Witaj w programie</p>
                   <ul className="mt-5 space-y-2.5 text-left text-[15px] leading-[1.4] max-w-sm" style={{ color: "#d4d4d4" }}>
                     <li>• {voiceOn ? "Przy każdym ćwiczeniu usłyszysz krótką instrukcję — ćwicz razem z nagraniem." : "Ćwicz razem z nagraniem. Gong oznacza początek i koniec serii."}</li>
@@ -920,7 +918,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
                 </>
               ) : (
                 <>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: P.success }}>Koniec treningu</p>
+                  <p className="text-[15px] font-semibold" style={{ color: P.success }}>Koniec treningu</p>
                   <p className="mt-3 text-[28px] font-semibold tracking-[-0.03em] leading-tight">Świetna robota!</p>
                   <p className="mt-3 text-[15px]" style={{ color: "#d4d4d4" }}>Ukończone ćwiczenia: {doneCount} z {exCount}</p>
                   <p className="mt-1.5 text-[14px] max-w-xs" style={{ color: P.text2 }}>Regularność jest ważniejsza niż intensywność.</p>
@@ -931,7 +929,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
 
           {step.kind === "rest" && (
             <div className="absolute inset-0 bg-black/60 backdrop-blur-[3px] flex flex-col items-center justify-center text-center pointer-events-none animate-in fade-in duration-300">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: P.success }}>Przerwa</p>
+              <p className="text-[15px] font-semibold" style={{ color: P.success }}>Przerwa</p>
               <p className="text-[64px] font-semibold tabular-nums leading-none mt-3 tracking-[-0.03em]">{fmt(left)}</p>
               <p className="text-[15px] mt-3" style={{ color: P.text2 }}>Następnie seria {step.nextSet} z {step.sets}</p>
             </div>
@@ -973,7 +971,7 @@ export function WorkoutPlayer({ items, onExerciseDone, onClose, kod, programId, 
             <p className="mt-1 text-[13px]" style={{ color: P.text2 }}>{doseOf(item)}</p>
             {item.notes && (
               <div className="mt-4 rounded-[14px] p-3.5" style={{ background: P.card }}>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: P.accent }}>Wskazówka od fizjoterapeuty</p>
+                <p className="text-[15px] font-semibold" style={{ color: P.accent }}>Wskazówka od fizjoterapeuty</p>
                 <p className="mt-1.5 text-[14.5px] leading-[1.45] text-white/90 whitespace-pre-line">{item.notes}</p>
               </div>
             )}

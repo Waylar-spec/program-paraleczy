@@ -20,9 +20,9 @@ export async function OutcomesSection({ patientId }: { patientId: string }) {
   const nothing = pain.status === "empty" && instruments.length === 0
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-5">
+    <div className="border-t border-gray-200 pt-6 space-y-5">
       <div>
-        <h2 className="font-semibold text-gray-900">Miary wyników</h2>
+        <h2 className="text-[19px] font-semibold text-gray-900">Miary wyników</h2>
         <p className="text-xs text-gray-400 mt-0.5">Ból po sesjach (0–10) i wyniki kwestionariuszy w czasie</p>
       </div>
 
@@ -73,7 +73,7 @@ export async function OutcomesSection({ patientId }: { patientId: string }) {
 /** Szkielet na czas ładowania (do użycia w <Suspense>). */
 export function OutcomesSectionSkeleton() {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-4 animate-pulse">
+    <div className="border-t border-gray-200 pt-6 space-y-4 animate-pulse">
       <div className="h-4 w-32 bg-gray-100 rounded" />
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {[0, 1, 2, 3].map((i) => (

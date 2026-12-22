@@ -79,7 +79,7 @@ export function SessionFeedbackForm({
 
   const card = (
     <div
-      className={`w-full max-w-md px-5 pt-5 text-white ${
+      className={`w-full max-w-md px-5 pt-5 text-gray-900 ${
         variant === "sheet" ? "rounded-t-[28px] sm:rounded-[28px] pb-[max(1.5rem,env(safe-area-inset-bottom))]" : "rounded-[28px] pb-5"
       }`}
       style={{ backgroundColor: FB.card }}
@@ -90,7 +90,7 @@ export function SessionFeedbackForm({
       {saved ? (
         <div className="py-8 flex flex-col items-center text-center" aria-live="polite">
           <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: "rgba(34,197,94,0.15)" }}>
-            <Check size={28} className="text-green-400" />
+            <Check size={28} className="text-emerald-700" />
           </div>
           <p className="text-lg font-semibold">Dziękujemy!</p>
           <p className="text-sm mt-1" style={{ color: FB.text2 }}>
@@ -101,18 +101,18 @@ export function SessionFeedbackForm({
         <>
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 id="session-feedback-title" className="text-lg font-semibold leading-tight">
+              <h3 id="session-feedback-title" className="text-[22px] font-semibold leading-tight">
                 Jak poszedł trening?
               </h3>
-              <p className="text-[13px] mt-1" style={{ color: FB.text2 }}>
-                Dwa dotknięcia — Twój fizjoterapeuta to zobaczy i w razie potrzeby zmieni program.
+              <p className="text-[15px] leading-[21px] mt-1.5" style={{ color: FB.text2 }}>
+                Twój fizjoterapeuta zobaczy tę ocenę i w razie potrzeby zmieni program.
               </p>
             </div>
             {onSkip && variant === "sheet" && (
               <button
                 type="button"
                 onClick={onSkip}
-                className="w-9 h-9 -mr-1 rounded-full flex items-center justify-center shrink-0 hover:bg-white/10"
+                className="w-9 h-9 -mr-1 rounded-full flex items-center justify-center shrink-0 hover:bg-gray-100"
                 aria-label="Zamknij bez oceny"
               >
                 <X size={18} style={{ color: FB.text2 }} />
@@ -121,7 +121,7 @@ export function SessionFeedbackForm({
           </div>
 
           {/* Trudność */}
-          <p className="text-xs font-medium uppercase tracking-wider mt-5 mb-2" style={{ color: FB.text2 }}>
+          <p className="text-[15px] font-semibold mt-5 mb-2">
             Trudność
           </p>
           <div className="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Trudność treningu">
@@ -136,21 +136,20 @@ export function SessionFeedbackForm({
                   onClick={() => setDifficulty(d.value)}
                   className="h-[68px] rounded-2xl flex flex-col items-center justify-center gap-1.5 px-1 transition-all active:scale-95"
                   style={{
-                    backgroundColor: active ? "#FFFFFF" : FB.surface,
-                    color: active ? "#111111" : "#FFFFFF",
-                    boxShadow: active ? "0 0 0 2px rgba(255,255,255,0.25)" : "none",
+                    backgroundColor: active ? FB.active : FB.surface,
+                    color: active ? "#FFFFFF" : FB.ink,
                   }}
                 >
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: ZONE_COLOR[d.value] }} aria-hidden />
-                  <span className="text-[11.5px] font-medium leading-tight text-center">{d.label}</span>
+                  <span className="text-[13px] font-medium leading-tight text-center">{d.label}</span>
                 </button>
               )
             })}
           </div>
 
           {/* Samopoczucie */}
-          <p className="text-xs font-medium uppercase tracking-wider mt-5 mb-2" style={{ color: FB.text2 }}>
-            Samopoczucie po treningu <span className="normal-case tracking-normal">(opcjonalnie)</span>
+          <p className="text-[15px] font-semibold mt-5 mb-2">
+            Samopoczucie po treningu <span className="font-normal text-gray-600">(opcjonalnie)</span>
           </p>
           <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full" style={{ backgroundColor: FB.surface }} role="radiogroup" aria-label="Samopoczucie po treningu">
             {FEELINGS.map((f) => {
@@ -162,10 +161,10 @@ export function SessionFeedbackForm({
                   role="radio"
                   aria-checked={active}
                   onClick={() => setFeeling(active ? null : f.value)}
-                  className="h-10 rounded-full text-sm font-medium transition-colors"
+                  className="h-10 rounded-full text-[15px] font-medium transition-colors"
                   style={{
-                    backgroundColor: active ? (f.value === "worse" ? FB.accent : "#FFFFFF") : "transparent",
-                    color: active ? (f.value === "worse" ? "#FFFFFF" : "#111111") : "#FFFFFF",
+                    backgroundColor: active ? (f.value === "worse" ? FB.accent : FB.active) : "transparent",
+                    color: active ? "#FFFFFF" : FB.ink,
                   }}
                 >
                   {f.label}
@@ -184,10 +183,10 @@ export function SessionFeedbackForm({
                 autoFocus
                 placeholder="Np. kolano bolało przy przysiadzie…"
                 aria-label="Komentarz do fizjoterapeuty"
-                className="w-full rounded-2xl px-4 py-3 text-[15px] text-white placeholder:text-white/30 outline-none focus:ring-2 focus:ring-white/20 resize-none"
+                className="w-full rounded-2xl px-4 py-3 text-[16px] text-gray-900 placeholder:text-gray-500 outline-none focus:ring-2 focus:ring-navy-500 resize-none"
                 style={{ backgroundColor: FB.surface }}
               />
-              <p className="text-[11px] text-right mt-1" style={{ color: FB.text2 }}>
+              <p className="text-[13px] text-right mt-1" style={{ color: FB.text2 }}>
                 {comment.length}/{COMMENT_MAX}
               </p>
             </div>
@@ -195,7 +194,7 @@ export function SessionFeedbackForm({
             <button
               type="button"
               onClick={() => setShowComment(true)}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium hover:text-white"
+              className="mt-4 inline-flex items-center gap-2 text-[15px] font-medium hover:text-gray-900"
               style={{ color: FB.text2 }}
             >
               <MessageSquarePlus size={16} />
@@ -214,7 +213,7 @@ export function SessionFeedbackForm({
               <button
                 type="button"
                 onClick={onSkip}
-                className="h-12 px-5 rounded-full text-sm font-medium hover:bg-white/5"
+                className="h-12 px-5 rounded-full text-[16px] font-medium hover:bg-gray-50"
                 style={{ color: FB.text2 }}
               >
                 Pomiń
@@ -224,7 +223,7 @@ export function SessionFeedbackForm({
               type="button"
               onClick={submit}
               disabled={!value || pending}
-              className="flex-1 h-12 rounded-full bg-white text-[#111111] font-semibold text-[15px] transition-opacity disabled:opacity-35"
+              className="flex-1 h-12 rounded-full bg-navy-500 hover:bg-navy-600 text-white font-semibold text-[16px] transition-colors disabled:opacity-40"
             >
               {pending ? "Zapisywanie…" : "Wyślij"}
             </button>
@@ -237,7 +236,7 @@ export function SessionFeedbackForm({
   if (variant === "inline") return card
 
   return (
-    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-black/70 sm:p-4" style={{ zIndex }}>
+    <div className="fixed inset-0 flex items-end sm:items-center justify-center bg-gray-900/50 sm:p-4" style={{ zIndex }}>
       {card}
     </div>
   )

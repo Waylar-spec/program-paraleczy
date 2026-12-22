@@ -26,7 +26,7 @@ export function ExerciseAdherenceTable({ exercises, showProgram }: { exercises: 
       <div className="overflow-x-auto -mx-1">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-[11px] text-gray-500 text-left border-b border-gray-100">
+            <tr className="text-xs text-gray-500 text-left border-b border-gray-100">
               <th className="font-medium py-1.5 px-1">Ćwiczenie</th>
               <th className="font-medium py-1.5 px-1 text-right whitespace-nowrap">Wykonano</th>
               <th className="font-medium py-1.5 px-1 whitespace-nowrap w-[120px]">% planu</th>
@@ -39,16 +39,16 @@ export function ExerciseAdherenceTable({ exercises, showProgram }: { exercises: 
                 <td className="py-2 px-1 min-w-0">
                   <p className="text-gray-900 leading-snug">{e.name}</p>
                   <div className="flex flex-wrap items-center gap-1 mt-0.5">
-                    {e.prescription && <span className="text-[11px] text-gray-400">{e.prescription}</span>}
+                    {e.prescription && <span className="text-xs text-gray-400">{e.prescription}</span>}
                     {showProgram && (
-                      <span className="text-[10px] px-1.5 py-px rounded bg-gray-100 text-gray-500 truncate max-w-[160px]">
+                      <span className="text-xs px-1.5 py-px rounded bg-gray-100 text-gray-500 truncate max-w-[160px]">
                         {e.programName}
                       </span>
                     )}
                     {e.flags.map((f) => {
                       const m = FLAG_META[f]
                       return (
-                        <span key={f} className={`inline-flex items-center gap-0.5 text-[10px] px-1.5 py-px rounded ${m.className}`}>
+                        <span key={f} className={`inline-flex items-center gap-0.5 text-xs px-1.5 py-px rounded ${m.className}`}>
                           <m.Icon size={10} aria-hidden />
                           {m.label}
                         </span>
@@ -76,7 +76,7 @@ export function ExerciseAdherenceTable({ exercises, showProgram }: { exercises: 
                     <span className={`text-xs font-semibold tabular-nums w-9 text-right ${pctTextClass(e.pct)}`}>{formatPct(e.pct)}</span>
                   </div>
                   {e.pct14 !== null && e.pct !== null && e.pct14 !== e.pct && (
-                    <p className="text-[10px] text-gray-400 mt-0.5">14 dni: {formatPct(e.pct14)}</p>
+                    <p className="text-xs text-gray-400 mt-0.5">14 dni: {formatPct(e.pct14)}</p>
                   )}
                 </td>
                 <td className="py-2 px-1 text-right text-xs text-gray-500 whitespace-nowrap">

@@ -11,8 +11,8 @@ const GAP = 3
 type CellStyle = { background: string; boxShadow?: string; opacity?: number }
 
 function cellStyle(c: DayCell): CellStyle {
-  if (c.isFuture) return { background: "transparent", boxShadow: "inset 0 0 0 1px #252a40" }
-  const todayRing = c.isToday ? ", 0 0 0 1.5px #f3f4f9" : ""
+  if (c.isFuture) return { background: "transparent", boxShadow: "inset 0 0 0 1px #E1E2E8" }
+  const todayRing = c.isToday ? ", 0 0 0 1.5px #1A1A2E" : ""
   if (c.pct !== null) {
     const bg = c.pct === 0 ? MISSED_FILL : rampColor(c.pct)
     return { background: bg, boxShadow: todayRing ? todayRing.slice(2) : undefined }
@@ -22,7 +22,7 @@ function cellStyle(c: DayCell): CellStyle {
     return { background: "transparent", boxShadow: `inset 0 0 0 2px ${NAVY}${todayRing}` }
   }
   // Brak planu albo dziś jeszcze bez aktywności
-  return { background: NO_PLAN_FILL, boxShadow: `inset 0 0 0 1px #2c314a${todayRing}` }
+  return { background: NO_PLAN_FILL, boxShadow: `inset 0 0 0 1px #E1E2E8${todayRing}` }
 }
 
 function describe(c: DayCell): string {
@@ -37,7 +37,7 @@ function describe(c: DayCell): string {
   }
   if (c.logs > 0) parts.push(`${c.logs} ${c.logs === 1 ? "zapis" : "zapisów"} ćwiczeń`)
   if (c.offPlanLogs > 0) parts.push(`w tym ${c.offPlanLogs} poza planem`)
-  return parts.join(" · ")
+  return parts.join(", ")
 }
 
 export function ActivityHeatmap({ days }: { days: DayCell[] }) {
@@ -62,13 +62,13 @@ export function ActivityHeatmap({ days }: { days: DayCell[] }) {
       <div className="inline-flex gap-1.5">
         <div className="flex flex-col pt-4" style={{ gap: GAP }} aria-hidden>
           {ROW_LABELS.map((l, i) => (
-            <span key={i} className="text-[10px] text-gray-400 leading-none flex items-center" style={{ height: CELL }}>
+            <span key={i} className="text-xs text-gray-400 leading-none flex items-center" style={{ height: CELL }}>
               {l}
             </span>
           ))}
         </div>
         <div>
-          <div className="flex text-[10px] text-gray-400 h-4" style={{ gap: GAP }} aria-hidden>
+          <div className="flex text-xs text-gray-400 h-4" style={{ gap: GAP }} aria-hidden>
             {monthLabels.map((m, i) => (
               <span key={i} style={{ width: CELL }} className="whitespace-nowrap overflow-visible">
                 {m}
@@ -98,13 +98,13 @@ export function ActivityHeatmap({ days }: { days: DayCell[] }) {
         </div>
       </div>
 
-      <p className="text-[11px] text-gray-600 mt-2 min-h-[2.5em] max-w-[19rem]" aria-live="polite">
+      <p className="text-xs text-gray-600 mt-2 min-h-[2.5em] max-w-[19rem]" aria-live="polite">
         {hover ? describe(hover) : <span className="text-gray-400">Najedź na dzień, aby zobaczyć szczegóły.</span>}
       </p>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[10px] text-gray-500 max-w-[19rem]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-gray-500 max-w-[19rem]">
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block rounded-[2px]" style={{ width: 10, height: 10, background: NO_PLAN_FILL, boxShadow: "inset 0 0 0 1px #2c314a" }} />
+          <span className="inline-block rounded-[2px]" style={{ width: 10, height: 10, background: NO_PLAN_FILL, boxShadow: "inset 0 0 0 1px #E1E2E8" }} />
           brak planu
         </span>
         <span className="inline-flex items-center gap-1">

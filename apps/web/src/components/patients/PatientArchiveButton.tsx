@@ -37,10 +37,10 @@ export function PatientArchiveButton({ patientId }: Props) {
     <button
       onClick={handleClick}
       disabled={loading}
-      className={`inline-flex items-center gap-2 h-9 px-3 rounded-lg border text-sm font-medium transition-colors ${
+      className={`inline-flex items-center gap-2 h-9 px-3 rounded-full border text-sm font-medium transition-colors ${
         confirm
           ? "border-red-300 bg-red-50 text-red-600 hover:bg-red-100"
-          : "border-gray-200 text-gray-500 hover:bg-gray-50"
+          : "border-gray-300 text-gray-500 hover:bg-gray-50"
       }`}
     >
       <Archive size={14} />

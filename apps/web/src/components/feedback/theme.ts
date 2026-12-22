@@ -1,9 +1,10 @@
-/** Ciemna paleta ekranów pacjenta. `accent` jest czerwony celowo: oznacza ból,
- * „gorzej” i błędy, nie markę. */
+/** Paleta okienek oceny treningu i zgłoszeń. `accent` jest czerwony celowo:
+ * oznacza ból, „gorzej” i błędy, nie markę. */
 export const FB = {
-  bg: "#0d0f1a",
-  card: "#171a2b",
-  surface: "#24283b",
-  accent: "#D8323C",
-  text2: "#888888",
+  card: "#FFFFFF",
+  surface: "#F5F5F7",
+  ink: "#1A1A2E",
+  active: "#2D6AE0",
+  accent: "#C8262F",
+  text2: "#5A5D70",
 } as const

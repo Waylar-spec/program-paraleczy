@@ -234,7 +234,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
       {/* Left: current items */}
       <div className="lg:col-span-2 space-y-3 min-w-0">
         <div className="flex items-center justify-between">
-          <h2 className="font-semibold text-gray-900">
+          <h2 className="text-[19px] font-semibold text-gray-900">
             Ćwiczenia w programie
             {items.length > 0 && (
               <span className="ml-2 text-sm font-normal text-gray-400">({items.length})</span>
@@ -267,7 +267,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
 
       {/* Right: exercise picker + content */}
       <div className="space-y-3">
-        <h2 className="font-semibold text-gray-900">Biblioteka ćwiczeń</h2>
+        <h2 className="text-[19px] font-semibold text-gray-900">Biblioteka ćwiczeń</h2>
         <div className="relative">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <Input
@@ -311,7 +311,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
         {/* Educational content */}
         <div className="pt-3 border-t border-gray-100">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-1.5">
+            <h3 className="text-[17px] font-semibold text-gray-900 flex items-center gap-1.5">
               <BookOpen size={14} className="text-gray-400" />
               Materiały edukacyjne
             </h3>
@@ -331,8 +331,8 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
                 if (!ec) return null
                 return (
                   <div key={tc.id} className="flex items-center gap-2 p-2 rounded-lg bg-gray-50 border border-gray-100">
-                    <div className={`w-6 h-6 rounded flex items-center justify-center shrink-0 ${ec.type === "pdf" ? "bg-red-50" : "bg-blue-50"}`}>
-                      {ec.type === "pdf" ? <FileText size={11} className="text-red-500" /> : <ExternalLink size={11} className="text-blue-500" />}
+                    <div className={`w-6 h-6 rounded flex items-center justify-center shrink-0 ${ec.type === "pdf" ? "bg-red-50" : "bg-navy-50"}`}>
+                      {ec.type === "pdf" ? <FileText size={11} className="text-red-500" /> : <ExternalLink size={11} className="text-navy-500" />}
                     </div>
                     <span className="text-xs text-gray-700 flex-1 truncate">{ec.name}</span>
                     <button onClick={() => handleRemoveContent(tc.content_id)} className="p-0.5 hover:text-red-500 text-gray-300 transition-colors shrink-0">
@@ -352,7 +352,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
                   <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input value={contentSearch} onChange={(e) => setContentSearch(e.target.value)}
                     placeholder="Szukaj..." autoFocus
-                    className="w-full h-7 pl-6 pr-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400" />
+                    className="w-full h-7 pl-6 pr-2 text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300" />
                 </div>
               </div>
               <div className="max-h-40 overflow-y-auto">
@@ -362,8 +362,8 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
                     <button key={c.id} onClick={() => !isAdded && handleAddContent(c.id)}
                       disabled={isAdded || addingContent === c.id}
                       className={`w-full flex items-center gap-2 px-2.5 py-2 text-left border-b border-gray-50 last:border-0 transition-colors ${isAdded ? "bg-navy-50 cursor-default" : "hover:bg-gray-50"}`}>
-                      <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 ${c.type === "pdf" ? "bg-red-50" : "bg-blue-50"}`}>
-                        {c.type === "pdf" ? <FileText size={10} className="text-red-500" /> : <ExternalLink size={10} className="text-blue-500" />}
+                      <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 ${c.type === "pdf" ? "bg-red-50" : "bg-navy-50"}`}>
+                        {c.type === "pdf" ? <FileText size={10} className="text-red-500" /> : <ExternalLink size={10} className="text-navy-500" />}
                       </div>
                       <span className="text-xs text-gray-800 flex-1 truncate">{c.name}</span>
                       {isAdded ? <span className="text-xs text-navy-500">✓</span> : <Plus size={11} className="text-gray-400 shrink-0" />}
@@ -378,7 +378,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
         {/* Surveys / Questionnaires */}
         <div className="pt-3 border-t border-gray-100">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-1.5">
+            <h3 className="text-[17px] font-semibold text-gray-900 flex items-center gap-1.5">
               <ClipboardList size={14} className="text-gray-400" />
               Kwestionariusze
             </h3>
@@ -401,8 +401,8 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
                   ts.schedule === "weekly" ? "Co tydzień" : ts.schedule
                 return (
                   <div key={ts.id} className="flex items-center gap-2 p-2 rounded-lg bg-gray-50 border border-gray-100">
-                    <div className="w-6 h-6 rounded flex items-center justify-center shrink-0 bg-purple-50">
-                      <ClipboardList size={11} className="text-purple-500" />
+                    <div className="w-6 h-6 rounded flex items-center justify-center shrink-0 bg-navy-50">
+                      <ClipboardList size={11} className="text-navy-500" />
                     </div>
                     <span className="text-xs text-gray-700 flex-1 truncate">{ts.surveys.name}</span>
                     <span className="text-xs text-gray-400 shrink-0">{scheduleLabel}</span>
@@ -423,7 +423,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
                   <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input value={surveySearch} onChange={(e) => setSurveySearch(e.target.value)}
                     placeholder="Szukaj kwestionariusza..." autoFocus
-                    className="w-full h-7 pl-6 pr-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400" />
+                    className="w-full h-7 pl-6 pr-2 text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300" />
                 </div>
               </div>
               <div className="max-h-52 overflow-y-auto">
@@ -433,8 +433,8 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
                   const isAdded = addedSurveyIds.has(s.id)
                   return (
                     <div key={s.id} className={`flex items-center gap-2 px-2.5 py-2 border-b border-gray-50 last:border-0 ${isAdded ? "bg-navy-50" : ""}`}>
-                      <div className="w-5 h-5 rounded flex items-center justify-center shrink-0 bg-purple-50">
-                        <ClipboardList size={10} className="text-purple-500" />
+                      <div className="w-5 h-5 rounded flex items-center justify-center shrink-0 bg-navy-50">
+                        <ClipboardList size={10} className="text-navy-500" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs text-gray-800 truncate">{s.name}</p>
@@ -459,7 +459,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
                           <button
                             onClick={() => handleAddSurvey(s.id)}
                             disabled={addingSurvey === s.id}
-                            className="h-6 px-2 text-xs bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white rounded transition-colors"
+                            className="h-6 px-2 text-xs bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white rounded-full transition-colors"
                           >
                             Dodaj
                           </button>
@@ -476,7 +476,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
         {/* Supplements */}
         <div className="pt-3 border-t border-gray-100">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-semibold text-gray-900 flex items-center gap-1.5">
+            <h3 className="text-[17px] font-semibold text-gray-900 flex items-center gap-1.5">
               <ShoppingCart size={14} className="text-gray-400" />
               Suplementy
             </h3>
@@ -520,7 +520,7 @@ export function TemplateEditor({ templateId, items, exercises, allContent, templ
                   <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input value={suppSearch} onChange={(e) => setSuppSearch(e.target.value)}
                     placeholder="Szukaj suplementu..." autoFocus
-                    className="w-full h-7 pl-6 pr-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400" />
+                    className="w-full h-7 pl-6 pr-2 text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300" />
                 </div>
               </div>
               <div className="max-h-52 overflow-y-auto">
@@ -605,10 +605,10 @@ function ExerciseItem({
     params.reps && `${params.reps} powt.`,
     params.duration && `${params.duration}s`,
     params.rest && `przerwa ${params.rest}s`,
-  ].filter(Boolean).join(" · ")
+  ].filter(Boolean).join(", ")
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-[20px] border border-gray-200 overflow-hidden">
       <div className="flex items-center gap-3 px-4 py-3">
         <span className="text-xs font-medium text-gray-400 w-5 text-center">{index + 1}</span>
         <GripVertical size={16} className="text-gray-300 cursor-grab flex-shrink-0" />
@@ -666,7 +666,7 @@ function ExerciseItem({
             <button
               onClick={handleSave}
               disabled={saving}
-              className="h-8 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-xs font-medium transition-colors"
+              className="h-8 px-3 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-xs font-medium transition-colors"
             >
               {saving ? "Zapisywanie..." : "Zapisz"}
             </button>

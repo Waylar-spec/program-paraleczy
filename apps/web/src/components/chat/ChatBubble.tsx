@@ -56,19 +56,19 @@ export function ChatBubble({
             </div>
           ) : (
             <div
-              className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed transition-shadow ${
+              className={`px-4 py-2.5 rounded-[20px] text-[15px] leading-[22px] transition-shadow ${
                 mine
                   ? "bg-navy-500 text-white rounded-br-md"
-                  : "bg-white text-gray-900 border border-gray-200 rounded-bl-md"
+                  : "bg-gray-100 text-gray-900 rounded-bl-md"
               } ${highlighted ? "ring-2 ring-offset-2 ring-navy-300" : ""}`}
             >
               <MessageContent text={msg.content} mine={mine} />
             </div>
           )}
-          <span className="text-xs text-gray-400 px-1">
+          <span className="text-[13px] text-gray-500 px-1">
             {formatChatTime(msg.created_at)}
-            {msg.edited_at && !deleted && <span className="ml-1">· edytowano</span>}
-            {showRead && mine && msg.read_at && !deleted && <span className="ml-1">· wyświetlono</span>}
+            {msg.edited_at && !deleted && <span className="ml-1">, edytowano</span>}
+            {showRead && mine && msg.read_at && !deleted && <span className="ml-1">, wyświetlono</span>}
           </span>
         </div>
       </div>

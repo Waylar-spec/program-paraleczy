@@ -55,7 +55,7 @@ export function NewProtocolModal() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors">
+      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors">
         <Plus size={15} />
         Nowy protokół
       </DialogTrigger>
@@ -90,7 +90,7 @@ export function NewProtocolModal() {
                 id="np-part"
                 value={form.bodyPart}
                 onChange={(e) => update("bodyPart", e.target.value)}
-                className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50"
+                className="flex h-11 w-full rounded-[14px] border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50"
               >
                 <option value="">— wybierz —</option>
                 {BODY_PARTS.map((bp) => (
@@ -123,14 +123,14 @@ export function NewProtocolModal() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center h-9 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
             >
               Anuluj
             </button>
             <button
               type="submit"
               disabled={loading || !form.name.trim()}
-              className="inline-flex items-center h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+              className="inline-flex items-center h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
             >
               {loading ? "Tworzenie..." : "Utwórz i edytuj"}
             </button>

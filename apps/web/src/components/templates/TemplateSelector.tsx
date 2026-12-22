@@ -60,9 +60,9 @@ function EditModal({ template, onClose, onSaved }: EditModalProps) {
 
   return (
     <div className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto">
+      <div className="bg-white rounded-[24px] shadow-xl w-full max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-          <h3 className="font-semibold text-sm text-gray-900">Edytuj szablon</h3>
+          <h3 className="text-[19px] font-semibold text-gray-900">Edytuj szablon</h3>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
             <X size={15} className="text-gray-500" />
           </button>
@@ -74,7 +74,7 @@ function EditModal({ template, onClose, onSaved }: EditModalProps) {
             <input
               value={name}
               onChange={e => setName(e.target.value)}
-              className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400"
+              className="w-full h-11 px-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
               autoFocus
             />
           </div>
@@ -84,7 +84,7 @@ function EditModal({ template, onClose, onSaved }: EditModalProps) {
             <select
               value={bodyPart}
               onChange={e => setBodyPart(e.target.value)}
-              className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+              className="w-full h-11 px-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
             >
               <option value="">— wybierz —</option>
               {BODY_PARTS.map(bp => <option key={bp} value={bp}>{bp}</option>)}
@@ -97,20 +97,20 @@ function EditModal({ template, onClose, onSaved }: EditModalProps) {
               value={description}
               onChange={e => setDescription(e.target.value)}
               rows={2}
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 resize-none"
+              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 resize-none"
               placeholder="Krótki opis szablonu..."
             />
           </div>
         </div>
 
         <div className="px-5 pb-5 flex gap-3">
-          <button onClick={onClose} className="flex-1 h-10 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+          <button onClick={onClose} className="flex-1 h-10 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
             Anuluj
           </button>
           <button
             onClick={handleSave}
             disabled={saving || !name}
-            className="flex-1 h-10 rounded-xl bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+            className="flex-1 h-10 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
           >
             {saving ? "Zapisuję..." : "Zapisz"}
           </button>
@@ -214,7 +214,7 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Szukaj szablonu po nazwie, okolicy ciała..."
-          className="w-full h-10 pl-9 pr-4 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+          className="w-full h-11 pl-9 pr-4 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
         />
         {search && (
           <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
@@ -241,7 +241,7 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
             <div
               key={template.id}
               onClick={() => toggleTemplate(template)}
-              className={`relative bg-white rounded-xl border cursor-pointer hover:shadow-sm transition-all flex flex-col overflow-hidden ${
+              className={`relative bg-white rounded-[20px] border cursor-pointer hover:shadow-sm transition-all flex flex-col overflow-hidden ${
                 selected ? "border-navy-400 ring-1 ring-navy-300" : "border-gray-200 hover:border-gray-300"
               }`}
             >
@@ -260,14 +260,14 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
                   <>
                     <button
                       onClick={e => { e.stopPropagation(); setConfirmDeleteId(null) }}
-                      className="h-7 px-2 rounded-lg bg-white border border-gray-200 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+                      className="h-7 px-2 rounded-full bg-white border border-gray-300 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
                     >
                       Anuluj
                     </button>
                     <button
                       onClick={e => { e.stopPropagation(); handleDelete(template.id) }}
                       disabled={deleting}
-                      className="h-7 px-2 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-medium disabled:opacity-50 transition-colors"
+                      className="h-7 px-2 rounded-full bg-red-500 hover:bg-red-600 text-white text-xs font-medium disabled:opacity-50 transition-colors"
                     >
                       {deleting ? "..." : "Usuń"}
                     </button>
@@ -303,7 +303,7 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
 
               {/* Thumbnail strip */}
               {thumbs.some(Boolean) ? (
-                <div className="flex h-20 bg-gray-100 shrink-0">
+                <div className="flex h-28 bg-gray-100 shrink-0">
                   {thumbs.map((url, i) => (
                     <div key={i} className="flex-1 overflow-hidden">
                       {url
@@ -319,23 +319,23 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
                   )}
                 </div>
               ) : (
-                <div className={`h-20 flex items-center justify-center shrink-0 transition-colors ${selected ? "bg-navy-50" : "bg-gray-50"}`}>
+                <div className={`h-28 flex items-center justify-center shrink-0 transition-colors ${selected ? "bg-navy-50" : "bg-gray-50"}`}>
                   <LayoutTemplate size={24} className={selected ? "text-navy-400" : "text-gray-300"} />
                 </div>
               )}
 
               {/* Info */}
               <div className="p-4 flex flex-col flex-1">
-                <p className="font-semibold text-gray-900 leading-tight pr-2">{template.name}</p>
+                <p className="text-[17px] font-semibold text-gray-900 leading-snug pr-2">{template.name}</p>
                 {template.description && (
                   <p className="text-sm text-gray-500 mt-0.5 line-clamp-1">{template.description}</p>
                 )}
-                <div className="flex items-center gap-2 mt-2">
+                <div className="flex items-center gap-1 mt-2">
                   {template.body_part
-                    ? <span className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">{template.body_part}</span>
-                    : <span className="text-xs text-orange-500 bg-orange-50 px-2 py-0.5 rounded-full">Brak okolicy</span>
+                    ? <span className="text-sm text-gray-600">{template.body_part},</span>
+                    : <span className="text-xs text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full">Brak okolicy</span>
                   }
-                  <span className="text-xs text-gray-400">
+                  <span className="text-sm text-gray-600">
                     {itemCount === 0 ? "Brak ćwiczeń" : `${itemCount} ćwiczenie${itemCount === 1 ? "" : itemCount < 5 ? "a" : "ń"}`}
                   </span>
                 </div>

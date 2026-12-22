@@ -41,27 +41,27 @@ export function PatientProgramsSection({ programs, patientId }: Props) {
   return (
     <>
       {programs.length > 0 ? (
-        <div className="space-y-3">
+        <div className="divide-y divide-gray-200 border-y border-gray-200">
           {programs.map((program) => (
             <div key={program.id}>
               <div
-                className={`flex items-center justify-between p-3 rounded-lg border transition-colors ${
+                className={`flex items-center justify-between -mx-3 px-3 py-4 transition-colors ${
                   confirmDeleteId === program.id
-                    ? "border-red-200 bg-red-50"
+                    ? "bg-red-50"
                     : program.status === "active"
-                    ? "border-gray-100 hover:border-navy-200 hover:bg-navy-50/30"
-                    : "border-gray-100 opacity-60"
+                    ? "hover:bg-gray-50"
+                    : "opacity-60"
                 }`}
               >
                 <div
                   className={`flex-1 min-w-0 ${program.status === "active" ? "cursor-pointer" : ""}`}
                   onClick={() => program.status === "active" && confirmDeleteId !== program.id ? setEditingProgram(program) : undefined}
                 >
-                  <p className="text-sm font-medium text-gray-900">{program.name}</p>
+                  <p className="text-[16px] font-medium text-gray-900">{program.name}</p>
                   <p className="text-xs text-gray-500 mt-0.5">
                     {program.status === "active" ? "Aktywny" : "Zakończony"}
                     {program.end_date && (
-                      <> · kończy się {new Date(program.end_date).toLocaleDateString("pl-PL", { day: "numeric", month: "short" })}</>
+                      <>, kończy się {new Date(program.end_date).toLocaleDateString("pl-PL", { day: "numeric", month: "short" })}</>
                     )}
                   </p>
                   {program.status === "active" && (
@@ -78,7 +78,7 @@ export function PatientProgramsSection({ programs, patientId }: Props) {
                           toast.error("Nie udało się zapisać")
                         }
                       }}
-                      className="mt-1.5 h-7 px-2 text-xs border border-gray-200 rounded-md bg-white text-gray-600"
+                      className="mt-2 h-8 rounded-full border border-gray-300 px-3 text-xs bg-white text-gray-600"
                     >
                       <option value="7">Codziennie</option>
                       {[6, 5, 4, 3, 2, 1].map((n) => (
@@ -101,14 +101,14 @@ export function PatientProgramsSection({ programs, patientId }: Props) {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => setConfirmDeleteId(null)}
-                        className="h-7 px-2.5 rounded-lg text-xs font-medium text-gray-600 hover:bg-gray-100 transition-colors"
+                        className="h-7 px-2.5 rounded-full text-xs font-medium text-gray-600 hover:bg-gray-100 transition-colors"
                       >
                         Anuluj
                       </button>
                       <button
                         onClick={() => handleDelete(program.id)}
                         disabled={deleting}
-                        className="h-7 px-2.5 rounded-lg text-xs font-medium bg-red-500 hover:bg-red-600 text-white disabled:opacity-50 transition-colors"
+                        className="h-7 px-2.5 rounded-full text-xs font-medium bg-red-500 hover:bg-red-600 text-white disabled:opacity-50 transition-colors"
                       >
                         {deleting ? "Usuwam..." : "Usuń"}
                       </button>

@@ -4,26 +4,44 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Navy brand palette — plain @theme (not inline), so utilities read the
-   variables and the clinician dark theme below can remap them. */
+/* Marka Para Leczy — te same kolory co na paraleczy.pl, w całym programie:
+   tekst #1A1A2E, akcent #2D6AE0, jasna szarość #F5F5F7, biel.
+   Nazwy navy-* i gray-* zostają, bo używa ich cały kod; navy-500 = niebieski marki.
+   gray-400 ma kontrast 4,5:1 na bieli — nim pisane są podpisy. */
 @theme {
-  --color-navy-50: #E8F1F9;
-  --color-navy-100: #C5D9EE;
-  --color-navy-200: #9FC0E2;
-  --color-navy-300: #6E9DCB;
-  --color-navy-400: #3A74AA;
-  --color-navy-500: #0F4C81;
-  --color-navy-600: #0D4374;
-  --color-navy-700: #0A3560;
+  --color-navy-50: #EEF3FD;
+  --color-navy-100: #DCE7FB;
+  --color-navy-200: #BACFF7;
+  --color-navy-300: #8DB0F1;
+  --color-navy-400: #5488EE;
+  --color-navy-500: #2D6AE0;
+  --color-navy-600: #2459C4;
+  --color-navy-700: #1D479C;
+
+  --color-gray-50: #F5F5F7;
+  --color-gray-100: #ECEDF1;
+  --color-gray-200: #E1E2E8;
+  --color-gray-300: #B3B6C3;
+  --color-gray-400: #6C6F81;
+  --color-gray-500: #5A5D70;
+  --color-gray-600: #4A4D60;
+  --color-gray-700: #35374B;
+  --color-gray-800: #26283C;
+  --color-gray-900: #1A1A2E;
+  --color-gray-950: #10101F;
+
+  /* Drobny tekst o oczko większy niż domyślny Tailwind: 13 i 15 px. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
 }
 
 @theme inline {
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-dmsans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-outfit);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -63,38 +81,38 @@
 }
 
 :root {
-  --background: oklch(0.984 0.003 264);  /* #F8F9FA */
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.37 0.11 249);       /* #0F4C81 navy */
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #ffffff;
+  --foreground: #1A1A2E;
+  --card: #ffffff;
+  --card-foreground: #1A1A2E;
+  --popover: #ffffff;
+  --popover-foreground: #1A1A2E;
+  --primary: #2D6AE0;
+  --primary-foreground: #ffffff;
+  --secondary: #F5F5F7;
+  --secondary-foreground: #1A1A2E;
+  --muted: #F5F5F7;
+  --muted-foreground: #5A5D70;
+  --accent: #F5F5F7;
+  --accent-foreground: #1A1A2E;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.37 0.11 249);
+  --border: #E1E2E8;
+  --input: #CFD1DA;
+  --ring: #2D6AE0;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.37 0.11 249);
+  --radius: 0.75rem;
+  --sidebar: #F5F5F7;
+  --sidebar-foreground: #1A1A2E;
+  --sidebar-primary: #2D6AE0;
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.37 0.11 249);
+  --sidebar-accent: #ECEDF1;
+  --sidebar-accent-foreground: #1A1A2E;
+  --sidebar-border: #E1E2E8;
+  --sidebar-ring: #2D6AE0;
 }
 
 .dark {
@@ -141,125 +159,16 @@
   html {
     @apply font-sans;
   }
-}
-/* ─── Panel terapeuty: ciemny motyw jak portal pacjenta (granat Para Leczy) ─────────────
-   Panel używa „na sztywno” klas bg-white / text-gray-* / navy-*. Zamiast
-   przepisywać ~2000 klas, odwracamy palety w jednym miejscu. Znacznik
-   .clinician-dark jest tylko w layoucie (dashboard), a :has() na <html>
-   obejmuje też okna i menu renderowane w portalach poza layoutem. */
-html:has(.clinician-dark) {
-  color-scheme: dark;
-
-  --clin-bg: #0d0f1a;
-  --clin-card: #171a2b;
-
-  --color-gray-50: #1d2135;
-  --color-gray-100: #252a40;
-  --color-gray-200: #2c314a;
-  --color-gray-300: #424862;
-  --color-gray-400: #7b8099;
-  --color-gray-500: #949ab2;
-  --color-gray-600: #abb0c4;
-  --color-gray-700: #c8cbd9;
-  --color-gray-800: #e0e2ec;
-  --color-gray-900: #f3f4f9;
-  --color-gray-950: #ffffff;
-
-  /* Akcent: niebieski Para Leczy (paraleczy.pl), ten sam co w portalu pacjenta;
-     jaśniejsze odcienie = wyższe numery. Czerwień (--color-red-*) zostaje dla
-     błędów, usuwania i alarmów. */
-  --color-navy-50: #18233f;
-  --color-navy-100: #1c2c52;
-  --color-navy-200: #23396b;
-  --color-navy-300: #28498f;
-  --color-navy-400: #2a5bc0;
-  --color-navy-500: #2d6ae0;
-  --color-navy-600: #5488ee;
-  --color-navy-700: #8fb3f7;
-
-  --color-red-50: color-mix(in oklab, #ef4444 13%, var(--clin-card));
-  --color-red-100: color-mix(in oklab, #ef4444 22%, var(--clin-card));
-  --color-red-200: color-mix(in oklab, #ef4444 32%, var(--clin-card));
-  --color-red-700: #f87171;
-  --color-red-800: #fca5a5;
-  --color-green-50: color-mix(in oklab, #22c55e 12%, var(--clin-card));
-  --color-green-100: color-mix(in oklab, #22c55e 20%, var(--clin-card));
-  --color-green-200: color-mix(in oklab, #22c55e 30%, var(--clin-card));
-  --color-green-700: #4ade80;
-  --color-green-800: #86efac;
-  --color-emerald-50: color-mix(in oklab, #10b981 12%, var(--clin-card));
-  --color-emerald-100: color-mix(in oklab, #10b981 20%, var(--clin-card));
-  --color-emerald-200: color-mix(in oklab, #10b981 30%, var(--clin-card));
-  --color-emerald-700: #34d399;
-  --color-emerald-800: #6ee7b7;
-  --color-amber-50: color-mix(in oklab, #f59e0b 12%, var(--clin-card));
-  --color-amber-100: color-mix(in oklab, #f59e0b 20%, var(--clin-card));
-  --color-amber-200: color-mix(in oklab, #f59e0b 30%, var(--clin-card));
-  --color-amber-700: #fbbf24;
-  --color-amber-800: #fcd34d;
-  --color-yellow-50: color-mix(in oklab, #eab308 12%, var(--clin-card));
-  --color-yellow-100: color-mix(in oklab, #eab308 20%, var(--clin-card));
-  --color-yellow-200: color-mix(in oklab, #eab308 30%, var(--clin-card));
-  --color-yellow-700: #facc15;
-  --color-yellow-800: #fde047;
-  --color-orange-50: color-mix(in oklab, #f97316 12%, var(--clin-card));
-  --color-orange-100: color-mix(in oklab, #f97316 20%, var(--clin-card));
-  --color-orange-200: color-mix(in oklab, #f97316 30%, var(--clin-card));
-  --color-orange-700: #fb923c;
-  --color-orange-800: #fdba74;
-  --color-blue-50: color-mix(in oklab, #3b82f6 12%, var(--clin-card));
-  --color-blue-100: color-mix(in oklab, #3b82f6 20%, var(--clin-card));
-  --color-blue-200: color-mix(in oklab, #3b82f6 30%, var(--clin-card));
-  --color-blue-700: #60a5fa;
-  --color-blue-800: #93c5fd;
-  --color-purple-50: color-mix(in oklab, #a855f7 12%, var(--clin-card));
-  --color-purple-100: color-mix(in oklab, #a855f7 20%, var(--clin-card));
-  --color-purple-700: #c084fc;
-  --color-teal-50: color-mix(in oklab, #14b8a6 12%, var(--clin-card));
-  --color-teal-700: #2dd4bf;
-
-  --background: var(--clin-bg);
-  --foreground: #f3f4f9;
-  --card: var(--clin-card);
-  --card-foreground: #f3f4f9;
-  --popover: #1b1f33;
-  --popover-foreground: #f3f4f9;
-  --primary: #2d6ae0;
-  --primary-foreground: #ffffff;
-  --secondary: #252a40;
-  --secondary-foreground: #f3f4f9;
-  --muted: #252a40;
-  --muted-foreground: #949ab2;
-  --accent: #252a40;
-  --accent-foreground: #f3f4f9;
-  --border: rgb(255 255 255 / 0.08);
-  --input: rgb(255 255 255 / 0.12);
-  --ring: #2d6ae0;
-
-  background: var(--clin-bg);
-}
-
-/* Biały = tło kart. text-white zostaje biały (inna zmienna nie wchodzi w grę,
-   bo Tailwind używa tej samej --color-white), więc podmieniamy tylko tła.
-   W warstwie utilities po wygenerowanych klasach: ta sama waga, późniejsza
-   kolejność, a hover:bg-* (wyższa waga) dalej działa. */
-@layer utilities {
-  html:has(.clinician-dark) :where(.bg-white) { background-color: var(--clin-card); }
-  html:has(.clinician-dark) :where(.bg-white\/80, .bg-white\/90, .bg-white\/95) { background-color: color-mix(in oklab, var(--clin-card) 92%, transparent); }
-  html:has(.clinician-dark) :where(.border-white) { border-color: var(--clin-card); }
-  html:has(.clinician-dark) :where(.from-white) { --tw-gradient-from: var(--clin-card); }
-  @media (hover: hover) {
-    html:has(.clinician-dark) :where(.hover\:bg-white:hover) { background-color: #1f2338; }
+  h1, h2, h3 {
+    font-family: var(--font-outfit), var(--font-dmsans), system-ui, sans-serif;
+    letter-spacing: -0.015em;
   }
-  html:has(.clinician-dark) :where(input, textarea, select):not([type="checkbox"]):not([type="radio"]) { background-color: #11131f; color: #f3f4f9; }
-  html:has(.clinician-dark) :where(.shadow-sm, .shadow, .shadow-md) { --tw-shadow-color: rgb(0 0 0 / 0.5); }
+  h1 {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
 }
-
-/* ── Portal pacjenta: marka Para Leczy (paraleczy.pl) ── */
-.patient-brand { font-family: var(--font-dmsans), var(--font-inter), system-ui, sans-serif; }
-.patient-brand h1, .patient-brand h2, .patient-brand h3, .patient-brand .font-brand {
-  font-family: var(--font-outfit), var(--font-dmsans), system-ui, sans-serif;
-}
+.font-brand { font-family: var(--font-outfit), var(--font-dmsans), system-ui, sans-serif; }
 
 @keyframes pl-ring { 0% { opacity: .55; transform: scale(.6) } 100% { opacity: 0; transform: scale(2.4) } }
 @keyframes pl-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }

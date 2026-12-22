@@ -306,7 +306,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
       className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4"
       onClick={(e) => { if (e.target === e.currentTarget) tryClose() }}
     >
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg flex flex-col max-h-[85vh]">
+      <div className="bg-white rounded-[24px] shadow-xl w-full max-w-lg flex flex-col max-h-[85vh]">
 
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0 gap-3">
@@ -321,7 +321,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                     if (e.key === "Enter") handleSaveName()
                     if (e.key === "Escape") setEditingName(false)
                   }}
-                  className="flex-1 h-7 px-2 text-sm font-semibold border border-navy-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 min-w-0"
+                  className="flex-1 h-7 px-2 text-sm font-semibold border border-navy-300 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 min-w-0"
                 />
                 <button
                   onClick={handleSaveName}
@@ -343,21 +343,21 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                 className="group flex items-center gap-1.5 max-w-full text-left"
                 title="Kliknij aby zmienić nazwę"
               >
-                <h2 className="font-semibold text-gray-900 truncate text-sm">{displayName}</h2>
+                <h2 className="text-[19px] font-semibold text-gray-900 truncate text-sm">{displayName}</h2>
                 <Pencil size={12} className="text-gray-300 group-hover:text-navy-500 shrink-0 transition-colors" />
               </button>
             )}
-            <p className="text-xs text-gray-400 mt-0.5">{items.length} ćwiczeń · {programContent.length} materiałów</p>
+            <p className="text-xs text-gray-400 mt-0.5">{items.length} ćwiczeń, {programContent.length} materiałów</p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleEnd}
               disabled={ending}
-              className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
+              className={`h-8 px-3 rounded-full text-xs font-medium transition-colors flex items-center gap-1.5 ${
                 confirmEnd
                   ? "bg-red-500 text-white"
-                  : "border border-gray-200 text-gray-600 hover:border-red-200 hover:text-red-600"
+                  : "border border-gray-300 text-gray-600 hover:border-red-200 hover:text-red-600"
               }`}
             >
               {ending ? <Loader2 size={12} className="animate-spin" /> : <AlertCircle size={12} />}
@@ -413,9 +413,9 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                                 item.sets != null && `${item.sets} serii`,
                                 item.reps != null && `${item.reps} powt.`,
                                 item.duration_seconds != null && `${item.duration_seconds}s`,
-                              ].filter(Boolean).join(" · ") || "Brak parametrów"}
+                              ].filter(Boolean).join(", ") || "Brak parametrów"}
                               {item.notes && (
-                                <span className="ml-1.5 italic text-gray-400">· {item.notes}</span>
+                                <span className="ml-1.5 italic text-gray-400">{item.notes}</span>
                               )}
                             </p>
                           )}
@@ -453,13 +453,13 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                             <button
                               onClick={() => handleRemove(item.id, true)}
                               disabled={removingId !== null}
-                              className="h-7 px-3 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-medium disabled:opacity-50"
+                              className="h-7 px-3 rounded-full bg-red-500 hover:bg-red-600 text-white text-xs font-medium disabled:opacity-50"
                             >
                               Usuń ćwiczenie
                             </button>
                             <button
                               onClick={() => setConfirmRemove(null)}
-                              className="h-7 px-3 rounded-lg border border-gray-200 text-gray-600 text-xs hover:bg-gray-50"
+                              className="h-7 px-3 rounded-full border border-gray-300 text-gray-600 text-xs hover:bg-gray-50"
                             >
                               Zostaw
                             </button>
@@ -472,36 +472,36 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                         <div className="mt-3 space-y-2">
                           <div className="grid grid-cols-3 gap-2">
                             <div>
-                              <label className="text-[10px] font-medium text-gray-500 uppercase tracking-wide">Serie</label>
+                              <label className="text-xs font-medium text-gray-500">Serie</label>
                               <input
                                 type="number"
                                 min="1"
                                 value={editDraft.sets}
                                 onChange={(e) => setEditDraft((d) => ({ ...d, sets: e.target.value }))}
                                 placeholder="–"
-                                className="mt-0.5 w-full h-8 px-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+                                className="mt-0.5 w-full h-8 px-2 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
                               />
                             </div>
                             <div>
-                              <label className="text-[10px] font-medium text-gray-500 uppercase tracking-wide">Powt.</label>
+                              <label className="text-xs font-medium text-gray-500">Powt.</label>
                               <input
                                 type="number"
                                 min="1"
                                 value={editDraft.reps}
                                 onChange={(e) => setEditDraft((d) => ({ ...d, reps: e.target.value }))}
                                 placeholder="–"
-                                className="mt-0.5 w-full h-8 px-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+                                className="mt-0.5 w-full h-8 px-2 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
                               />
                             </div>
                             <div>
-                              <label className="text-[10px] font-medium text-gray-500 uppercase tracking-wide">Czas (s)</label>
+                              <label className="text-xs font-medium text-gray-500">Czas (s)</label>
                               <input
                                 type="number"
                                 min="1"
                                 value={editDraft.duration}
                                 onChange={(e) => setEditDraft((d) => ({ ...d, duration: e.target.value }))}
                                 placeholder="–"
-                                className="mt-0.5 w-full h-8 px-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+                                className="mt-0.5 w-full h-8 px-2 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
                               />
                             </div>
                           </div>
@@ -510,13 +510,13 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                             value={editDraft.notes}
                             onChange={(e) => setEditDraft((d) => ({ ...d, notes: e.target.value }))}
                             placeholder="Notatka dla pacjenta…"
-                            className="w-full h-8 px-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+                            className="w-full h-8 px-2 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
                           />
                           <div className="flex gap-1.5 pt-0.5">
                             <button
                               onClick={saveEditItem}
                               disabled={savingItem}
-                              className="h-7 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium flex items-center gap-1 disabled:opacity-50"
+                              className="h-7 px-3 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium flex items-center gap-1 disabled:opacity-50"
                             >
                               {savingItem ? <Loader2 size={11} className="animate-spin" /> : <Check size={11} />}
                               Zapisz
@@ -524,7 +524,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                             <button
                               onClick={cancelEditItem}
                               disabled={savingItem}
-                              className="h-7 px-3 rounded-lg border border-gray-200 text-gray-600 text-xs font-medium hover:bg-gray-50"
+                              className="h-7 px-3 rounded-full border border-gray-300 text-gray-600 text-xs font-medium hover:bg-gray-50"
                             >
                               Anuluj
                             </button>
@@ -539,7 +539,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
               {/* Educational content */}
               <div className="pt-3 mt-1 border-t border-gray-100">
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-xs font-semibold text-gray-500 flex items-center gap-1.5 uppercase tracking-wide">
+                  <h3 className="text-xs font-semibold text-gray-500 flex items-center gap-1.5">
                     <BookOpen size={12} /> Materiały edukacyjne
                   </h3>
                   <button
@@ -559,8 +559,8 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                   if (!ec) return null
                   return (
                     <div key={pc.id} className="flex items-center gap-2 p-2 rounded-lg bg-gray-50 border border-gray-100 mb-1">
-                      <div className={`w-6 h-6 rounded flex items-center justify-center shrink-0 ${ec.type === "pdf" ? "bg-red-50" : "bg-blue-50"}`}>
-                        {ec.type === "pdf" ? <FileText size={11} className="text-red-500" /> : <ExternalLink size={11} className="text-blue-500" />}
+                      <div className={`w-6 h-6 rounded flex items-center justify-center shrink-0 ${ec.type === "pdf" ? "bg-red-50" : "bg-navy-50"}`}>
+                        {ec.type === "pdf" ? <FileText size={11} className="text-red-500" /> : <ExternalLink size={11} className="text-navy-500" />}
                       </div>
                       <span className="text-xs text-gray-700 flex-1 truncate">{ec.name}</span>
                       <button onClick={() => handleRemoveContent(pc.content_id)} className="p-0.5 hover:text-red-500 text-gray-300 transition-colors shrink-0">
@@ -580,7 +580,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                           onChange={(e) => setContentSearch(e.target.value)}
                           placeholder="Szukaj materiałów..."
                           autoFocus
-                          className="w-full h-7 pl-6 pr-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400"
+                          className="w-full h-7 pl-6 pr-2 text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
                         />
                       </div>
                     </div>
@@ -597,8 +597,8 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
                               disabled={isAdded || addingContent === c.id}
                               className={`w-full flex items-center gap-2 px-2.5 py-2 text-left border-b border-gray-50 last:border-0 transition-colors ${isAdded ? "bg-navy-50 cursor-default" : "hover:bg-gray-50"}`}
                             >
-                              <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 ${c.type === "pdf" ? "bg-red-50" : "bg-blue-50"}`}>
-                                {c.type === "pdf" ? <FileText size={10} className="text-red-500" /> : <ExternalLink size={10} className="text-blue-500" />}
+                              <div className={`w-5 h-5 rounded flex items-center justify-center shrink-0 ${c.type === "pdf" ? "bg-red-50" : "bg-navy-50"}`}>
+                                {c.type === "pdf" ? <FileText size={10} className="text-red-500" /> : <ExternalLink size={10} className="text-navy-500" />}
                               </div>
                               <span className="text-xs text-gray-800 flex-1 truncate">{c.name}</span>
                               {isAdded ? <span className="text-xs text-navy-500">✓</span>
@@ -624,7 +624,7 @@ export function PatientProgramEditModal({ programId, programName, patientId, onC
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Szukaj ćwiczenia do dodania..."
-              className="w-full h-9 pl-8 pr-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400"
+              className="w-full h-11 pl-8 pr-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
             />
             {searching && <Loader2 size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 animate-spin" />}
           </div>

@@ -2,52 +2,80 @@
 
 import Link from "next/link"
 import { useRef, useState } from "react"
-import { Check, ChevronLeft, ChevronRight, Dumbbell, Play } from "lucide-react"
-import { clearQuickStart, requestQuickStart } from "../player/quickStart"
-import { Ring } from "./Ring"
-import { HOME, exercisesWord, plural } from "./format"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { clearQuickStart, requestExercise, requestQuickStart } from "../player/quickStart"
+import { ExerciseRow } from "../session/ExerciseRow"
+import { ExerciseThumb } from "../session/ExerciseThumb"
+import { groupConsecutive, type ExerciseData, type ExerciseItem } from "../session/model"
+import { exercisesWord, plural } from "./format"
 
 export type TodayProgram = {
   id: string
   name: string
-  /** Np. „ACL · Faza 2: Wzmacnianie" dla programu z protokołu. */
-  subtitle: string | null
-  total: number
-  doneToday: number
-  thumbnails: { url: string; name: string }[]
+  /** Np. „Faza 2: Wzmacnianie” dla programu z protokołu. */
+  phase: string | null
+  items: ExerciseItem[]
+  doneIds: string[]
+  minutes: number
+  photo: ExerciseData | null
 }
 
-// Ekran startowy pacjenta: jedna karta na każdy aktywny program. Przy kilku programach
-// karty przesuwa się palcem (scroll-snap), a kropki pod spodem pokazują, która jest widoczna.
-// Na start widoczny jest pierwszy program, który ma jeszcze coś do zrobienia dziś.
+// Góra ekranu startowego: duże zdjęcie z ćwiczenia, „Ćwicz teraz” i lista na dziś.
+// Przy kilku programach zdjęcia przesuwa się palcem (scroll-snap), a lista pod spodem
+// pokazuje ten, który jest widoczny. Pierwszy jest program, który ma jeszcze coś na dziś.
 
-export function TodayCard({ kod, programs }: { kod: string; programs: TodayProgram[] }) {
-  const scroller = useRef<HTMLDivElement>(null)
-  const firstOpen = Math.max(0, programs.findIndex((p) => p.doneToday < p.total))
-  const ordered = programs.length > 1 ? [...programs.slice(firstOpen), ...programs.slice(0, firstOpen)] : programs
+export function TodayCard({ kod, programs, hello }: { kod: string; programs: TodayProgram[]; hello: string }) {
   const [active, setActive] = useState(0)
-  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
 
   if (programs.length === 0) {
     return (
-      <section className="rounded-[26px] p-6 text-center" style={{ background: HOME.card }}>
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full" style={{ background: HOME.cardSoft }}>
-          <Dumbbell size={20} color={HOME.text2} />
-        </div>
-        <p className="text-[15px] font-semibold text-white">Nie masz jeszcze aktywnego programu</p>
-        <p className="mt-1 text-[13px]" style={{ color: HOME.text2 }}>
-          Fizjoterapeuta wkrótce przypisze Ci ćwiczenia.
+      <section className="pt-10 lg:pt-0">
+        <p className="text-[16px] text-gray-600">{hello}</p>
+        <h1 className="mt-1.5 text-[34px] font-semibold leading-[1.08] text-gray-900 lg:text-[44px]">Twój program jest w przygotowaniu</h1>
+        <p className="mt-3 max-w-md text-[16px] leading-relaxed text-gray-600">
+          Gdy fizjoterapeuta przypisze Ci ćwiczenia, zobaczysz je tutaj. Masz pytanie? Napisz na czacie.
         </p>
+        <Link href={`/p/${kod}/czat`} prefetch={false} className="mt-6 inline-flex h-12 items-center rounded-full bg-navy-500 px-7 text-[16px] font-semibold text-white hover:bg-navy-600">
+          Napisz wiadomość
+        </Link>
       </section>
     )
   }
 
-  if (ordered.length === 1) return <ProgramCard kod={kod} p={ordered[0]} />
+  if (programs.length === 1) {
+    const p = programs[0]
+    return (
+      <section aria-label="Ćwiczenia na dziś">
+        <Photo p={p} className="-mx-5 aspect-[4/3] max-h-[44vh] w-[calc(100%+2.5rem)] rounded-b-[32px] sm:mx-0 sm:mt-5 sm:aspect-video sm:w-full sm:rounded-[28px] lg:mt-0 lg:max-h-[460px]" />
+        <p className="mt-6 text-[16px] text-gray-600">{hello}</p>
+        <h1 className="mt-1 text-[38px] font-semibold leading-[1.05] text-gray-900 lg:text-[48px]">
+          {isDone(p) ? "Na dziś zrobione" : "Dzisiejszy trening"}
+        </h1>
+        <Meta p={p} label={p.phase ?? p.name} />
+        <Start kod={kod} p={p} />
+        <Plan kod={kod} p={p} />
+      </section>
+    )
+  }
 
-  const total = programs.reduce((s, p) => s + p.total, 0)
-  const done = programs.reduce((s, p) => s + Math.min(p.doneToday, p.total), 0)
+  return <Carousel kod={kod} programs={programs} hello={hello} active={active} setActive={setActive} />
+}
 
-  // Karty mają ~86% szerokości, więc z boku widać kawałek następnej. Pozycję liczymy po kartach.
+function Carousel({ kod, programs, hello, active, setActive }: {
+  kod: string
+  programs: TodayProgram[]
+  hello: string
+  active: number
+  setActive: (i: number) => void
+}) {
+  const scroller = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
+  const firstOpen = Math.max(0, programs.findIndex((p) => !isDone(p)))
+  const ordered = [...programs.slice(firstOpen), ...programs.slice(0, firstOpen)]
+  const current = ordered[Math.min(active, ordered.length - 1)]
+  const everythingDone = programs.every(isDone)
+
+  // Karty mają ~88% szerokości, więc z boku widać kawałek następnej. Pozycję liczymy po kartach.
   function slides() {
     return Array.from(scroller.current?.children ?? []) as HTMLElement[]
   }
@@ -56,10 +84,15 @@ export function TodayCard({ kod, programs }: { kod: string; programs: TodayProgr
     const el = scroller.current
     if (!el) return
     const list = slides()
+    // Na końcu przewijania ostatnia karta nie dochodzi do lewej krawędzi.
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) {
+      if (active !== list.length - 1) setActive(list.length - 1)
+      return
+    }
     let idx = 0
     let best = Infinity
     list.forEach((c, i) => {
-      const d = Math.abs(c.offsetLeft - el.offsetLeft - el.scrollLeft)
+      const d = Math.abs(c.offsetLeft - list[0].offsetLeft - el.scrollLeft)
       if (d < best) { best = d; idx = i }
     })
     if (idx !== active) setActive(idx)
@@ -67,8 +100,9 @@ export function TodayCard({ kod, programs }: { kod: string; programs: TodayProgr
 
   function goTo(i: number) {
     const el = scroller.current
-    const target = slides()[Math.max(0, Math.min(ordered.length - 1, i))]
-    if (el && target) el.scrollTo({ left: target.offsetLeft - el.offsetLeft, behavior: "smooth" })
+    const list = slides()
+    const target = list[Math.max(0, Math.min(ordered.length - 1, i))]
+    if (el && target) el.scrollTo({ left: target.offsetLeft - list[0].offsetLeft, behavior: "smooth" })
   }
 
   // Przeciąganie myszką (na komputerze); dotyk działa natywnie.
@@ -92,6 +126,7 @@ export function TodayCard({ kod, programs }: { kod: string; programs: TodayProgr
     const el = scroller.current
     drag.current = null
     if (!d || !el || !d.moved) return
+    el.dataset.dragged = "1"
     const dx = e.clientX - d.x
     el.style.scrollSnapType = ""
     goTo(Math.abs(dx) > 40 ? active + (dx < 0 ? 1 : -1) : active)
@@ -105,150 +140,131 @@ export function TodayCard({ kod, programs }: { kod: string; programs: TodayProgr
     }
   }
 
+  const arrow = "flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-900 transition-colors hover:bg-gray-50 disabled:opacity-30"
+
   return (
-    <section aria-label="Ćwiczenia na dziś">
-      <div className="mb-2 flex items-center justify-between gap-2 px-1">
-        <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: HOME.text3 }}>
-          Dziś · {programs.length} {plural(programs.length, "program", "programy", "programów")} · razem {done}/{total}
-        </p>
-        <div className="hidden gap-1.5 [@media(hover:hover)]:flex">
-          <button
-            type="button"
-            onClick={() => goTo(active - 1)}
-            disabled={active === 0}
-            aria-label="Poprzedni program"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-white transition-opacity disabled:opacity-30"
-            style={{ background: HOME.cardSoft }}
-          >
-            <ChevronLeft size={16} />
+    <section aria-label="Ćwiczenia na dziś" className="pt-8 lg:pt-0">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <p className="text-[16px] text-gray-600">{hello}</p>
+          <h1 className="mt-1 text-[34px] font-semibold leading-[1.05] text-gray-900 lg:text-[48px]">
+            {everythingDone ? "Na dziś zrobione" : `Dziś ${programs.length} ${plural(programs.length, "trening", "treningi", "treningów")}`}
+          </h1>
+        </div>
+        <div className="hidden shrink-0 gap-2 pb-1 [@media(hover:hover)]:flex">
+          <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Poprzedni trening" className={arrow}>
+            <ChevronLeft size={18} />
           </button>
-          <button
-            type="button"
-            onClick={() => goTo(active + 1)}
-            disabled={active === ordered.length - 1}
-            aria-label="Następny program"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-white transition-opacity disabled:opacity-30"
-            style={{ background: HOME.cardSoft }}
-          >
-            <ChevronRight size={16} />
+          <button type="button" onClick={() => goTo(active + 1)} disabled={active === ordered.length - 1} aria-label="Następny trening" className={arrow}>
+            <ChevronRight size={18} />
           </button>
         </div>
       </div>
+
       <div
         ref={scroller}
         onScroll={onScroll}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={(e) => {
-          if (drag.current?.moved && scroller.current) scroller.current.dataset.dragged = "1"
-          onPointerUp(e)
-        }}
+        onPointerUp={onPointerUp}
         onPointerLeave={(e) => drag.current && onPointerUp(e)}
         onClickCapture={onClickCapture}
         onDragStart={(e) => e.preventDefault()}
-        className="flex gap-3 snap-x snap-mandatory overflow-x-auto scroll-px-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(hover:hover)]:cursor-grab select-none"
+        className="-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [@media(hover:hover)]:cursor-grab"
       >
         {ordered.map((p, i) => (
-          <div key={p.id} className="w-[86%] shrink-0 snap-start" aria-roledescription="slajd" aria-label={`${i + 1} z ${ordered.length}`}>
-            <ProgramCard kod={kod} p={p} />
+          <div key={p.id} className="flex w-[88%] shrink-0 snap-start flex-col" aria-roledescription="slajd" aria-label={`${i + 1} z ${ordered.length}`}>
+            <Photo p={p} className="aspect-[4/3] w-full rounded-[24px] sm:aspect-video" />
+            <h2 className="mt-4 text-[24px] font-semibold leading-[1.15] text-gray-900 lg:text-[28px]">{p.name}</h2>
+            <Meta p={p} label={p.phase} />
+            <div className="mt-auto"><Start kod={kod} p={p} /></div>
           </div>
         ))}
       </div>
-      <div className="mt-2.5 flex justify-center gap-1.5" role="tablist">
+
+      <div className="mt-5 flex justify-center gap-2">
         {ordered.map((p, i) => (
           <button
             key={p.id}
             type="button"
-            role="tab"
-            aria-selected={i === active}
+            aria-current={i === active}
             aria-label={`Pokaż: ${p.name}`}
             onClick={() => goTo(i)}
-            className="h-1.5 rounded-full transition-all"
-            style={{ width: i === active ? 18 : 6, background: i === active ? HOME.accent : "rgba(255,255,255,0.2)" }}
+            className={`h-2 rounded-full transition-all ${i === active ? "w-6 bg-navy-500" : "w-2 bg-gray-300"}`}
           />
         ))}
       </div>
+
+      <Plan kod={kod} p={current} />
     </section>
   )
 }
 
-function ProgramCard({ kod, p }: { kod: string; p: TodayProgram }) {
-  const done = Math.min(p.doneToday, p.total)
-  const allDone = p.total > 0 && done >= p.total
-  const left = p.total - done
+const doneCount = (p: TodayProgram) => p.items.filter((i) => p.doneIds.includes(i.id)).length
+const isDone = (p: TodayProgram) => p.items.length > 0 && doneCount(p) === p.items.length
 
+function Photo({ p, className }: { p: TodayProgram; className: string }) {
+  if (!p.photo) return null
   return (
-    <div className="overflow-hidden rounded-[26px]" style={{ background: HOME.card }}>
-      <Link
-        href={`/p/${kod}/program/${p.id}`}
-        prefetch={false}
-        onClick={clearQuickStart}
-        className="block transition-colors hover:bg-white/[0.03]"
-      >
-        <div className="flex items-center gap-4 p-5 pb-4">
-          <Ring size={64} stroke={5} progress={p.total ? done / p.total : 0} color={allDone ? HOME.success : HOME.accent}>
-            <span className="text-[15px] font-semibold tabular-nums text-white">
-              {done}
-              <span style={{ color: HOME.text3 }}>/{p.total}</span>
-            </span>
-          </Ring>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: HOME.text3 }}>
-              {p.subtitle ?? "Dziś"}
-            </p>
-            <h2 className="mt-1 line-clamp-2 text-[17px] font-semibold leading-tight tracking-[-0.02em] text-white">{p.name}</h2>
-            <p className="mt-1 text-[13px]" style={{ color: HOME.text2 }}>
-              {allDone
-                ? "Wszystko zrobione — do jutra!"
-                : done === 0
-                  ? `${p.total} ${exercisesWord(p.total)} na dziś`
-                  : `Zostało ${left} ${exercisesWord(left)}`}
-            </p>
-          </div>
-          {allDone ? (
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4ADE80]/15">
-              <Check size={15} color={HOME.success} strokeWidth={3} />
-            </span>
-          ) : (
-            <ChevronRight size={18} color={HOME.text3} className="shrink-0" aria-hidden />
-          )}
-        </div>
+    <div className={`overflow-hidden bg-gray-100 ${className}`}>
+      <ExerciseThumb ex={p.photo} iconSize={40} eager />
+    </div>
+  )
+}
 
-        {p.thumbnails.length > 0 && (
-          <div className="flex gap-2 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {p.thumbnails.map((t, i) => (
-              // eslint-disable-next-line @next/next/no-img-element -- miniatury z różnych hostów (Supabase/CDN mediów)
-              <img
-                key={i}
-                src={t.url}
-                alt={t.name}
-                loading="lazy"
-                className="h-16 w-16 shrink-0 rounded-xl object-cover"
-                style={{ background: HOME.cardSoft }}
+function Meta({ p, label }: { p: TodayProgram; label: string | null }) {
+  const n = p.items.length
+  const done = doneCount(p)
+  return (
+    <div className="mt-2.5 text-[16px] leading-[23px] text-gray-600">
+      {label ? <p>{label}</p> : null}
+      <p className="tabular-nums">
+        {done > 0 && done < n ? `Zrobione ${done} z ${n} ćwiczeń` : `${n} ${exercisesWord(n)}, ${p.minutes} min`}
+      </p>
+    </div>
+  )
+}
+
+function Start({ kod, p }: { kod: string; p: TodayProgram }) {
+  const allDone = isDone(p)
+  return (
+    <Link
+      href={`/p/${kod}/program/${p.id}`}
+      prefetch={false}
+      onClick={() => (allDone ? clearQuickStart() : requestQuickStart(p.id))}
+      className={`mt-5 flex h-14 items-center justify-center rounded-full text-[17px] font-semibold transition-colors lg:max-w-sm ${
+        allDone ? "border border-gray-300 text-gray-900 hover:bg-gray-50" : "bg-navy-500 text-white hover:bg-navy-600"
+      }`}
+    >
+      {allDone ? "Zobacz ćwiczenia" : doneCount(p) === 0 ? "Ćwicz teraz" : "Ćwicz dalej"}
+    </Link>
+  )
+}
+
+function Plan({ kod, p }: { kod: string; p: TodayProgram }) {
+  const done = new Set(p.doneIds)
+  const href = `/p/${kod}/program/${p.id}`
+  return (
+    <div className="mt-6">
+      <ul className="divide-y divide-gray-200">
+        {groupConsecutive(p.items).map((group) => {
+          const target = group.find((i) => !done.has(i.id)) ?? group[0]
+          return (
+            <li key={group[0].id}>
+              <ExerciseRow
+                item={group[0]}
+                count={group.length}
+                done={group.every((i) => done.has(i.id))}
+                href={href}
+                onClick={() => requestExercise(target.id)}
               />
-            ))}
-          </div>
-        )}
+            </li>
+          )
+        })}
+      </ul>
+      <Link href={href} prefetch={false} onClick={clearQuickStart} className="mt-3 inline-block py-1 text-[16px] font-medium text-navy-600 hover:underline underline-offset-4">
+        {p.phase ? "Opis programu i tej fazy" : "Opis programu"}
       </Link>
-
-      <div className="p-4 pt-0">
-        <Link
-          href={`/p/${kod}/program/${p.id}`}
-          prefetch={false}
-          onClick={() => (allDone ? clearQuickStart() : requestQuickStart(p.id))}
-          className="flex h-12 items-center justify-center gap-2 rounded-full text-[15px] font-semibold text-white transition-transform active:scale-[0.98]"
-          style={{ background: allDone ? HOME.cardSoft : HOME.accent }}
-        >
-          {allDone ? (
-            "Zobacz ćwiczenia"
-          ) : (
-            <>
-              <Play size={14} fill="#fff" strokeWidth={0} />
-              {done === 0 ? "Ćwicz teraz" : "Kontynuuj"}
-            </>
-          )}
-        </Link>
-      </div>
     </div>
   )
 }

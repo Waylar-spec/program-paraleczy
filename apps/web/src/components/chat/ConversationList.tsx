@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Archive, ArchiveRestore, Trash2, MessageCircle } from "lucide-react"
+import { Archive, ArchiveRestore, Trash2 } from "lucide-react"
 import { archiveConversation, unarchiveConversation, deleteConversation } from "@/lib/actions/adherence"
 import { toast } from "sonner"
 
@@ -68,7 +68,7 @@ export function ConversationList({ active, archived }: Props) {
       <div className="flex items-center gap-1 border-b border-gray-200">
         <button
           onClick={() => setTab("active")}
-          className={`px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px ${
+          className={`px-4 py-2.5 text-[16px] font-medium transition-colors border-b-2 -mb-px ${
             tab === "active"
               ? "border-navy-500 text-navy-600"
               : "border-transparent text-gray-500 hover:text-gray-700"
@@ -83,7 +83,7 @@ export function ConversationList({ active, archived }: Props) {
         </button>
         <button
           onClick={() => setTab("archived")}
-          className={`px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px ${
+          className={`px-4 py-2.5 text-[16px] font-medium transition-colors border-b-2 -mb-px ${
             tab === "archived"
               ? "border-navy-500 text-navy-600"
               : "border-transparent text-gray-500 hover:text-gray-700"
@@ -101,21 +101,16 @@ export function ConversationList({ active, archived }: Props) {
       {/* List */}
       {conversations.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center mb-3">
-            {tab === "archived"
-              ? <Archive size={22} className="text-gray-400" />
-              : <MessageCircle size={22} className="text-gray-400" />}
-          </div>
           <p className="text-sm text-gray-500">
             {tab === "archived" ? "Brak zarchiwizowanych rozmów" : "Brak aktywnych wiadomości"}
           </p>
         </div>
       ) : (
-        <div className="space-y-1">
+        <div className="divide-y divide-gray-200 border-b border-gray-200">
           {conversations.map(({ patient, lastMessage, unreadCount }) => {
             const name = `${patient.first_name} ${patient.last_name}`
             return (
-              <div key={patient.id} className="group relative flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-200 hover:border-navy-200 hover:shadow-sm transition-all">
+              <div key={patient.id} className="group relative flex items-center gap-4 px-2 py-4 transition-colors hover:bg-gray-50">
                 {/* Clickable area */}
                 <Link
                   href={`/komunikacja/${patient.id}`}
@@ -133,9 +128,9 @@ export function ConversationList({ active, archived }: Props) {
 
                 {/* Content */}
                 <div className="flex-1 min-w-0 relative z-10 pointer-events-none">
-                  <p className="text-sm font-semibold text-gray-900">{name}</p>
+                  <p className="text-[16px] font-semibold text-gray-900">{name}</p>
                   {lastMessage ? (
-                    <p className="text-xs text-gray-500 truncate mt-0.5">
+                    <p className="text-sm text-gray-600 truncate mt-0.5">
                       {lastMessage.sender_type === "practitioner" ? "Ty: " : ""}{lastMessage.content || "Wiadomość usunięta"}
                     </p>
                   ) : (
@@ -166,7 +161,7 @@ export function ConversationList({ active, archived }: Props) {
                         onClick={(e) => { e.preventDefault(); handleArchive(patient.id, name) }}
                         disabled={pending}
                         title="Archiwizuj rozmowę"
-                        className="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-400 hover:text-amber-600 hover:border-amber-200 hover:bg-amber-50 transition-colors"
+                        className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-400 hover:text-amber-600 hover:border-amber-200 hover:bg-amber-50 transition-colors"
                       >
                         <Archive size={14} />
                       </button>
@@ -175,7 +170,7 @@ export function ConversationList({ active, archived }: Props) {
                         onClick={(e) => { e.preventDefault(); handleUnarchive(patient.id, name) }}
                         disabled={pending}
                         title="Przywróć rozmowę"
-                        className="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 transition-colors"
+                        className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 transition-colors"
                       >
                         <ArchiveRestore size={14} />
                       </button>
@@ -184,7 +179,7 @@ export function ConversationList({ active, archived }: Props) {
                       onClick={(e) => { e.preventDefault(); handleDelete(patient.id, name) }}
                       disabled={pending}
                       title="Usuń historię rozmowy"
-                      className="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-colors"
+                      className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-colors"
                     >
                       <Trash2 size={14} />
                     </button>

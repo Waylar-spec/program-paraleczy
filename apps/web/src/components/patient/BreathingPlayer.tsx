@@ -279,7 +279,7 @@ export function BreathingPlayer({ item, exercise, isDone, onMark, onClose, onNex
             <div className="mt-3 w-full text-center">
               <h1 className="text-[25px] font-medium leading-[30px] tracking-[-0.6px]">{exercise.name}</h1>
               <p className="mt-2 text-[14px] text-white/60 tabular-nums">
-                {rhythm} s · {config.sessionDuration || item.duration_seconds ? `${Math.max(1, Math.round(total / 60))} min` : `${cycles} ${plural(cycles, "oddech", "oddechy", "oddechów")}`}
+                {rhythm} s, {config.sessionDuration || item.duration_seconds ? `${Math.max(1, Math.round(total / 60))} min` : `${cycles} ${plural(cycles, "oddech", "oddechy", "oddechów")}`}
               </p>
               {exercise.description ? (
                 <p className="mt-4 whitespace-pre-line text-left text-[14.5px] leading-[22px] text-white/70">{exercise.description}</p>

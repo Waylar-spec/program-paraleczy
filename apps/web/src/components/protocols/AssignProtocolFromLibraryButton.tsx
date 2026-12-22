@@ -117,7 +117,7 @@ export function AssignProtocolFromLibraryButton({ protocol }: Props) {
     >
       <DialogTrigger
         onClick={() => setOpen(true)}
-        className="flex-1 h-8 rounded-lg bg-navy-500 hover:bg-navy-600 text-xs font-medium text-white transition-colors flex items-center justify-center gap-1"
+        className="flex-1 h-8 rounded-full bg-navy-500 hover:bg-navy-600 text-xs font-medium text-white transition-colors flex items-center justify-center gap-1"
       >
         <UserPlus size={11} /> Przypisz
       </DialogTrigger>
@@ -139,7 +139,7 @@ export function AssignProtocolFromLibraryButton({ protocol }: Props) {
                 placeholder="Szukaj pacjenta..."
                 value={patientSearch}
                 onChange={(e) => setPatientSearch(e.target.value)}
-                className="w-full h-9 pl-8 pr-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400"
+                className="w-full h-11 pl-8 pr-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
               />
             </div>
             <div className="max-h-44 overflow-y-auto border border-gray-200 rounded-xl divide-y divide-gray-100">
@@ -181,7 +181,7 @@ export function AssignProtocolFromLibraryButton({ protocol }: Props) {
               value={customName}
               onChange={(e) => setCustomName(e.target.value)}
               placeholder={protocol.name}
-              className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400"
+              className="w-full h-11 px-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
             />
             <p className="text-xs text-gray-400">Zostaw puste aby użyć domyślnej nazwy</p>
           </div>
@@ -194,7 +194,7 @@ export function AssignProtocolFromLibraryButton({ protocol }: Props) {
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400"
+                className="w-full h-11 px-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
                 required
               />
             </div>
@@ -206,7 +206,7 @@ export function AssignProtocolFromLibraryButton({ protocol }: Props) {
                 value={startWeek}
                 onChange={(e) => setStartWeek(e.target.value)}
                 placeholder="np. 3"
-                className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400"
+                className="w-full h-11 px-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
               />
             </div>
           </div>
@@ -221,14 +221,14 @@ export function AssignProtocolFromLibraryButton({ protocol }: Props) {
             <button
               type="button"
               onClick={handleClose}
-              className="flex-1 h-10 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              className="flex-1 h-10 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
             >
               Anuluj
             </button>
             <button
               type="submit"
               disabled={loading || !selectedPatient}
-              className="flex-1 h-10 rounded-xl bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+              className="flex-1 h-10 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
             >
               {loading ? "Przypisuję..." : "Przypisz"}
             </button>

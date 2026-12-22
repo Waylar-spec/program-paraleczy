@@ -20,7 +20,7 @@ function Media({ gif, thumb, video, label }: { gif: string | null; thumb: string
           <div className="w-full h-full flex items-center justify-center text-xs text-gray-400">brak</div>
         )}
       </div>
-      <p className="text-[11px] text-gray-400">{label}</p>
+      <p className="text-xs text-gray-400">{label}</p>
     </div>
   )
 }
@@ -45,23 +45,23 @@ export default async function MigracjaPage() {
         <ArrowLeft size={14} /> Biblioteka
       </Link>
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Migracja mediów</h1>
+        <h1 className="text-[32px] font-semibold leading-[1.1] text-gray-900">Migracja mediów</h1>
         <p className="text-sm text-gray-500 mt-1">
           Wersja testowa pokazuje ćwiczenia tak, jak będą wyglądać po migracji. Produkcja widzi stan obecny, dopóki migracja nie zostanie włączona.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white rounded-xl border border-gray-200 p-4">
-          <p className="text-2xl font-semibold text-gray-900">{plan.replace.length}</p>
+        <div className="bg-white rounded-[20px] border border-gray-200 p-4">
+          <p className="text-[32px] font-semibold leading-[1.1] text-gray-900">{plan.replace.length}</p>
           <p className="text-sm text-gray-500">ćwiczeń dostaje Twoje wideo i głos</p>
         </div>
-        <Link href="/biblioteka" className="bg-white rounded-xl border border-gray-200 p-4 hover:border-emerald-300">
+        <Link href="/biblioteka" className="bg-white rounded-[20px] border border-gray-200 p-4 hover:border-emerald-300">
           <p className="text-2xl font-semibold text-emerald-700">{staged ?? 0}</p>
           <p className="text-sm text-gray-500">nowych czeka (filtr „Nowe z migracji”)</p>
         </Link>
-        <div className="bg-white rounded-xl border border-gray-200 p-4">
-          <p className="text-2xl font-semibold text-gray-900">{noLoop.length}</p>
+        <div className="bg-white rounded-[20px] border border-gray-200 p-4">
+          <p className="text-[32px] font-semibold leading-[1.1] text-gray-900">{noLoop.length}</p>
           <p className="text-sm text-gray-500">bez wideo — do nagrania</p>
         </div>
       </div>
@@ -70,8 +70,8 @@ export default async function MigracjaPage() {
       )}
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Podmiana: teraz → po migracji</h2>
-        <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100">
+        <h2 className="text-sm font-semibold text-gray-700">Podmiana: teraz → po migracji</h2>
+        <div className="bg-white rounded-[20px] border border-gray-200 divide-y divide-gray-100">
           {plan.replace.map((r) => {
             const now = current.get(r.exercise_name)
             return (
@@ -94,8 +94,8 @@ export default async function MigracjaPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Bez wideo w Fizjofy — do nagrania</h2>
-        <p className="text-sm text-gray-600">{noLoop.map((s) => ("nazwa" in s && s.nazwa) || s.slug).join(" · ")}</p>
+        <h2 className="text-sm font-semibold text-gray-700">Bez wideo w Fizjofy — do nagrania</h2>
+        <p className="text-sm text-gray-600">{noLoop.map((s) => ("nazwa" in s && s.nazwa) || s.slug).join(", ")}</p>
       </section>
     </div>
   )

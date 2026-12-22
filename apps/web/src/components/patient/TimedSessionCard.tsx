@@ -1,27 +1,17 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Pause, Play, RotateCcw } from "lucide-react"
-
-const HEX: Record<string, string> = {
-  emerald: "#10b981",
-  sky: "#0ea5e9",
-  orange: "#f97316",
-  violet: "#8b5cf6",
-}
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 
 /** Kroki aktywności lub porady oraz (gdy ma czas) timer. Czas liczony jest
  * z godziny zakończenia, więc nie gubi się po zablokowaniu telefonu. */
-export function TimedSessionCard({ steps, howTo, color, seconds }: {
+export function TimedSessionCard({ steps, howTo, seconds }: {
   steps?: string[] | null
   howTo?: string | null
-  color?: string
   /** 0 = porada bez timera. */
   seconds: number
 }) {
-  const hex = HEX[color ?? "sky"] ?? HEX.sky
   const [endsAt, setEndsAt] = useState<number | null>(null)
   const [left, setLeft] = useState(seconds)
 
@@ -48,35 +38,35 @@ export function TimedSessionCard({ steps, howTo, color, seconds }: {
   return (
     <div className="space-y-7">
       {seconds > 0 ? (
-        <div className="flex items-center gap-5 rounded-[18px] bg-[#171a2b] p-5">
+        <div className="flex items-center gap-5 rounded-[20px] bg-gray-50 p-5">
           <div className="relative h-[104px] w-[104px] shrink-0">
             <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100" aria-hidden>
-              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="6" />
+              <circle cx="50" cy="50" r="45" fill="none" className="stroke-gray-200" strokeWidth="6" />
               <circle
-                cx="50" cy="50" r="45" fill="none" stroke={hex} strokeWidth="6" strokeLinecap="round"
+                cx="50" cy="50" r="45" fill="none" className="stroke-navy-500" strokeWidth="6" strokeLinecap="round"
                 strokeDasharray={R} strokeDashoffset={R * (left / seconds)}
                 style={{ transition: running ? "stroke-dashoffset .5s linear" : "none" }}
               />
             </svg>
-            <span className="absolute inset-0 flex items-center justify-center text-[23px] font-semibold tabular-nums text-white">
+            <span className="absolute inset-0 flex items-center justify-center text-[23px] font-semibold tabular-nums text-gray-900">
               {finished ? "✓" : fmt(left)}
             </span>
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[14px] leading-[20px] text-white/70">
+            <p className="text-[16px] leading-[23px] text-gray-700">
               {finished ? "Czas minął. Dobra robota!" : running ? "Możesz schować telefon, czas liczy się dalej." : "Timer pomoże Ci pilnować czasu."}
             </p>
             <div className="mt-3 flex items-center gap-2">
               <button
                 type="button"
                 onClick={toggle}
-                className="flex h-[42px] items-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold text-black transition-opacity active:opacity-80"
+                className="h-11 rounded-full bg-navy-500 px-6 text-[16px] font-semibold text-white transition-colors hover:bg-navy-600"
               >
-                {running ? <><Pause size={15} className="fill-black" /> Pauza</> : <><Play size={15} className="fill-black" /> {finished ? "Od nowa" : left < seconds ? "Wznów" : "Start"}</>}
+                {running ? "Pauza" : finished ? "Od nowa" : left < seconds ? "Wznów" : "Start"}
               </button>
               {left < seconds && !finished ? (
-                <button type="button" onClick={reset} aria-label="Zacznij od nowa" className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white/10 text-white/80">
-                  <RotateCcw size={16} />
+                <button type="button" onClick={reset} className="h-11 rounded-full px-4 text-[16px] font-medium text-gray-700 hover:bg-gray-100">
+                  Od nowa
                 </button>
               ) : null}
             </div>
@@ -88,15 +78,15 @@ export function TimedSessionCard({ steps, howTo, color, seconds }: {
         <ol className="space-y-3.5">
           {steps.map((step, i) => (
             <li key={i} className="flex items-start gap-3">
-              <span className="mt-px flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full text-[12px] font-semibold tabular-nums text-white" style={{ backgroundColor: `${hex}59` }}>
+              <span className="w-6 shrink-0 font-brand text-[17px] font-semibold leading-[25px] tabular-nums text-navy-600">
                 {i + 1}
               </span>
-              <p className="flex-1 text-[15px] leading-[23px] text-[#d4d4d4]">{step}</p>
+              <p className="flex-1 text-[16px] leading-[25px] text-gray-700">{step}</p>
             </li>
           ))}
         </ol>
       ) : howTo ? (
-        <p className="whitespace-pre-line text-[15px] leading-[23px] text-[#d4d4d4]">{howTo}</p>
+        <p className="whitespace-pre-line text-[16px] leading-[25px] text-gray-700">{howTo}</p>
       ) : null}
     </div>
   )

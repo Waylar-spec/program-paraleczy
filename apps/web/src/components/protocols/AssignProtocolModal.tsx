@@ -117,7 +117,7 @@ export function AssignProtocolModal({ patientId, protocols }: Props) {
         setOpen(v)
       }}
     >
-      <DialogTrigger className="inline-flex items-center gap-2 h-8 px-3 rounded-lg border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      <DialogTrigger className="inline-flex items-center gap-2 h-8 px-3 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors">
         <Activity size={13} />
         Przypisz protokół
       </DialogTrigger>
@@ -146,7 +146,7 @@ export function AssignProtocolModal({ patientId, protocols }: Props) {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Szukaj protokołu..."
-                  className="w-full h-9 pl-8 pr-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+                  className="w-full h-11 pl-8 pr-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
                 />
               </div>
               {bodyParts.length > 0 && (
@@ -204,9 +204,9 @@ export function AssignProtocolModal({ patientId, protocols }: Props) {
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-gray-900">{proto.name}</p>
                         <p className="text-xs text-gray-400">
-                          {proto.body_part && `${proto.body_part} · `}
+                          {proto.body_part && `${proto.body_part}, `}
                           {phaseCount} {phaseCount === 1 ? "faza" : phaseCount < 5 ? "fazy" : "faz"}
-                          {proto.total_weeks && ` · ${proto.total_weeks} tyg.`}
+                          {proto.total_weeks && `, ${proto.total_weeks} tyg.`}
                         </p>
                       </div>
                     </label>
@@ -285,14 +285,14 @@ export function AssignProtocolModal({ patientId, protocols }: Props) {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center h-9 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 Anuluj
               </button>
               <button
                 type="submit"
                 disabled={loading || !selectedProtocol || !startDate}
-                className="inline-flex items-center h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
               >
                 {loading ? "Przypisywanie..." : "Przypisz"}
               </button>

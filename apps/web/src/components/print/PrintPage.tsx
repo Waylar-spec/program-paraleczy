@@ -111,7 +111,7 @@ export function PrintPage({ title, subtitle, patientName, practitioner, items, c
 
         {/* Program title accent bar */}
         <div className="border-t-2 border-[#2d6ae0] mt-3 pt-2 mb-6">
-          <p className="text-[15px] font-bold text-[#2d6ae0] tracking-wide uppercase">{title}</p>
+          <p className="text-[15px] font-bold text-[#2d6ae0]">{title}</p>
           {subtitle && <p className="text-[11px] text-gray-400 mt-0.5">{subtitle}</p>}
         </div>
 
@@ -198,7 +198,7 @@ export function PrintPage({ title, subtitle, patientName, practitioner, items, c
         {/* ── Educational content ────────────────────────────────────────────── */}
         {content && content.length > 0 && (
           <div className="mt-6 pt-4 border-t border-gray-200 break-inside-avoid">
-            <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">
+            <p className="text-[11px] font-bold text-gray-500 mb-2">
               Materiały edukacyjne
             </p>
             <div className="space-y-1">

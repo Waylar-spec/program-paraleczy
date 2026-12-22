@@ -1,24 +1,22 @@
 "use client"
 
-// Patient program screen, modelled on the Fizjofy session screen
-// (app/lesson/[id].tsx): dark grid background, poster hero with a floating
-// glass back button, kicker + big title + subtitle, a compact routine list,
-// and a white "start" pill pinned at the bottom.
+// Ekran programu: zdjęcie, nazwa, plan ćwiczeń i przycisk startu przyklejony na dole.
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import { Check, ChevronRight, Play } from "lucide-react"
 import { toast } from "sonner"
 import { logExercise } from "@/lib/actions/patient-portal"
 import { WorkoutPlayer, isGuidedExercise } from "./WorkoutPlayer"
-import { clearQuickStart, unlockPlayerAudio, wantsQuickStart } from "./player/quickStart"
+import { clearQuickStart, unlockPlayerAudio, wantsExercise, wantsQuickStart } from "./player/quickStart"
 import { PhaseHelp } from "./session/PhaseHelp"
 import { ExerciseSession } from "./session/ExerciseSession"
 import { ExerciseRow } from "./session/ExerciseRow"
 import { ExerciseThumb } from "./session/ExerciseThumb"
 import { AreaChips, MaterialsSection } from "./session/ProgramInfoSections"
-import { BottomActionBar, C, DarkBackdrop, PillButton, TopBar, useScrolledPast } from "./session/primitives"
+import { nameWithoutPhase } from "./home/format"
+import { photoExercise } from "./home/photo"
+import { BottomActionBar, PillButton, TopBar, useScrolledPast } from "./session/primitives"
 import {
-  estimateMinutes, exOf, groupConsecutive, plural, specialKind,
+  estimateMinutes, exOf, groupConsecutive, plural,
   type ExerciseItem, type PhaseInfo, type Program,
 } from "./session/model"
 
@@ -49,7 +47,9 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
   const [quick] = useState(() => wantsQuickStart(program.id))
   useEffect(clearQuickStart, [])
   const [guided, setGuided] = useState<ExerciseItem[] | null>(quick && guidedUndone.length > 0 ? guidedUndone : null)
-  const [active, setActive] = useState<ExerciseItem | null>(quick && guidedUndone.length === 0 ? soloUndone : null)
+  const [active, setActive] = useState<ExerciseItem | null>(() =>
+    quick && guidedUndone.length === 0 ? soloUndone : items.find((i) => wantsExercise(i.id)) ?? null,
+  )
 
   // Exercise and list are separate "pages" of one route: start each exercise
   // at the top, and come back to where the patient was in the list.
@@ -134,75 +134,47 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
 
   const groups = groupConsecutive(items)
   const minutes = estimateMinutes(items)
-  const heroEx = items.map(exOf).find((e) => e && !specialKind(e) && (e.thumbnail_url || e.animated_gif_url || e.video_url)) ?? null
+  const photo = photoExercise(items.map(exOf))
   const areas = [...new Set(items.map((i) => exOf(i)?.body_part?.trim()).filter((b): b is string => !!b))]
-  const kicker = phaseInfo
-    ? [phaseInfo.protocolName, phaseInfo.name].filter(Boolean).join(" · ")
-    : "Program"
-  const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0
   const hasBar = guidedItems.length > 0 || !!soloUndone
 
   return (
     <>
-      <DarkBackdrop />
+      <TopBar title={program.name} solid={scrolled} back={{ label: "Wróć na start", href: `/p/${kod}` }} />
 
-      <TopBar title={program.name} solid={scrolled} back={{ label: "Wróć do programów", href: `/p/${kod}` }} />
+      <div className={`mx-auto max-w-2xl px-5 ${hasBar ? "pb-28" : "pb-10"}`}>
+        {photo ? (
+          <div className="-mx-5 aspect-[4/3] max-h-[44vh] w-[calc(100%+2.5rem)] overflow-hidden rounded-b-[32px] bg-gray-100 sm:aspect-video">
+            <ExerciseThumb ex={photo} iconSize={40} eager />
+          </div>
+        ) : (
+          <div className="h-16" />
+        )}
 
-      <div className={`relative mx-auto max-w-[480px] lg:max-w-[720px] lg:pt-6 ${hasBar ? "pb-[104px]" : "pb-8"}`}>
-        {/* Hero */}
-        <div className="relative h-[330px] overflow-hidden bg-[#121524]">
-          {heroEx ? (
-            <ExerciseThumb ex={heroEx} iconSize={40} />
-          ) : (
-            <div
-              className="w-full h-full"
-              style={{ background: `radial-gradient(120% 80% at 70% 20%, rgba(45,106,224,0.28), transparent 60%), ${C.cardAlt}` }}
-            />
-          )}
-          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/45 to-transparent pointer-events-none" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#0d0f1a] pointer-events-none" />
-        </div>
+        <h1 className="mt-6 text-[32px] font-semibold leading-[1.08] text-gray-900 lg:text-[40px]">{nameWithoutPhase(program.name, phaseInfo?.name)}</h1>
+        {phaseInfo ? <p className="mt-2 text-[16px] leading-[23px] text-gray-600">{phaseInfo.name}</p> : null}
+        <p className="mt-2 text-[16px] leading-[23px] text-gray-600 tabular-nums">
+          {items.length} {plural(items.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}, {minutes} min,{" "}
+          {program.sessions_per_week ? `${program.sessions_per_week} razy w tygodniu` : "codziennie"}
+        </p>
+        {phaseInfo ? <div className="mt-4"><PhaseHelp phase={phaseInfo} /></div> : null}
 
-        {/* Head */}
-        <div className="px-5 pt-[18px]">
-          <p className="text-[13px] text-[#9a9a9a] truncate">{kicker}</p>
-          {phaseInfo ? <div className="mt-3"><PhaseHelp phase={phaseInfo} /></div> : null}
-          <h1 className="mt-3 mb-2.5 text-[33px] leading-[36px] font-medium tracking-[-1.2px] text-white">
-            {program.name}
-          </h1>
-          <p className="text-[20px] tracking-[-0.4px] text-[#8a8a8a]">
-            {items.length} {plural(items.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")} • {minutes} min
-            {program.sessions_per_week ? ` • ${program.sessions_per_week}× w tygodniu` : " • codziennie"}
-          </p>
-
-          {items.length > 0 ? (
-            <div className="mt-6" aria-label={`Postęp dzisiaj: ${doneCount} z ${items.length}`}>
-              <div className="flex items-center justify-between">
-                {allDone ? (
-                  <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#4ADE80]">
-                    <Check size={14} strokeWidth={3} /> Dziś zrobione
-                  </span>
-                ) : (
-                  <span className="text-[13px] text-[#9a9a9a]">Dzisiaj</span>
-                )}
-                <span className="text-[13px] font-semibold text-white tabular-nums">
-                  {doneCount}<span className="text-[#6a6a6a]"> / {items.length}</span>
-                </span>
+        {doneCount > 0 ? (
+          <div className="mt-6">
+            <p className={`text-[16px] font-medium ${allDone ? "text-emerald-700" : "text-gray-900"}`}>
+              {allDone ? "Na dziś wszystko zrobione" : `Dziś zrobione ${doneCount} z ${items.length}`}
+            </p>
+            {!allDone ? (
+              <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-gray-200" aria-hidden>
+                <div className="h-full rounded-full bg-navy-500 transition-[width] duration-500" style={{ width: `${Math.round((doneCount / items.length) * 100)}%` }} />
               </div>
-              <div className="mt-2.5 h-[3px] rounded-full bg-white/10 overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-[width] duration-500"
-                  style={{ width: `${pct}%`, backgroundColor: allDone ? C.success : "#fff" }}
-                />
-              </div>
-            </div>
-          ) : null}
-        </div>
+            ) : null}
+          </div>
+        ) : null}
 
-        {/* Routine */}
-        <div className="px-5 pt-5">
+        <div className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
           {groups.length === 0 ? (
-            <p className="py-6 text-[14px] text-[#888]">Fizjoterapeuta nie dodał jeszcze ćwiczeń do tego programu.</p>
+            <p className="py-6 text-[16px] text-gray-600">Fizjoterapeuta nie dodał jeszcze ćwiczeń do tego programu.</p>
           ) : (
             groups.map((group) => {
               const firstUndone = group.find((i) => !done.has(i.id)) ?? group[0]
@@ -227,14 +199,13 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
         <BottomActionBar>
           {guidedUndone.length === 0 && soloUndone ? (
             <PillButton onClick={() => open(soloUndone)}>
-              <span className="truncate">Teraz: {exOf(soloUndone)?.name}</span> <ChevronRight size={18} className="shrink-0" />
+              <span className="truncate">Teraz: {exOf(soloUndone)?.name}</span>
             </PillButton>
           ) : (
             <PillButton onClick={() => startGuided(guidedUndone.length > 0 ? guidedUndone : guidedItems)}>
-              <Play size={15} className="fill-black" />
               {guidedUndone.length > 0 && guidedUndone.length < guidedItems.length
-                ? `Kontynuuj · zostało ${guidedUndone.length}`
-                : allDone || guidedUndone.length === 0 ? "Powtórz trening" : "Rozpocznij trening"}
+                ? "Ćwicz dalej"
+                : allDone || guidedUndone.length === 0 ? "Powtórz trening" : "Ćwicz teraz"}
             </PillButton>
           )}
         </BottomActionBar>

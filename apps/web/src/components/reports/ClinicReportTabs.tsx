@@ -106,7 +106,7 @@ export function ClinicReportTabs({ report, initialTab }: Props) {
         <p className="text-sm text-gray-500 max-w-3xl">{description[tab]}</p>
         <a
           href={csvHref}
-          className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-gray-200 bg-white text-sm text-gray-700 hover:bg-gray-50 hover:text-navy-600 transition-colors"
+          className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gray-300 bg-white text-sm text-gray-700 hover:bg-gray-50 hover:text-navy-600 transition-colors"
           download
         >
           <Download size={15} />
@@ -178,7 +178,7 @@ export function ClinicReportTabs({ report, initialTab }: Props) {
       )}
 
       <p className="text-xs text-gray-400">
-        Wygenerowano {new Date(report.generatedAt).toLocaleString("pl-PL")} · {report.durationMs} ms
+        Wygenerowano {new Date(report.generatedAt).toLocaleString("pl-PL")}, {report.durationMs} ms
       </p>
     </div>
   )
@@ -213,12 +213,12 @@ function ReportTable<T>({
 
   if (!rows.length) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 py-12 text-center text-sm text-gray-400">{empty}</div>
+      <div className="bg-white rounded-[20px] border border-gray-200 py-12 text-center text-sm text-gray-400">{empty}</div>
     )
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-x-auto">
+    <div className="bg-white rounded-[20px] border border-gray-200 overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-gray-200 bg-gray-50/60">
@@ -230,7 +230,7 @@ function ReportTable<T>({
                   key={c.key}
                   scope="col"
                   aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
-                  className={`px-4 py-2.5 font-medium text-gray-500 text-xs uppercase tracking-wide ${c.numeric ? "text-right" : "text-left"}`}
+                  className={`px-4 py-2.5 font-medium text-gray-500 text-xs ${c.numeric ? "text-right" : "text-left"}`}
                 >
                   <button
                     type="button"

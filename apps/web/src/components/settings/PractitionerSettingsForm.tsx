@@ -80,8 +80,8 @@ export function PractitionerSettingsForm({ defaultValues }: Props) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Personal */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-        <h2 className="font-semibold text-gray-900">Dane osobowe</h2>
+      <div className="bg-white rounded-[20px] border border-gray-200 p-6 space-y-4">
+        <h2 className="text-[19px] font-semibold text-gray-900">Dane osobowe</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <Label htmlFor="firstName">Imię</Label>
@@ -120,8 +120,8 @@ export function PractitionerSettingsForm({ defaultValues }: Props) {
       </div>
 
       {/* Practice */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-        <h2 className="font-semibold text-gray-900">Dane praktyki</h2>
+      <div className="bg-white rounded-[20px] border border-gray-200 p-6 space-y-4">
+        <h2 className="text-[19px] font-semibold text-gray-900">Dane praktyki</h2>
         <div className="space-y-1.5">
           <Label htmlFor="practiceName">Nazwa praktyki</Label>
           <Input

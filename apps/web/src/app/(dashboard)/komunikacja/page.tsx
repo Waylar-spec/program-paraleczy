@@ -13,7 +13,7 @@ export default async function KomunikacjaPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-gray-900">Komunikacja</h1>
+        <h1 className="text-[32px] font-semibold leading-[1.1] text-gray-900">Komunikacja</h1>
         <NewMessageModal patients={patients} />
       </div>
       <ConversationList active={active} archived={archived} />

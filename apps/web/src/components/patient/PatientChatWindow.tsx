@@ -85,18 +85,18 @@ export function PatientChatWindow({ kod, initialMessages, embedded = false, onCl
   const lastMineId = [...messages].reverse().find((m) => m.sender_type === "patient" && !m.deleted_at)?.id
 
   return (
-    <div className={embedded ? "flex flex-col h-full min-h-0 bg-gray-50" : "flex flex-col h-[calc(100vh-3.5rem)] lg:h-screen max-w-2xl mx-auto"}>
+    <div className={embedded ? "flex flex-col h-full min-h-0 bg-white" : "flex flex-col h-[calc(100vh-3.5rem)] lg:h-screen max-w-2xl mx-auto"}>
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 bg-white border-b border-gray-200 shrink-0">
         {!embedded && (
-          <Link href={`/p/${kod}`} prefetch={false} aria-label="Wróć" className="p-1.5 -ml-1.5 rounded-lg hover:bg-gray-100 text-gray-500">
-            <ArrowLeft size={16} />
+          <Link href={`/p/${kod}`} prefetch={false} aria-label="Wróć" className="p-2.5 -ml-2.5 rounded-full hover:bg-gray-100 text-gray-500">
+            <ArrowLeft size={20} />
           </Link>
         )}
         <TherapistAvatar size={40} />
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-semibold text-gray-900 truncate">{THERAPIST.name}</p>
-          <p className="text-xs text-gray-500">{THERAPIST.role}</p>
+          <p className="font-brand text-[18px] font-semibold text-gray-900 truncate">{THERAPIST.name}</p>
+          <p className="text-[14px] text-gray-600">{THERAPIST.role}</p>
         </div>
         {onClose && (
           <button
@@ -111,12 +111,12 @@ export function PatientChatWindow({ kod, initialMessages, embedded = false, onCl
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-2.5 bg-gray-50">
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-2.5 bg-white">
         {messages.length === 0 && (
           <div className="flex flex-col items-center text-center pt-8 pb-4 px-6">
             <TherapistAvatar size={72} />
-            <p className="mt-3 text-[15px] font-semibold text-gray-900">{THERAPIST.name}</p>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-3 font-brand text-[20px] font-semibold text-gray-900">{THERAPIST.name}</p>
+            <p className="mt-1 text-[16px] leading-[24px] text-gray-600">
               Napisz, jeśli coś boli, ćwiczenie jest niejasne albo chcesz o coś zapytać.
             </p>
           </div>

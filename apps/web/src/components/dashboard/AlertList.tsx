@@ -1,17 +1,5 @@
 import Link from "next/link"
-import {
-  AlertTriangle,
-  ChevronRight,
-  ClipboardList,
-  CalendarClock,
-  CalendarX,
-  Flame,
-  MessageCircle,
-  MoonStar,
-  SmartphoneNfc,
-  TrendingDown,
-  UserX,
-  CheckCircle2, MessageSquareWarning, ArrowUpRight } from "lucide-react"
+import { ChevronRight, MessageCircle, CheckCircle2 } from "lucide-react"
 import {
   ALERT_TYPE_LABEL,
   SEVERITY_LABEL,
@@ -21,49 +9,31 @@ import {
 } from "@/lib/analytics/alerts"
 import { cn } from "@/lib/utils"
 
-const TYPE_ICON: Record<AlertType, typeof Flame> = {
-  pain_spike: Flame,
-  unread_messages: MessageCircle,
-  never_logged_in: SmartphoneNfc,
-  never_exercised: UserX,
-  inactive: MoonStar,
-  survey_overdue: ClipboardList,
-  low_adherence: TrendingDown,
-  program_ending: CalendarClock,
-  program_ended: CalendarX,
-  patient_feedback: MessageSquareWarning,
-  phase_ready: ArrowUpRight,
-}
-
-const SEVERITY_STYLE: Record<AlertSeverity, { dot: string; icon: string; badge: string }> = {
-  high: { dot: "bg-red-500", icon: "bg-red-50 text-red-600", badge: "bg-red-50 text-red-700" },
-  medium: { dot: "bg-amber-500", icon: "bg-amber-50 text-amber-700", badge: "bg-amber-50 text-amber-800" },
-  low: { dot: "bg-gray-300", icon: "bg-gray-100 text-gray-500", badge: "bg-gray-100 text-gray-600" },
+const SEVERITY_STYLE: Record<AlertSeverity, { dot: string; badge: string }> = {
+  high: { dot: "bg-red-500", badge: "bg-red-50 text-red-700" },
+  medium: { dot: "bg-amber-500", badge: "bg-amber-50 text-amber-800" },
+  low: { dot: "bg-gray-300", badge: "bg-gray-100 text-gray-600" },
 }
 
 function AlertRow({ alert }: { alert: PatientAlert }) {
-  const Icon = TYPE_ICON[alert.type]
   const style = SEVERITY_STYLE[alert.severity]
   return (
-    <li className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50/70 transition-colors">
-      <div className={cn("w-9 h-9 rounded-full flex items-center justify-center shrink-0", style.icon)}>
-        <Icon size={16} aria-hidden />
-      </div>
+    <li className="flex items-center gap-3 px-5 py-3.5 hover:bg-gray-50/70 transition-colors">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 min-w-0">
           <Link
             href={alert.href}
             prefetch={false}
-            className="font-medium text-gray-900 hover:text-navy-600 truncate"
+            className="text-[16px] font-medium text-gray-900 hover:text-navy-600 truncate"
           >
             {alert.patientName}
           </Link>
-          <span className={cn("text-[11px] px-1.5 py-0.5 rounded font-medium shrink-0", style.badge)}>
+          <span className={cn("text-xs px-2.5 py-0.5 rounded-full font-medium shrink-0", style.badge)}>
             {ALERT_TYPE_LABEL[alert.type]}
           </span>
         </div>
-        <p className="text-sm text-gray-700 truncate">{alert.reason}</p>
-        {alert.detail && <p className="text-xs text-gray-400 truncate">{alert.detail}</p>}
+        <p className="text-[15px] text-gray-700 truncate">{alert.reason}</p>
+        {alert.detail && <p className="text-sm text-gray-600 truncate">{alert.detail}</p>}
       </div>
       <div className="flex items-center gap-1 shrink-0">
         <Link
@@ -72,10 +42,10 @@ function AlertRow({ alert }: { alert: PatientAlert }) {
           title="Otwórz czat"
           aria-label={`Otwórz czat z: ${alert.patientName}`}
           className={cn(
-            "inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-sm transition-colors",
+            "inline-flex items-center gap-1.5 h-8 px-3 rounded-full border text-sm transition-colors",
             alert.type === "unread_messages"
               ? "border-navy-500 bg-navy-500 text-white hover:bg-navy-600"
-              : "border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-navy-600"
+              : "border-gray-300 text-gray-700 hover:bg-gray-50 hover:text-navy-600"
           )}
         >
           <MessageCircle size={14} aria-hidden />
@@ -86,7 +56,7 @@ function AlertRow({ alert }: { alert: PatientAlert }) {
           prefetch={false}
           title="Otwórz profil pacjenta"
           aria-label={`Otwórz profil: ${alert.patientName}`}
-          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors"
+          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors"
         >
           <span className="hidden md:inline">Profil</span>
           <ChevronRight size={14} aria-hidden />
@@ -100,11 +70,11 @@ function Group({ severity, alerts, collapsed }: { severity: AlertSeverity; alert
   if (!alerts.length) return null
   const patients = new Set(alerts.map((a) => a.patientId)).size
   const header = (
-    <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50/80 border-b border-gray-100 text-sm">
+    <div className="flex items-center gap-2 px-5 py-2.5 bg-gray-50/80 border-b border-gray-100 text-sm">
       <span className={cn("w-2 h-2 rounded-full", SEVERITY_STYLE[severity].dot)} aria-hidden />
       <span className="font-medium text-gray-800">{SEVERITY_LABEL[severity]}</span>
       <span className="text-gray-400">
-        {alerts.length} · {patients} {patients === 1 ? "pacjent" : "pacjentów"}
+        {alerts.length} {alerts.length === 1 ? "alert" : "alertów"}, {patients} {patients === 1 ? "pacjent" : "pacjentów"}
       </span>
       {collapsed && <ChevronRight size={14} className="ml-auto text-gray-400 transition-transform group-open:rotate-90" aria-hidden />}
     </div>
@@ -139,10 +109,9 @@ export function AlertList({ alerts }: { alerts: PatientAlert[] }) {
   const low = by("low")
 
   return (
-    <div id="alerty" className="bg-white rounded-xl border border-gray-200 overflow-hidden scroll-mt-20">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-        <h2 className="font-semibold text-gray-900 flex items-center gap-2">
-          <AlertTriangle size={16} className="text-amber-600" aria-hidden />
+    <div id="alerty" className="bg-white rounded-[20px] border border-gray-200 overflow-hidden scroll-mt-20">
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100">
+        <h2 className="text-[19px] font-semibold text-gray-900 flex items-center gap-2">
           Kto potrzebuje uwagi
         </h2>
         <span className="text-xs text-gray-400">{alerts.length} alertów</span>

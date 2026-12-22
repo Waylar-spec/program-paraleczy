@@ -65,7 +65,7 @@ export function PatientChatHead() {
         <div
           role="dialog"
           aria-label={`Czat: ${THERAPIST.name}`}
-          className="fixed inset-0 z-[45] flex flex-col bg-gray-50 lg:inset-auto lg:bottom-24 lg:right-6 lg:w-[380px] lg:h-[min(580px,calc(100vh-8rem))] lg:rounded-2xl lg:border lg:border-gray-200 lg:shadow-2xl lg:overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-150"
+          className="fixed inset-0 z-[45] flex flex-col bg-white lg:inset-auto lg:bottom-24 lg:right-6 lg:w-[380px] lg:h-[min(580px,calc(100vh-8rem))] lg:rounded-2xl lg:border lg:border-gray-200 lg:shadow-2xl lg:overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-150"
           style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
         >
           <PatientChatWindow kod={kod} initialMessages={[]} embedded onClose={() => setOpen(false)} />
@@ -75,9 +75,9 @@ export function PatientChatHead() {
       <button
         type="button"
         onClick={open ? () => setOpen(false) : openChat}
-        aria-label={open ? "Zamknij czat" : unread ? `Czat z fizjoterapeutą — ${unread} nowe` : "Napisz do fizjoterapeuty"}
+        aria-label={open ? "Zamknij czat" : unread ? `Czat z fizjoterapeutą, ${unread} nowe` : "Napisz do fizjoterapeuty"}
         aria-expanded={open}
-        className={`fixed z-40 right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:right-6 lg:bottom-6 rounded-full shadow-[0_6px_24px_rgba(0,0,0,0.35)] ring-2 ring-white/90 transition-transform active:scale-95 hover:scale-105 ${
+        className={`fixed z-40 right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:right-6 lg:bottom-6 rounded-full shadow-[0_4px_16px_rgba(26,26,46,0.22)] ring-2 ring-white transition-transform active:scale-95 hover:scale-105 ${
           open ? "hidden lg:block" : ""
         } ${onProgram ? "hidden lg:block" : ""}`}
       >

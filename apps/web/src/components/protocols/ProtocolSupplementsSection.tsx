@@ -66,10 +66,10 @@ export function ProtocolSupplementsSection({ protocolId, allSupplements, protoco
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5">
+    <div className="bg-white rounded-[20px] border border-gray-200 p-5">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="font-semibold text-gray-900 flex items-center gap-2">
+          <h2 className="text-[19px] font-semibold text-gray-900 flex items-center gap-2">
             <ShoppingCart size={16} className="text-gray-400" />
             Suplementacja protokołu
           </h2>
@@ -79,7 +79,7 @@ export function ProtocolSupplementsSection({ protocolId, allSupplements, protoco
         </div>
         <button
           onClick={() => setPickerOpen(!pickerOpen)}
-          className="flex items-center gap-1.5 h-8 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium transition-colors"
+          className="flex items-center gap-1.5 h-8 px-3 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium transition-colors"
         >
           <Plus size={13} />
           Dodaj suplement
@@ -103,12 +103,12 @@ export function ProtocolSupplementsSection({ protocolId, allSupplements, protoco
                   <p className="text-sm font-medium text-gray-900 truncate">{s.name}</p>
                   <p className="text-xs text-gray-400">
                     {s.product_type ?? "Suplement"}
-                    {s.price !== null && ` · ${s.price} zł`}
+                    {s.price !== null && `, ${s.price} zł`}
                   </p>
                 </div>
                 <button
                   onClick={() => handleRemove(ps.supplement_id)}
-                  className="shrink-0 h-7 w-7 rounded-lg border border-gray-200 text-gray-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center transition-colors"
+                  className="shrink-0 h-7 w-7 rounded-full border border-gray-300 text-gray-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center transition-colors"
                 >
                   <Trash2 size={12} />
                 </button>
@@ -136,7 +136,7 @@ export function ProtocolSupplementsSection({ protocolId, allSupplements, protoco
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Szukaj suplementu..."
                 autoFocus
-                className="w-full h-8 pl-9 pr-3 text-sm rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300"
+                className="w-full h-8 pl-9 pr-3 text-sm rounded-[14px] border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300"
               />
             </div>
           </div>
@@ -164,7 +164,7 @@ export function ProtocolSupplementsSection({ protocolId, allSupplements, protoco
                     <p className="text-sm font-medium text-gray-900 truncate">{s.name}</p>
                     <p className="text-xs text-gray-400">
                       {s.product_type ?? "Suplement"}
-                      {s.price !== null && ` · ${s.price} zł`}
+                      {s.price !== null && `, ${s.price} zł`}
                     </p>
                   </div>
                   {isAdded
@@ -177,7 +177,7 @@ export function ProtocolSupplementsSection({ protocolId, allSupplements, protoco
           <div className="p-2 border-t border-gray-100 flex justify-end">
             <button
               onClick={() => { setPickerOpen(false); setSearch("") }}
-              className="h-7 px-3 rounded-lg text-xs text-gray-500 hover:bg-gray-100 transition-colors"
+              className="h-7 px-3 rounded-full text-xs text-gray-500 hover:bg-gray-100 transition-colors"
             >
               Zamknij
             </button>

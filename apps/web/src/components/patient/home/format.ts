@@ -1,14 +1,15 @@
 import { PATIENT_TIME_ZONE, type DayKey } from "@/lib/analytics/patient-progress"
 
-/** Kolory ekranu startowego — te same co w aplikacji Fizjofy (lib/theme.ts). */
+/** Kolory portalu pacjenta — te same co na paraleczy.pl (i w globals.css). */
 export const HOME = {
-  bg: "#0d0f1a",
-  card: "#171a2b",
-  cardSoft: "#1e2235",
-  accent: "#2d6ae0",
-  text2: "#888888",
-  text3: "#6a6a6a",
-  success: "#4ADE80",
+  bg: "#FFFFFF",
+  soft: "#F5F5F7",
+  line: "#E1E2E8",
+  ink: "#1A1A2E",
+  accent: "#2D6AE0",
+  text2: "#5A5D70",
+  text3: "#6C6F81",
+  success: "#0F8A5F",
 } as const
 
 /** Polska odmiana: 1 ćwiczenie, 2–4 ćwiczenia, 5+ ćwiczeń (12–14 też „ćwiczeń"). */
@@ -60,3 +61,8 @@ export function greeting(hour: number) {
 }
 
 export const WEEKDAYS_SHORT = ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"] as const
+
+/** Programy faz nazywają się „Protokół · Faza 2 — …”. Fazę pokazujemy osobno, więc zdejmujemy ją z nazwy. */
+export function nameWithoutPhase(name: string, phase: string | null | undefined): string {
+  return (phase && name.replace(phase, "").replace(/[\s·—–-]+$/, "")) || name
+}

@@ -67,7 +67,7 @@ export function PhaseMoveButtons({
           type="button"
           onClick={() => setPending("previous")}
           disabled={!canPrev || loading}
-          className="inline-flex items-center gap-1 h-9 px-3 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
+          className="inline-flex items-center gap-1 h-9 px-3 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
         >
           <ChevronLeft size={15} />
           Poprzednia faza
@@ -76,7 +76,7 @@ export function PhaseMoveButtons({
           type="button"
           onClick={() => setPending("next")}
           disabled={!canNext || loading}
-          className={`inline-flex items-center gap-1 h-9 px-3.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-40 ${
+          className={`inline-flex items-center gap-1 h-9 px-3.5 rounded-full text-sm font-medium transition-colors disabled:opacity-40 ${
             ready ? "bg-navy-500 hover:bg-navy-600 text-white" : "border border-navy-200 text-navy-600 hover:bg-navy-50"
           }`}
         >
@@ -112,7 +112,7 @@ export function PhaseMoveButtons({
               type="button"
               onClick={() => setPending(null)}
               disabled={loading}
-              className="h-9 px-3 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50"
+              className="h-9 px-3 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50"
             >
               Anuluj
             </button>
@@ -120,7 +120,7 @@ export function PhaseMoveButtons({
               type="button"
               onClick={confirm}
               disabled={loading}
-              className="h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium disabled:opacity-50"
+              className="h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium disabled:opacity-50"
             >
               {loading ? "Zapisywanie…" : pending === "next" ? (isLast ? "Zakończ" : "Przejdź dalej") : "Cofnij fazę"}
             </button>

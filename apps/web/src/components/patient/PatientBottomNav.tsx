@@ -1,67 +1,54 @@
 "use client"
 
-import { BookOpen, House, MessageCircle, CalendarDays, Phone, Pill } from "lucide-react"
-import { useParams, usePathname } from "next/navigation"
+import Image from "next/image"
 import Link from "next/link"
+import { useParams, usePathname } from "next/navigation"
 
 const PHONE = "665064377"
-const ACCENT = "#2d6ae0"
 
 /**
- * Ciemny pasek jak w Fizjofy (ekran startowy i program są ciemne).
+ * Nawigacja pacjenta: same słowa, bez ikon. Na telefonie dolny pasek, od lg menu z boku.
  * Wysokość zostaje h-14 — czat liczy na nią w calc(100vh - 3.5rem).
  */
 export function PatientBottomNav() {
   const params = useParams()
   const pathname = usePathname()
-  const kod = params?.kod as string
+  const base = `/p/${params?.kod as string}`
 
-  const items = [
-    { href: `/p/${kod}`, icon: House, label: "Start", exact: true },
-    { href: `/p/${kod}/edukacja`, icon: BookOpen, label: "Edukacja", exact: false },
-    { href: `/p/${kod}/suplementy`, icon: Pill, label: "Suplementy", exact: false },
-    { href: `/p/${kod}/czat`, icon: MessageCircle, label: "Czat", exact: false },
-    { href: `/p/${kod}/wizyta`, icon: CalendarDays, label: "Umów wizytę", short: "Wizyta", exact: false, highlight: true },
+  const items: { href: string; label: string; short?: string; exact?: boolean }[] = [
+    { href: base, label: "Start", exact: true },
+    { href: `${base}/edukacja`, label: "Edukacja" },
+    { href: `${base}/suplementy`, label: "Suplementy" },
+    { href: `${base}/czat`, label: "Czat" },
+    { href: `${base}/wizyta`, label: "Umów wizytę", short: "Wizyta" },
   ]
+  const item = "flex flex-auto items-center justify-center px-1 text-[13px] transition-colors lg:flex-none lg:justify-start lg:rounded-full lg:px-4 lg:py-2.5 lg:text-[16px]"
 
   return (
     <nav
       aria-label="Nawigacja pacjenta"
-      className="fixed bottom-0 left-0 right-0 z-30 flex h-14 border-t border-white/[0.08] bg-[#0d0f1a]/95 backdrop-blur-md lg:top-0 lg:right-auto lg:h-screen lg:w-60 lg:flex-col lg:gap-1 lg:border-r lg:border-t-0 lg:px-3 lg:py-6"
+      className="fixed inset-x-0 bottom-0 z-30 flex h-14 border-t border-gray-200 bg-white px-1.5 lg:right-auto lg:top-0 lg:h-screen lg:w-60 lg:flex-col lg:gap-1 lg:border-r lg:border-t-0 lg:px-4 lg:py-8"
     >
-      <div className="mb-6 hidden px-3 lg:block">
-        <p className="text-[17px] font-semibold tracking-[-0.02em] text-white">
-          Para <span style={{ color: ACCENT }}>Leczy</span>
-        </p>
-        <p className="mt-0.5 text-[12px] text-[#8a8a8a]">Twoja rehabilitacja</p>
-      </div>
-      {items.map(({ href, icon: Icon, label, short, exact, highlight }) => {
-        const isActive = exact ? pathname === href : pathname.startsWith(href)
+      <Link href={base} prefetch={false} className="mb-8 hidden items-center gap-2.5 px-4 lg:flex">
+        <Image src="/logo.png" alt="" width={32} height={32} />
+        <span className="font-brand text-[20px] font-semibold tracking-[-0.02em] text-gray-900">Para Leczy</span>
+      </Link>
+      {items.map(({ href, label, short, exact }) => {
+        const active = exact ? pathname === href : pathname.startsWith(href)
         return (
           <Link
             key={href}
             href={href}
             prefetch={false}
-            aria-current={isActive ? "page" : undefined}
-            className={`flex flex-1 flex-col items-center justify-center gap-0.5 transition-colors hover:bg-white/[0.04] lg:flex-none lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-3 lg:py-2.5 ${
-              isActive ? "lg:bg-white/[0.06]" : highlight ? "text-white" : "text-[#8a8a8a]"
-            }`}
-            style={isActive ? { color: ACCENT } : undefined}
+            aria-current={active ? "page" : undefined}
+            className={`${item} ${active ? "font-semibold text-navy-600 lg:bg-navy-50" : "font-medium text-gray-700 hover:text-gray-900 lg:hover:bg-gray-50"}`}
           >
-            <Icon size={20} strokeWidth={isActive ? 2.4 : 2} />
-            {/* Sześć pozycji na wąskim telefonie: krótsza etykieta, pełna w menu bocznym */}
-            <span className={`text-[10.5px] lg:text-[14px] ${isActive || highlight ? "font-semibold" : "font-medium"}`}>
-              {short ? <><span className="lg:hidden">{short}</span><span className="hidden lg:inline">{label}</span></> : label}
-            </span>
+            {short ? <><span className="lg:hidden">{short}</span><span className="hidden lg:inline">{label}</span></> : label}
           </Link>
         )
       })}
-      <a
-        href={`tel:${PHONE}`}
-        className="flex flex-1 flex-col items-center justify-center gap-0.5 text-[#8a8a8a] transition-colors hover:bg-white/[0.04] lg:mt-auto lg:flex-none lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-3 lg:py-2.5"
-      >
-        <Phone size={20} />
-        <span className="text-[10.5px] font-medium lg:text-[14px]">Zadzwoń</span>
+      <a href={`tel:${PHONE}`} className={`${item} font-medium text-gray-700 hover:text-gray-900 lg:mt-auto lg:hover:bg-gray-50`}>
+        Zadzwoń
       </a>
     </nav>
   )

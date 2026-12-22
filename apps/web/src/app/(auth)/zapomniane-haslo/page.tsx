@@ -7,7 +7,6 @@ import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("")
@@ -35,24 +34,22 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="w-full max-w-md px-4">
-        <div className="flex justify-center mb-8">
-          <div className="flex items-center gap-2">
-            <Image src="/logo.png" alt="Para Leczy" width={32} height={32} className="rounded-lg" />
-            <span className="text-xl font-semibold text-gray-900">Para Leczy</span>
-          </div>
+      <div className="w-full max-w-md px-5">
+        <div className="mb-10 flex items-center gap-2.5">
+          <Image src="/logo.png" alt="" width={36} height={36} />
+          <span className="font-brand text-[20px] font-semibold tracking-[-0.02em] text-gray-900">Para Leczy</span>
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Zresetuj hasło</CardTitle>
-            <CardDescription>
+        <div>
+          <div className="mb-7">
+            <h1 className="text-[34px] font-semibold leading-[1.1] text-gray-900">Zresetuj hasło</h1>
+            <p className="mt-2 text-[16px] text-gray-600">
               {sent
                 ? "Sprawdź swoją skrzynkę e-mail"
                 : "Podaj adres e-mail, a wyślemy link do zresetowania hasła"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+            </p>
+          </div>
+          <div>
             {sent ? (
               <div className="space-y-4">
                 <p className="text-sm text-gray-600">
@@ -77,7 +74,7 @@ export default function ForgotPasswordPage() {
                   />
                 </div>
                 {error && <p className="text-sm text-red-600">{error}</p>}
-                <Button type="submit" className="w-full" disabled={loading}>
+                <Button type="submit" size="lg" className="h-14 w-full" disabled={loading}>
                   {loading ? "Wysyłanie..." : "Wyślij link resetujący"}
                 </Button>
                 <Link href="/login" className="block text-sm text-center text-gray-500 hover:text-gray-700">
@@ -85,8 +82,8 @@ export default function ForgotPasswordPage() {
                 </Link>
               </form>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   )

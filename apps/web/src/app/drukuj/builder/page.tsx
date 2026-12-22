@@ -136,13 +136,13 @@ export default function DrukujBuilderPage() {
       <div className="print:hidden fixed top-4 right-4 flex gap-2 z-50">
         <button
           onClick={() => window.close()}
-          className="h-9 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+          className="h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
         >
           ← Zamknij
         </button>
         <button
           onClick={() => window.print()}
-          className="h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors"
+          className="h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors"
         >
           Drukuj / PDF
         </button>

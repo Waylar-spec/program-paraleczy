@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { ChevronLeft, CheckCircle2 } from "lucide-react"
 import { submitSurveyResponse } from "@/lib/actions/surveys"
 import type { SurveyQuestion } from "@/lib/actions/surveys"
 
@@ -41,21 +40,18 @@ export function SurveyForm({ assignmentId, questions, kod }: Props) {
 
   if (done) {
     return (
-      <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mx-auto">
-          <CheckCircle2 size={32} className="text-green-500" />
-        </div>
+      <div className="space-y-5">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">Kwestionariusz wysłany!</h2>
-          <p className="text-sm text-gray-500 mt-1">
+          <h2 className="text-[24px] font-semibold text-gray-900">Kwestionariusz wysłany</h2>
+          <p className="text-[16px] text-gray-600 mt-1.5">
             Twoje odpowiedzi zostały zapisane. Dziękujemy!
           </p>
         </div>
         <button
           onClick={() => router.push(`/p/${kod}`)}
-          className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors"
+          className="inline-flex h-12 items-center rounded-full bg-navy-500 px-7 text-[16px] font-semibold text-white hover:bg-navy-600 transition-colors"
         >
-          Wróć do programów
+          Wróć na start
         </button>
       </div>
     )
@@ -63,16 +59,7 @@ export function SurveyForm({ assignmentId, questions, kod }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <button
-        type="button"
-        onClick={() => router.back()}
-        className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
-      >
-        <ChevronLeft size={16} />
-        Wróć
-      </button>
-
-      <div className="space-y-4">
+      <div className="divide-y divide-gray-200 border-y border-gray-200">
         {questions.map((q, idx) => (
           <QuestionCard
             key={q.id}
@@ -88,12 +75,12 @@ export function SurveyForm({ assignmentId, questions, kod }: Props) {
         <button
           type="submit"
           disabled={submitting || !allAnswered}
-          className="w-full h-12 rounded-xl bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white font-medium transition-colors"
+          className="w-full h-14 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-40 text-[17px] text-white font-semibold transition-colors"
         >
           {submitting ? "Wysyłanie..." : "Wyślij kwestionariusz"}
         </button>
         {!allAnswered && (
-          <p className="text-xs text-center text-gray-400 mt-2">
+          <p className="text-[15px] text-center text-gray-600 mt-2.5">
             Odpowiedz na wszystkie pytania przed wysłaniem
           </p>
         )}
@@ -114,9 +101,9 @@ function QuestionCard({
   onChange: (val: unknown) => void
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-4 space-y-3">
-      <p className="text-sm font-medium text-gray-900">
-        <span className="text-navy-500 font-semibold mr-1.5">{index + 1}.</span>
+    <div className="py-6 space-y-4">
+      <p className="text-[17px] font-medium leading-[24px] text-gray-900">
+        <span className="text-navy-600 mr-1.5">{index + 1}.</span>
         {question.question}
       </p>
 
@@ -153,7 +140,7 @@ function QuestionCard({
           onChange={(e) => onChange(e.target.value)}
           rows={3}
           placeholder="Twoja odpowiedź..."
-          className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-navy-400 resize-none"
+          className="w-full px-4 py-3 text-[16px] border border-gray-300 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 resize-none"
         />
       )}
     </div>
@@ -185,14 +172,10 @@ function ScaleInput({
             key={step}
             type="button"
             onClick={() => onChange(step)}
-            className={`w-10 h-10 rounded-xl text-sm font-semibold border-2 transition-all ${
+            className={`w-11 h-11 rounded-full text-[16px] font-semibold border transition-all ${
               value === step
                 ? "border-navy-500 bg-navy-500 text-white"
-                : step <= 3
-                ? "border-green-200 text-green-700 hover:border-green-400 hover:bg-green-50"
-                : step <= 6
-                ? "border-yellow-200 text-yellow-700 hover:border-yellow-400 hover:bg-yellow-50"
-                : "border-red-200 text-red-700 hover:border-red-400 hover:bg-red-50"
+                : "border-gray-300 text-gray-900 hover:border-navy-500 hover:bg-navy-50"
             }`}
           >
             {step}
@@ -200,7 +183,7 @@ function ScaleInput({
         ))}
       </div>
       {(minLabel || maxLabel) && (
-        <div className="flex justify-between text-xs text-gray-400">
+        <div className="flex justify-between text-[15px] text-gray-600">
           {minLabel && <span>{minLabel}</span>}
           {maxLabel && <span>{maxLabel}</span>}
         </div>
@@ -228,7 +211,7 @@ function MultipleChoiceInput({
         return (
           <label
             key={idx}
-            className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
+            className={`flex items-start gap-3 px-4 py-3.5 rounded-[16px] border cursor-pointer transition-colors ${
               selected
                 ? "border-navy-500 bg-navy-50"
                 : "border-gray-200 hover:border-gray-300"
@@ -242,10 +225,10 @@ function MultipleChoiceInput({
               className="mt-0.5 accent-navy-500 shrink-0"
             />
             <div className="flex-1 min-w-0">
-              <span className={`text-sm ${selected ? "text-navy-700 font-medium" : "text-gray-700"}`}>
+              <span className={`text-[16px] leading-[23px] ${selected ? "text-navy-700 font-medium" : "text-gray-700"}`}>
                 {opt}
               </span>
-              <span className="ml-2 text-xs text-gray-400">({score} pkt)</span>
+              <span className="ml-2 text-[14px] text-gray-500">({score} pkt)</span>
             </div>
           </label>
         )
@@ -271,10 +254,10 @@ function YesNoInput({
           key={label}
           type="button"
           onClick={() => onChange(val)}
-          className={`flex-1 h-11 rounded-xl text-sm font-medium border-2 transition-all ${
+          className={`flex-1 h-12 rounded-full text-[16px] font-semibold border transition-all ${
             value === val
               ? "border-navy-500 bg-navy-500 text-white"
-              : "border-gray-200 text-gray-700 hover:border-gray-300"
+              : "border-gray-300 text-gray-900 hover:bg-gray-50"
           }`}
         >
           {label}

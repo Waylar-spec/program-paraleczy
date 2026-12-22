@@ -57,7 +57,7 @@ export function EducationLibrary({ content }: Props) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Szukaj materiałów..."
-            className="w-full h-9 pl-9 pr-8 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+            className="w-full h-11 pl-9 pr-8 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
           />
           {search && (
             <button onClick={() => setSearch("")} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
@@ -69,10 +69,7 @@ export function EducationLibrary({ content }: Props) {
 
       {content.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 text-center">
-          <div className="w-16 h-16 rounded-full bg-navy-50 flex items-center justify-center mb-4">
-            <FileText size={28} className="text-navy-500" />
-          </div>
-          <h2 className="text-lg font-medium text-gray-900 mb-2">Brak materiałów edukacyjnych</h2>
+          <h2 className="text-[22px] font-semibold text-gray-900 mb-2">Brak materiałów edukacyjnych</h2>
           <p className="text-sm text-gray-500 mb-6 max-w-sm">
             Dodaj PDFy lub linki do artykułów dla pacjentów.
           </p>
@@ -106,11 +103,11 @@ export function EducationLibrary({ content }: Props) {
 
                 <div className="flex items-start gap-3 pl-6">
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                    item.type === "pdf" ? "bg-red-50" : "bg-blue-50"
+                    item.type === "pdf" ? "bg-red-50" : "bg-navy-50"
                   }`}>
                     {item.type === "pdf"
                       ? <FileText size={20} className="text-red-500" />
-                      : <ExternalLink size={20} className="text-blue-500" />
+                      : <ExternalLink size={20} className="text-navy-500" />
                     }
                   </div>
                   <div className="flex-1 min-w-0">
@@ -156,7 +153,7 @@ export function EducationLibrary({ content }: Props) {
             className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium shadow-lg transition-colors"
           >
             Edytor programów
-            <span className="bg-white text-navy-600 rounded-full w-5 h-5 text-[10px] font-bold flex items-center justify-center leading-none">
+            <span className="bg-white text-navy-600 rounded-full w-5 h-5 text-xs font-bold flex items-center justify-center leading-none">
               {totalSelected}
             </span>
           </button>

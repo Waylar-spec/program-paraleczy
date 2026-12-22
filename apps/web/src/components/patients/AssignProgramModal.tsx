@@ -160,7 +160,7 @@ export function AssignProgramModal({ patientId }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v) handleClose(); else handleOpen() }}>
-      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors">
+      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors">
         <Plus size={15} />
         Przypisz program
       </DialogTrigger>
@@ -203,7 +203,7 @@ export function AssignProgramModal({ patientId }: Props) {
                     value={search}
                     onChange={e => setSearch(e.target.value)}
                     placeholder="Szukaj szablonu..."
-                    className="w-full h-9 pl-8 pr-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+                    className="w-full h-11 pl-8 pr-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
                   />
                 </div>
 
@@ -246,7 +246,7 @@ export function AssignProgramModal({ patientId }: Props) {
                       <div
                         key={tpl.id}
                         onClick={() => handleSelectTemplate(tpl.id)}
-                        className={`rounded-xl border cursor-pointer transition-all overflow-hidden ${
+                        className={`rounded-[20px] border cursor-pointer transition-all overflow-hidden ${
                           isSelected
                             ? "border-navy-400 ring-1 ring-navy-200 bg-navy-50/30"
                             : "border-gray-200 hover:border-gray-300 bg-white"
@@ -262,7 +262,7 @@ export function AssignProgramModal({ patientId }: Props) {
                           <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium text-gray-900 leading-tight">{tpl.name}</p>
                             <p className="text-xs text-gray-400 mt-0.5">
-                              {tpl.body_part && `${tpl.body_part} · `}
+                              {tpl.body_part && `${tpl.body_part}, `}
                               {count} {count === 1 ? "ćwiczenie" : count < 5 ? "ćwiczenia" : "ćwiczeń"}
                             </p>
                           </div>
@@ -283,7 +283,7 @@ export function AssignProgramModal({ patientId }: Props) {
                               })}
                               {count > 3 && (
                                 <div className="w-7 h-7 rounded bg-gray-200 flex items-center justify-center">
-                                  <span className="text-[9px] font-medium text-gray-500">+{count - 3}</span>
+                                  <span className="text-xs font-medium text-gray-500">+{count - 3}</span>
                                 </div>
                               )}
                             </div>
@@ -304,7 +304,7 @@ export function AssignProgramModal({ patientId }: Props) {
                               ].filter(Boolean).join("")
                               return (
                                 <div key={item.id} className="flex items-center gap-2">
-                                  <span className="text-[10px] text-gray-400 w-4 shrink-0">{i + 1}.</span>
+                                  <span className="text-xs text-gray-400 w-4 shrink-0">{i + 1}.</span>
                                   <div className="w-8 h-8 rounded overflow-hidden bg-gray-100 shrink-0">
                                     {src
                                       ? <img src={src} alt={ex.name} className="w-full h-full object-contain" />
@@ -312,7 +312,7 @@ export function AssignProgramModal({ patientId }: Props) {
                                     }
                                   </div>
                                   <span className="text-xs text-gray-800 flex-1 truncate">{ex.name}</span>
-                                  {params && <span className="text-[10px] text-gray-400 shrink-0">{params}</span>}
+                                  {params && <span className="text-xs text-gray-400 shrink-0">{params}</span>}
                                 </div>
                               )
                             })}
@@ -376,7 +376,7 @@ export function AssignProgramModal({ patientId }: Props) {
                     id="ap-dur"
                     value={durationWeeks}
                     onChange={(e) => setDurationWeeks(e.target.value)}
-                    className="w-full h-9 px-3 text-sm border border-input rounded-md bg-background focus:outline-none focus:ring-1 focus:ring-ring"
+                    className="w-full h-11 px-3 text-sm border border-input rounded-[14px] bg-background focus:outline-none focus:ring-1 focus:ring-ring"
                   >
                     <option value="0">Bez ograniczenia</option>
                     {[1, 2, 3, 4, 6, 8, 12, 16, 24].map((w) => (
@@ -397,7 +397,7 @@ export function AssignProgramModal({ patientId }: Props) {
                   id="ap-freq"
                   value={frequency}
                   onChange={(e) => setFrequency(e.target.value)}
-                  className="w-full h-9 px-3 text-sm border border-input rounded-md bg-background focus:outline-none focus:ring-1 focus:ring-ring"
+                  className="w-full h-11 px-3 text-sm border border-input rounded-[14px] bg-background focus:outline-none focus:ring-1 focus:ring-ring"
                 >
                   <option value="template">Jak w szablonie</option>
                   <option value="7">Codziennie</option>
@@ -414,14 +414,14 @@ export function AssignProgramModal({ patientId }: Props) {
               <button
                 type="button"
                 onClick={handleClose}
-                className="inline-flex items-center h-9 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 Anuluj
               </button>
               <button
                 type="submit"
                 disabled={loading || !selectedTemplate || !startDate}
-                className="inline-flex items-center h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
               >
                 {loading ? "Przypisywanie..." : "Przypisz"}
               </button>

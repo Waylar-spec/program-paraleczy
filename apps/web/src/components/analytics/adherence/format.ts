@@ -1,10 +1,10 @@
 import { ADHERENCE_TZ, adherenceLevel, type DayKey } from "@/lib/analytics/adherence"
 
-/** Odcienie niebieskiego marki na ciemnym panelu: im więcej wykonane, tym jaśniej. */
-export const ADHERENCE_RAMP = ["#28498f", "#2d6ae0", "#5c90f2", "#a9c6fb"] as const
-export const MISSED_FILL = "#424862"
-export const NO_PLAN_FILL = "#1d2135"
-export const NAVY = "#5488ee"
+/** Odcienie niebieskiego marki na białym tle: im więcej wykonane, tym ciemniej. */
+export const ADHERENCE_RAMP = ["#C3D5FA", "#8DB0F4", "#2D6AE0", "#1D479C"] as const
+export const MISSED_FILL = "#B3B6C3"
+export const NO_PLAN_FILL = "#F5F5F7"
+export const NAVY = "#2D6AE0"
 
 export function rampColor(pct: number): string {
   if (pct >= 100) return ADHERENCE_RAMP[3]

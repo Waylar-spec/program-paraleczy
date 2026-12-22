@@ -36,9 +36,9 @@ function Stat({ label, value, hint, tone = "default" }: { label: string; value: 
   const toneCls = tone === "good" ? "text-green-700" : tone === "warn" ? "text-amber-600" : tone === "bad" ? "text-red-600" : "text-gray-900"
   return (
     <div className="rounded-lg border border-gray-100 bg-gray-50/60 px-3 py-2.5">
-      <p className="text-[11px] text-gray-500">{label}</p>
+      <p className="text-xs text-gray-500">{label}</p>
       <p className={`text-lg font-semibold leading-tight mt-0.5 ${toneCls}`}>{value}</p>
-      {hint && <p className="text-[11px] text-gray-400 mt-0.5">{hint}</p>}
+      {hint && <p className="text-xs text-gray-400 mt-0.5">{hint}</p>}
     </div>
   )
 }
@@ -72,10 +72,10 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
   return (
     <div className="space-y-4">
       {/* Bieżąca faza */}
-      <div className="bg-white rounded-xl border border-gray-200 p-5">
+      <div className="bg-white rounded-[20px] border border-gray-200 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">
+            <p className="text-xs font-medium text-gray-400">
               {isCompleted
                 ? "Protokół zakończony"
                 : cur
@@ -87,8 +87,8 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
             </h2>
             {cur && (
               <p className="text-sm text-gray-500 mt-1">
-                Dzień {cur.day} z {cur.plannedDays} · tydzień {cur.week} z {cur.phase.durationWeeks}
-                {cur.phase.actualStart && <> · w fazie od {fmtDayFull(cur.phase.actualStart)}</>}
+                Dzień {cur.day} z {cur.plannedDays}, tydzień {cur.week} z {cur.phase.durationWeeks}
+                {cur.phase.actualStart && <>, w fazie od {fmtDayFull(cur.phase.actualStart)}</>}
               </p>
             )}
           </div>
@@ -120,10 +120,10 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
-              <Stat label="Wykonane ćwiczenia · 7 dni" value={cur.adherence7 !== null ? `${cur.adherence7}%` : "—"} hint={cur.adherence7 !== null ? `${cur.activeDays7} dni z ćwiczeniami` : "brak programu fazy"} tone={adherenceTone(cur.adherence7)} />
-              <Stat label="Ból po sesji · 7 dni" value={cur.pain7.avg !== null ? `${cur.pain7.avg}/10` : "—"} hint={cur.pain7.count ? `maks. ${cur.pain7.max}/10 · ${cur.pain7.count} ocen` : "brak ocen"} tone={painTone(cur.pain7.avg)} />
-              <Stat label="Cała faza · ćwiczenia" value={cur.phase.adherencePct !== null ? `${cur.phase.adherencePct}%` : "—"} hint={`${cur.phase.activeDays} dni aktywnych`} tone={adherenceTone(cur.phase.adherencePct)} />
-              <Stat label="Cała faza · ból" value={cur.phase.pain.avg !== null ? `${cur.phase.pain.avg}/10` : "—"} hint={cur.phase.pain.count ? `${cur.phase.pain.count} ocen` : "brak ocen"} tone={painTone(cur.phase.pain.avg)} />
+              <Stat label="Wykonane ćwiczenia, 7 dni" value={cur.adherence7 !== null ? `${cur.adherence7}%` : "—"} hint={cur.adherence7 !== null ? `${cur.activeDays7} dni z ćwiczeniami` : "brak programu fazy"} tone={adherenceTone(cur.adherence7)} />
+              <Stat label="Ból po sesji, 7 dni" value={cur.pain7.avg !== null ? `${cur.pain7.avg}/10` : "—"} hint={cur.pain7.count ? `maks. ${cur.pain7.max}/10, ${cur.pain7.count} ocen` : "brak ocen"} tone={painTone(cur.pain7.avg)} />
+              <Stat label="Cała faza, ćwiczenia" value={cur.phase.adherencePct !== null ? `${cur.phase.adherencePct}%` : "—"} hint={`${cur.phase.activeDays} dni aktywnych`} tone={adherenceTone(cur.phase.adherencePct)} />
+              <Stat label="Cała faza, ból" value={cur.phase.pain.avg !== null ? `${cur.phase.pain.avg}/10` : "—"} hint={cur.phase.pain.count ? `${cur.phase.pain.count} ocen` : "brak ocen"} tone={painTone(cur.phase.pain.avg)} />
             </div>
           </>
         )}
@@ -131,7 +131,7 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
 
       {/* Gotowość do przejścia */}
       {p.readiness.checks.length > 0 && (
-        <div className="bg-white rounded-xl border border-gray-200 p-5">
+        <div className="bg-white rounded-[20px] border border-gray-200 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 className="font-semibold text-gray-900">
               {p.readiness.isFinalPhase ? "Gotowość do zakończenia protokołu" : "Gotowość do następnej fazy"}
@@ -153,13 +153,13 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
                     {c.detail && <p className="text-xs text-gray-400 mt-0.5">{c.detail}</p>}
                   </div>
                   {c.fromCriteria && (
-                    <span className="shrink-0 text-[10px] text-gray-400 uppercase tracking-wide mt-1">kryterium</span>
+                    <span className="shrink-0 text-xs text-gray-400 mt-1">kryterium</span>
                   )}
                 </li>
               )
             })}
           </ul>
-          <p className="text-[11px] text-gray-400 mt-3 leading-relaxed">
+          <p className="text-xs text-gray-400 mt-3 leading-relaxed">
             Podpowiedź z danych aplikacji (czas fazy, odsetek wykonanych ćwiczeń, ból zgłaszany po sesjach).
             Punkty oznaczone stetoskopem wymagają oceny w gabinecie — decyzja o zmianie fazy należy do Ciebie.
           </p>
@@ -167,11 +167,11 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
       )}
 
       {/* Oś faz */}
-      <div className="bg-white rounded-xl border border-gray-200 p-5">
+      <div className="bg-white rounded-[20px] border border-gray-200 p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <h3 className="font-semibold text-gray-900">Przebieg faz</h3>
           <p className="text-xs text-gray-500">
-            Start {fmtDayFull(p.startDate)} ·{" "}
+            Start {fmtDayFull(p.startDate)} ,{" "}
             {isCompleted
               ? "zakończony"
               : p.protocolWeek > 0
@@ -203,10 +203,10 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
                         <p className={`text-sm font-medium truncate ${isCurrent ? "text-navy-800" : "text-gray-800"}`}>
                           {ph.index + 1}. {ph.name}
                         </p>
-                        <p className="text-[11px] text-gray-400">
+                        <p className="text-xs text-gray-400">
                           {ph.status === "skipped" ? "pominięta" : ph.status === "upcoming" ? "przed pacjentem" : ph.status === "done" ? "zakończona" : "bieżąca"}
-                          {" · "}plan {weeks(ph.durationWeeks)}
-                          {phaseNotes.length > 0 && ` · ${phaseNotes.length} ${phaseNotes.length === 1 ? "notatka" : "notatki"}`}
+                          {", "}plan {weeks(ph.durationWeeks)}
+                          {phaseNotes.length > 0 && `, ${phaseNotes.length} ${phaseNotes.length === 1 ? "notatka" : "notatki"}`}
                         </p>
                       </div>
                     </div>
@@ -242,19 +242,19 @@ export function ProtocolProgressView({ progress: p, notes, notesAvailable }: Pro
                       <p className="text-xs text-gray-500 pt-2">
                         Czas w fazie: {days(ph.daysSpent)} z planowanych {plannedDays}
                         {ph.daysSpent > plannedDays && <span className="text-amber-600"> (+{ph.daysSpent - plannedDays})</span>}
-                        {ph.itemsCount > 0 && <> · program: {ph.itemsCount} ćwiczeń</>}
+                        {ph.itemsCount > 0 && <>, program: {ph.itemsCount} ćwiczeń</>}
                       </p>
                     )}
                     {ph.rules.criteria.length > 0 && !isCurrent && (
                       <div className="pt-1">
-                        <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wide mb-1">{ph.rules.criteriaTitle}</p>
+                        <p className="text-xs font-semibold text-gray-400 mb-1">{ph.rules.criteriaTitle}</p>
                         <ul className="text-xs text-gray-600 space-y-0.5 list-disc pl-4">
                           {ph.rules.criteria.map((c, i) => <li key={i}>{c.text}</li>)}
                         </ul>
                       </div>
                     )}
                     <div className="pt-1">
-                      <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wide mb-1.5">Notatki klinicysty</p>
+                      <p className="text-xs font-semibold text-gray-400 mb-1.5">Notatki klinicysty</p>
                       <PhaseNotes
                         patientProtocolId={p.patientProtocolId}
                         phaseId={ph.id}

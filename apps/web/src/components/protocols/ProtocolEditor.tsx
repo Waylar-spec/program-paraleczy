@@ -41,7 +41,7 @@ export function ProtocolEditor({ protocolId, phases, templates }: Props) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold text-gray-900">
+        <h2 className="text-[19px] font-semibold text-gray-900">
           Fazy protokołu
           {phases.length > 0 && (
             <span className="ml-2 text-sm font-normal text-gray-400">({phases.length})</span>
@@ -49,7 +49,7 @@ export function ProtocolEditor({ protocolId, phases, templates }: Props) {
         </h2>
         <button
           onClick={() => setShowAddForm(true)}
-          className="inline-flex items-center gap-2 h-8 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium transition-colors"
+          className="inline-flex items-center gap-2 h-8 px-3 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium transition-colors"
         >
           <Plus size={13} />
           Dodaj fazę
@@ -162,7 +162,7 @@ function PhaseCard({
   const assignedTemplate = templates.find((t) => t.id === phase.template_id)
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-[20px] border border-gray-200 overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3">
         <div className="w-7 h-7 rounded-full bg-navy-50 flex items-center justify-center flex-shrink-0">
@@ -259,7 +259,7 @@ function PhaseCard({
                   <select
                     value={form.templateId}
                     onChange={(e) => update("templateId", e.target.value)}
-                    className="w-full h-8 text-sm border border-gray-200 rounded-lg px-2 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500 bg-white"
+                    className="w-full h-8 text-sm border border-gray-200 rounded-[14px] px-2 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500 bg-white"
                   >
                     <option value="">— brak —</option>
                     {templates.map((t) => (
@@ -302,14 +302,14 @@ function PhaseCard({
               <div className="flex justify-end gap-2">
                 <button
                   onClick={() => setEditing(false)}
-                  className="h-8 px-3 rounded-lg border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                  className="h-8 px-3 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                 >
                   Anuluj
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="h-8 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-xs font-medium transition-colors"
+                  className="h-8 px-3 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-xs font-medium transition-colors"
                 >
                   {saving ? "Zapisywanie..." : "Zapisz"}
                 </button>
@@ -393,7 +393,7 @@ function AddPhaseForm({
             <select
               value={form.templateId}
               onChange={(e) => update("templateId", e.target.value)}
-              className="w-full h-8 text-sm border border-gray-200 rounded-lg px-2 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500 bg-white"
+              className="w-full h-8 text-sm border border-gray-200 rounded-[14px] px-2 focus:outline-none focus:ring-2 focus:ring-navy-500/20 focus:border-navy-500 bg-white"
             >
               <option value="">— brak —</option>
               {templates.map((t) => (
@@ -430,10 +430,10 @@ function AddPhaseForm({
           </div>
         </div>
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={onCancel} className="h-8 px-3 rounded-lg border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+          <button type="button" onClick={onCancel} className="h-8 px-3 rounded-full border border-gray-300 text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors">
             Anuluj
           </button>
-          <button type="submit" disabled={loading} className="h-8 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-xs font-medium transition-colors">
+          <button type="submit" disabled={loading} className="h-8 px-3 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-xs font-medium transition-colors">
             {loading ? "Dodawanie..." : "Dodaj fazę"}
           </button>
         </div>

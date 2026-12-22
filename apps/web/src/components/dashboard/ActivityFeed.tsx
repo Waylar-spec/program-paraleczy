@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { Dumbbell, ClipboardCheck, History } from "lucide-react"
 import type { ActivityItem } from "@/lib/analytics/dashboard"
 import { cn } from "@/lib/utils"
 
@@ -23,39 +22,36 @@ function painTone(p: number) {
 
 export function ActivityFeed({ items, now }: { items: ActivityItem[]; now: Date }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-200">
-      <div className="px-4 py-3 border-b border-gray-100">
-        <h2 className="font-semibold text-gray-900 flex items-center gap-2">
-          <History size={16} className="text-navy-500" aria-hidden />
+    <div className="bg-white rounded-[20px] border border-gray-200">
+      <div className="px-5 py-4 border-b border-gray-100">
+        <h2 className="text-[19px] font-semibold text-gray-900">
           Ostatnia aktywność
         </h2>
       </div>
       {items.length === 0 ? (
-        <p className="text-sm text-gray-400 text-center py-10">Brak aktywności w ostatnich 7 dniach</p>
+        <p className="text-sm text-gray-600 text-center py-10">Brak aktywności w ostatnich 7 dniach</p>
       ) : (
         <ul className="divide-y divide-gray-100">
           {items.map((it) => {
-            const Icon = it.kind === "session" ? Dumbbell : ClipboardCheck
             return (
               <li key={it.id}>
                 <Link
                   href={`/pacjenci/${it.patientId}`}
                   prefetch={false}
-                  className="flex items-start gap-3 px-4 py-2.5 hover:bg-gray-50/70 transition-colors"
+                  className="flex items-start gap-3 px-5 py-3 hover:bg-gray-50/70 transition-colors"
                 >
-                  <Icon size={15} className="text-gray-400 mt-0.5 shrink-0" aria-hidden />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-sm font-medium text-gray-900 truncate">{it.patientName}</span>
-                      <span className="text-[11px] text-gray-400 shrink-0">{when(it.at, now)}</span>
+                      <span className="text-[16px] font-medium text-gray-900 truncate">{it.patientName}</span>
+                      <span className="text-xs text-gray-600 shrink-0">{when(it.at, now)}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-gray-500 min-w-0">
+                    <div className="flex items-center gap-2 text-[14px] text-gray-600 min-w-0">
                       <span className="truncate">
                         {it.title}
-                        {it.detail ? ` · ${it.detail}` : ""}
+                        {it.detail ? `, ${it.detail}` : ""}
                       </span>
                       {it.pain !== null && (
-                        <span className={cn("shrink-0 px-1.5 rounded font-medium", painTone(it.pain))}>
+                        <span className={cn("shrink-0 px-2 rounded-full font-medium", painTone(it.pain))}>
                           ból {it.pain}/10
                         </span>
                       )}

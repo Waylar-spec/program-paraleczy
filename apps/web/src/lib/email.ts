@@ -84,9 +84,9 @@ function buildProgramEmail(p: {
   const badgeLabel = p.badgeLabel ?? (p.programNames.length > 1 ? "Programy" : "Program")
   const programBadge = p.programNames.length
     ? `<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px 20px;margin-bottom:28px">
-              <p style="margin:0 0 4px;font-size:11px;font-weight:600;color:#3b82f6;text-transform:uppercase;letter-spacing:.5px">${escapeHtml(badgeLabel)}</p>
+              <p style="margin:0 0 4px;font-size:11px;font-weight:600;color:#2D6AE0">${escapeHtml(badgeLabel)}</p>
               ${p.programNames
-                .map((n) => `<p style="margin:0;font-size:17px;font-weight:700;color:#1e3a5f">${escapeHtml(n)}</p>`)
+                .map((n) => `<p style="margin:0;font-size:17px;font-weight:700;color:#2D6AE0">${escapeHtml(n)}</p>`)
                 .join("")}
             </div>`
     : ""
@@ -101,9 +101,9 @@ function buildProgramEmail(p: {
 
         <!-- Header -->
         <tr>
-          <td style="background:#1e3a5f;padding:28px 32px">
+          <td style="background:#2D6AE0;padding:28px 32px">
             <p style="margin:0;color:#fff;font-size:20px;font-weight:700;letter-spacing:-0.3px">Para Leczy</p>
-            <p style="margin:4px 0 0;color:#93c5fd;font-size:13px">Program ćwiczeń fizjoterapeutycznych</p>
+            <p style="margin:4px 0 0;color:#ffffff;font-size:13px">Program ćwiczeń fizjoterapeutycznych</p>
           </td>
         </tr>
 
@@ -122,16 +122,16 @@ function buildProgramEmail(p: {
               <tr>
                 <td align="center">
                   <a href="${p.link}"
-                     style="display:inline-block;background:#1e3a5f;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 36px;border-radius:10px;letter-spacing:0.1px">
+                     style="display:inline-block;background:#2D6AE0;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 36px;border-radius:999px;letter-spacing:0.1px">
                     ${escapeHtml(p.ctaLabel ?? "Otwórz program ćwiczeń →")}
                   </a>
                 </td>
               </tr>
             </table>
 
-            <p style="margin:24px 0 0;font-size:13px;color:#9ca3af;text-align:center;line-height:1.5">
+            <p style="margin:24px 0 0;font-size:13px;color:#6C6F81;text-align:center;line-height:1.5">
               Jeśli przycisk nie działa, skopiuj ten link:<br>
-              <a href="${p.link}" style="color:#3b82f6;word-break:break-all">${p.link}</a>
+              <a href="${p.link}" style="color:#2D6AE0;word-break:break-all">${p.link}</a>
             </p>
           </td>
         </tr>
@@ -139,7 +139,7 @@ function buildProgramEmail(p: {
         <!-- Footer -->
         <tr>
           <td style="background:#f9fafb;padding:16px 32px;border-top:1px solid #f3f4f6">
-            <p style="margin:0;font-size:12px;color:#9ca3af;text-align:center">
+            <p style="margin:0;font-size:12px;color:#6C6F81;text-align:center">
               Para Leczy — Mgr Wojciech Dymek · Fizjoterapia
             </p>
           </td>

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation"
 import { getPatientByCode, getPatientPrograms } from "@/lib/actions/patient-portal"
 import { MaterialsCard } from "@/components/patient/home/MaterialsCard"
 import { METHOD, materialsOf } from "@/components/patient/home/materials"
-import { HOME } from "@/components/patient/home/format"
+import { PatientPage } from "@/components/patient/PatientPage"
 
 export const metadata = { title: "Edukacja — Para Leczy" }
 
@@ -17,25 +17,20 @@ export default async function EdukacjaPage({ params }: { params: Promise<{ kod: 
   const earlier = materialsOf(programs.filter((p) => p.status !== "active")).filter((m) => !seen.has(m.id))
 
   return (
-    <div className="min-h-screen" style={{ background: HOME.bg }}>
-      <div className="mx-auto max-w-2xl px-4 pb-8 pt-6 lg:pt-8">
-        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-white">Edukacja</h1>
-        {current.length > 0 && (
-          <Section title="Do Twojego programu"><MaterialsCard materials={current} /></Section>
-        )}
-        {earlier.length > 0 && (
-          <Section title="Z poprzednich programów"><MaterialsCard materials={earlier} /></Section>
-        )}
+    <PatientPage title="Edukacja" lead="Przewodniki do Twojej rehabilitacji. Otwierają się w nowej karcie.">
+      <div className="space-y-10">
+        {current.length > 0 && <Section title="Do Twojego programu"><MaterialsCard materials={current} /></Section>}
+        {earlier.length > 0 && <Section title="Z poprzednich programów"><MaterialsCard materials={earlier} /></Section>}
         <Section title="Dla każdego"><MaterialsCard materials={[METHOD]} /></Section>
       </div>
-    </div>
+    </PatientPage>
   )
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-7">
-      <h2 className="mb-3 px-1 text-[17px] font-semibold tracking-[-0.02em] text-white">{title}</h2>
+    <section>
+      <h2 className="mb-3 text-[20px] font-semibold text-gray-900">{title}</h2>
       {children}
     </section>
   )

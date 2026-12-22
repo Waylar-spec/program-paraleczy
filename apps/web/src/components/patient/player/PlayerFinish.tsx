@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react"
 import { Check, X } from "lucide-react"
-import { Backdrop } from "./Backdrop"
 import { PrimaryPill } from "./Sheet"
 import { P } from "./theme"
 
@@ -32,7 +31,6 @@ export function PlayerFinish({
   const step = "animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out fill-mode-both"
   return (
     <div className="fixed inset-0 z-[60] text-white flex flex-col" style={{ background: P.bgWarm }}>
-      <Backdrop grid={0.05} glow={0.08} />
 
       <button
         type="button"

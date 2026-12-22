@@ -18,7 +18,7 @@ function describe(w: WeekStat): string {
   const parts = [weekLabel(w) + (w.isCurrent ? " (trwa)" : "")]
   parts.push(w.pct !== null ? `${formatPct(w.pct)} planu (${formatUnits(w.done)} z ${formatUnits(w.planned)} dni treningowych)` : "brak planu")
   parts.push(`${w.sessions} ${plural(w.sessions, "sesja", "sesje", "sesji")}, ${w.activeDays} ${plural(w.activeDays, "dzień", "dni", "dni")} aktywnych`)
-  return parts.join(" · ")
+  return parts.join(", ")
 }
 
 export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
@@ -43,14 +43,14 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
       >
         {[0, 50, 100].map((g) => (
           <g key={g}>
-            <line x1={LEFT} x2={W - 4} y1={y(g)} y2={y(g)} stroke="#252a40" strokeWidth={1} />
-            <text x={LEFT - 6} y={y(g) + 3} textAnchor="end" fontSize={10} fill="#9CA3AF">
+            <line x1={LEFT} x2={W - 4} y1={y(g)} y2={y(g)} stroke="#E1E2E8" strokeWidth={1} />
+            <text x={LEFT - 6} y={y(g) + 3} textAnchor="end" fontSize={11} fill="#6C6F81">
               {g}%
             </text>
           </g>
         ))}
-        <line x1={LEFT} x2={W - 4} y1={y(TARGET)} y2={y(TARGET)} stroke="#9CA3AF" strokeWidth={1} strokeDasharray="3 3" />
-        <text x={W - 6} y={y(TARGET) - 3} textAnchor="end" fontSize={9} fill="#949ab2">
+        <line x1={LEFT} x2={W - 4} y1={y(TARGET)} y2={y(TARGET)} stroke="#6C6F81" strokeWidth={1} strokeDasharray="3 3" />
+        <text x={W - 6} y={y(TARGET) - 3} textAnchor="end" fontSize={11} fill="#6C6F81">
           cel {TARGET}%
         </text>
 
@@ -67,7 +67,7 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
                 y={TOP}
                 width={slot}
                 height={plotH}
-                fill={active ? "#252a40" : "transparent"}
+                fill={active ? "#F5F5F7" : "transparent"}
                 onMouseEnter={() => setHover(i)}
               >
                 <title>{describe(w)}</title>
@@ -84,12 +84,12 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
                 <line x1={x} x2={x + barW} y1={y(0) - 1} y2={y(0) - 1} stroke="#EF4444" strokeWidth={2} pointerEvents="none" />
               )}
               {w.pct === null && (
-                <text x={cx} y={y(0) - 4} textAnchor="middle" fontSize={10} fill="#7b8099" pointerEvents="none">
+                <text x={cx} y={y(0) - 4} textAnchor="middle" fontSize={11} fill="#6C6F81" pointerEvents="none">
                   –
                 </text>
               )}
               {showLabel && (
-                <text x={cx} y={H - 6} textAnchor="middle" fontSize={9} fill="#9CA3AF" pointerEvents="none">
+                <text x={cx} y={H - 6} textAnchor="middle" fontSize={11} fill="#6C6F81" pointerEvents="none">
                   {formatDay(w.weekStart, { day: "numeric", month: "numeric" })}
                 </text>
               )}
@@ -97,7 +97,7 @@ export function WeeklyAdherenceChart({ weeks }: { weeks: WeekStat[] }) {
           )
         })}
       </svg>
-      <p className="text-[11px] text-gray-600 min-h-[2.5em]" aria-live="polite">
+      <p className="text-xs text-gray-600 min-h-[2.5em]" aria-live="polite">
         {hover !== null ? (
           describe(weeks[hover])
         ) : (

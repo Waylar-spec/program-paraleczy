@@ -13,7 +13,7 @@ function dayPl(day: string) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-6">
-      <h2 className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2 pb-1 border-b border-gray-200 break-after-avoid">
+      <h2 className="text-xs font-bold text-gray-500 mb-2 pb-1 border-b border-gray-200 break-after-avoid">
         {title}
       </h2>
       {children}
@@ -24,9 +24,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Tile({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
   return (
     <div className="rounded-lg border border-gray-200 px-3 py-2.5 break-inside-avoid">
-      <p className="text-[10px] uppercase tracking-wide text-gray-400">{label}</p>
+      <p className="text-xs text-gray-400">{label}</p>
       <p className="text-[18px] font-semibold text-gray-900 leading-tight mt-0.5">{value}</p>
-      {hint && <p className="text-[10px] text-gray-500 mt-0.5">{hint}</p>}
+      {hint && <p className="text-xs text-gray-500 mt-0.5">{hint}</p>}
     </div>
   )
 }
@@ -74,25 +74,25 @@ export function PatientReport({ report }: { report: Report }) {
             <img src="/logo.png" alt="Para Leczy" className="w-9 h-9 rounded-lg object-cover" />
             <div>
               <p className="font-bold text-[13px] text-gray-900 leading-tight">{practitioner?.practice_name ?? "Para Leczy"}</p>
-              <p className="text-[11px] text-gray-500 leading-tight">{practName}</p>
-              {practAddress && <p className="text-[11px] text-gray-400 leading-tight">{practAddress}</p>}
+              <p className="text-xs text-gray-500 leading-tight">{practName}</p>
+              {practAddress && <p className="text-xs text-gray-400 leading-tight">{practAddress}</p>}
             </div>
           </div>
           <div className="text-right">
-            <p className="text-[11px] text-gray-400">Pacjent</p>
+            <p className="text-xs text-gray-400">Pacjent</p>
             <p className="text-[13px] font-semibold text-gray-800">{fullName}</p>
           </div>
         </div>
 
         <div className="border-t-2 mt-3 pt-2" style={{ borderColor: ACCENT }}>
-          <p className="text-[15px] font-bold tracking-wide uppercase" style={{ color: ACCENT }}>
+          <p className="text-[15px] font-bold" style={{ color: ACCENT }}>
             Raport postępów
           </p>
-          <p className="text-[11px] text-gray-500 mt-0.5">Okres: {periodLabel}</p>
+          <p className="text-xs text-gray-500 mt-0.5">Okres: {periodLabel}</p>
         </div>
 
         {/* ── Dane pacjenta ────────────────────────────────────────────────── */}
-        <div className="grid grid-cols-5 gap-3 mt-4 text-[11px]">
+        <div className="grid grid-cols-5 gap-3 mt-4 text-xs">
           <div>
             <p className="text-gray-400">Imię i nazwisko</p>
             <p className="font-medium text-gray-800">{fullName}</p>
@@ -139,8 +139,8 @@ export function PatientReport({ report }: { report: Report }) {
                 <div key={p.id} className="break-inside-avoid">
                   <div className="flex items-baseline justify-between gap-3">
                     <p className="text-[13px] font-semibold text-gray-900">{p.name}</p>
-                    <p className="text-[11px] text-gray-500 shrink-0">
-                      {p.statusLabel} · od {datePl(p.startDate)} · tydzień {p.weekNumber}
+                    <p className="text-xs text-gray-500 shrink-0">
+                      {p.statusLabel}, od {datePl(p.startDate)}, tydzień {p.weekNumber}
                       {p.totalWeeks
                         ? p.weekNumber <= p.totalWeeks
                           ? ` z ${p.totalWeeks}`
@@ -153,7 +153,7 @@ export function PatientReport({ report }: { report: Report }) {
                       {p.phases.map((ph, i) => (
                         <li
                           key={i}
-                          className={`text-[10px] px-2 py-0.5 rounded border ${
+                          className={`text-xs px-2 py-0.5 rounded border ${
                             ph.state === "current"
                               ? "border-[#2d6ae0] text-[#2d6ae0] font-semibold"
                               : ph.state === "done"
@@ -167,7 +167,7 @@ export function PatientReport({ report }: { report: Report }) {
                     </ol>
                   )}
                   {p.notes && (
-                    <p className="text-[11px] text-gray-600 italic mt-1.5 border-l-2 pl-2" style={{ borderColor: ACCENT }}>
+                    <p className="text-xs text-gray-600 italic mt-1.5 border-l-2 pl-2" style={{ borderColor: ACCENT }}>
                       {p.notes}
                     </p>
                   )}
@@ -187,15 +187,15 @@ export function PatientReport({ report }: { report: Report }) {
                 <div key={p.id}>
                   <div className="flex items-baseline justify-between gap-3 mb-1 break-after-avoid">
                     <p className="text-[13px] font-semibold text-gray-900">{p.name}</p>
-                    <p className="text-[11px] text-gray-500 shrink-0">
-                      {p.statusLabel} · {datePl(p.startDate)} – {p.endDate ? datePl(p.endDate) : "bez daty końca"} · zaangażowanie{" "}
+                    <p className="text-xs text-gray-500 shrink-0">
+                      {p.statusLabel}, {datePl(p.startDate)} – {p.endDate ? datePl(p.endDate) : "bez daty końca"}, zaangażowanie{" "}
                       <Pct value={p.adherencePct} />
                     </p>
                   </div>
                   {p.exercises.length === 0 ? (
-                    <p className="text-[11px] text-gray-400">Program bez ćwiczeń.</p>
+                    <p className="text-xs text-gray-400">Program bez ćwiczeń.</p>
                   ) : (
-                    <table className="w-full text-[11px] border-collapse">
+                    <table className="w-full text-xs border-collapse">
                       <thead>
                         <tr className="text-gray-400 text-left border-b border-gray-200">
                           <th className="py-1 pr-2 font-medium w-6">#</th>
@@ -212,7 +212,7 @@ export function PatientReport({ report }: { report: Report }) {
                             <td className="py-1 pr-2 text-gray-400">{i + 1}</td>
                             <td className="py-1 pr-2">
                               <span className="text-gray-900">{e.name}</span>
-                              {e.notes && <span className="block text-[10px] text-gray-500 italic">{e.notes}</span>}
+                              {e.notes && <span className="block text-xs text-gray-500 italic">{e.notes}</span>}
                             </td>
                             <td className="py-1 pr-2 text-gray-600">{e.params || "—"}</td>
                             <td className="py-1 pr-2 text-right tabular-nums">
@@ -239,7 +239,7 @@ export function PatientReport({ report }: { report: Report }) {
             <PainTrendChart data={report.pain.daily} from={period.from} to={period.to} />
           </div>
           {report.pain.weekly.length > 0 && (
-            <table className="w-full text-[11px] border-collapse mt-3 break-inside-avoid">
+            <table className="w-full text-xs border-collapse mt-3 break-inside-avoid">
               <thead>
                 <tr className="text-gray-400 text-left border-b border-gray-200">
                   <th className="py-1 pr-2 font-medium">Tydzień od</th>
@@ -271,7 +271,7 @@ export function PatientReport({ report }: { report: Report }) {
           ) : (
             <div className="space-y-3">
               {report.surveys.results.length > 0 ? (
-                <table className="w-full text-[11px] border-collapse break-inside-avoid">
+                <table className="w-full text-xs border-collapse break-inside-avoid">
                   <thead>
                     <tr className="text-gray-400 text-left border-b border-gray-200">
                       <th className="py-1 pr-2 font-medium">Data</th>
@@ -302,7 +302,7 @@ export function PatientReport({ report }: { report: Report }) {
                 <p className="text-[12px] text-gray-400">Brak wypełnionych kwestionariuszy w tym okresie.</p>
               )}
               {report.surveys.assignments.length > 0 && (
-                <div className="text-[11px] text-gray-600 break-inside-avoid">
+                <div className="text-xs text-gray-600 break-inside-avoid">
                   <p className="text-gray-400 mb-1">Przypisane:</p>
                   <ul className="space-y-0.5">
                     {report.surveys.assignments.map((a) => (
@@ -313,7 +313,7 @@ export function PatientReport({ report }: { report: Report }) {
                         ) : (
                           <span className="text-emerald-700">aktualny</span>
                         )}
-                        {a.lastResponseAt && <span className="text-gray-400"> · ostatnio {datePl(a.lastResponseAt)}</span>}
+                        {a.lastResponseAt && <span className="text-gray-400">, ostatnio {datePl(a.lastResponseAt)}</span>}
                       </li>
                     ))}
                   </ul>
@@ -328,17 +328,17 @@ export function PatientReport({ report }: { report: Report }) {
           <ClinicianNotesField />
         </Section>
 
-        <p className="text-[9px] text-gray-400 mt-6 leading-relaxed">
+        <p className="text-xs text-gray-400 mt-6 leading-relaxed">
           Zaangażowanie = wykonane ćwiczenia / zaplanowane (każde ćwiczenie programu raz dziennie, od startu do końca programu w
           okresie raportu; dzisiejszy dzień liczony, jeśli pacjent już ćwiczył). Ból = ocena pacjenta po sesji ćwiczeń i
           kwestionariusz VAS.
         </p>
 
         <div className="mt-4 pt-3 border-t border-gray-200 flex items-center justify-between">
-          <p className="text-[11px] font-medium" style={{ color: ACCENT }}>
+          <p className="text-xs font-medium" style={{ color: ACCENT }}>
             Raport postępów — {fullName}
           </p>
-          <p className="text-[11px] text-gray-400">wygenerowano {datePl(report.generatedAt)}</p>
+          <p className="text-xs text-gray-400">wygenerowano {datePl(report.generatedAt)}</p>
         </div>
       </div>
 

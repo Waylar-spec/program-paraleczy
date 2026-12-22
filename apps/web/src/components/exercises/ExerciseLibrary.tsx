@@ -35,11 +35,6 @@ interface Props {
 }
 
 const DIFFICULTY_LABELS: Record<number, string> = { 1: "Łatwe", 2: "Średnie", 3: "Trudne" }
-const DIFFICULTY_COLORS: Record<number, string> = {
-  1: "text-green-700 bg-green-50 border-green-200",
-  2: "text-yellow-700 bg-yellow-50 border-yellow-200",
-  3: "text-red-700 bg-red-50 border-red-200",
-}
 
 const BODY_PART_SHOW_INITIAL = 10
 const PAGE_SIZE = 40
@@ -179,7 +174,7 @@ export function ExerciseLibrary({ exercises }: Props) {
   return (
     <div className="flex flex-col md:flex-row gap-4 md:gap-6">
       {/* ── Sidebar ──────────────────────────────────────────── */}
-      <aside className={`${filtersOpen ? "block" : "hidden"} md:block md:w-56 shrink-0 space-y-5 bg-white md:bg-transparent rounded-xl border border-gray-200 md:border-0 p-4 md:p-0`}>
+      <aside className={`${filtersOpen ? "block" : "hidden"} md:block md:w-60 shrink-0 space-y-5 bg-white md:bg-transparent rounded-[20px] border border-gray-200 md:border-0 p-4 md:p-0`}>
         {/* Filter header */}
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-gray-700 flex items-center gap-1.5">
@@ -198,32 +193,32 @@ export function ExerciseLibrary({ exercises }: Props) {
 
         {/* Source */}
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Źródło</p>
-          <label className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors text-sm ${onlyOwn ? "bg-navy-500 text-white" : "hover:bg-gray-100 text-gray-700"}`}>
+          <p className="text-sm font-semibold text-gray-900">Źródło</p>
+          <label className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors text-sm ${onlyOwn ? "bg-navy-50 font-medium text-navy-700" : "hover:bg-gray-100 text-gray-700"}`}>
             <span className="flex items-center gap-2">
               <input type="checkbox" checked={onlyOwn} onChange={(e) => { setOnlyOwn(e.target.checked); if (e.target.checked) { setOnlyPublic(false); setOnlyStaged(false) } }} className="hidden" />
               Moje ćwiczenia
             </span>
-            <span className={`text-xs ${onlyOwn ? "text-white/70" : "text-gray-400"}`}>({ownCount})</span>
+            <span className={`text-xs ${onlyOwn ? "text-navy-600" : "text-gray-400"}`}>({ownCount})</span>
           </label>
-          <label className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors text-sm ${onlyPublic ? "bg-navy-500 text-white" : "hover:bg-gray-100 text-gray-700"}`}>
+          <label className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors text-sm ${onlyPublic ? "bg-navy-50 font-medium text-navy-700" : "hover:bg-gray-100 text-gray-700"}`}>
             <span className="flex items-center gap-2">
               <input type="checkbox" checked={onlyPublic} onChange={(e) => { setOnlyPublic(e.target.checked); if (e.target.checked) { setOnlyOwn(false); setOnlyStaged(false) } }} className="hidden" />
               Biblioteka ogólna
             </span>
-            <span className={`text-xs ${onlyPublic ? "text-white/70" : "text-gray-400"}`}>({publicCount})</span>
+            <span className={`text-xs ${onlyPublic ? "text-navy-600" : "text-gray-400"}`}>({publicCount})</span>
           </label>
           {stagedCount > 0 && (
             <>
-              <label className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors text-sm ${onlyStaged ? "bg-emerald-600 text-white" : "hover:bg-gray-100 text-gray-700"}`}>
+              <label className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors text-sm ${onlyStaged ? "bg-navy-50 font-medium text-navy-700" : "hover:bg-gray-100 text-gray-700"}`}>
                 <span className="flex items-center gap-2">
                   <input type="checkbox" checked={onlyStaged} onChange={(e) => { setOnlyStaged(e.target.checked); if (e.target.checked) { setOnlyOwn(false); setOnlyPublic(false) } }} className="hidden" />
                   Nowe z migracji
                 </span>
-                <span className={`text-xs ${onlyStaged ? "text-white/70" : "text-gray-400"}`}>({stagedCount})</span>
+                <span className={`text-xs ${onlyStaged ? "text-navy-600" : "text-gray-400"}`}>({stagedCount})</span>
               </label>
-              <Link href="/biblioteka/migracja" className="block px-2.5 py-1 text-xs text-emerald-700 hover:underline">
-                Przegląd migracji →
+              <Link href="/biblioteka/migracja" className="block px-2.5 py-1 text-xs text-navy-600 hover:underline">
+                Przegląd migracji
               </Link>
             </>
           )}
@@ -240,7 +235,7 @@ export function ExerciseLibrary({ exercises }: Props) {
         {/* Difficulty */}
         {difficultyCounts.size > 0 && (
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Trudność</p>
+            <p className="text-sm font-semibold text-gray-900">Trudność</p>
             <div className="flex flex-col gap-1">
               {([1, 2, 3] as const).map((d) => {
                 if (!difficultyCounts.has(d)) return null
@@ -249,8 +244,8 @@ export function ExerciseLibrary({ exercises }: Props) {
                   <button
                     key={d}
                     onClick={() => toggleDifficulty(d)}
-                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                      active ? DIFFICULTY_COLORS[d] + " border-current" : "border-transparent text-gray-600 hover:bg-gray-100"
+                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm border transition-colors ${
+                      active ? "border-transparent bg-navy-50 text-navy-700" : "border-transparent text-gray-700 hover:bg-gray-100"
                     }`}
                   >
                     <span>{DIFFICULTY_LABELS[d]}</span>
@@ -265,14 +260,14 @@ export function ExerciseLibrary({ exercises }: Props) {
         {/* Category */}
         {categoryCounts.length > 0 && (
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Kategoria</p>
+            <p className="text-sm font-semibold text-gray-900">Kategoria</p>
             <div className="space-y-0.5">
               {categoryCounts.map(([cat, count]) => {
                 const active = selectedCategories.has(cat)
                 return (
                   <label
                     key={cat}
-                    className={`flex items-center justify-between px-2 py-1 rounded-lg cursor-pointer text-xs transition-colors ${
+                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer text-sm transition-colors ${
                       active ? "bg-navy-50 text-navy-700 font-medium" : "text-gray-600 hover:bg-gray-100"
                     }`}
                   >
@@ -291,7 +286,7 @@ export function ExerciseLibrary({ exercises }: Props) {
         {/* Body part */}
         {bodyPartCounts.length > 0 && (
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Okolica ciała</p>
+            <p className="text-sm font-semibold text-gray-900">Okolica ciała</p>
             <div className="relative">
               <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
@@ -299,7 +294,7 @@ export function ExerciseLibrary({ exercises }: Props) {
                 value={bodyPartSearch}
                 onChange={(e) => setBodyPartSearch(e.target.value)}
                 placeholder="Szukaj okolicy..."
-                className="w-full h-7 pl-7 pr-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400"
+                className="w-full h-7 pl-7 pr-2 text-xs border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300"
               />
             </div>
             <div className="space-y-0.5">
@@ -308,7 +303,7 @@ export function ExerciseLibrary({ exercises }: Props) {
                 return (
                   <label
                     key={bp}
-                    className={`flex items-center justify-between px-2 py-1 rounded-lg cursor-pointer text-xs transition-colors ${
+                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer text-sm transition-colors ${
                       selected ? "bg-navy-50 text-navy-700 font-medium" : "text-gray-600 hover:bg-gray-100"
                     }`}
                   >
@@ -349,7 +344,7 @@ export function ExerciseLibrary({ exercises }: Props) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Szukaj ćwiczeń..."
-              className="w-full h-9 pl-9 pr-3 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+              className="w-full h-11 pl-9 pr-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
             />
             {search && (
               <button onClick={() => setSearch("")} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
@@ -415,7 +410,7 @@ export function ExerciseLibrary({ exercises }: Props) {
         {/* Grid */}
         {filtered.length > 0 ? (
           <>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
               {filtered.slice(0, visibleCount).map((exercise) => (
                 <ExerciseCard key={exercise.id} exercise={exercise} />
               ))}

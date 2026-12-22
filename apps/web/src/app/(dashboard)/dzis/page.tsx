@@ -28,10 +28,10 @@ export default async function DzisPage() {
   })
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-9">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Dziś</h1>
-        <p className="text-sm text-gray-500 mt-1 first-letter:uppercase">{dateLabel}</p>
+        <h1 className="text-[40px] font-semibold leading-[1.05] text-gray-900">Dziś</h1>
+        <p className="mt-1.5 text-[16px] text-gray-600 first-letter:uppercase">{dateLabel}</p>
       </div>
 
       <KpiRow kpis={data.kpis} sessionsPerWeek={data.config.expectedSessionsPerWeek} />

@@ -27,13 +27,13 @@ export default async function RaportyPage({
   const report = await buildClinicReport(createServiceClient(), user.id, params)
 
   const selectClass =
-    "h-9 px-2.5 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-navy-400"
+    "h-11 px-2.5 text-sm border border-gray-200 rounded-[14px] bg-white focus:outline-none focus:ring-2 focus:ring-navy-300"
 
   return (
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Raporty</h1>
+          <h1 className="text-[32px] font-semibold leading-[1.1] text-gray-900">Raporty</h1>
           <p className="text-sm text-gray-500 mt-1">Pacjenci, którzy wymagają uwagi — z eksportem do Excela (CSV)</p>
         </div>
 
@@ -72,7 +72,7 @@ export default async function RaportyPage({
           </label>
           <button
             type="submit"
-            className="h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors"
+            className="h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors"
           >
             Zastosuj
           </button>

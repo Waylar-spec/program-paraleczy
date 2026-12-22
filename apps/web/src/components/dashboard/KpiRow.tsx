@@ -1,71 +1,43 @@
 import Link from "next/link"
-import { Users, Activity, CalendarCheck, BellRing } from "lucide-react"
 import type { DashboardKpis } from "@/lib/analytics/dashboard"
 import { cn } from "@/lib/utils"
 
-function Tile({
-  icon: Icon,
-  label,
-  value,
-  hint,
-  tone = "default",
-  href,
-}: {
-  icon: typeof Users
-  label: string
-  value: string
-  hint?: string
-  tone?: "default" | "warn"
-  href?: string
-}) {
+function Stat({ label, value, hint, warn, href }: { label: string; value: string; hint: string; warn?: boolean; href?: string }) {
   const body = (
     <>
-      <div className="flex items-center gap-2 text-sm text-gray-500">
-        <Icon size={16} className={tone === "warn" ? "text-amber-600" : "text-navy-500"} aria-hidden />
-        {label}
-      </div>
-      <div className={cn("mt-2 text-3xl font-semibold tabular-nums", tone === "warn" ? "text-amber-700" : "text-gray-900")}>
-        {value}
-      </div>
-      {hint && <div className="mt-1 text-xs text-gray-400">{hint}</div>}
+      <span className={cn("block font-brand text-[40px] font-semibold leading-none tracking-[-0.02em] tabular-nums", warn ? "text-red-700" : "text-gray-900")}>{value}</span>
+      <span className="mt-2 block text-[16px] font-medium text-gray-900 group-hover:text-navy-600">{label}</span>
+      <span className="mt-0.5 block text-[14px] leading-[19px] text-gray-600">{hint}</span>
     </>
   )
-  const cls = "bg-white rounded-xl border border-gray-200 p-4 block"
-  return href ? (
-    <Link href={href} prefetch={false} className={cn(cls, "hover:border-navy-100 hover:bg-navy-50/30 transition-colors")}>
-      {body}
-    </Link>
-  ) : (
-    <div className={cls}>{body}</div>
-  )
+  const cls = "group block py-1 lg:px-7 lg:first:pl-0"
+  return href ? <Link href={href} prefetch={false} className={cls}>{body}</Link> : <div className={cls}>{body}</div>
 }
 
+/** Cztery liczby w jednej linijce, bez kafelków. */
 export function KpiRow({ kpis, sessionsPerWeek }: { kpis: DashboardKpis; sessionsPerWeek: number }) {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <Tile icon={Users} label="Aktywni pacjenci" value={String(kpis.activePatients)} hint="z trwającym programem" />
-      <Tile
-        icon={Activity}
+    <div className="grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-gray-200">
+      <Stat label="Aktywni pacjenci" value={String(kpis.activePatients)} hint="z trwającym programem" />
+      <Stat
         label="Wykonanie planu (7 dni)"
         value={kpis.avgAdherence7d === null ? "—" : `${kpis.avgAdherence7d}%`}
         hint={
           kpis.adherenceSample
-            ? `średnia z ${kpis.adherenceSample} pacj. · cel ${sessionsPerWeek}× w tyg.`
+            ? `średnia z ${kpis.adherenceSample} pacjentów, cel ${sessionsPerWeek} razy w tygodniu`
             : "brak danych"
         }
       />
-      <Tile
-        icon={CalendarCheck}
+      <Stat
         label="Sesje w tym tygodniu"
         value={String(kpis.sessionsThisWeek)}
         hint={`poprzedni tydzień: ${kpis.sessionsLastWeek}`}
       />
-      <Tile
-        icon={BellRing}
+      <Stat
         label="Wymaga uwagi"
         value={String(kpis.patientsNeedingAttention)}
         hint="pacjenci z alertem pilnym lub do sprawdzenia"
-        tone={kpis.patientsNeedingAttention > 0 ? "warn" : "default"}
+        warn={kpis.patientsNeedingAttention > 0}
         href="#alerty"
       />
     </div>

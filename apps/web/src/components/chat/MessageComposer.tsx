@@ -104,7 +104,7 @@ export const MessageComposer = forwardRef<ComposerHandle, Props>(function Messag
         }}
         className={`flex items-end gap-3 ${inset} py-3`}
       >
-        <div className="flex-1 rounded-xl border border-gray-200 bg-gray-50 focus-within:ring-1 focus-within:ring-navy-400 focus-within:bg-white transition-colors">
+        <div className="flex-1 rounded-[20px] border border-gray-200 bg-gray-50 focus-within:ring-1 focus-within:ring-navy-400 focus-within:bg-white transition-colors">
           <textarea
             ref={taRef}
             value={value}
@@ -148,8 +148,8 @@ export const MessageComposer = forwardRef<ComposerHandle, Props>(function Messag
                 <List size={14} />
               </button>
               {!touch && (
-                <span className="ml-auto pr-1 text-[11px] text-gray-300">
-                  Enter — {editing ? "zapisz" : "wyślij"} · Shift+Enter — nowa linia
+                <span className="ml-auto pr-1 text-xs text-gray-300">
+                  Enter — {editing ? "zapisz" : "wyślij"}, Shift+Enter — nowa linia
                 </span>
               )}
             </div>
@@ -159,7 +159,7 @@ export const MessageComposer = forwardRef<ComposerHandle, Props>(function Messag
           type="submit"
           disabled={!canSend}
           title={editing ? "Zapisz zmiany" : "Wyślij"}
-          className="w-10 h-10 rounded-xl bg-navy-500 hover:bg-navy-600 disabled:opacity-40 text-white flex items-center justify-center transition-colors shrink-0"
+          className="w-10 h-10 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-40 text-white flex items-center justify-center transition-colors shrink-0"
         >
           {editing ? <Check size={16} /> : <Send size={16} />}
         </button>

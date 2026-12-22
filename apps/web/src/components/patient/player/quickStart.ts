@@ -44,4 +44,17 @@ export function requestQuickStart(programId: string) {
 }
 export const wantsQuickStart = (programId: string) =>
   pending?.programId === programId && Date.now() - pending.at < 30_000
-export function clearQuickStart() { pending = null }
+export function clearQuickStart() {
+  pending = null
+  pendingExercise = null
+}
+
+/** Kliknięcie ćwiczenia na ekranie startowym: program otwiera się od razu na nim. */
+let pendingExercise: { itemId: string; at: number } | null = null
+
+export function requestExercise(itemId: string) {
+  clearQuickStart()
+  pendingExercise = { itemId, at: Date.now() }
+}
+export const wantsExercise = (itemId: string) =>
+  pendingExercise?.itemId === itemId && Date.now() - pendingExercise.at < 30_000

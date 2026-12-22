@@ -35,11 +35,6 @@ type Exercise = {
 }
 
 
-const DIFFICULTY_COLOR: Record<number, string> = {
-  1: "text-green-600 bg-green-50",
-  2: "text-yellow-600 bg-yellow-50",
-  3: "text-red-600 bg-red-50",
-}
 
 export function ExerciseCard({ exercise }: { exercise: Exercise }) {
   const router = useRouter()
@@ -113,13 +108,13 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
     exercise.default_sets && `${exercise.default_sets} serie`,
     exercise.default_reps && `${exercise.default_reps} powt.`,
     exercise.default_duration_seconds && `${exercise.default_duration_seconds}s`,
-  ].filter(Boolean).join(" · ")
+  ].filter(Boolean).join(", ")
 
   return (
     <>
       <div
         onClick={builderOpen ? undefined : () => setShowDetail(true)}
-        className={`group bg-white rounded-xl border overflow-hidden transition-all ${
+        className={`group bg-white rounded-[20px] border overflow-hidden transition-all ${
           inProgram ? "border-navy-400 ring-1 ring-navy-300" : "border-gray-200"
         } ${builderOpen ? "cursor-default" : "cursor-pointer hover:shadow-sm hover:border-navy-200"}`}
       >
@@ -170,7 +165,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
           {/* Checkbox top-left */}
           <button
             onClick={handleCheckbox}
-            className={`absolute top-2 left-2 z-10 w-6 h-6 rounded-md border-2 flex items-center justify-center transition-colors ${
+            className={`absolute top-2 left-2 z-10 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
               inProgram
                 ? "bg-navy-500 border-navy-500"
                 : "bg-white/80 border-gray-300 hover:border-navy-400"
@@ -195,21 +190,21 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
           </button>}
 
           {isStaged ? (
-            <span className="absolute bottom-2 left-2 text-xs px-1.5 py-0.5 rounded bg-emerald-600 text-white font-medium z-10">
+            <span className="absolute bottom-2 left-2 text-xs px-1.5 py-0.5 rounded-full bg-emerald-700 text-white font-medium z-10">
               Nowe
             </span>
           ) : !isOwn && (
-            <span className="absolute bottom-2 left-2 text-xs px-1.5 py-0.5 rounded bg-navy-500 text-white font-medium z-10">
+            <span className="absolute bottom-2 left-2 z-10 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-medium text-gray-800">
               Biblioteka
             </span>
           )}
         </div>
 
         {/* Info */}
-        <div className="p-3">
+        <div className="p-4">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="text-sm font-medium text-gray-900 leading-tight line-clamp-2">{exercise.name}</p>
+              <p className="text-[16px] font-medium text-gray-900 leading-snug line-clamp-2">{exercise.name}</p>
               {exercise.name_en && (
                 <p className="text-xs text-gray-400 leading-tight mt-0.5 line-clamp-1">{exercise.name_en}</p>
               )}
@@ -227,18 +222,9 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
               <Trash2 size={13} />
             </button>
           </div>
-          <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-            {exercise.body_part && (
-              <span className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
-                {exercise.body_part}
-              </span>
-            )}
-            {exercise.difficulty && (
-              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${DIFFICULTY_COLOR[exercise.difficulty]}`}>
-                {["", "Łatwe", "Średnie", "Trudne"][exercise.difficulty]}
-              </span>
-            )}
-          </div>
+          <p className="mt-1.5 text-sm text-gray-600">
+            {[exercise.body_part, exercise.difficulty ? ["", "łatwe", "średnie", "trudne"][exercise.difficulty] : null].filter(Boolean).join(", ")}
+          </p>
           {params && (
             <p className="text-xs text-gray-400 mt-1.5">{params}</p>
           )}

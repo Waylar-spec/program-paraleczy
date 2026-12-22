@@ -16,8 +16,8 @@ const SEVERITY_STYLE: Record<FeedbackAlertSeverity, string> = {
 const FLAG_CHIP: Record<string, string> = {
   painful: "bg-red-50 text-red-700",
   too_hard: "bg-amber-50 text-amber-800",
-  too_easy: "bg-sky-50 text-sky-700",
-  unclear: "bg-violet-50 text-violet-700",
+  too_easy: "bg-navy-50 text-navy-700",
+  unclear: "bg-navy-50 text-navy-700",
 }
 
 /** Prezentacja informacji zwrotnej pacjenta (bez pobierania danych). */
@@ -65,7 +65,7 @@ export function PatientFeedbackView({ data }: { data: PatientFeedback }) {
               )}
               {latest && (
                 <>
-                  {" · "}Ostatnio: <span className="font-semibold text-gray-900">{difficultyLabel(latest.difficulty)}</span>
+                  {", "}Ostatnio: <span className="font-semibold text-gray-900">{difficultyLabel(latest.difficulty)}</span>
                   {feelingLabel(latest.feeling) && <> ({feelingLabel(latest.feeling)!.toLowerCase()})</>}
                 </>
               )}
@@ -74,8 +74,8 @@ export function PatientFeedbackView({ data }: { data: PatientFeedback }) {
           <DifficultyTrendChart
             data={sessions.map((s) => ({ date: s.date, difficulty: s.difficulty, feeling: s.feeling, programName: s.programName }))}
           />
-          <p className="text-[11px] text-gray-400 mt-1">
-            Skala: {DIFFICULTY_LEVELS.map((d) => `${d.value} ${d.label}`).join(" · ")}. Zielony pas — strefa docelowa.
+          <p className="text-xs text-gray-400 mt-1">
+            Skala: {DIFFICULTY_LEVELS.map((d) => `${d.value} ${d.label}`).join(", ")}. Zielony pas — strefa docelowa.
           </p>
         </div>
       )}
@@ -123,9 +123,9 @@ export function PatientFeedbackView({ data }: { data: PatientFeedback }) {
             {comments.slice(0, 5).map((c) => (
               <li key={c.id} className="bg-gray-50 rounded-lg px-3 py-2">
                 <p className="text-sm text-gray-800 whitespace-pre-line">{c.comment}</p>
-                <p className="text-[11px] text-gray-400 mt-1">
+                <p className="text-xs text-gray-400 mt-1">
                   {formatDate(c.date)}
-                  {c.programName ? ` · ${c.programName}` : ""} · trudność: {difficultyLabel(c.difficulty).toLowerCase()}
+                  {c.programName ? `, ${c.programName}` : ""}, trudność: {difficultyLabel(c.difficulty).toLowerCase()}
                 </p>
               </li>
             ))}

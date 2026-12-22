@@ -117,7 +117,7 @@ export function NotesWidget() {
       {open && (
         <div
           ref={panelRef}
-          className="absolute bottom-full right-0 mb-3 w-[calc(100vw-2rem)] max-w-96 sm:w-96 bg-white rounded-2xl border border-gray-200 shadow-xl overflow-hidden flex flex-col max-h-[32rem]"
+          className="absolute bottom-full right-0 mb-3 w-[calc(100vw-2rem)] max-w-96 sm:w-96 bg-white rounded-[20px] border border-gray-200 shadow-xl overflow-hidden flex flex-col max-h-[32rem]"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 shrink-0">
@@ -146,7 +146,7 @@ export function NotesWidget() {
               <button
                 type="submit"
                 disabled={!text.trim() || submitting}
-                className="inline-flex items-center gap-1.5 h-7 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:bg-gray-200 disabled:text-gray-400 text-white text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-navy-500 hover:bg-navy-600 disabled:bg-gray-200 disabled:text-gray-400 text-white text-xs font-medium transition-colors"
               >
                 {submitting ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
                 Dodaj
@@ -195,7 +195,7 @@ export function NotesWidget() {
                     />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm text-gray-800 whitespace-pre-wrap break-words">{note.content}</p>
-                      <p className="text-[11px] text-gray-400 mt-0.5">
+                      <p className="text-xs text-gray-400 mt-0.5">
                         {formatDistanceToNow(new Date(note.created_at), { addSuffix: true, locale: pl })}
                       </p>
                     </div>
@@ -223,7 +223,7 @@ export function NotesWidget() {
                   </button>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm text-gray-400 line-through whitespace-pre-wrap break-words">{note.content}</p>
-                    <p className="text-[11px] text-gray-400 mt-0.5">
+                    <p className="text-xs text-gray-400 mt-0.5">
                       Zniknie za {daysLeft(note.completed_at!)} {daysLeft(note.completed_at!) === 1 ? "dzień" : "dni"}
                     </p>
                   </div>
@@ -249,7 +249,7 @@ export function NotesWidget() {
       >
         <NotebookPen size={20} />
         {loaded && active.length > 0 && !open && (
-          <span className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full min-w-[18px] h-[18px] px-1 text-[10px] font-bold flex items-center justify-center leading-none">
+          <span className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full min-w-[18px] h-[18px] px-1 text-xs font-bold flex items-center justify-center leading-none">
             {active.length}
           </span>
         )}

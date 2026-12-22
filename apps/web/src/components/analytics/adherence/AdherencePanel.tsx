@@ -71,7 +71,7 @@ export function AdherencePanel({ data }: { data: PatientAdherence }) {
 
       {scope === ALL && multi && <ProgramAdherenceList programs={report.programs} onSelect={setScope} />}
 
-      <p className="flex items-start gap-1.5 text-[11px] text-gray-400 leading-snug">
+      <p className="flex items-start gap-1.5 text-xs text-gray-400 leading-snug">
         <Info size={12} className="mt-px shrink-0" aria-hidden />
         Plan = każde ćwiczenie raz dziennie od startu do końca programu. Dzisiejszy dzień liczy się dopiero po pierwszym
         zapisanym ćwiczeniu. Sesja = ćwiczenia z przerwami do 90 min.

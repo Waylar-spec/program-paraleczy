@@ -7,7 +7,7 @@ export default async function UstawieniaPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Ustawienia konta</h1>
+        <h1 className="text-[32px] font-semibold leading-[1.1] text-gray-900">Ustawienia konta</h1>
         <p className="text-sm text-gray-500 mt-1">Zarządzaj danymi swojej praktyki</p>
       </div>
       <PractitionerSettingsForm defaultValues={practitioner} />

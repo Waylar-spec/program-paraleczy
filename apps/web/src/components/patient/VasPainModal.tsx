@@ -1,8 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { GhostAction, PrimaryPill } from "./player/Sheet"
-import { P } from "./player/theme"
 
 export interface VasModalProps {
   onSubmit: (pain: number | null) => void
@@ -18,30 +16,30 @@ function labelFor(v: number) {
   return "Najsilniejszy ból"
 }
 
-/** Pain rating (VAS 0–10) after a session, as a dark bottom sheet. */
+/** Pain rating (VAS 0–10) after a session, as a bottom sheet. */
 export function VasPainModal({ onSubmit }: VasModalProps) {
   const [pain, setPain] = useState<number | null>(null)
 
   return (
     <div className="fixed inset-0 z-[70] flex flex-col justify-end sm:justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Ocena bólu">
-      <div className="absolute inset-0 bg-black/[0.68] animate-in fade-in duration-200" />
+      <div className="absolute inset-0 bg-gray-900/50 animate-in fade-in duration-200" />
       <div
-        className="relative w-full sm:max-w-md text-white rounded-t-[28px] sm:rounded-[28px] px-6 pt-2.5 animate-in slide-in-from-bottom duration-300 ease-out"
-        style={{ background: P.sheet, paddingBottom: "max(20px, env(safe-area-inset-bottom))" }}
+        className="relative w-full sm:max-w-md bg-white text-gray-900 rounded-t-[28px] sm:rounded-[28px] px-6 pt-2.5 animate-in slide-in-from-bottom duration-300 ease-out"
+        style={{ paddingBottom: "max(20px, env(safe-area-inset-bottom))" }}
       >
-        <div className="mx-auto mb-5 w-[38px] h-1 rounded-full sm:hidden" style={{ background: P.chip }} />
-        <h3 className="text-[22px] font-semibold tracking-[-0.03em] leading-tight sm:pt-4">Jak się czujesz po treningu?</h3>
-        <p className="mt-2 text-[14.5px] leading-[1.45]" style={{ color: P.text2 }}>
+        <div className="mx-auto mb-5 w-[38px] h-1 rounded-full bg-gray-200 sm:hidden" />
+        <h3 className="text-[24px] font-semibold leading-tight sm:pt-4">Jak się czujesz po treningu?</h3>
+        <p className="mt-2 text-[16px] leading-[23px] text-gray-600">
           Oceń ogólny poziom bólu: 0 to brak bólu, 10 to najsilniejszy, jaki możesz sobie wyobrazić.
         </p>
 
         <div className="mt-5 h-[64px] flex items-end gap-3">
           {pain === null ? (
-            <p className="text-[14px] pb-1.5" style={{ color: P.text3 }}>Wybierz wartość poniżej</p>
+            <p className="text-[16px] pb-1.5 text-gray-600">Wybierz wartość poniżej</p>
           ) : (
             <>
-              <span className="text-[56px] font-semibold leading-[0.9] tabular-nums tracking-[-0.04em]" style={{ color: COLORS[pain] }}>{pain}</span>
-              <span className="pb-1.5 text-[15px] font-semibold">{labelFor(pain)}</span>
+              <span className="font-brand text-[56px] font-semibold leading-[0.9] tabular-nums tracking-[-0.04em]">{pain}</span>
+              <span className="pb-1.5 text-[17px] font-semibold">{labelFor(pain)}</span>
             </>
           )}
         </div>
@@ -59,10 +57,9 @@ export function VasPainModal({ onSubmit }: VasModalProps) {
                 onClick={() => setPain(i)}
                 className="aspect-[3/4] rounded-[10px] text-[14px] font-semibold tabular-nums transition-all duration-150 active:scale-95"
                 style={{
-                  background: on ? c : P.chip,
-                  color: on ? "#0b0b0c" : "rgba(255,255,255,0.75)",
+                  background: on ? c : "#ECEDF1",
+                  color: on && i >= 9 ? "#FFFFFF" : "#1A1A2E",
                   transform: on ? "translateY(-3px)" : undefined,
-                  boxShadow: on ? `0 6px 18px ${c}55` : undefined,
                 }}
               >
                 {i}
@@ -71,18 +68,23 @@ export function VasPainModal({ onSubmit }: VasModalProps) {
           })}
         </div>
         <div className="mt-2.5 h-1 rounded-full" style={{ background: `linear-gradient(to right, ${COLORS.join(", ")})`, opacity: 0.55 }} />
-        <div className="mt-2 flex justify-between text-[11.5px]" style={{ color: P.text2 }}>
+        <div className="mt-2 flex justify-between text-[14px] text-gray-600">
           <span>Brak bólu</span>
           <span>Najsilniejszy</span>
         </div>
 
         <div className="mt-6">
-          <PrimaryPill onClick={() => pain !== null && onSubmit(pain)} disabled={pain === null}>
+          <button
+            type="button"
+            disabled={pain === null}
+            onClick={() => pain !== null && onSubmit(pain)}
+            className="h-14 w-full rounded-full bg-navy-500 text-[17px] font-semibold text-white transition-colors hover:bg-navy-600 disabled:opacity-40"
+          >
             Zapisz
-          </PrimaryPill>
-          <div className="mt-1">
-            <GhostAction muted onClick={() => onSubmit(null)}>Pomiń</GhostAction>
-          </div>
+          </button>
+          <button type="button" onClick={() => onSubmit(null)} className="mt-1 h-12 w-full rounded-full text-[16px] font-medium text-gray-700 hover:bg-gray-50">
+            Pomiń
+          </button>
         </div>
       </div>
     </div>

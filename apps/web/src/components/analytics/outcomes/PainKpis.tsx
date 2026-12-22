@@ -3,18 +3,18 @@ import { McidBadge, VerdictBadge } from "./OutcomeBadges"
 
 function Tile({ label, value, sub, children }: { label: string; value: string; sub?: string; children?: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-gray-100 bg-gray-50/60 px-3 py-2.5 min-w-0">
-      <p className="text-xs text-gray-500">{label}</p>
-      <p className="mt-0.5 text-xl font-semibold text-gray-900 tabular-nums">{value}</p>
-      {sub && <p className="text-[11px] text-gray-400 truncate" title={sub}>{sub}</p>}
-      {children && <div className="mt-1">{children}</div>}
+    <div className="min-w-0">
+      <p className="mb-1.5 text-sm font-medium text-gray-900">{label}</p>
+      <p className="font-brand text-[28px] font-semibold leading-none tracking-[-0.02em] text-gray-900 tabular-nums">{value}</p>
+      {sub && <p className="mt-1.5 text-xs leading-snug text-gray-600">{sub}</p>}
+      {children && <div className="mt-2">{children}</div>}
     </div>
   )
 }
 
 function windowLabel(w: { from: string; to: string; days: number }) {
   const range = w.from === w.to ? fmtDay(w.from) : `${fmtDay(w.from)} – ${fmtDay(w.to)}`
-  return `${range} · ${w.days} ${w.days === 1 ? "dzień" : "dni"}`
+  return `${range}, ${w.days} ${w.days === 1 ? "dzień" : "dni"}`
 }
 
 /** Kafelki: ból wyjściowy, obecny, zmiana, MCID. */
@@ -22,7 +22,7 @@ export function PainKpis({ pain }: { pain: PainOutcome }) {
   if (pain.status === "empty") return null
   const { baseline, current, change } = pain
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
       <Tile label="Ból wyjściowy" value={baseline ? `${fmtNum(baseline.mean)}/10` : "—"} sub={baseline ? windowLabel(baseline) : undefined} />
       <Tile
         label="Ból obecny"

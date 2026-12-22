@@ -1,5 +1,5 @@
 // Turns a clinician's plain-text exercise description into readable blocks
-// (headers, bullets, numbered steps, tips) on the dark session screen.
+// (headers, bullets, numbered steps, tips) on the exercise screen.
 
 function isHeaderLine(line: string): boolean {
   const t = line.trim()
@@ -8,6 +8,13 @@ function isHeaderLine(line: string): boolean {
   const letters = t.replace(/[^a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, "")
   const upper = t.replace(/[^ĄĆĘŁŃÓŚŹŻABCDEFGHIJKLMNOPQRSTUVWXYZ]/g, "")
   return letters.length > 4 && upper.length / letters.length > 0.62
+}
+
+/** Opisy mają nagłówki pisane WERSALIKAMI — pokazujemy je zwykłą pisownią. */
+function sentenceCase(t: string): string {
+  if (t !== t.toLocaleUpperCase("pl-PL")) return t
+  const low = t.toLocaleLowerCase("pl-PL")
+  return low.charAt(0).toLocaleUpperCase("pl-PL") + low.slice(1)
 }
 
 export function DescriptionFormatter({ text }: { text: string }) {
@@ -20,8 +27,8 @@ export function DescriptionFormatter({ text }: { text: string }) {
 
     if (isHeaderLine(line)) {
       nodes.push(
-        <p key={k++} className="pt-3 first:pt-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#888]">
-          {line.replace(/:$/, "")}
+        <p key={k++} className="pt-3 first:pt-0 text-[17px] font-semibold text-gray-900">
+          {sentenceCase(line.replace(/:$/, ""))}
         </p>,
       )
       continue
@@ -30,8 +37,8 @@ export function DescriptionFormatter({ text }: { text: string }) {
     if (line.startsWith("•") || /^[-–]\s/.test(line)) {
       nodes.push(
         <div key={k++} className="flex items-start gap-3">
-          <span className="w-1 h-1 rounded-full bg-[#6a6a6a] mt-[10px] shrink-0" />
-          <p className="text-[14.5px] leading-[22px] text-[#c4c4c4]">{line.replace(/^[•\-–]\s*/, "")}</p>
+          <span className="w-1.5 h-1.5 rounded-full bg-navy-500 mt-[10px] shrink-0" />
+          <p className="text-[16px] leading-[25px] text-gray-700">{line.replace(/^[•\-–]\s*/, "")}</p>
         </div>,
       )
       continue
@@ -41,10 +48,8 @@ export function DescriptionFormatter({ text }: { text: string }) {
     if (num) {
       nodes.push(
         <div key={k++} className="flex items-start gap-3">
-          <span className="w-[22px] h-[22px] rounded-full bg-[#222639] flex items-center justify-center shrink-0 mt-px">
-            <span className="text-[11px] font-semibold text-white tabular-nums">{num[1]}</span>
-          </span>
-          <p className="text-[14.5px] leading-[22px] text-[#d4d4d4] flex-1">{num[2]}</p>
+          <span className="w-5 shrink-0 font-brand text-[17px] font-semibold leading-[25px] tabular-nums text-navy-600">{num[1]}</span>
+          <p className="text-[16px] leading-[25px] text-gray-700 flex-1">{num[2]}</p>
         </div>,
       )
       continue
@@ -52,14 +57,14 @@ export function DescriptionFormatter({ text }: { text: string }) {
 
     if (/^(Wskazówka|Zasada|WAŻNE|Uwaga)[:\s]/i.test(line)) {
       nodes.push(
-        <div key={k++} className="rounded-[12px] bg-[#171a2b] border-l-2 border-[#2d6ae0] px-3.5 py-2.5">
-          <p className="text-[13.5px] leading-[20px] text-[#d4d4d4]">{line}</p>
+        <div key={k++} className="rounded-[16px] bg-gray-50 px-4 py-3">
+          <p className="text-[16px] leading-[25px] text-gray-700">{line}</p>
         </div>,
       )
       continue
     }
 
-    nodes.push(<p key={k++} className="text-[14.5px] leading-[22px] text-[#a3a3a3]">{line}</p>)
+    nodes.push(<p key={k++} className="text-[16px] leading-[25px] text-gray-700">{line}</p>)
   }
 
   return <div className="space-y-2.5">{nodes}</div>

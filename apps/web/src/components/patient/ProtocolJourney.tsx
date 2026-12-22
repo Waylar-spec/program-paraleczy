@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Check, ChevronDown, ChevronRight, Flag, Lock, Play, Sparkles } from "lucide-react"
+import { Check, ChevronDown } from "lucide-react"
 import { loadProtocolProgress, phaseCriteria, type ProtocolProgress } from "@/lib/analytics/protocol-progress"
 import { days, daysBetween, fmtDayLong, weeks } from "@/components/protocols/progress-format"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -8,8 +8,6 @@ import { EasierPhaseRequest } from "@/components/patient/EasierPhaseRequest"
 
 // Widok pacjenta: gdzie jestem w rehabilitacji (faza N z M, tydzień X), co robię teraz,
 // kiedy przejdę dalej i co mnie czeka. Komponent serwerowy — rozwijane sekcje to <details>.
-// Ciemny styl jak strona główna pacjenta (Fizjofy): tło #0d0f1a, karty #171a2b/#141727,
-// tekst #fff/#888, akcent #2d6ae0, sukces #4ADE80.
 
 type Phase = {
   id: string
@@ -71,7 +69,7 @@ export async function ProtocolJourney({ protocols, kod, openRequestId = null }: 
   const { progressById, pendingById } = await loadJourneyData(protocols)
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-14">
       {protocols.map((pp) => (
         <JourneyCard
           key={pp.id}
@@ -95,7 +93,7 @@ export async function ProtocolSummary({ protocols, kod }: Props) {
   const { progressById, pendingById } = await loadJourneyData(protocols)
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-9">
       {protocols.map((pp) => {
         const { protocol, phases, status } = pp
         if (!protocol || phases.length === 0) return null
@@ -116,66 +114,59 @@ export async function ProtocolSummary({ protocols, kod }: Props) {
         const pending = pendingById.get(pp.id) ?? null
         const details = `/p/${kod}/rehabilitacja#pp-${pp.id}`
 
+        const when = isCompleted
+          ? "Wszystkie fazy ukończone."
+          : notStarted
+          ? `Zaczynasz ${fmtDayLong(startDate)}.`
+          : cur && phase
+          ? `Tydzień ${cur.week} z ${phase.duration_weeks} tej fazy.`
+          : ""
+        const nextLine = next
+          ? `Potem faza ${idx + 2}: ${stripPhase(next.name)}${nextForecast && !overdue && daysBetween(today, nextForecast) > 0 ? `, około ${fmtDayLong(nextForecast)}` : ""}.`
+          : ""
+
         return (
-          <div key={pp.id} className="bg-[#171a2b] rounded-[18px] border border-white/[0.06] px-5 py-4 text-white">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <h3 className="text-[15px] font-semibold leading-snug truncate">{pp.custom_name || protocol.name}</h3>
-                {phase && (
-                  <p className="text-xs text-[#888] mt-0.5 truncate">
-                    {isCompleted ? "Wszystkie fazy ukończone" : notStarted ? `Start ${fmtDayLong(startDate)}` : phase.name}
-                  </p>
-                )}
-              </div>
-              {isCompleted ? (
-                <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-[#4ADE80] bg-[#4ADE80]/10 px-2.5 py-1 rounded-full">
-                  <Sparkles size={12} /> Ukończony
-                </span>
-              ) : (
-                <span className="shrink-0 text-[11px] font-semibold text-[#2d6ae0] bg-[#2d6ae0]/12 px-2.5 py-1 rounded-full">
-                  Faza {idx + 1}/{total}
-                </span>
-              )}
-            </div>
-
-            <div className="flex gap-1 mt-3" aria-hidden>
-              {phases.map((ph, i) => {
-                const fill = isCompleted || i < idx ? 1 : i === idx ? (notStarted ? 0 : Math.max(0.06, phaseFill)) : 0
-                return (
-                  <div key={ph.id} className="h-1.5 rounded-full bg-white/10 overflow-hidden" style={{ flexGrow: ph.duration_weeks, flexBasis: 0 }}>
-                    <div className={`h-full rounded-full ${isCompleted ? "bg-[#4ADE80]" : "bg-[#2d6ae0]"}`} style={{ width: `${Math.round(fill * 100)}%` }} />
-                  </div>
-                )
-              })}
-            </div>
-            <div className="flex justify-between mt-1.5 text-[11px] text-[#888]">
-              <span>{cur && !notStarted && !isCompleted ? `Tydzień ${cur.week} z ${phase?.duration_weeks} tej fazy` : ""}</span>
-              {progress && progress.totalWeeks > 0 && !isCompleted && !notStarted && (
-                <span>Tydzień {Math.min(progress.protocolWeek, progress.totalWeeks)} z {progress.totalWeeks}</span>
-              )}
-            </div>
-
-            {next && (
-              <p className="mt-2.5 text-xs text-[#888] truncate">
-                <span className="text-white/80">Co dalej:</span> {next.name}
-                {nextForecast && !overdue && daysBetween(today, nextForecast) > 0 ? ` · ok. ${fmtDayLong(nextForecast)}` : ""}
+          <div key={pp.id}>
+            <h3 className="text-[17px] font-semibold leading-snug text-gray-900">{pp.custom_name || protocol.name}</h3>
+            <PhaseBar phases={phases} idx={idx} isCompleted={isCompleted} notStarted={notStarted} fill={phaseFill} />
+            {phase && !isCompleted ? (
+              <p className="mt-3 text-[16px] font-medium leading-[23px] text-gray-900">
+                Faza {idx + 1} z {total}: {stripPhase(phase.name)}
               </p>
-            )}
-
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium">
-              <Link href={details} prefetch={false} className="inline-flex items-center gap-0.5 text-[#5b8ff0] hover:text-white">
-                Szczegóły i zasady fazy <ChevronRight size={14} />
+            ) : null}
+            <p className="mt-1 text-[16px] leading-[23px] text-gray-600">{[when, nextLine].filter(Boolean).join(" ")}</p>
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-medium">
+              <Link href={details} prefetch={false} className="text-navy-600 underline-offset-4 hover:underline">
+                Zasady i cele fazy
               </Link>
-              {!isCompleted && !notStarted && (
-                pending ? (
-                  <span className="text-amber-300/90 text-xs">Prośba o łatwiejszy etap wysłana</span>
+              {!isCompleted && !notStarted &&
+                (pending ? (
+                  <span className="font-normal text-amber-800">Prośba o łatwiejszy etap wysłana</span>
                 ) : (
-                  <Link href={`/p/${kod}/rehabilitacja?prosba=${pp.id}#pp-${pp.id}`} prefetch={false} className="text-[#888] hover:text-white">
+                  <Link href={`/p/${kod}/rehabilitacja?prosba=${pp.id}#pp-${pp.id}`} prefetch={false} className="text-navy-600 underline-offset-4 hover:underline">
                     Za ciężko albo boli?
                   </Link>
-                )
-              )}
+                ))}
             </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+/** „Faza 2: Wzmacnianie” → „Wzmacnianie”, bo numer pokazujemy osobno. */
+const stripPhase = (name: string) => name.replace(/^faza\s+\d+\s*[:.–—-]\s*/i, "")
+
+/** Pasek drogi: odcinek na każdą fazę, długość według liczby tygodni. */
+function PhaseBar({ phases, idx, isCompleted, notStarted, fill }: { phases: Phase[]; idx: number; isCompleted: boolean; notStarted: boolean; fill: number }) {
+  return (
+    <div className="mt-3 flex gap-1" aria-hidden>
+      {phases.map((ph, i) => {
+        const w = isCompleted || i < idx ? 1 : i === idx ? (notStarted ? 0 : Math.max(0.06, fill)) : 0
+        return (
+          <div key={ph.id} className="h-2 overflow-hidden rounded-full bg-gray-200" style={{ flexGrow: ph.duration_weeks, flexBasis: 0 }}>
+            <div className="h-full rounded-full bg-navy-500" style={{ width: `${Math.round(w * 100)}%` }} />
           </div>
         )
       })}
@@ -209,201 +200,144 @@ function JourneyCard({ pp, progress, kod, pendingSince, openRequest }: { pp: Pat
   const criteria = phase ? phaseCriteria(phase) : null
 
   return (
-    <div id={`pp-${pp.id}`} className="scroll-mt-4 bg-[#171a2b] rounded-[18px] border border-white/[0.06] overflow-hidden text-white">
-      <div className="px-5 pt-5 pb-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-[17px] font-semibold text-white leading-snug">{pp.custom_name || protocol.name}</h2>
-            {protocol.body_part && <p className="text-xs text-[#888] mt-0.5">{protocol.body_part}</p>}
-          </div>
-          {isCompleted ? (
-            <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-[#4ADE80] bg-[#4ADE80]/10 px-2.5 py-1 rounded-full">
-              <Sparkles size={12} /> Ukończony
-            </span>
-          ) : (
-            <span className="shrink-0 text-[11px] font-semibold text-[#2d6ae0] bg-[#2d6ae0]/12 px-2.5 py-1 rounded-full">
-              Faza {idx + 1}/{total}
-            </span>
-          )}
-        </div>
-
-        {/* Pasek drogi: segment na każdą fazę */}
-        <div className="flex gap-1 mt-4" aria-hidden>
-          {phases.map((ph, i) => {
-            const fill = isCompleted || i < idx ? 1 : i === idx ? (notStarted ? 0 : Math.max(0.06, phaseFill)) : 0
-            return (
-              <div key={ph.id} className="h-1.5 rounded-full bg-white/10 overflow-hidden" style={{ flexGrow: ph.duration_weeks, flexBasis: 0 }}>
-                <div className={`h-full rounded-full ${isCompleted ? "bg-[#4ADE80]" : "bg-[#2d6ae0]"}`} style={{ width: `${Math.round(fill * 100)}%` }} />
-              </div>
-            )
-          })}
-        </div>
-        <div className="flex justify-between mt-1.5 text-[11px] text-[#888]">
-          <span>
-            {isCompleted
-              ? "Wszystkie fazy ukończone"
-              : notStarted
-              ? `Start ${fmtDayLong(startDate)}`
-              : cur
-              ? `Tydzień ${cur.week} z ${phase?.duration_weeks} tej fazy`
-              : `Faza ${idx + 1} z ${total}`}
-          </span>
-          {progress && progress.totalWeeks > 0 && !isCompleted && !notStarted && (
-            <span>Tydzień {Math.min(progress.protocolWeek, progress.totalWeeks)} z {progress.totalWeeks}</span>
-          )}
-        </div>
-      </div>
+    <article id={`pp-${pp.id}`} className="scroll-mt-6">
+      <h2 className="text-[24px] font-semibold leading-[1.15] text-gray-900">{pp.custom_name || protocol.name}</h2>
+      <PhaseBar phases={phases} idx={idx} isCompleted={isCompleted} notStarted={notStarted} fill={phaseFill} />
+      <p className="mt-2 text-[15px] text-gray-600">
+        {isCompleted
+          ? "Wszystkie fazy ukończone"
+          : notStarted
+          ? `Start ${fmtDayLong(startDate)}`
+          : progress && progress.totalWeeks > 0
+          ? `Tydzień ${Math.min(progress.protocolWeek, progress.totalWeeks)} z ${progress.totalWeeks}`
+          : null}
+      </p>
 
       {/* Teraz */}
       {isCompleted ? (
-        <div className="mx-3 mb-3 rounded-[14px] bg-[#4ADE80]/10 px-4 py-4">
-          <p className="text-sm font-semibold text-[#4ADE80]">Brawo — cała droga za Tobą!</p>
-          <p className="text-xs text-[#888] mt-1 leading-relaxed">
+        <div className="mt-6 rounded-[20px] bg-emerald-50 px-5 py-4">
+          <p className="text-[17px] font-semibold text-emerald-800">Brawo, cała droga za Tobą!</p>
+          <p className="mt-1 text-[16px] leading-[23px] text-gray-700">
             Utrzymuj nawyki z ostatniej fazy. Jeśli coś się zmieni, napisz do fizjoterapeuty.
           </p>
         </div>
       ) : phase ? (
-        <div className="mx-3 mb-3 rounded-[14px] bg-[#141727] border border-white/[0.04] px-4 py-4">
-          <p className="text-[11px] font-semibold text-[#2d6ae0] uppercase tracking-wider">
-            {notStarted ? `Zaczynasz za ${days(daysToStart)}` : "Teraz"}
+        <div className="mt-7">
+          <p className="text-[16px] text-gray-600">
+            {notStarted ? `Zaczynasz za ${days(daysToStart)}` : `Teraz faza ${idx + 1} z ${total}`}
+            {day !== null && !notStarted ? `, dzień ${day} z ${plannedDays}` : ""}
           </p>
-          <h3 className="text-base font-semibold text-white mt-0.5 leading-snug">{phase.name}</h3>
-          {day !== null && !notStarted && (
-            <p className="text-xs text-[#888] mt-0.5">
-              Dzień {day} z {plannedDays}
-              {overdue ? " · pracujemy dalej, aż będziesz gotowy" : ""}
-            </p>
-          )}
-
+          <h3 className="mt-1 text-[22px] font-semibold leading-[1.2] text-gray-900">{stripPhase(phase.name)}</h3>
+          {overdue && !notStarted ? <p className="mt-1 text-[16px] text-gray-600">Pracujemy dalej, aż będziesz gotowy.</p> : null}
           {phase.patient_intro && <ExpandableText text={phase.patient_intro} />}
-
           {programId && (
             <Link
               href={`/p/${kod}/program/${programId}`}
               prefetch={false}
-              className="mt-3 flex items-center justify-between w-full h-12 px-4 rounded-[14px] bg-[#2d6ae0] hover:bg-[#2458bd] text-white text-sm font-semibold transition-colors"
+              className="mt-5 flex h-14 items-center justify-center rounded-full bg-navy-500 text-[17px] font-semibold text-white transition-colors hover:bg-navy-600 sm:max-w-sm"
             >
-              <span className="inline-flex items-center gap-2">
-                <Play size={14} className="fill-white" />
-                Ćwiczenia tej fazy
-              </span>
-              <ChevronRight size={18} />
+              Ćwiczenia tej fazy
             </Link>
           )}
         </div>
       ) : null}
 
       {!isCompleted && !notStarted && phase && (
-        <EasierPhaseRequest kod={kod} patientProtocolId={pp.id} firstPhase={idx === 0} pendingSince={pendingSince} defaultOpen={openRequest} />
+        <EasierPhaseRequest kod={kod} patientProtocolId={pp.id} firstPhase={idx === 0} pendingSince={pendingSince} defaultOpen={openRequest} className="mt-6" />
       )}
 
-      <div className="px-5 pb-2 divide-y divide-white/[0.06]">
+      <div className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
         {/* Kiedy przejdę dalej */}
         {!isCompleted && criteria && criteria.criteria.length > 0 && (
-          <details className="group py-3" open>
-            <summary className="list-none cursor-pointer flex items-center justify-between">
-              <span className="text-sm font-semibold text-white">{next ? "Kiedy przejdziesz dalej" : "Kiedy zakończysz"}</span>
-              <ChevronDown size={16} className="text-[#888] transition-transform group-open:rotate-180" />
-            </summary>
-            <ul className="mt-2.5 space-y-2">
+          <Fold title={next ? "Kiedy przejdziesz dalej" : "Kiedy zakończysz"} open>
+            <ul className="space-y-2.5">
               {criteria.criteria.map((c, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm text-white/85 leading-snug">
-                  <span className="mt-0.5 w-4 h-4 rounded-full border-2 border-white/20 shrink-0" aria-hidden />
+                <li key={i} className="flex items-start gap-3 text-[16px] leading-[24px] text-gray-700">
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-navy-500" aria-hidden />
                   {c.text}
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] text-[#888] mt-2.5">O przejściu do kolejnej fazy decyduje Twój fizjoterapeuta.</p>
-          </details>
+            <p className="mt-3 text-[15px] text-gray-600">O przejściu do kolejnej fazy decyduje Twój fizjoterapeuta.</p>
+          </Fold>
         )}
 
         {/* Zasady fazy */}
         {!isCompleted && criteria?.rules && (
-          <details className="group py-3">
-            <summary className="list-none cursor-pointer flex items-center justify-between">
-              <span className="text-sm font-semibold text-white">Zasady tej fazy</span>
-              <ChevronDown size={16} className="text-[#888] transition-transform group-open:rotate-180" />
-            </summary>
-            <p className="mt-2 text-sm text-white/75 whitespace-pre-line leading-relaxed">{criteria.rules}</p>
-          </details>
+          <Fold title="Zasady tej fazy">
+            <p className="whitespace-pre-line text-[16px] leading-[25px] text-gray-700">{criteria.rules}</p>
+          </Fold>
         )}
 
         {/* Co dalej */}
         {next && (
-          <div className="py-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-[12px] bg-white/[0.05] flex items-center justify-center shrink-0">
-              <Lock size={14} className="text-[#888]" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-[11px] text-[#888] uppercase tracking-wider font-semibold">Co dalej</p>
-              <p className="text-sm font-medium text-white truncate">{next.name}</p>
-              <p className="text-xs text-[#888]">
-                {weeks(next.duration_weeks)}
-                {nextForecast && !overdue && daysBetween(today, nextForecast) > 0 ? ` · ok. ${fmtDayLong(nextForecast)}` : overdue ? " · po ocenie fizjoterapeuty" : ""}
-              </p>
-            </div>
+          <div className="py-4">
+            <p className="text-[17px] font-medium text-gray-900">Co dalej</p>
+            <p className="mt-1 text-[16px] leading-[23px] text-gray-700">
+              {stripPhase(next.name)}, {weeks(next.duration_weeks)}
+              {nextForecast && !overdue && daysBetween(today, nextForecast) > 0 ? `, około ${fmtDayLong(nextForecast)}` : overdue ? ", po ocenie fizjoterapeuty" : ""}
+            </p>
           </div>
         )}
-        {!isCompleted && !next && phase && (
-          <div className="py-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-[12px] bg-white/[0.05] flex items-center justify-center shrink-0">
-              <Flag size={14} className="text-[#888]" />
-            </div>
-            <p className="text-sm text-white/75">To ostatnia faza — meta jest blisko.</p>
-          </div>
-        )}
+        {!isCompleted && !next && phase && <p className="py-4 text-[16px] text-gray-700">To ostatnia faza, meta jest blisko.</p>}
 
         {/* Cała droga */}
-        <details className="group py-3">
-          <summary className="list-none cursor-pointer flex items-center justify-between">
-            <span className="text-sm font-semibold text-white">Cała droga · {total} {total === 1 ? "faza" : total < 5 ? "fazy" : "faz"}</span>
-            <ChevronDown size={16} className="text-[#888] transition-transform group-open:rotate-180" />
-          </summary>
-          <ol className="mt-3">
+        <Fold title={`Cała droga, ${total} ${total === 1 ? "faza" : total < 5 ? "fazy" : "faz"}`}>
+          <ol>
             {phases.map((ph, i) => {
               const done = isCompleted || i < idx
               const current = !isCompleted && i === idx
               return (
-                <li key={ph.id} className="flex gap-3">
+                <li key={ph.id} className="flex gap-4">
                   <div className="flex flex-col items-center">
                     <span
-                      className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-semibold shrink-0 ${
-                        done ? "bg-[#4ADE80]/15 text-[#4ADE80]" : current ? "bg-[#2d6ae0] text-white" : "bg-white/[0.06] text-[#888]"
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[14px] font-semibold ${
+                        done ? "bg-navy-50 text-navy-600" : current ? "bg-navy-500 text-white" : "bg-gray-100 text-gray-600"
                       }`}
                     >
-                      {done ? <Check size={12} strokeWidth={3} /> : i + 1}
+                      {done ? <Check size={14} strokeWidth={3} /> : i + 1}
                     </span>
-                    {i < total - 1 && <span className={`w-0.5 flex-1 min-h-4 ${done ? "bg-[#4ADE80]/25" : "bg-white/[0.06]"}`} />}
+                    {i < total - 1 && <span className={`min-h-4 w-0.5 flex-1 ${done ? "bg-navy-200" : "bg-gray-200"}`} />}
                   </div>
-                  <div className="pb-3 min-w-0">
-                    <p className={`text-sm leading-snug ${current ? "font-semibold text-white" : done ? "text-white/60" : "text-[#888]"}`}>
-                      {ph.name}
-                    </p>
-                    <p className="text-[11px] text-[#666] mt-0.5">
+                  <div className="min-w-0 pb-4">
+                    <p className={`text-[16px] leading-[24px] ${current ? "font-semibold text-gray-900" : "text-gray-700"}`}>{stripPhase(ph.name)}</p>
+                    <p className="text-[15px] text-gray-600">
                       {weeks(ph.duration_weeks)}
-                      {current ? " · jesteś tutaj" : done ? " · ukończona" : ""}
+                      {current ? ", jesteś tutaj" : done ? ", ukończona" : ""}
                     </p>
                   </div>
                 </li>
               )
             })}
           </ol>
-        </details>
+        </Fold>
       </div>
-    </div>
+    </article>
+  )
+}
+
+function Fold({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  return (
+    <details className="group py-4" open={open}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+        <span className="text-[17px] font-medium text-gray-900">{title}</span>
+        <ChevronDown size={18} className="shrink-0 text-gray-500 transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="mt-3">{children}</div>
+    </details>
   )
 }
 
 function ExpandableText({ text }: { text: string }) {
   const short = text.length <= 180
-  if (short) return <p className="text-sm text-white/75 mt-2 leading-relaxed whitespace-pre-line">{text}</p>
+  if (short) return <p className="text-[16px] text-gray-700 mt-2 leading-[25px] whitespace-pre-line">{text}</p>
   return (
     <details className="group mt-2">
       <summary className="list-none cursor-pointer">
-        <p className="text-sm text-white/75 leading-relaxed line-clamp-3 group-open:hidden">{text}</p>
-        <span className="text-xs font-medium text-[#2d6ae0] group-open:hidden">Czytaj więcej</span>
+        <p className="text-[16px] text-gray-700 leading-[25px] line-clamp-3 group-open:hidden">{text}</p>
+        <span className="text-[16px] font-medium text-navy-600 group-open:hidden">Czytaj więcej</span>
       </summary>
-      <p className="text-sm text-white/75 leading-relaxed whitespace-pre-line">{text}</p>
+      <p className="text-[16px] text-gray-700 leading-[25px] whitespace-pre-line">{text}</p>
     </details>
   )
 }

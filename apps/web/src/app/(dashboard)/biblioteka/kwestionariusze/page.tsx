@@ -10,7 +10,7 @@ export default async function KwestionariuszePage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Biblioteka</h1>
+          <h1 className="text-[32px] font-semibold leading-[1.1] text-gray-900">Biblioteka</h1>
           <p className="text-sm text-gray-500 mt-1">
             {surveys.length > 0
               ? `${surveys.length} ${surveys.length === 1 ? "kwestionariusz" : surveys.length < 5 ? "kwestionariusze" : "kwestionariuszy"}`

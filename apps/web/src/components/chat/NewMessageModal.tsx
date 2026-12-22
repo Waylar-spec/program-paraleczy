@@ -69,7 +69,7 @@ export function NewMessageModal({ patients }: Props) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors"
+        className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors"
       >
         <MessageCirclePlus size={15} />
         Nowa wiadomość
@@ -80,10 +80,10 @@ export function NewMessageModal({ patients }: Props) {
           className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4"
           onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}
         >
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto">
+          <div className="bg-white rounded-[24px] shadow-xl w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto">
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-              <h2 className="font-semibold text-gray-900">Nowa wiadomość</h2>
+              <h2 className="text-[19px] font-semibold text-gray-900">Nowa wiadomość</h2>
               <button onClick={() => setOpen(false)} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
                 <X size={16} className="text-gray-500" />
               </button>
@@ -121,7 +121,7 @@ export function NewMessageModal({ patients }: Props) {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Szukaj pacjenta..."
-                        className="w-full pl-9 pr-3 h-9 text-sm rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300"
+                        className="w-full pl-9 pr-3 h-11 text-sm rounded-[14px] border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300"
                       />
                     </div>
                     {filtered.length > 0 && (
@@ -165,9 +165,9 @@ export function NewMessageModal({ patients }: Props) {
                     }}
                     placeholder="Napisz wiadomość..."
                     rows={4}
-                    className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300 resize-none"
+                    className="w-full px-3 py-2.5 text-sm rounded-[14px] border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300 resize-none"
                   />
-                  <p className="text-xs text-gray-400">Enter — wyślij · Shift+Enter — nowa linia</p>
+                  <p className="text-xs text-gray-400">Enter — wyślij, Shift+Enter — nowa linia</p>
                 </div>
               )}
 
@@ -175,14 +175,14 @@ export function NewMessageModal({ patients }: Props) {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="h-9 px-4 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+                  className="h-9 px-4 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
                 >
                   Anuluj
                 </button>
                 <button
                   type="submit"
                   disabled={!selected || !content.trim() || sending}
-                  className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-40 text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-40 text-white text-sm font-medium transition-colors"
                 >
                   <Send size={13} />
                   {sending ? "Wysyłanie..." : "Wyślij"}

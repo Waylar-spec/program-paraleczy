@@ -34,7 +34,7 @@ export default async function RaportPacjentaPage({
       <div className="print:hidden fixed top-4 right-4 flex items-center gap-2 z-50 bg-white/90 backdrop-blur rounded-xl p-1.5 border border-gray-200 shadow-sm">
         <a
           href={`/pacjenci/${id}`}
-          className="h-9 px-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors inline-flex items-center"
+          className="h-9 px-3 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors inline-flex items-center"
         >
           ← Profil
         </a>
@@ -54,13 +54,13 @@ export default async function RaportPacjentaPage({
               </option>
             ))}
           </select>
-          <button type="submit" className="h-9 px-3 rounded-lg border border-gray-200 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="submit" className="h-9 px-3 rounded-full border border-gray-300 text-sm text-gray-700 hover:bg-gray-50">
             Pokaż
           </button>
         </form>
         <a
           href={`/api/export/pacjent/${id}?typ=logi`}
-          className="h-9 px-3 rounded-lg border border-gray-200 text-sm text-gray-700 hover:bg-gray-50 inline-flex items-center"
+          className="h-9 px-3 rounded-full border border-gray-300 text-sm text-gray-700 hover:bg-gray-50 inline-flex items-center"
         >
           CSV
         </a>

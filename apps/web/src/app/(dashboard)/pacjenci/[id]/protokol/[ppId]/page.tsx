@@ -27,8 +27,8 @@ export default async function PatientProtocolProgressPage({
       </Link>
 
       <div>
-        <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">Protokół rehabilitacyjny</p>
-        <h1 className="text-2xl font-semibold text-gray-900 mt-0.5">{progress.customName || progress.protocolName}</h1>
+        <p className="text-xs font-medium text-gray-400">Protokół rehabilitacyjny</p>
+        <h1 className="text-[32px] font-semibold leading-[1.1] text-gray-900 mt-0.5">{progress.customName || progress.protocolName}</h1>
         {progress.customName && progress.customName !== progress.protocolName && (
           <p className="text-sm text-gray-500 mt-0.5">{progress.protocolName}</p>
         )}

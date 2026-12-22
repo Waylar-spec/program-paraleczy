@@ -20,8 +20,6 @@ export interface ExerciseFlagButtonProps {
   initialNote?: string | null
   /** Po zapisie — aktualny zestaw flag. */
   onChange?: (flags: ExerciseFlag[]) => void
-  /** "icon" — okrągły przycisk (np. w rogu odtwarzacza); "pill" — z napisem „Zgłoś”. */
-  appearance?: "icon" | "pill"
   /** z-index panelu; odtwarzacz treningu ma z-[60]. */
   zIndex?: number
   className?: string
@@ -35,7 +33,6 @@ export function ExerciseFlagButton({
   initialFlags = [],
   initialNote = null,
   onChange,
-  appearance = "icon",
   zIndex = 75,
   className = "",
 }: ExerciseFlagButtonProps) {
@@ -92,25 +89,22 @@ export function ExerciseFlagButton({
         type="button"
         onClick={openSheet}
         aria-label={flagged ? "Zmień zgłoszenie ćwiczenia" : "Zgłoś problem z ćwiczeniem"}
-        className={
-          appearance === "icon"
-            ? `relative w-11 h-11 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/15 text-white ${className}`
-            : `relative h-9 px-3.5 rounded-full inline-flex items-center gap-1.5 text-sm font-medium bg-white/10 hover:bg-white/15 text-white ${className}`
-        }
-        style={flagged ? { backgroundColor: "rgba(216,50,60,0.18)", color: FB.accent } : undefined}
+        className={`inline-flex h-11 items-center gap-2 rounded-full border px-5 text-[16px] font-medium transition-colors ${
+          flagged ? "border-red-200 bg-red-50 text-red-700" : "border-gray-300 text-gray-900 hover:bg-gray-50"
+        } ${className}`}
       >
-        <Flag size={appearance === "icon" ? 18 : 15} className={flagged ? "fill-current" : ""} />
-        {appearance === "pill" && <span>{flagged ? "Zgłoszone" : "Zgłoś"}</span>}
+        <Flag size={16} className={flagged ? "fill-current" : ""} aria-hidden />
+        {flagged ? "Zgłoszone" : "Zgłoś problem"}
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 flex items-end sm:items-center justify-center bg-black/70 sm:p-4"
+          className="fixed inset-0 flex items-end sm:items-center justify-center bg-gray-900/50 sm:p-4"
           style={{ zIndex }}
           onClick={(e) => e.target === e.currentTarget && !pending && setOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-t-[28px] sm:rounded-[28px] px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-white"
+            className="w-full max-w-md rounded-t-[28px] sm:rounded-[28px] px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-gray-900"
             style={{ backgroundColor: FB.card }}
             role="dialog"
             aria-modal
@@ -118,11 +112,11 @@ export function ExerciseFlagButton({
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 id="exercise-flag-title" className="text-lg font-semibold leading-tight">
+                <h3 id="exercise-flag-title" className="text-[22px] font-semibold leading-tight">
                   Co jest nie tak?
                 </h3>
                 {exerciseName && (
-                  <p className="text-[13px] mt-1 truncate" style={{ color: FB.text2 }}>
+                  <p className="text-[15px] mt-1.5 truncate" style={{ color: FB.text2 }}>
                     {exerciseName}
                   </p>
                 )}
@@ -130,7 +124,7 @@ export function ExerciseFlagButton({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="w-9 h-9 -mr-1 rounded-full flex items-center justify-center shrink-0 hover:bg-white/10"
+                className="w-9 h-9 -mr-1 rounded-full flex items-center justify-center shrink-0 hover:bg-gray-100"
                 aria-label="Zamknij"
               >
                 <X size={18} style={{ color: FB.text2 }} />
@@ -149,8 +143,8 @@ export function ExerciseFlagButton({
                     onClick={() => toggle(f.value)}
                     className="h-14 rounded-2xl text-[15px] font-medium transition-all active:scale-[0.97]"
                     style={{
-                      backgroundColor: active ? (danger ? FB.accent : "#FFFFFF") : FB.surface,
-                      color: active ? (danger ? "#FFFFFF" : "#111111") : "#FFFFFF",
+                      backgroundColor: active ? (danger ? FB.accent : FB.active) : FB.surface,
+                      color: active ? "#FFFFFF" : FB.ink,
                     }}
                   >
                     {f.label}
@@ -164,7 +158,7 @@ export function ExerciseFlagButton({
               onChange={(e) => setNote(e.target.value.slice(0, FLAG_NOTE_MAX))}
               placeholder="Notatka, np. gdzie boli (opcjonalnie)"
               aria-label="Notatka do zgłoszenia"
-              className="mt-3 w-full h-12 rounded-2xl px-4 text-[15px] text-white placeholder:text-white/30 outline-none focus:ring-2 focus:ring-white/20"
+              className="mt-3 w-full h-12 rounded-2xl px-4 text-[16px] text-gray-900 placeholder:text-gray-500 outline-none focus:ring-2 focus:ring-navy-500"
               style={{ backgroundColor: FB.surface }}
             />
 
@@ -172,7 +166,7 @@ export function ExerciseFlagButton({
               type="button"
               onClick={save}
               disabled={pending || (!draft.length && !saved.length)}
-              className="mt-5 w-full h-12 rounded-full bg-white text-[#111111] font-semibold text-[15px] disabled:opacity-35"
+              className="mt-5 w-full h-12 rounded-full bg-navy-500 hover:bg-navy-600 text-white font-semibold text-[16px] disabled:opacity-40"
             >
               {pending ? "Zapisywanie…" : draft.length || !saved.length ? "Zgłoś" : "Usuń zgłoszenie"}
             </button>

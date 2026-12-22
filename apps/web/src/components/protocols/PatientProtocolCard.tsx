@@ -3,7 +3,7 @@
 import { useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronRight, Clock, CheckCircle2, Circle, MoreVertical, Trash2, Pencil, Check, X, LineChart, AlertTriangle, MessageCircle, Undo2 } from "lucide-react"
+import { ChevronRight, Clock, CheckCircle2, Circle, MoreVertical, Trash2, Pencil, Check, X, AlertTriangle, MessageCircle, Undo2 } from "lucide-react"
 import { advancePhase, setPatientPhase, removePatientProtocol, updatePatientProtocol } from "@/lib/actions/protocols"
 import type { ProtocolProgressSummary, ReadinessLevel } from "@/lib/analytics/protocol-progress"
 import { toast } from "sonner"
@@ -150,9 +150,9 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
   }
 
   return (
-    <div className="rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
+    <div className="rounded-[20px] border border-gray-200">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-gray-50/50 rounded-t-lg">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4">
         <div className="min-w-0 flex-1">
           {editingName ? (
             <div className="flex items-center gap-1.5">
@@ -162,7 +162,7 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
                 onChange={(e) => setNameValue(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") handleSaveName(); if (e.key === "Escape") setEditingName(false) }}
                 placeholder={protocol.name}
-                className="flex-1 h-6 px-1.5 text-sm font-semibold border border-navy-300 rounded focus:outline-none focus:ring-1 focus:ring-navy-400 min-w-0"
+                className="flex-1 h-6 px-1.5 text-sm font-semibold border border-navy-300 rounded focus:outline-none focus:ring-2 focus:ring-navy-300 min-w-0"
               />
               <button onClick={handleSaveName} disabled={savingName} className="w-5 h-5 flex items-center justify-center rounded bg-navy-500 text-white disabled:opacity-50">
                 <Check size={10} />
@@ -172,7 +172,7 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
               </button>
             </div>
           ) : (
-            <p className="text-sm font-semibold text-gray-900 truncate">{displayCustomName || protocol.name}</p>
+            <p className="text-[17px] font-semibold text-gray-900">{displayCustomName || protocol.name}</p>
           )}
           <div className="flex items-center gap-2 mt-0.5">
             {protocol.body_part && (
@@ -194,10 +194,10 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
             <button
               onClick={handleAdvance}
               disabled={loading}
-              className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-lg text-xs font-medium transition-colors disabled:opacity-50 ${
+              className={`inline-flex items-center gap-1 h-8 px-3.5 rounded-full text-sm font-medium transition-colors disabled:opacity-50 ${
                 confirmAdvance
                   ? "bg-navy-500 text-white"
-                  : "border border-gray-200 text-gray-600 hover:bg-white hover:border-navy-200 hover:text-navy-600"
+                  : "border border-gray-300 text-gray-600 hover:bg-gray-50 hover:border-navy-200 hover:text-navy-600"
               }`}
             >
               {loading ? "..." : confirmAdvance ? "Potwierdź" : isLastPhase ? "Zakończ" : "Następna faza"}
@@ -221,7 +221,7 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setMenuOpen((o) => !o)}
-              className="w-7 h-7 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-white hover:border-gray-300 transition-colors text-gray-400 hover:text-gray-600"
+              className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 hover:bg-white hover:border-gray-300 transition-colors text-gray-400 hover:text-gray-600"
             >
               <MoreVertical size={14} />
             </button>
@@ -233,7 +233,7 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
                   {/* Phase list */}
                   {phases.length > 0 && (
                     <>
-                      <p className="px-3 pt-1.5 pb-1 text-[10px] font-semibold text-gray-400 uppercase tracking-wide">
+                      <p className="px-3 pt-1.5 pb-1 text-xs font-semibold text-gray-400">
                         Zmień fazę
                       </p>
                       {phases.map((phase, i) => {
@@ -249,11 +249,11 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
                                 : "text-gray-700 hover:bg-gray-50"
                             }`}
                           >
-                            <span className="w-4 h-4 rounded-full border border-gray-200 flex items-center justify-center text-[9px] font-bold text-gray-500 shrink-0">
+                            <span className="w-4 h-4 rounded-full border border-gray-200 flex items-center justify-center text-xs font-bold text-gray-500 shrink-0">
                               {i + 1}
                             </span>
                             <span className="truncate">{phase.name}</span>
-                            {isCurrent && <span className="ml-auto text-[9px] text-navy-400">aktywna</span>}
+                            {isCurrent && <span className="ml-auto text-xs text-navy-400">aktywna</span>}
                           </button>
                         )
                       })}
@@ -284,28 +284,28 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
 
       {/* Prośba pacjenta o łatwiejszy etap */}
       {easierRequest && !isCompleted && (
-        <div className="mx-3 mt-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
+        <div className="mx-5 mt-3 rounded-[14px] border border-amber-200 bg-amber-50 px-3 py-2.5">
           <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-800">
             <AlertTriangle size={13} />
             Pacjent prosi o łatwiejszy etap
             <span className="font-normal text-amber-700">
-              · {new Date(easierRequest.createdAt).toLocaleString("pl-PL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+              {new Date(easierRequest.createdAt).toLocaleString("pl-PL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
             </span>
           </p>
           <p className="text-xs text-amber-900 mt-1">
             {easierRequest.reason}
             {easierRequest.pain !== null && (
-              <span className={easierRequest.pain >= 7 ? "font-semibold text-red-700" : ""}> · ból {easierRequest.pain}/10</span>
+              <span className={easierRequest.pain >= 7 ? "font-semibold text-red-700" : ""}>, ból {easierRequest.pain}/10</span>
             )}
           </p>
-          {easierRequest.comment && <p className="text-xs text-amber-900/80 mt-0.5 italic">„{easierRequest.comment}”</p>}
+          {easierRequest.comment && <p className="text-xs text-amber-900/80 mt-0.5 ">„{easierRequest.comment}”</p>}
           <div className="flex flex-wrap gap-2 mt-2">
             {currentPhaseIndex > 0 && (
               <button
                 type="button"
                 onClick={() => handleTimelineClick(phases[currentPhaseIndex - 1].id, phases[currentPhaseIndex - 1].name)}
                 disabled={loading}
-                className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-lg text-xs font-medium disabled:opacity-50 ${
+                className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-xs font-medium disabled:opacity-50 ${
                   confirmPhaseId === phases[currentPhaseIndex - 1].id ? "bg-amber-600 text-white" : "bg-white border border-amber-300 text-amber-800 hover:bg-amber-100"
                 }`}
               >
@@ -316,7 +316,7 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
             <Link
               href={`/komunikacja/${patientId}`}
               prefetch={false}
-              className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-white border border-amber-300 text-xs font-medium text-amber-800 hover:bg-amber-100"
+              className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-white border border-amber-300 text-xs font-medium text-amber-800 hover:bg-amber-100"
             >
               <MessageCircle size={12} />
               {currentPhaseIndex > 0 ? "Zostaw, odpiszę" : "Odpisz i zmniejsz dawki"}
@@ -327,9 +327,9 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
 
       {/* Postęp bieżącej fazy */}
       {pp.progress && !isCompleted && pp.progress.phaseDay !== null && (
-        <div className="px-3 pt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+        <div className="px-5 pt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-700">
           <span>
-            Faza {pp.progress.currentIndex + 1}/{pp.progress.totalPhases} · dzień {pp.progress.phaseDay} z {(pp.progress.phaseWeeks ?? 0) * 7}
+            Faza {pp.progress.currentIndex + 1}/{pp.progress.totalPhases}, dzień {pp.progress.phaseDay} z {(pp.progress.phaseWeeks ?? 0) * 7}
             {pp.progress.overdueDays > 0 && <span className="text-amber-600"> (+{pp.progress.overdueDays})</span>}
           </span>
           <span>
@@ -349,7 +349,7 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
 
       {/* Phase timeline */}
       {phases.length > 0 && (
-        <div className="px-3 py-2.5 flex items-center gap-1.5 overflow-x-auto rounded-b-lg">
+        <div className="px-4 py-3 flex items-center gap-1.5 overflow-x-auto">
           {phases.map((phase, i) => {
             const isDone = (currentPhaseIndex > i && !isCompleted) || isCompleted
             const isCurrent = phase.id === currentPhase?.id && !isCompleted
@@ -388,13 +388,12 @@ export function PatientProtocolCard({ patientProtocol: pp, patientId, easierRequ
         </div>
       )}
 
-      <div className="px-3 pb-2.5 pt-0.5">
+      <div className="px-5 pb-4 pt-0.5">
         <Link
           href={`/pacjenci/${patientId}/protokol/${pp.id}`}
           prefetch={false}
-          className="inline-flex items-center gap-1 text-xs font-medium text-navy-600 hover:text-navy-700"
+          className="inline-flex items-center gap-1 text-sm font-medium text-navy-600 hover:text-navy-700"
         >
-          <LineChart size={12} />
           Postęp, kryteria przejścia i notatki
           <ChevronRight size={12} />
         </Link>

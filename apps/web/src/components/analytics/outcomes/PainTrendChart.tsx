@@ -15,11 +15,11 @@ import {
 import type { DailyPain, OutcomeMarker, PainSpike, PainWindow } from "@/lib/analytics/outcomes"
 
 /** Kolory sprawdzone walidatorem palety (CVD ΔE ≥ 19, kontrast ≥ 3:1 na białym). */
-const PAIN_COLOR = "#5488ee"
-const VAS_COLOR = "#fb923c"
-const SPIKE_COLOR = "#f87171"
-const MARKER_COLOR = "#9CA3AF"
-const WINDOW_COLOR = "#949ab2"
+const PAIN_COLOR = "#2D6AE0"
+const VAS_COLOR = "#C2570C"
+const SPIKE_COLOR = "#DC2626"
+const MARKER_COLOR = "#6C6F81"
+const WINDOW_COLOR = "#6C6F81"
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const toT = (day: string) => Date.parse(`${day}T12:00:00Z`)
@@ -157,14 +157,14 @@ export function PainTrendChart({ days, vas, markers, spikes, baseline, current }
 
       <ResponsiveContainer width="100%" height={240}>
         <ComposedChart data={rows} margin={{ top: 18, right: 12, left: -6, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#252a40" />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E1E2E8" />
           <XAxis
             dataKey="t"
             type="number"
             scale="time"
             domain={domain}
             tickFormatter={fmtTick}
-            tick={{ fontSize: 11, fill: "#9CA3AF" }}
+            tick={{ fontSize: 11, fill: "#6C6F81" }}
             axisLine={false}
             tickLine={false}
             minTickGap={24}
@@ -172,12 +172,12 @@ export function PainTrendChart({ days, vas, markers, spikes, baseline, current }
           <YAxis
             domain={[0, 10]}
             ticks={[0, 2, 4, 6, 8, 10]}
-            tick={{ fontSize: 11, fill: "#9CA3AF" }}
+            tick={{ fontSize: 11, fill: "#6C6F81" }}
             axisLine={false}
             tickLine={false}
             width={34}
           />
-          <Tooltip content={<PainTooltip />} cursor={{ stroke: "#424862", strokeWidth: 1 }} />
+          <Tooltip content={<PainTooltip />} cursor={{ stroke: "#B3B6C3", strokeWidth: 1 }} />
 
           {markerGroups.map((g) => (
             <ReferenceLine
@@ -185,7 +185,7 @@ export function PainTrendChart({ days, vas, markers, spikes, baseline, current }
               x={toT(g.date)}
               stroke={MARKER_COLOR}
               strokeDasharray="2 3"
-              label={{ value: g.numbers.join(","), position: "top", fontSize: 10, fill: "#949ab2" }}
+              label={{ value: g.numbers.join(","), position: "top", fontSize: 10, fill: "#6C6F81" }}
             />
           ))}
 
@@ -203,15 +203,15 @@ export function PainTrendChart({ days, vas, markers, spikes, baseline, current }
             stroke={PAIN_COLOR}
             strokeWidth={2}
             connectNulls
-            dot={{ r: 3.5, fill: PAIN_COLOR, stroke: "#171a2b", strokeWidth: 1.5 }}
-            activeDot={{ r: 5, stroke: "#171a2b", strokeWidth: 2 }}
+            dot={{ r: 3.5, fill: PAIN_COLOR, stroke: "#FFFFFF", strokeWidth: 1.5 }}
+            activeDot={{ r: 5, stroke: "#FFFFFF", strokeWidth: 2 }}
             isAnimationActive={false}
           />
           <Line
             dataKey="max"
             name="Maks. dnia"
             stroke="none"
-            dot={{ r: 3, fill: "#171a2b", stroke: PAIN_COLOR, strokeWidth: 1.5 }}
+            dot={{ r: 3, fill: "#FFFFFF", stroke: PAIN_COLOR, strokeWidth: 1.5 }}
             activeDot={false}
             isAnimationActive={false}
           />
@@ -235,7 +235,7 @@ export function PainTrendChart({ days, vas, markers, spikes, baseline, current }
               y={s.value}
               r={5}
               fill={SPIKE_COLOR}
-              stroke="#171a2b"
+              stroke="#FFFFFF"
               strokeWidth={2}
             />
           ))}
@@ -246,7 +246,7 @@ export function PainTrendChart({ days, vas, markers, spikes, baseline, current }
         <ol className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
           {visibleMarkers.map((m, i) => (
             <li key={`${m.date}-${i}`} className="inline-flex items-center gap-1.5">
-              <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-gray-100 text-[10px] font-medium text-gray-600">
+              <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-gray-100 text-xs font-medium text-gray-600">
                 {i + 1}
               </span>
               <span>
@@ -298,7 +298,7 @@ function Diamond(props: { cx?: number; cy?: number; value?: number | null }) {
   const { cx, cy, value } = props
   if (cx === undefined || cy === undefined || value === null || value === undefined) return <g />
   return (
-    <path d={`M${cx},${cy - 5} L${cx + 5},${cy} L${cx},${cy + 5} L${cx - 5},${cy} Z`} fill={VAS_COLOR} stroke="#171a2b" strokeWidth={1.5} />
+    <path d={`M${cx},${cy - 5} L${cx + 5},${cy} L${cx},${cy + 5} L${cx - 5},${cy} Z`} fill={VAS_COLOR} stroke="#FFFFFF" strokeWidth={1.5} />
   )
 }
 

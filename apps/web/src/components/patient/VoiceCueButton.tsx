@@ -64,9 +64,9 @@ export function VoiceCueButton({ url }: { url: string }) {
   return (
     <button
       onClick={toggle}
-      className="w-full h-11 rounded-xl bg-navy-50 text-navy-700 font-medium text-sm flex items-center justify-center gap-2 hover:bg-navy-100 transition-colors"
+      className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-gray-300 text-[16px] font-semibold text-gray-900 hover:bg-gray-50 transition-colors"
     >
-      {playing ? <><Pause size={15} /> Zatrzymaj instrukcję</> : <><Volume2 size={15} /> Posłuchaj instrukcji</>}
+      {playing ? <><Pause size={18} /> Zatrzymaj instrukcję</> : <><Volume2 size={18} /> Posłuchaj instrukcji</>}
     </button>
   )
 }

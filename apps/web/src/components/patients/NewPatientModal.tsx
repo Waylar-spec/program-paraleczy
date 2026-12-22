@@ -73,7 +73,7 @@ export function NewPatientModal() {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors">
+      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors">
         <Plus size={16} />
         Nowy pacjent
       </DialogTrigger>
@@ -164,14 +164,14 @@ export function NewPatientModal() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center h-9 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
             >
               Anuluj
             </button>
             <button
               type="submit"
               disabled={loading || !form.firstName || !form.lastName}
-              className="inline-flex items-center h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+              className="inline-flex items-center h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
             >
               {loading ? "Dodawanie..." : "Dodaj pacjenta"}
             </button>

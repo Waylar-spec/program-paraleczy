@@ -18,7 +18,7 @@ export default async function DrukujSzablonPage({ params }: { params: Promise<{ 
       <div className="print:hidden fixed top-4 right-4 flex gap-2 z-50">
         <a
           href={`/biblioteka/szablony/${id}`}
-          className="h-9 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors inline-flex items-center"
+          className="h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors inline-flex items-center"
         >
           ← Wróć
         </a>

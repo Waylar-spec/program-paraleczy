@@ -69,7 +69,7 @@ export function EditProtocolModal({ protocol }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="h-8 w-8 rounded-lg border border-gray-200 text-gray-400 hover:bg-gray-50 hover:text-gray-600 transition-colors flex items-center justify-center" title="Edytuj protokół">
+      <DialogTrigger className="h-8 w-8 rounded-full border border-gray-300 text-gray-400 hover:bg-gray-50 hover:text-gray-600 transition-colors flex items-center justify-center" title="Edytuj protokół">
         <Pencil size={13} />
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
@@ -103,7 +103,7 @@ export function EditProtocolModal({ protocol }: Props) {
               <select
                 value={form.bodyPart}
                 onChange={(e) => update("bodyPart", e.target.value)}
-                className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50"
+                className="flex h-11 w-full rounded-[14px] border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50"
               >
                 <option value="">— wybierz —</option>
                 {BODY_PARTS.map((bp) => (
@@ -137,14 +137,14 @@ export function EditProtocolModal({ protocol }: Props) {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="h-9 px-4 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+              className="h-9 px-4 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
             >
               Anuluj
             </button>
             <button
               type="submit"
               disabled={loading || !form.name.trim()}
-              className="h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+              className="h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
             >
               {loading ? "Zapisywanie..." : "Zapisz"}
             </button>

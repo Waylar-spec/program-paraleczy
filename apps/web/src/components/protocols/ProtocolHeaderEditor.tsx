@@ -79,7 +79,7 @@ export function ProtocolHeaderEditor({
     return (
       <div className="flex items-start gap-3">
         <div className="flex-1">
-          <h1 className="text-2xl font-semibold text-gray-900">{name}</h1>
+          <h1 className="text-[32px] font-semibold leading-[1.1] text-gray-900">{name}</h1>
           <div className="flex items-center gap-3 mt-1 flex-wrap">
             {indication && (
               <p className="text-sm text-gray-500">{indication}</p>
@@ -99,7 +99,7 @@ export function ProtocolHeaderEditor({
         </div>
         <button
           onClick={() => setEditing(true)}
-          className="flex items-center gap-1.5 h-8 px-3 rounded-lg border border-gray-200 text-xs text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors shrink-0 mt-1"
+          className="flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 text-xs text-gray-500 hover:bg-gray-50 hover:text-gray-700 transition-colors shrink-0 mt-1"
         >
           <Pencil size={12} />
           Edytuj
@@ -142,7 +142,7 @@ export function ProtocolHeaderEditor({
           <select
             value={form.bodyPart}
             onChange={(e) => update("bodyPart", e.target.value)}
-            className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50"
+            className="flex h-11 w-full rounded-[14px] border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50"
           >
             <option value="">— wybierz —</option>
             {BODY_PARTS.map((bp) => (
@@ -176,7 +176,7 @@ export function ProtocolHeaderEditor({
         <button
           type="button"
           onClick={handleCancel}
-          className="h-8 px-4 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+          className="h-8 px-4 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
         >
           Anuluj
         </button>
@@ -184,7 +184,7 @@ export function ProtocolHeaderEditor({
           type="button"
           onClick={handleSave}
           disabled={loading || !form.name.trim()}
-          className="inline-flex items-center gap-1.5 h-8 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+          className="inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
         >
           <Check size={13} />
           {loading ? "Zapisywanie..." : "Zapisz"}

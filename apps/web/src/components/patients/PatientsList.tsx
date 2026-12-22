@@ -258,7 +258,7 @@ export function PatientsList({
           value={localSearch}
           onChange={(e) => handleSearchChange(e.target.value)}
           placeholder="Szukaj pacjentów..."
-          className="w-full h-9 pl-9 pr-8 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+          className="w-full h-11 pl-9 pr-8 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
         />
         {localSearch && (
           <button
@@ -299,7 +299,7 @@ export function PatientsList({
               <button
                 onClick={() => runBulk("archive")}
                 disabled={bulkBusy}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-50"
               >
                 <Archive size={13} />
                 Archiwizuj
@@ -309,7 +309,7 @@ export function PatientsList({
               <button
                 onClick={() => runBulk("unarchive")}
                 disabled={bulkBusy}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-50"
               >
                 <RotateCcw size={13} />
                 Przywróć
@@ -319,10 +319,10 @@ export function PatientsList({
               <button
                 onClick={() => runBulk("delete")}
                 disabled={bulkBusy}
-                className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-sm font-medium disabled:opacity-50 ${
+                className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-sm font-medium disabled:opacity-50 ${
                   confirmBulkDelete
                     ? "bg-red-500 hover:bg-red-600 text-white"
-                    : "border border-gray-200 bg-white text-red-600 hover:bg-red-50"
+                    : "border border-gray-300 bg-white text-red-600 hover:bg-red-50"
                 }`}
               >
                 <Trash2 size={13} />
@@ -336,13 +336,13 @@ export function PatientsList({
       )}
 
       <div
-        className={`bg-white rounded-xl border border-gray-200 overflow-hidden transition-opacity duration-150 ${
+        className={`bg-white rounded-[20px] border border-gray-200 overflow-hidden transition-opacity duration-150 ${
           isPending ? "opacity-60" : "opacity-100"
         }`}
       >
         {/* Table header */}
         <div
-          className={`grid gap-x-3 sm:gap-4 px-4 sm:px-5 py-3 border-b border-gray-100 text-xs font-medium text-gray-500 uppercase tracking-wide ${
+          className={`grid gap-x-3 sm:gap-4 px-4 sm:px-5 py-3 border-b border-gray-100 text-xs font-medium text-gray-500 ${
             isArchived ? "grid-cols-[28px_1fr_auto] sm:grid-cols-[40px_1fr_120px_auto]" : "grid-cols-[28px_1fr] sm:grid-cols-[40px_1fr_120px_1fr]"
           }`}
         >
@@ -429,14 +429,14 @@ export function PatientsList({
                         <button
                           onClick={() => setConfirmDeleteId(null)}
                           disabled={isLoading}
-                          className="h-7 px-2 rounded-lg bg-white border border-gray-200 text-xs text-gray-600 hover:bg-gray-50"
+                          className="h-7 px-2 rounded-full bg-white border border-gray-300 text-xs text-gray-600 hover:bg-gray-50"
                         >
                           Anuluj
                         </button>
                         <button
                           onClick={() => handleDelete(patient.id)}
                           disabled={isLoading}
-                          className="h-7 px-2.5 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-medium disabled:opacity-50"
+                          className="h-7 px-2.5 rounded-full bg-red-500 hover:bg-red-600 text-white text-xs font-medium disabled:opacity-50"
                         >
                           {isLoading ? "..." : "Usuń bezpowrotnie"}
                         </button>
@@ -507,14 +507,14 @@ export function PatientsList({
       {listTotalPages > 1 && (
         <div className="flex items-center justify-between">
           <p className="text-xs text-gray-500">
-            Strona {listPage + 1} z {listTotalPages} · {listCount} pacjentów łącznie
+            Strona {listPage + 1} z {listTotalPages}, {listCount} pacjentów łącznie
           </p>
           <div className="flex items-center gap-1.5">
             {listPage > 0 ? (
               <button
                 onClick={() => goToPage(listPage - 1)}
                 disabled={isPending}
-                className="h-8 w-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                className="h-8 w-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
               >
                 <ChevronLeft size={15} />
               </button>
@@ -527,7 +527,7 @@ export function PatientsList({
               <button
                 onClick={() => goToPage(listPage + 1)}
                 disabled={isPending}
-                className="h-8 w-8 rounded-lg border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                className="h-8 w-8 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition-colors disabled:opacity-50"
               >
                 <ChevronRight size={15} />
               </button>

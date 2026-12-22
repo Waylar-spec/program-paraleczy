@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { ClipboardList, X } from "lucide-react"
+import { X } from "lucide-react"
 
 type PendingSurvey = {
   id: string
@@ -47,46 +47,27 @@ export function SurveyPopup({ pending, kod }: Props) {
   if (!visible || !current) return null
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="bg-white w-full sm:max-w-sm sm:rounded-2xl rounded-t-2xl shadow-xl overflow-hidden">
-        {/* Header */}
-        <div className="bg-navy-50 px-5 pt-5 pb-4 flex items-start gap-3">
-          <div className="w-11 h-11 rounded-xl bg-navy-500 flex items-center justify-center shrink-0">
-            <ClipboardList size={22} className="text-white" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="font-semibold text-gray-900 text-sm">Kwestionariusz do wypełnienia</p>
-            <p className="text-xs text-gray-500 mt-0.5">{current.programName}</p>
-          </div>
-          <button onClick={dismiss} className="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors">
-            <X size={16} />
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-gray-900/50 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="survey-popup-title">
+      <div className="w-full rounded-t-[28px] bg-white px-6 pb-7 pt-6 sm:max-w-md sm:rounded-[28px]">
+        <div className="flex items-start gap-3">
+          <h2 id="survey-popup-title" className="min-w-0 flex-1 text-[24px] font-semibold leading-[1.15] text-gray-900">{current.surveyName}</h2>
+          <button type="button" onClick={dismiss} aria-label="Zamknij" className="-mr-1.5 -mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100">
+            <X size={20} />
           </button>
         </div>
-
-        {/* Body */}
-        <div className="px-5 py-4">
-          <p className="text-base font-semibold text-gray-900 mb-1">{current.surveyName}</p>
-          <p className="text-sm text-gray-500">
-            Fizjoterapeuta poprosił Cię o wypełnienie tego kwestionariusza. Zajmie to tylko chwilę.
-          </p>
-        </div>
-
-        {/* Actions */}
-        <div className="px-5 pb-6 flex gap-3">
-          <button
-            onClick={dismiss}
-            className="flex-1 h-11 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
-          >
-            Przypomnij później
-          </button>
-          <Link
-            href={`/p/${kod}/kwestionariusze/${current.id}`}
-            prefetch={false}
-            className="flex-1 h-11 rounded-xl bg-navy-500 hover:bg-navy-600 text-white text-sm font-semibold flex items-center justify-center transition-colors"
-          >
-            Wypełnij teraz
-          </Link>
-        </div>
+        <p className="mt-2 text-[16px] leading-[24px] text-gray-600">
+          Fizjoterapeuta prosi o wypełnienie tego kwestionariusza. Dotyczy programu {current.programName}.
+        </p>
+        <Link
+          href={`/p/${kod}/kwestionariusze/${current.id}`}
+          prefetch={false}
+          className="mt-6 flex h-14 items-center justify-center rounded-full bg-navy-500 text-[17px] font-semibold text-white transition-colors hover:bg-navy-600"
+        >
+          Wypełnij teraz
+        </Link>
+        <button type="button" onClick={dismiss} className="mt-1.5 h-12 w-full rounded-full text-[16px] font-medium text-gray-700 hover:bg-gray-50">
+          Przypomnij później
+        </button>
       </div>
     </div>
   )

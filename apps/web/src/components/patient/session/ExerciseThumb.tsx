@@ -8,25 +8,21 @@ import { specialKind, type ExerciseData } from "./model"
 
 const isMp4 = (url: string) => /\.(mp4|webm)(\?|#|$)/i.test(url)
 
-const BREATHING_GLOW: Record<string, string> = {
-  emerald: "#10b981",
-  navy: "#2d6ae0",
-  purple: "#8b5cf6",
-  amber: "#f59e0b",
-}
-
-/** Still (or silent first frame) of an exercise, dark placeholder otherwise.
+/** Still (or silent first frame) of an exercise, light placeholder otherwise.
  * Priority: Vimeo thumb > thumbnail > animated gif > mp4 loop > direct mp4.
  * Breathing gets the Para Leczy mark; cardio, advice and text-only exercises
- * without a picture get a tinted icon tile. */
+ * without a picture get an icon tile. */
 export function ExerciseThumb({
   ex,
   iconSize = 18,
   className = "w-full h-full object-cover",
+  eager = false,
 }: {
   ex: ExerciseData | null
   iconSize?: number
   className?: string
+  /** Duże zdjęcie u góry ekranu: ładuj od razu. */
+  eager?: boolean
 }) {
   const [failed, setFailed] = useState<Set<string>>(new Set())
   const fail = (src: string) => setFailed((prev) => new Set([...prev, src]))
@@ -41,7 +37,7 @@ export function ExerciseThumb({
 
   if (vimeoThumb) return <img src={vimeoThumb} alt="" className={className} />
   if (ex?.thumbnail_url && !failed.has(ex.thumbnail_url)) {
-    return <img src={ex.thumbnail_url} alt="" loading="lazy" className={className} onError={() => fail(ex.thumbnail_url!)} />
+    return <img src={ex.thumbnail_url} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} className={className} onError={() => fail(ex.thumbnail_url!)} />
   }
   if (gif && !isMp4(gif) && !failed.has(gif)) {
     return <img src={gif} alt="" loading="lazy" className={className} onError={() => fail(gif)} />
@@ -55,26 +51,25 @@ export function ExerciseThumb({
   const textOnly = !ex?.thumbnail_url && !ex?.video_url && !gif
   const Icon = textOnly ? ListChecks : Dumbbell
   return (
-    <div className="w-full h-full flex items-center justify-center bg-[#222639]">
-      <Icon size={iconSize} className="text-[#6a6a6a]" />
+    <div className="w-full h-full flex items-center justify-center bg-gray-100">
+      <Icon size={iconSize} className="text-gray-500" />
     </div>
   )
 }
 
 function SpecialTile({ ex, iconSize }: { ex: ExerciseData | null; iconSize: number }) {
   const kind = specialKind(ex)
-  const glow = kind === "breathing"
-    ? BREATHING_GLOW[ex?.breathing_config?.color ?? "emerald"] ?? BREATHING_GLOW.emerald
-    : kind === "running" ? "#10b981" : kind === "advice" ? "#8b5cf6" : "#0ea5e9"
+  if (kind === "breathing") {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-navy-50">
+        <img src="/logo.png" alt="" className="h-[68%] w-auto" />
+      </div>
+    )
+  }
   const Icon = kind === "running" ? Footprints : kind === "advice" ? Lightbulb : Activity
   return (
-    <div
-      className="w-full h-full flex items-center justify-center"
-      style={{ background: `radial-gradient(circle at 50% 55%, ${glow}55, ${glow}14 70%), #171a2b` }}
-    >
-      {kind === "breathing"
-        ? <img src="/logo-white.png" alt="" className="h-[72%] w-auto" />
-        : <Icon size={iconSize} style={{ color: glow }} />}
+    <div className="flex h-full w-full items-center justify-center bg-navy-50">
+      <Icon size={iconSize} className="text-navy-600" />
     </div>
   )
 }

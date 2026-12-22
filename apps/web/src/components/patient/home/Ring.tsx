@@ -1,12 +1,12 @@
 import { HOME } from "./format"
 
-/** Pierścień postępu jak RingProgress w Fizjofy — SVG, bez JS po stronie klienta. */
+/** Pierścień postępu — SVG, bez JS po stronie klienta. */
 export function Ring({
   size = 44,
   stroke = 4,
   progress,
   color = HOME.accent,
-  track = "rgba(255,255,255,0.13)",
+  track = HOME.line,
   children,
   label,
 }: {

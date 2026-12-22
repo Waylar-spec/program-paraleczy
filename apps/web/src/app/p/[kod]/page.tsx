@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { ChevronRight, ClipboardList } from "lucide-react"
 import { getPatientByCode, getPatientPrograms, getPatientProtocolsForPortal } from "@/lib/actions/patient-portal"
 import { getPatientSurveysForPortal } from "@/lib/actions/surveys"
 import { SurveyPopup } from "@/components/patient/SurveyPopup"
@@ -17,15 +16,15 @@ import {
   type PlannedProgram,
 } from "@/lib/analytics/patient-progress"
 import { getProgressLogs } from "@/components/patient/home/get-progress-logs"
-import { HomeHeader } from "@/components/patient/home/HomeHeader"
 import { TodayCard, type TodayProgram } from "@/components/patient/home/TodayCard"
 import { MaterialsCard } from "@/components/patient/home/MaterialsCard"
 import { METHOD, materialsOf } from "@/components/patient/home/materials"
+import { MonthCalendar, StatsLine } from "@/components/patient/home/ProgressSection"
 import { WeekCard } from "@/components/patient/home/WeekCard"
-import { StreakCard } from "@/components/patient/home/StreakCard"
 import { PainCard } from "@/components/patient/home/PainCard"
-import { StatsStrip } from "@/components/patient/home/StatsStrip"
-import { HOME, greeting, localHour, longDayLabel } from "@/components/patient/home/format"
+import { photoExercise } from "@/components/patient/home/photo"
+import { estimateMinutes, exOf, type ExerciseItem } from "@/components/patient/session/model"
+import { greeting, localHour, longDayLabel, nameWithoutPhase } from "@/components/patient/home/format"
 
 type PortalPhase = { name: string; template_id: string | null }
 
@@ -44,12 +43,11 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
   const now = new Date()
   const today = toDayKey(now)
 
-  // Program podpięty pod fazę protokołu → podpis „Protokół · Faza" na liście „Dziś"
+  // Program podpięty pod fazę protokołu → nazwa fazy pod nagłówkiem
   const phaseByTemplate = new Map<string, string>()
   for (const pp of patientProtocols) {
-    const protoName = pp.custom_name || (pp.protocol as { name?: string } | null)?.name || ""
     for (const ph of pp.phases as PortalPhase[]) {
-      if (ph.template_id) phaseByTemplate.set(ph.template_id, [protoName, ph.name].filter(Boolean).join(" · "))
+      if (ph.template_id) phaseByTemplate.set(ph.template_id, ph.name)
     }
   }
 
@@ -68,19 +66,22 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
   }
 
   const todayPrograms: TodayProgram[] = active.map((p) => {
-    const items = [...(p.patient_program_items ?? [])].sort((a, b) => a.order - b.order)
+    const items = [...(p.patient_program_items ?? [])].sort((a, b) => a.order - b.order) as ExerciseItem[]
     const doneIds = doneTodayByProgram.get(p.id) ?? new Set<string>()
+    const phase = (p.template_id && phaseByTemplate.get(p.template_id)) || null
     return {
       id: p.id,
-      name: p.name,
-      subtitle: (p.template_id && phaseByTemplate.get(p.template_id)) || null,
-      total: items.length,
-      doneToday: items.filter((i) => doneIds.has(i.id)).length,
-      thumbnails: items
-        .map((i) => (Array.isArray(i.exercises) ? i.exercises[0] : i.exercises))
-        .filter((e): e is NonNullable<typeof e> => !!e?.thumbnail_url)
-        .slice(0, 6)
-        .map((e) => ({ url: e.thumbnail_url as string, name: e.name as string })),
+      // Programy faz nazywają się „Protokół · Faza”, a fazę pokazujemy osobno pod spodem.
+      name: nameWithoutPhase(p.name, phase),
+      phase,
+      // Opisy są długie, a lista ich nie pokazuje — nie wysyłamy ich do przeglądarki.
+      items: items.map((i) => {
+        const ex = exOf(i)
+        return { ...i, notes: null, exercises: ex && { ...ex, description: null } }
+      }),
+      doneIds: items.filter((i) => doneIds.has(i.id)).map((i) => i.id),
+      minutes: estimateMinutes(items),
+      photo: photoExercise(items.map(exOf)),
     }
   })
 
@@ -111,86 +112,54 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
     }))
 
   const hasPlan = active.length > 0 || patientProtocols.length > 0
-  const surveysCard = allSurveys.length > 0 && (
-    <SurveysCard kod={kod} pending={pendingSurveys.length} />
-  )
+  const surveys = allSurveys.length > 0 && <SurveysRow kod={kod} pending={pendingSurveys.length} />
+  const day = longDayLabel(today)
+  const hello = `${greeting(localHour(now))}, ${capitalize(patient.first_name)}. ${day[0].toLocaleUpperCase("pl-PL")}${day.slice(1)}.`
 
   return (
-    // Ciemne tło całego widoku daje PatientShell w layoucie; tu na wypadek renderu poza nim
-    <div className="min-h-screen" style={{ background: HOME.bg }}>
-      <div className="mx-auto max-w-2xl space-y-4 px-4 pb-8 pt-5 lg:max-w-6xl lg:px-8 lg:pt-8">
-        <SurveyPopup pending={pendingSurveys} kod={kod} />
+    <div className="mx-auto max-w-2xl px-5 pb-12 lg:max-w-6xl lg:px-10 lg:pt-10">
+      <SurveyPopup pending={pendingSurveys} kod={kod} />
 
-        <HomeHeader
-          greeting={greeting(localHour(now))}
-          firstName={capitalize(patient.first_name)}
-          dateLabel={longDayLabel(today)}
-          streak={streak.current}
-          activeToday={streak.activeToday}
-        />
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-16">
+        {/* Co robić */}
+        <div className="min-w-0">
+          <TodayCard kod={kod} programs={todayPrograms} hello={hello} />
 
-        {hasPlan && (
-          <StatsStrip
-            streak={streak}
-            adherence={adherence}
-            trend={trend}
-            doneToday={todayPrograms.reduce((s, p) => s + Math.min(p.doneToday, p.total), 0)}
-            totalToday={todayPrograms.reduce((s, p) => s + p.total, 0)}
-          />
-        )}
+          {/* Ankiety do wypełnienia są pilne → zaraz pod planem dnia */}
+          {pendingSurveys.length > 0 && <div className="mt-8">{surveys}</div>}
 
-        <div className="space-y-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-6 lg:space-y-0">
-          {/* Lewa kolumna: co robić */}
-          <div className="min-w-0 space-y-4">
-            <div className="pt-3 lg:pt-0">
-              <TodayCard kod={kod} programs={todayPrograms} />
-            </div>
+          <Section title="Do poczytania">
+            <MaterialsCard materials={[...materialsOf(active), METHOD]} />
+          </Section>
 
-            {/* Ankiety do wypełnienia są pilne → zaraz pod planem dnia */}
-            {pendingSurveys.length > 0 && surveysCard}
+          {patientProtocols.length > 0 && (
+            <Section title="Twoja droga rehabilitacji">
+              <ProtocolSummary protocols={patientProtocols} kod={kod} />
+            </Section>
+          )}
 
-            <section className="pt-4 lg:pt-2">
-              <SectionTitle>Do poczytania</SectionTitle>
-              <MaterialsCard materials={[...materialsOf(active), METHOD]} />
-            </section>
-
-            {patientProtocols.length > 0 && (
-              <section className="pt-4 lg:pt-2">
-                <SectionTitle>Twoja droga rehabilitacji</SectionTitle>
-                <ProtocolSummary protocols={patientProtocols} kod={kod} />
-              </section>
-            )}
-
-            {completed.length > 0 && (
-              <section className="pt-4 lg:pt-2">
-                <SectionTitle>Zakończone</SectionTitle>
-                <ul className="overflow-hidden rounded-[22px]" style={{ background: HOME.card }}>
-                  {completed.map((program) => (
-                    <li
-                      key={program.id}
-                      className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-3.5 last:border-b-0"
-                    >
-                      <p className="truncate text-[14px]" style={{ color: HOME.text2 }}>
-                        {program.name}
-                      </p>
-                      <span className="shrink-0 rounded-full px-2.5 py-1 text-[11px]" style={{ background: HOME.cardSoft, color: HOME.text3 }}>
-                        Zakończony
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </div>
-
-          {/* Prawa kolumna: statystyki */}
-          <aside className="min-w-0 space-y-4 lg:sticky lg:top-6">
-            {hasPlan && <WeekCard adherence={adherence} today={today} />}
-            {(hasPlan || activeDays.size > 0) && <StreakCard streak={streak} weeks={calendar} />}
-            {(hasPlan || pain.length > 0) && <PainCard series={pain} trend={trend} today={today} kod={kod} />}
-            {pendingSurveys.length === 0 && surveysCard}
-          </aside>
+          {completed.length > 0 && (
+            <Section title="Zakończone programy">
+              <ul className="space-y-2 text-[16px] text-gray-600">
+                {completed.map((program) => <li key={program.id}>{program.name}</li>)}
+              </ul>
+            </Section>
+          )}
         </div>
+
+        {/* Jak idzie */}
+        {(hasPlan || activeDays.size > 0) && (
+          <aside className="mt-12 min-w-0 space-y-9 lg:sticky lg:top-10 lg:mt-0">
+            <div>
+              <h2 className="mb-5 text-[24px] font-semibold text-gray-900">Twoje postępy</h2>
+              <StatsLine streak={streak} adherence={adherence} trend={trend} />
+            </div>
+            <WeekCard adherence={adherence} today={today} />
+            <PainCard series={pain} trend={trend} today={today} kod={kod} />
+            <MonthCalendar streak={streak} weeks={calendar} />
+            {pendingSurveys.length === 0 && surveys}
+          </aside>
+        )}
       </div>
     </div>
   )
@@ -202,37 +171,34 @@ function capitalize(name: string) {
   return t ? t[0].toLocaleUpperCase("pl-PL") + t.slice(1) : t
 }
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-3 px-1 text-[17px] font-semibold tracking-[-0.02em] text-white">{children}</h2>
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-12">
+      <h2 className="mb-4 text-[24px] font-semibold text-gray-900">{title}</h2>
+      {children}
+    </section>
+  )
 }
 
-/** Kwestionariusze — popup łatwo zamknąć, więc stała karta na stronie. */
-function SurveysCard({ kod, pending }: { kod: string; pending: number }) {
+/** Kwestionariusze — popup łatwo zamknąć, więc stały wiersz na stronie. */
+function SurveysRow({ kod, pending }: { kod: string; pending: number }) {
+  const href = `/p/${kod}/kwestionariusze`
+  if (pending === 0) {
+    return (
+      <Link href={href} prefetch={false} className="inline-block text-[16px] font-medium text-navy-600 underline-offset-4 hover:underline">
+        Twoje kwestionariusze
+      </Link>
+    )
+  }
   return (
-    <Link
-      href={`/p/${kod}/kwestionariusze`}
-      prefetch={false}
-      className="flex items-center gap-3 rounded-[22px] p-4 transition-colors hover:bg-white/[0.04]"
-      style={{
-        background: pending > 0 ? "rgba(245,165,36,0.12)" : HOME.card,
-        boxShadow: pending > 0 ? "inset 0 0 0 1px rgba(245,165,36,0.35)" : undefined,
-      }}
-    >
-      <span
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-        style={{ background: pending > 0 ? "rgba(245,165,36,0.2)" : HOME.cardSoft }}
-      >
-        <ClipboardList size={18} color={pending > 0 ? "#F5A524" : HOME.text2} />
-      </span>
+    <Link href={href} prefetch={false} className="flex items-center gap-4 rounded-[20px] bg-navy-50 px-5 py-4 transition-colors hover:bg-navy-100">
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold text-white">
-          {pending > 0 ? `Kwestionariusze do wypełnienia (${pending})` : "Kwestionariusze"}
+        <span className="block text-[16px] font-semibold text-gray-900">
+          {pending === 1 ? "Kwestionariusz do wypełnienia" : `Kwestionariusze do wypełnienia: ${pending}`}
         </span>
-        <span className="mt-0.5 block text-[13px]" style={{ color: HOME.text2 }}>
-          {pending > 0 ? "Fizjoterapeuta prosi o kilka odpowiedzi — zajmie to chwilę" : "Wszystko wypełnione — dziękujemy!"}
-        </span>
+        <span className="mt-0.5 block text-[15px] leading-[21px] text-gray-600">Fizjoterapeuta prosi o kilka odpowiedzi.</span>
       </span>
-      <ChevronRight size={18} color={HOME.text3} className="shrink-0" />
+      <span className="shrink-0 text-[16px] font-semibold text-navy-600">Wypełnij</span>
     </Link>
   )
 }

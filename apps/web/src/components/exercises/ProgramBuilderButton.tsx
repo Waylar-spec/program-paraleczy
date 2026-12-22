@@ -32,14 +32,14 @@ export function ProgramBuilderButton({ block = false }: { block?: boolean }) {
       <button
         onClick={open}
         className={block
-          ? "relative w-full inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl bg-navy-500 hover:bg-navy-600 text-white text-[13.5px] font-semibold transition-colors"
-          : "relative inline-flex items-center gap-1.5 h-7 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium transition-colors"}
+          ? "relative w-full inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-[15px] font-semibold transition-colors"
+          : "relative inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium transition-colors"}
       >
         Edytor programów
         {count > 0 && (
           <span
             key={count}
-            className={`ml-0.5 bg-white text-navy-600 rounded-full w-4 h-4 text-[10px] font-bold flex items-center justify-center leading-none transition-transform ${
+            className={`ml-0.5 bg-white text-navy-600 rounded-full w-4 h-4 text-xs font-bold flex items-center justify-center leading-none transition-transform ${
               flash ? "scale-125" : "scale-100"
             }`}
           >
@@ -50,7 +50,7 @@ export function ProgramBuilderButton({ block = false }: { block?: boolean }) {
 
       {/* Hover preview — hidden when builder is open */}
       {hovered && !isOpen && (
-        <div className={`absolute ${block ? "left-full top-0 ml-3" : "right-0 top-full mt-2"} w-64 bg-white rounded-xl border border-gray-200 shadow-lg z-50 overflow-hidden pointer-events-none`}>
+        <div className={`absolute ${block ? "left-full top-0 ml-3" : "right-0 top-full mt-2"} w-64 bg-white rounded-[20px] border border-gray-200 shadow-lg z-50 overflow-hidden pointer-events-none`}>
           <div className="px-4 py-3 border-b border-gray-100">
             <p className="text-xs font-semibold text-gray-700">Wybrana treść ({count})</p>
           </div>
@@ -72,23 +72,23 @@ export function ProgramBuilderButton({ block = false }: { block?: boolean }) {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium text-gray-800 truncate">{ex.name}</p>
-                    <p className="text-[10px] text-gray-400">
-                      {ex.sets}s · {ex.reps ? `${ex.reps} powt.` : ""}
-                      {ex.durationSeconds ? ` · ${ex.durationSeconds}s` : ""}
+                    <p className="text-xs text-gray-400">
+                      {ex.sets}s, {ex.reps ? `${ex.reps} powt.` : ""}
+                      {ex.durationSeconds ? `, ${ex.durationSeconds}s` : ""}
                     </p>
                   </div>
                 </div>
               ))}
               {exercises.length > 5 && (
                 <div className="px-4 py-2 text-center">
-                  <p className="text-[11px] text-gray-400">+{exercises.length - 5} więcej ćwiczeń</p>
+                  <p className="text-xs text-gray-400">+{exercises.length - 5} więcej ćwiczeń</p>
                 </div>
               )}
             </div>
           )}
 
           <div className="px-4 py-2.5 bg-gray-50 border-t border-gray-100">
-            <p className="text-[11px] text-gray-400 text-center">Kliknij, aby otworzyć edytor</p>
+            <p className="text-xs text-gray-400 text-center">Kliknij, aby otworzyć edytor</p>
           </div>
         </div>
       )}

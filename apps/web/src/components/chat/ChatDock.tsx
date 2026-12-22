@@ -122,7 +122,7 @@ export function ChatDock() {
         <div
           role="dialog"
           aria-label="Wiadomości"
-          className="absolute bottom-full right-0 mb-3 w-[380px] h-[min(560px,calc(100vh-7rem))] bg-white rounded-2xl border border-gray-200 shadow-2xl overflow-hidden flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-150"
+          className="absolute bottom-full right-0 mb-3 w-[380px] h-[min(560px,calc(100vh-7rem))] bg-white rounded-[20px] border border-gray-200 shadow-2xl overflow-hidden flex flex-col animate-in fade-in slide-in-from-bottom-2 duration-150"
         >
           {thread ? (
             <ChatWindow
@@ -209,11 +209,11 @@ export function ChatDock() {
                               {fromMe ? "Ty: " : ""}
                               {c.lastMessage?.content.replace(/\*\*/g, "") ?? ""}
                             </span>
-                            {c.lastMessage && <span className="shrink-0">· {timeLabel(c.lastMessage.created_at)}</span>}
+                            {c.lastMessage && <span className="shrink-0">{timeLabel(c.lastMessage.created_at)}</span>}
                           </span>
                         </span>
                         {bold && (
-                          <span className="min-w-5 h-5 px-1.5 rounded-full bg-navy-500 text-white text-[11px] font-semibold flex items-center justify-center shrink-0">
+                          <span className="min-w-5 h-5 px-1.5 rounded-full bg-navy-500 text-white text-xs font-semibold flex items-center justify-center shrink-0">
                             {c.unreadCount}
                           </span>
                         )}
@@ -237,7 +237,7 @@ export function ChatDock() {
       >
         {open ? <X size={20} /> : <MessageCircle size={22} />}
         {!open && unread > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1.5 rounded-full bg-white text-navy-500 text-[11px] font-bold flex items-center justify-center ring-2 ring-navy-500">
+          <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1.5 rounded-full bg-white text-navy-500 text-xs font-bold flex items-center justify-center ring-2 ring-navy-500">
             {unread > 99 ? "99+" : unread}
           </span>
         )}

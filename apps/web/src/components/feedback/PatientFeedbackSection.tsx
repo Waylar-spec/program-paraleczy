@@ -8,8 +8,8 @@ import { PatientFeedbackView } from "./PatientFeedbackView"
  */
 export function PatientFeedbackSection({ patientId }: { patientId: string }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5">
-      <h2 className="font-semibold text-gray-900">Informacja zwrotna po sesjach</h2>
+    <div className="border-t border-gray-200 pt-6">
+      <h2 className="text-[19px] font-semibold text-gray-900">Informacja zwrotna po sesjach</h2>
       <p className="text-xs text-gray-400 mt-0.5 mb-4">Trudność, zgłoszone ćwiczenia i komentarze pacjenta — ostatnie 90 dni</p>
       <Suspense fallback={<div className="h-40 rounded-lg bg-gray-50 animate-pulse" />}>
         <FeedbackData patientId={patientId} />

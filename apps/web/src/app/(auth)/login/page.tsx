@@ -8,7 +8,6 @@ import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -37,20 +36,18 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="w-full max-w-md px-4">
-        <div className="flex justify-center mb-8">
-          <div className="flex items-center gap-2">
-            <Image src="/logo.png" alt="Para Leczy" width={32} height={32} className="rounded-lg" />
-            <span className="text-xl font-semibold text-gray-900">Para Leczy</span>
-          </div>
+      <div className="w-full max-w-md px-5">
+        <div className="mb-10 flex items-center gap-2.5">
+          <Image src="/logo.png" alt="" width={36} height={36} />
+          <span className="font-brand text-[20px] font-semibold tracking-[-0.02em] text-gray-900">Para Leczy</span>
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Zaloguj się</CardTitle>
-            <CardDescription>Wprowadź dane swojego konta</CardDescription>
-          </CardHeader>
-          <CardContent>
+        <div>
+          <div className="mb-7">
+            <h1 className="text-[34px] font-semibold leading-[1.1] text-gray-900">Zaloguj się</h1>
+            <p className="mt-2 text-[16px] text-gray-600">Wprowadź dane swojego konta</p>
+          </div>
+          <div>
             <form onSubmit={handleLogin} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">E-mail</Label>
@@ -83,12 +80,12 @@ export default function LoginPage() {
               {error && (
                 <p className="text-sm text-red-600">{error}</p>
               )}
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button type="submit" size="lg" className="h-14 w-full" disabled={loading}>
                 {loading ? "Logowanie..." : "Zaloguj się"}
               </Button>
             </form>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -100,7 +100,7 @@ export function StepImagesUploader({ value, onChange, max = 4 }: Props) {
                   onClick={() => inputRefs.current[i]?.click()}
                   className="absolute inset-0 rounded-lg bg-black/0 hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 hover:opacity-100"
                 >
-                  <span className="text-white text-[10px] font-medium">Zmień</span>
+                  <span className="text-white text-xs font-medium">Zmień</span>
                 </button>
               </>
             ) : (
@@ -115,7 +115,7 @@ export function StepImagesUploader({ value, onChange, max = 4 }: Props) {
                 ) : (
                   <>
                     <ImageIcon size={16} className="text-gray-300" />
-                    <span className="text-[10px] text-gray-400">{i + 1}</span>
+                    <span className="text-xs text-gray-400">{i + 1}</span>
                   </>
                 )}
               </button>
@@ -134,7 +134,7 @@ export function StepImagesUploader({ value, onChange, max = 4 }: Props) {
           </div>
         ))}
       </div>
-      <p className="text-[10px] text-gray-400">JPG / PNG / WebP — kompresowane do WebP przed uploadem</p>
+      <p className="text-xs text-gray-400">JPG / PNG / WebP — kompresowane do WebP przed uploadem</p>
     </div>
   )
 }

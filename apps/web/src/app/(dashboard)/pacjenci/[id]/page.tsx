@@ -56,7 +56,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">
+          <h1 className="text-[36px] font-semibold leading-[1.1] text-gray-900">
             {fullName}
             {patient.birth_year && (
               <span className="text-gray-400 font-normal ml-2">({patient.birth_year})</span>
@@ -76,7 +76,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           <Link
             href={`/komunikacja/${id}`}
             prefetch={false}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors text-sm"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-navy-600 transition-colors text-sm"
             title="Wyślij wiadomość"
           >
             <MessageCircle size={16} />
@@ -89,13 +89,13 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-9 lg:gap-12">
         {/* Main */}
-        <div className="lg:col-span-2 space-y-4 min-w-0">
+        <div className="lg:col-span-2 space-y-9 min-w-0">
           {/* Protokoły rehabilitacyjne */}
-          <div className="bg-white rounded-xl border border-gray-200 p-5">
+          <div className="border-t border-gray-200 pt-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-gray-900">Protokoły rehabilitacyjne</h2>
+              <h2 className="text-[19px] font-semibold text-gray-900">Protokoły rehabilitacyjne</h2>
               <AssignProtocolModal patientId={id} protocols={protocols} />
             </div>
             {patientProtocols.length > 0 ? (
@@ -112,9 +112,9 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Programy ćwiczeń */}
-          <div className="bg-white rounded-xl border border-gray-200 p-5">
+          <div className="border-t border-gray-200 pt-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-gray-900">Programy ćwiczeń</h2>
+              <h2 className="text-[19px] font-semibold text-gray-900">Programy ćwiczeń</h2>
               <AssignProgramModal patientId={id} />
             </div>
 
@@ -134,9 +134,9 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           <PatientFeedbackSection patientId={id} />
 
           {/* Kwestionariusze */}
-          <div className="bg-white rounded-xl border border-gray-200 p-5">
+          <div className="border-t border-gray-200 pt-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-gray-900">Kwestionariusze</h2>
+              <h2 className="text-[19px] font-semibold text-gray-900">Kwestionariusze</h2>
               <AssignSurveyModal
                 patientId={id}
                 surveys={surveys}
@@ -152,10 +152,10 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Suplementy */}
-          <div className="bg-white rounded-xl border border-gray-200 p-5">
+          <div className="border-t border-gray-200 pt-6">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <h2 className="font-semibold text-gray-900">Suplementacja</h2>
+                <h2 className="text-[19px] font-semibold text-gray-900">Suplementacja</h2>
                 <p className="text-xs text-gray-400 mt-0.5">Przepisane suplementy z linkami Formeds</p>
               </div>
               <PrescribeSupplementModal
@@ -174,13 +174,13 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
         {/* Sidebar — dane pacjenta */}
         <div className="space-y-4">
           {/* Dostęp */}
-          <div className="bg-white rounded-xl border border-gray-200 p-5">
-            <h3 className="text-sm font-semibold text-gray-900 mb-3">Dostęp pacjenta</h3>
+          <div className="rounded-[20px] bg-gray-50 p-5">
+            <h3 className="text-[17px] font-semibold text-gray-900 mb-3">Dostęp pacjenta</h3>
             <div className="space-y-2">
               <div>
                 <p className="text-xs text-gray-500 mb-1">Kod dostępu</p>
                 <div className="flex items-center gap-2">
-                  <code className="text-sm font-mono font-semibold tracking-widest text-navy-600 bg-navy-50 px-3 py-1.5 rounded-lg">
+                  <code className="font-brand text-[20px] font-semibold tracking-[0.08em] text-gray-900">
                     {patient.access_code}
                   </code>
                   <div className="flex items-center gap-0.5">
@@ -197,22 +197,22 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Dane kontaktowe */}
-          <div className="bg-white rounded-xl border border-gray-200 p-5">
-            <h3 className="text-sm font-semibold text-gray-900 mb-3">Dane kontaktowe</h3>
+          <div className="rounded-[20px] bg-gray-50 p-5">
+            <h3 className="text-[17px] font-semibold text-gray-900 mb-3">Dane kontaktowe</h3>
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-4">
                 <span className="text-gray-500">E-mail</span>
-                <span className="text-gray-900">{patient.email || "—"}</span>
+                <span className="min-w-0 break-all text-right text-gray-900">{patient.email || "—"}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-4">
                 <span className="text-gray-500">Telefon</span>
                 <span className="text-gray-900">{patient.phone || "—"}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-4">
                 <span className="text-gray-500">Rok ur.</span>
                 <span className="text-gray-900">{patient.birth_year || "—"}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-4">
                 <span className="text-gray-500">Płeć</span>
                 <span className="text-gray-900">
                   {patient.gender === "male" ? "Mężczyzna" : patient.gender === "female" ? "Kobieta" : "—"}
@@ -223,8 +223,8 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
 
           {/* Notatki */}
           {patient.notes && (
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
-              <h3 className="text-sm font-semibold text-gray-900 mb-2">Notatki</h3>
+            <div className="rounded-[20px] bg-gray-50 p-5">
+              <h3 className="text-[17px] font-semibold text-gray-900 mb-2">Notatki</h3>
               <p className="text-sm text-gray-600 leading-relaxed">{patient.notes}</p>
             </div>
           )}

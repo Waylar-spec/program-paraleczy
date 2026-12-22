@@ -8,8 +8,8 @@ import { AdherencePanel } from "./AdherencePanel"
  */
 export function PatientAdherenceSection({ patientId }: { patientId: string }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5">
-      <h2 className="font-semibold text-gray-900 mb-4">Współpraca z programem</h2>
+    <div className="border-t border-gray-200 pt-6">
+      <h2 className="text-[19px] font-semibold text-gray-900 mb-4">Współpraca z programem</h2>
       <Suspense fallback={<AdherenceSkeleton />}>
         <AdherenceContent patientId={patientId} />
       </Suspense>

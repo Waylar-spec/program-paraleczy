@@ -74,7 +74,7 @@ export function PrescribeSupplementModal({ patientId, supplements, prescribedIds
 
   return (
     <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setSelected({}); setSearch("") } }}>
-      <DialogTrigger className="h-8 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium flex items-center gap-1.5 transition-colors">
+      <DialogTrigger className="h-8 px-3 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-xs font-medium flex items-center gap-1.5 transition-colors">
         <Plus size={13} />
         Przepisz suplement
       </DialogTrigger>
@@ -91,7 +91,7 @@ export function PrescribeSupplementModal({ patientId, supplements, prescribedIds
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Szukaj suplementu..."
-              className="w-full pl-9 pr-3 h-9 text-sm rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300"
+              className="w-full pl-9 pr-3 h-11 text-sm rounded-[14px] border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300"
             />
           </div>
 
@@ -133,8 +133,8 @@ export function PrescribeSupplementModal({ patientId, supplements, prescribedIds
                       <p className="text-sm font-medium text-gray-900 truncate">{s.name}</p>
                       <p className="text-xs text-gray-400">
                         {s.product_type ?? "Suplement"}
-                        {s.price !== null && ` · ${s.price.toFixed(2)} zł`}
-                        {alreadyPrescribed && " · już przepisany"}
+                        {s.price !== null && `, ${s.price.toFixed(2)} zł`}
+                        {alreadyPrescribed && ", już przepisany"}
                       </p>
                     </div>
 
@@ -157,7 +157,7 @@ export function PrescribeSupplementModal({ patientId, supplements, prescribedIds
           {/* Notes per selected item */}
           {selectedIds.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">Notatki (opcjonalnie)</p>
+              <p className="text-xs font-medium text-gray-500">Notatki (opcjonalnie)</p>
               {selectedIds.map((id) => {
                 const s = supplements.find((x) => x.id === id)
                 if (!s) return null
@@ -174,7 +174,7 @@ export function PrescribeSupplementModal({ patientId, supplements, prescribedIds
                       value={selected[id]}
                       onChange={(e) => setNote(id, e.target.value)}
                       placeholder="np. Rano z posiłkiem"
-                      className="flex-1 h-7 px-2 text-xs rounded-lg border border-gray-200 focus:outline-none focus:ring-1 focus:ring-navy-300"
+                      className="flex-1 h-7 px-2 text-xs rounded-[14px] border border-gray-200 focus:outline-none focus:ring-1 focus:ring-navy-300"
                     />
                   </div>
                 )
@@ -190,14 +190,14 @@ export function PrescribeSupplementModal({ patientId, supplements, prescribedIds
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="h-9 px-4 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+                className="h-9 px-4 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
               >
                 Anuluj
               </button>
               <button
                 type="submit"
                 disabled={loading || selectedIds.length === 0}
-                className="h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                className="h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
               >
                 {loading ? "Przepisuję..." : `Przepisz${selectedIds.length > 1 ? ` (${selectedIds.length})` : ""}`}
               </button>

@@ -19,10 +19,10 @@ export default async function DashboardLayout({
   const displayName = user.user_metadata?.full_name ?? user.email ?? "Klinicysta"
 
   return (
-    <div className="clinician-dark min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <Topbar userName={displayName} />
       <div className="md:pl-60">
-      <main className="max-w-7xl mx-auto px-4 md:px-6 py-4 md:py-6 pb-24 md:pb-6">
+      <main className="max-w-7xl mx-auto px-4 md:px-10 py-6 md:py-10 pb-24 md:pb-24">
         {children}
       </main>
       </div>

@@ -165,7 +165,7 @@ export function NewExerciseModal() {
 
   return (
     <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) reset() }}>
-      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors">
+      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium transition-colors">
         <Plus size={16} />
         Nowe ćwiczenie
       </DialogTrigger>
@@ -188,14 +188,14 @@ export function NewExerciseModal() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Label>Okolica ciała</Label>
-              <select value={form.bodyPart} onChange={e => update("bodyPart", e.target.value)} className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50">
+              <select value={form.bodyPart} onChange={e => update("bodyPart", e.target.value)} className="flex h-11 w-full rounded-[14px] border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50">
                 <option value="">— wybierz —</option>
                 {BODY_PARTS.map(bp => <option key={bp} value={bp}>{bp}</option>)}
               </select>
             </div>
             <div className="space-y-1.5">
               <Label>Kategoria</Label>
-              <select value={form.category} onChange={e => update("category", e.target.value)} className="flex h-9 w-full rounded-lg border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50">
+              <select value={form.category} onChange={e => update("category", e.target.value)} className="flex h-11 w-full rounded-[14px] border border-input bg-background px-3 py-1 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-ring/50">
                 <option value="">— wybierz —</option>
                 {EXERCISE_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
@@ -207,7 +207,7 @@ export function NewExerciseModal() {
             <div className="flex gap-2">
               {[["1", "Łatwe", "bg-green-50 text-green-700 border-green-200"], ["2", "Średnie", "bg-yellow-50 text-yellow-700 border-yellow-200"], ["3", "Trudne", "bg-red-50 text-red-700 border-red-200"]].map(([val, label, cls]) => (
                 <button key={val} type="button" onClick={() => update("difficulty", form.difficulty === val ? "" : val)}
-                  className={`flex-1 h-9 rounded-lg border text-sm font-medium transition-colors ${form.difficulty === val ? cls : "border-gray-200 text-gray-500 hover:bg-gray-50"}`}>
+                  className={`flex-1 h-9 rounded-full border text-sm font-medium transition-colors ${form.difficulty === val ? cls : "border-gray-300 text-gray-500 hover:bg-gray-50"}`}>
                   {label}
                 </button>
               ))}
@@ -227,7 +227,7 @@ export function NewExerciseModal() {
             <div className="flex rounded-lg border border-gray-200 p-1 gap-1 bg-gray-50">
               {(["photo", "video"] as MediaMode[]).map((mode) => (
                 <button key={mode} type="button" onClick={() => setMediaMode(mode)}
-                  className={`flex-1 flex items-center justify-center gap-1.5 h-8 rounded-md text-sm font-medium transition-colors ${mediaMode === mode ? "bg-white shadow-sm text-navy-700" : "text-gray-500 hover:text-gray-700"}`}>
+                  className={`flex-1 flex items-center justify-center gap-1.5 h-8 rounded-full text-sm font-medium transition-colors ${mediaMode === mode ? "bg-white shadow-sm text-navy-700" : "text-gray-500 hover:text-gray-700"}`}>
                   {mode === "photo" ? <><ImageIcon size={14} /> Zdjęcie</> : <><Film size={14} /> Film</>}
                 </button>
               ))}
@@ -255,8 +255,8 @@ export function NewExerciseModal() {
                       : <>
                           <ImageIcon size={28} />
                           <span className="text-sm text-gray-500">Kliknij, aby wybrać plik</span>
-                          <span className="text-xs">lub wklej zrzut ekranu <kbd className="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded text-[10px]">Ctrl+V</kbd></span>
-                          <span className="text-[11px] text-gray-400">JPG / PNG / WebP / AVIF / GIF — konwersja do WebP automatycznie</span>
+                          <span className="text-xs">lub wklej zrzut ekranu <kbd className="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded text-xs">Ctrl+V</kbd></span>
+                          <span className="text-xs text-gray-400">JPG / PNG / WebP / AVIF / GIF — konwersja do WebP automatycznie</span>
                         </>
                     }
                   </button>
@@ -292,11 +292,11 @@ export function NewExerciseModal() {
 
           <div className="flex justify-end gap-3 pt-2">
             <button type="button" onClick={() => setOpen(false)}
-              className="inline-flex items-center h-9 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+              className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
               Anuluj
             </button>
             <button type="submit" disabled={loading || !form.name}
-              className="inline-flex items-center h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors">
+              className="inline-flex items-center h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors">
               {loading ? "Dodawanie..." : "Dodaj ćwiczenie"}
             </button>
           </div>

@@ -109,7 +109,7 @@ export function ExerciseCarousel({
             </div>
             <div className="flex-1 min-w-0">
               <p
-                className="text-[11px] font-semibold tracking-[0.04em] truncate"
+                className="text-[13px] font-semibold truncate"
                 style={{ color: isActive ? view.labelColor : done ? P.success : P.text2 }}
               >
                 {isActive ? view.label : done ? "Ukończono" : it.idleLabel}

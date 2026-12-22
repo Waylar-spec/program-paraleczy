@@ -1,63 +1,35 @@
 "use client"
 
-import { ExternalLink, FileText } from "lucide-react"
+import { MaterialsCard } from "../home/MaterialsCard"
 import { SectionTitle } from "./primitives"
 import { contentOf, type ContentItem } from "./model"
 
-/** Body areas the routine works on, as chips (Fizjofy "Obszary"). */
+/** Okolice ciała, nad którymi pracuje program. */
 export function AreaChips({ areas }: { areas: string[] }) {
   if (areas.length === 0) return null
   return (
-    <section className="mt-9">
-      <SectionTitle title="Obszary, które poprawisz" />
-      <div className="flex flex-wrap gap-[9px] px-5 mt-4">
-        {areas.map((a) => (
-          <span key={a} className="rounded-full bg-[#171a2b] px-[15px] py-[10px] text-[13.5px] font-medium text-white">
-            {a}
-          </span>
-        ))}
-      </div>
+    <section className="mt-10">
+      <SectionTitle>Nad czym pracujesz</SectionTitle>
+      <p className="mt-2 text-[16px] leading-[25px] text-gray-700">{areas.join(", ")}</p>
     </section>
   )
 }
 
-/** PDFs and links attached to the program. */
+/** Przewodniki PDF i linki dołączone do programu. */
 export function MaterialsSection({ content }: { content?: ContentItem[] }) {
   const rows = (content ?? [])
     .slice()
     .sort((a, b) => a.order - b.order)
-    .map((pc) => ({ id: pc.id, c: contentOf(pc) }))
-    .filter((r) => r.c)
+    .flatMap((pc) => {
+      const c = contentOf(pc)
+      const url = c?.file_url ?? c?.external_url
+      return c && url ? [{ id: pc.id, name: c.name, url, kind: c.type === "pdf" ? "PDF" : c.type === "link" ? "Link" : "Film" }] : []
+    })
   if (rows.length === 0) return null
   return (
-    <section className="mt-9">
-      <SectionTitle title="Materiały" aside={rows.length} />
-      <div className="px-5 mt-2">
-        {rows.map(({ id, c }) => {
-          const url = c!.file_url ?? c!.external_url
-          const isLink = c!.type === "link"
-          return (
-            <a
-              key={id}
-              href={url ?? "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3.5 py-[11px] active:opacity-70 transition-opacity"
-            >
-              <span className="w-[66px] h-[46px] rounded-[7px] bg-[#171a2b] flex items-center justify-center shrink-0">
-                {isLink ? <ExternalLink size={17} className="text-[#888]" /> : <FileText size={17} className="text-[#888]" />}
-              </span>
-              <span className="flex-1 min-w-0">
-                <span className="block text-[14.5px] leading-[19px] font-medium text-white line-clamp-2">{c!.name}</span>
-                <span className="block text-[12.5px] text-[#888] mt-0.5">
-                  {c!.type === "pdf" ? "PDF" : isLink ? "Link" : c!.type}
-                </span>
-              </span>
-              <ExternalLink size={14} className="text-[#666] shrink-0" />
-            </a>
-          )
-        })}
-      </div>
+    <section className="mt-10">
+      <SectionTitle>Do poczytania</SectionTitle>
+      <div className="mt-3"><MaterialsCard materials={rows} /></div>
     </section>
   )
 }

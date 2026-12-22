@@ -108,13 +108,13 @@ export function PhaseNotes({ patientProtocolId, phaseId, initialNotes, available
                 onChange={(e) => setEditText(e.target.value)}
                 rows={3}
                 maxLength={5000}
-                className="w-full text-sm rounded-md border border-gray-200 px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-navy-400"
+                className="w-full text-sm rounded-[14px] border border-gray-200 px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-navy-300"
               />
               <div className="flex justify-end gap-1">
-                <button type="button" onClick={() => setEditingId(null)} className="w-7 h-7 flex items-center justify-center rounded-md border border-gray-200 text-gray-500 hover:bg-white" aria-label="Anuluj">
+                <button type="button" onClick={() => setEditingId(null)} className="w-7 h-7 flex items-center justify-center rounded-full border border-gray-300 text-gray-500 hover:bg-white" aria-label="Anuluj">
                   <X size={13} />
                 </button>
-                <button type="button" onClick={() => saveEdit(note.id)} disabled={saving} className="w-7 h-7 flex items-center justify-center rounded-md bg-navy-500 text-white disabled:opacity-50" aria-label="Zapisz">
+                <button type="button" onClick={() => saveEdit(note.id)} disabled={saving} className="w-7 h-7 flex items-center justify-center rounded-full bg-navy-500 text-white disabled:opacity-50" aria-label="Zapisz">
                   <Check size={13} />
                 </button>
               </div>
@@ -123,9 +123,9 @@ export function PhaseNotes({ patientProtocolId, phaseId, initialNotes, available
             <>
               <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">{note.content}</p>
               <div className="flex items-center justify-between mt-1">
-                <span className="text-[11px] text-gray-400">
+                <span className="text-xs text-gray-400">
                   {fmtTs(note.created_at)}
-                  {note.updated_at && note.updated_at.slice(0, 16) !== note.created_at.slice(0, 16) ? " · edytowano" : ""}
+                  {note.updated_at && note.updated_at.slice(0, 16) !== note.created_at.slice(0, 16) ? ", edytowano" : ""}
                 </span>
                 <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                   <button
@@ -161,13 +161,13 @@ export function PhaseNotes({ patientProtocolId, phaseId, initialNotes, available
           placeholder="Notatka do tej fazy (np. wynik testu, decyzja, obserwacja)…"
           rows={2}
           maxLength={5000}
-          className="flex-1 text-sm rounded-lg border border-gray-200 px-3 py-2 resize-y focus:outline-none focus:ring-1 focus:ring-navy-400"
+          className="flex-1 text-sm rounded-[14px] border border-gray-200 px-3 py-2 resize-y focus:outline-none focus:ring-2 focus:ring-navy-300"
         />
         <button
           type="button"
           onClick={add}
           disabled={saving || !draft.trim()}
-          className="h-9 px-3 rounded-lg bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium disabled:opacity-40"
+          className="h-9 px-3 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium disabled:opacity-40"
         >
           Dodaj
         </button>

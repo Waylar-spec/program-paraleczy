@@ -1,4 +1,4 @@
-import { TrendingUp, TrendingDown, Minus, Flame, CalendarClock, Dumbbell } from "lucide-react"
+import { TrendingUp, TrendingDown, Minus } from "lucide-react"
 import type { ReactNode } from "react"
 import type { AdherenceReport } from "@/lib/analytics/adherence"
 import { formatDay, formatDaysAgo, formatPct, formatUnits, pctTextClass, plural } from "./format"
@@ -8,22 +8,19 @@ function Tile({
   value,
   valueClass = "text-gray-900",
   children,
-  icon,
-}: {
+  }: {
   label: string
   value: ReactNode
   valueClass?: string
   children?: ReactNode
-  icon?: ReactNode
 }) {
   return (
-    <div className="bg-gray-50 rounded-lg p-3 min-w-0">
-      <p className="text-xs text-gray-500 mb-1 flex items-center gap-1 truncate">
-        {icon}
+    <div className="min-w-0">
+      <p className="mb-1.5 text-sm font-medium text-gray-900">
         {label}
       </p>
-      <p className={`text-xl font-bold tabular-nums ${valueClass}`}>{value}</p>
-      {children && <div className="text-[11px] text-gray-500 mt-0.5 leading-snug">{children}</div>}
+      <p className={`font-brand text-[28px] font-semibold leading-none tracking-[-0.02em] tabular-nums ${valueClass}`}>{value}</p>
+      {children && <div className="mt-1.5 text-xs leading-snug text-gray-600">{children}</div>}
     </div>
   )
 }
@@ -33,7 +30,7 @@ function Trend({ trend }: { trend: AdherenceReport["trend"] }) {
   if (trend.direction === "flat") {
     return (
       <span className="inline-flex items-center gap-0.5 text-gray-500">
-        <Minus size={11} aria-hidden /> bez zmian vs poprz. tydz.
+        <Minus size={11} aria-hidden /> bez zmian do poprz. tyg.
       </span>
     )
   }
@@ -43,7 +40,7 @@ function Trend({ trend }: { trend: AdherenceReport["trend"] }) {
     <span className={`inline-flex items-center gap-0.5 ${up ? "text-green-600" : "text-red-500"}`}>
       <Icon size={11} aria-hidden />
       {up ? "+" : "−"}
-      {Math.abs(trend.deltaPts)} pp vs poprz. tydz.
+      {Math.abs(trend.deltaPts)} pkt proc. do poprz. tyg.
     </span>
   )
 }
@@ -54,7 +51,7 @@ export function AdherenceKpis({ report }: { report: AdherenceReport }) {
     daysInactive === null ? "text-gray-400" : daysInactive >= 7 ? "text-red-500" : daysInactive >= 3 ? "text-yellow-600" : "text-gray-900"
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
+    <div className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-3">
       <Tile label="Zaangażowanie 7 dni" value={formatPct(last7.pct)} valueClass={pctTextClass(last7.pct)}>
         {last7.pct !== null ? (
           <>
@@ -73,7 +70,6 @@ export function AdherenceKpis({ report }: { report: AdherenceReport }) {
 
       <Tile
         label="Ostatnia aktywność"
-        icon={<CalendarClock size={12} aria-hidden />}
         value={formatDaysAgo(daysInactive)}
         valueClass={inactiveClass}
       >
@@ -82,13 +78,12 @@ export function AdherenceKpis({ report }: { report: AdherenceReport }) {
 
       <Tile
         label="Seria"
-        icon={<Flame size={12} aria-hidden />}
         value={`${currentStreak} ${plural(currentStreak, "dzień", "dni", "dni")}`}
       >
         najdłuższa: {longestStreak} {plural(longestStreak, "dzień", "dni", "dni")}
       </Tile>
 
-      <Tile label="Sesje w tym tygodniu" icon={<Dumbbell size={12} aria-hidden />} value={thisWeek.sessions}>
+      <Tile label="Sesje w tym tygodniu" value={thisWeek.sessions}>
         {thisWeek.activeDays} {plural(thisWeek.activeDays, "dzień", "dni", "dni")} z ćwiczeniami
         <br />
         poprz. tydzień: {lastWeek.sessions}

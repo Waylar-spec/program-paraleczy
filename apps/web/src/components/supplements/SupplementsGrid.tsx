@@ -93,13 +93,13 @@ export function SupplementsGrid({ supplements, types, currentType, currentSearch
             defaultValue={currentSearch}
             placeholder="Szukaj suplementu..."
             onChange={(e) => updateParams({ q: e.target.value || undefined })}
-            className="w-full pl-9 pr-3 h-9 text-sm rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
+            className="w-full pl-9 pr-3 h-11 text-sm rounded-[14px] border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
           />
         </div>
         <select
           value={currentType ?? ""}
           onChange={(e) => updateParams({ type: e.target.value || undefined })}
-          className="h-9 px-3 text-sm rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
+          className="h-11 px-3 text-sm rounded-[14px] border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
         >
           <option value="">Wszystkie kategorie</option>
           {types.map((t) => (
@@ -110,18 +110,18 @@ export function SupplementsGrid({ supplements, types, currentType, currentSearch
 
       {/* Bulk add to editor bar */}
       {checkedIds.size > 0 && (
-        <div className="flex items-center gap-3 bg-teal-50 border border-teal-200 rounded-xl px-4 py-3">
-          <span className="text-sm font-medium text-teal-700">
+        <div className="flex items-center gap-3 bg-navy-50 border border-navy-200 rounded-xl px-4 py-3">
+          <span className="text-sm font-medium text-navy-700">
             Wybrano: {checkedIds.size} {checkedIds.size === 1 ? "suplement" : checkedIds.size < 5 ? "suplementy" : "suplementów"}
           </span>
           <button
             onClick={handleAddToEditor}
-            className="ml-auto flex items-center gap-1.5 h-8 px-3 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-medium transition-colors"
+            className="ml-auto flex items-center gap-1.5 h-8 px-3 rounded-full bg-navy-600 hover:bg-navy-700 text-white text-xs font-medium transition-colors"
           >
             <Plus size={13} />
             Dodaj do programu
           </button>
-          <button onClick={clearSelection} className="p-1 text-teal-400 hover:text-teal-700 transition-colors">
+          <button onClick={clearSelection} className="p-1 text-navy-400 hover:text-navy-700 transition-colors">
             <X size={16} />
           </button>
         </div>
@@ -135,7 +135,7 @@ export function SupplementsGrid({ supplements, types, currentType, currentSearch
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4">
             {supplements.slice(0, visibleCount).map((s) => (
               <SupplementCard
                 key={s.id}
@@ -167,7 +167,7 @@ function SupplementCard({
 }) {
   return (
     <div
-      className={`bg-white rounded-xl border transition-all flex flex-col overflow-hidden group cursor-pointer ${
+      className={`bg-white rounded-[20px] border transition-all flex flex-col overflow-hidden group cursor-pointer ${
         checked ? "border-navy-400 ring-2 ring-navy-200 shadow-sm" : "border-gray-200 hover:border-navy-200 hover:shadow-sm"
       }`}
       onClick={onToggle}
@@ -178,7 +178,7 @@ function SupplementCard({
           <img
             src={s.image_url}
             alt={s.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
@@ -194,22 +194,22 @@ function SupplementCard({
       </div>
 
       {/* Body */}
-      <div className="p-3 flex-1 flex flex-col gap-2">
+      <div className="p-4 flex-1 flex flex-col gap-2">
         <div>
           {s.product_type && (
             <p className="text-xs text-gray-400 mb-0.5">{s.product_type}</p>
           )}
-          <h3 className="text-xs font-semibold text-gray-900 leading-snug line-clamp-2">{s.name}</h3>
+          <h3 className="text-[16px] font-semibold text-gray-900 leading-snug line-clamp-2">{s.name}</h3>
         </div>
         {s.price !== null && (
-          <p className="text-sm font-semibold text-navy-600">{s.price.toFixed(2)} zł</p>
+          <p className="text-[16px] font-semibold text-gray-900">{s.price.toFixed(2)} zł</p>
         )}
         <a
           href={`https://formeds.pl/products/${s.formeds_handle}${AFFILIATE_SUFFIX}`}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="mt-auto flex items-center justify-center gap-1.5 h-7 rounded-lg bg-navy-50 hover:bg-navy-100 text-navy-600 text-xs font-medium transition-colors"
+          className="mt-auto flex items-center justify-center gap-1.5 h-9 rounded-full bg-navy-50 hover:bg-navy-100 text-navy-600 text-xs font-medium transition-colors"
         >
           <ExternalLink size={11} />
           Formeds.pl

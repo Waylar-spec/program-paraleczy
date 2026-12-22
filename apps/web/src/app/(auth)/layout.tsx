@@ -1,4 +1,4 @@
-/** Logowanie w tym samym ciemnym motywie co panel terapeuty (globals.css). */
+/** Logowanie w tych samych kolorach co panel terapeuty (globals.css). */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
-  return <div className="clinician-dark min-h-screen bg-background text-foreground">{children}</div>
+  return <div className="min-h-screen bg-background text-foreground">{children}</div>
 }

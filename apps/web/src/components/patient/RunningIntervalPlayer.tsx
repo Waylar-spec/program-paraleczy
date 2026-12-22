@@ -204,7 +204,7 @@ export function RunningIntervalPlayer({ config, onMark }: Props) {
 
       {/* Current phase label */}
       <div className="text-center">
-        <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">Teraz</p>
+        <p className="text-sm text-gray-300 mb-1">Teraz</p>
         <p className="text-lg font-semibold text-gray-900">{currentPhase?.label}</p>
         {nextPhase && (
           <p className="text-xs text-gray-400 mt-1">

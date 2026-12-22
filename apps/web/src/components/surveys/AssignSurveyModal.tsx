@@ -78,7 +78,7 @@ export function AssignSurveyModal({ patientId, surveys, programs = [] }: Props) 
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+      <DialogTrigger className="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
         <Plus size={15} />
         Przypisz kwestionariusz
       </DialogTrigger>
@@ -106,7 +106,7 @@ export function AssignSurveyModal({ patientId, surveys, programs = [] }: Props) 
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Szukaj kwestionariusza..."
-                  className="w-full h-9 pl-8 pr-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy-400 bg-white"
+                  className="w-full h-11 pl-8 pr-3 text-sm border border-gray-200 rounded-[14px] focus:outline-none focus:ring-2 focus:ring-navy-300 bg-white"
                 />
               </div>
               <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
@@ -139,7 +139,7 @@ export function AssignSurveyModal({ patientId, surveys, programs = [] }: Props) 
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-gray-900">{sv.name}</p>
                         <p className="text-xs text-gray-400">
-                          {isSystem ? "Systemowy · " : "Własny · "}
+                          {isSystem ? "Systemowy, " : "Własny, "}
                           {qCount} {qCount === 1 ? "pytanie" : qCount < 5 ? "pytania" : "pytań"}
                         </p>
                       </div>
@@ -156,7 +156,7 @@ export function AssignSurveyModal({ patientId, surveys, programs = [] }: Props) 
                 <select
                   value={selectedProgram}
                   onChange={(e) => setSelectedProgram(e.target.value)}
-                  className="w-full h-9 px-3 text-sm border border-input rounded-md bg-background focus:outline-none focus:ring-1 focus:ring-ring"
+                  className="w-full h-11 px-3 text-sm border border-input rounded-[14px] bg-background focus:outline-none focus:ring-1 focus:ring-ring"
                 >
                   {programs.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -202,14 +202,14 @@ export function AssignSurveyModal({ patientId, surveys, programs = [] }: Props) 
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center h-9 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 Anuluj
               </button>
               <button
                 type="submit"
                 disabled={loading || !selectedSurvey}
-                className="inline-flex items-center h-9 px-4 rounded-lg bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center h-9 px-4 rounded-full bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white text-sm font-medium transition-colors"
               >
                 {loading ? "Przypisywanie..." : "Przypisz"}
               </button>

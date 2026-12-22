@@ -9,7 +9,7 @@ export default function DashboardLoading() {
         </div>
         <div className="h-9 w-36 rounded-lg bg-gray-200" />
       </div>
-      <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100">
+      <div className="bg-white rounded-[20px] border border-gray-200 divide-y divide-gray-100">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="flex items-center gap-4 p-4">
             <div className="h-9 w-9 rounded-full bg-gray-100" />

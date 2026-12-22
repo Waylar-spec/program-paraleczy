@@ -25,11 +25,11 @@ export function RouteError({ error, retry, backHref, backLabel }: Props) {
     error instanceof Error && "digest" in error ? String((error as Error & { digest?: string }).digest ?? "") : ""
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-8 text-center">
+    <div className="bg-white rounded-[20px] border border-gray-200 p-8 text-center">
       <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-red-50">
         <AlertTriangle size={18} className="text-red-500" />
       </div>
-      <h2 className="font-semibold text-gray-900">Coś poszło nie tak</h2>
+      <h2 className="text-[19px] font-semibold text-gray-900">Coś poszło nie tak</h2>
       <p className="mt-1 text-sm text-gray-500">
         Nie udało się wczytać tej strony. Spróbuj ponownie — dane nie zostały utracone.
       </p>
@@ -37,7 +37,7 @@ export function RouteError({ error, retry, backHref, backLabel }: Props) {
       <div className="mt-5 flex items-center justify-center gap-2">
         <button
           onClick={() => retry()}
-          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-navy-600 text-white text-sm font-medium hover:bg-navy-700 transition-colors"
+          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-navy-600 text-white text-sm font-medium hover:bg-navy-700 transition-colors"
         >
           <RotateCw size={14} />
           Spróbuj ponownie
@@ -46,7 +46,7 @@ export function RouteError({ error, retry, backHref, backLabel }: Props) {
           <Link
             href={backHref}
             prefetch={false}
-            className="inline-flex items-center h-9 px-4 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
+            className="inline-flex items-center h-9 px-4 rounded-full border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
           >
             {backLabel ?? "Wróć"}
           </Link>

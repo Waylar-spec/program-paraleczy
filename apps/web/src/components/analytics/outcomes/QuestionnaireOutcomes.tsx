@@ -2,7 +2,7 @@ import { ClipboardList, Info } from "lucide-react"
 import { fmtDay, fmtNum, fmtSigned, type InstrumentOutcome, type ScorePoint } from "@/lib/analytics/outcomes"
 import { McidBadge, VerdictBadge } from "./OutcomeBadges"
 
-const LINE_COLOR = "#5488ee"
+const LINE_COLOR = "#2D6AE0"
 
 function directionLabel(d: InstrumentOutcome["instrument"]["direction"]) {
   return d === "higher_better" ? "wyższy = lepszy" : d === "lower_better" ? "niższy = lepszy" : "kierunek nieznany"
@@ -29,10 +29,10 @@ function Sparkline({ points, min, max }: { points: ScorePoint[]; min: number; ma
   const d = points.map((p, i) => `${i ? "L" : "M"}${x(p).toFixed(1)},${y(p).toFixed(1)}`).join(" ")
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Trend wyniku" className="shrink-0">
-      <line x1={P} x2={W - P} y1={H - P} y2={H - P} stroke="#252a40" />
+      <line x1={P} x2={W - P} y1={H - P} y2={H - P} stroke="#E1E2E8" />
       <path d={d} fill="none" stroke={LINE_COLOR} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
       {points.map((p) => (
-        <circle key={p.responseId} cx={x(p)} cy={y(p)} r={2.5} fill={LINE_COLOR} stroke="#171a2b" strokeWidth={1}>
+        <circle key={p.responseId} cx={x(p)} cy={y(p)} r={2.5} fill={LINE_COLOR} stroke="#FFFFFF" strokeWidth={1}>
           <title>{`${fmtDay(p.date)}: ${fmtNum(p.score)}`}</title>
         </circle>
       ))}
@@ -58,11 +58,11 @@ function InstrumentRow({ o }: { o: InstrumentOutcome }) {
           <p className="text-lg font-semibold text-gray-900 tabular-nums">
             {o.latest ? `${fmtNum(o.latest.score)}${unit}` : "—"}
           </p>
-          <p className="text-[11px] text-gray-400 tabular-nums">
+          <p className="text-xs text-gray-400 tabular-nums">
             {o.change && o.baseline
               ? `${fmtSigned(o.change.points)} od ${fmtDay(o.baseline.date)}`
               : o.latest
-                ? `1 pomiar · ${fmtDay(o.latest.date)}`
+                ? `1 pomiar, ${fmtDay(o.latest.date)}`
                 : "brak wyniku"}
           </p>
         </div>
@@ -74,7 +74,7 @@ function InstrumentRow({ o }: { o: InstrumentOutcome }) {
 
       <details className="border-t border-gray-50 text-xs">
         <summary className="cursor-pointer select-none px-4 py-2 text-gray-500 hover:text-gray-700">
-          Wyniki ({o.points.length}){o.skipped > 0 ? ` · ${o.skipped} niekompletne pominięte` : ""}
+          Wyniki ({o.points.length}){o.skipped > 0 ? `, ${o.skipped} niekompletne pominięte` : ""}
         </summary>
         <div className="px-4 pb-3 space-y-2">
           {o.points.length > 0 && (

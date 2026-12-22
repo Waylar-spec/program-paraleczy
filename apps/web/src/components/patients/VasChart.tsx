@@ -9,7 +9,7 @@ interface Props {
 }
 
 const SESSION_COLOR = "#ef4444"
-const SURVEY_COLOR = "#1e3a5f"
+const SURVEY_COLOR = "#2D6AE0"
 
 function formatDate(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString("pl-PL", {
@@ -72,18 +72,18 @@ export function VasChart({ data }: Props) {
       </div>
       <ResponsiveContainer width="100%" height={200}>
         <LineChart data={data} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E1E2E8" />
           <XAxis
             dataKey="date"
             tickFormatter={formatDate}
-            tick={{ fontSize: 11, fill: "#9ca3af" }}
+            tick={{ fontSize: 11, fill: "#6C6F81" }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
             domain={[0, 10]}
             ticks={[0, 2, 4, 6, 8, 10]}
-            tick={{ fontSize: 11, fill: "#9ca3af" }}
+            tick={{ fontSize: 11, fill: "#6C6F81" }}
             axisLine={false}
             tickLine={false}
             width={28}

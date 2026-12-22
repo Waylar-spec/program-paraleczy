@@ -35,39 +35,37 @@ export default function PatientLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <Image src="/logo.png" alt="Para Leczy" width={48} height={48} className="rounded-xl mx-auto mb-4" />
-          <h1 className="text-xl font-semibold text-gray-900">Para Leczy</h1>
-          <p className="text-sm text-gray-500 mt-1">Twój program rehabilitacyjny</p>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-          <h2 className="text-sm font-semibold text-gray-900 mb-4">Wpisz kod dostępu</h2>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <input
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              maxLength={8}
-              placeholder="np. AB3X7Y9Z"
-              autoFocus
-              className="w-full h-12 px-4 text-center text-xl font-mono font-semibold tracking-widest border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-400 uppercase"
-            />
-            {error && <p className="text-xs text-red-500 text-center">{error}</p>}
-            <button
-              type="submit"
-              disabled={loading || code.trim().length < 8}
-              className="w-full h-11 rounded-xl bg-navy-500 hover:bg-navy-600 disabled:opacity-50 text-white font-medium transition-colors"
-            >
-              {loading ? "Sprawdzam..." : "Wejdź"}
-            </button>
-          </form>
-          <p className="text-xs text-center text-gray-400 mt-4">
-            Kod znajdziesz u swojego fizjoterapeuty
-          </p>
-        </div>
+    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-6 py-10">
+      <div className="flex items-center gap-2.5">
+        <Image src="/logo.png" alt="" width={40} height={40} />
+        <span className="font-brand text-[22px] font-semibold tracking-[-0.02em] text-gray-900">Para Leczy</span>
       </div>
+      <h1 className="mt-10 text-[38px] font-semibold leading-[1.05] text-gray-900">Twój program ćwiczeń</h1>
+      <p className="mt-3 text-[16px] leading-[24px] text-gray-600">Wpisz 8-znakowy kod od swojego fizjoterapeuty.</p>
+      <form onSubmit={handleSubmit} className="mt-8">
+        <label htmlFor="kod" className="text-[16px] font-medium text-gray-900">Kod dostępu</label>
+        <input
+          id="kod"
+          value={code}
+          onChange={(e) => setCode(e.target.value.toUpperCase())}
+          maxLength={8}
+          placeholder="AB3X7Y9Z"
+          autoFocus
+          autoComplete="off"
+          autoCapitalize="characters"
+          aria-invalid={!!error}
+          aria-describedby={error ? "kod-blad" : undefined}
+          className="mt-2 h-16 w-full rounded-[18px] border border-gray-300 px-5 text-center font-brand text-[26px] font-semibold uppercase tracking-[0.18em] text-gray-900 placeholder:text-gray-300 focus:border-navy-500 focus:outline-none focus:ring-2 focus:ring-navy-500/25"
+        />
+        {error && <p id="kod-blad" role="alert" className="mt-2.5 text-[15px] text-red-700">{error}</p>}
+        <button
+          type="submit"
+          disabled={loading || code.trim().length < 8}
+          className="mt-4 h-14 w-full rounded-full bg-navy-500 text-[17px] font-semibold text-white transition-colors hover:bg-navy-600 disabled:opacity-40"
+        >
+          {loading ? "Sprawdzam…" : "Wejdź"}
+        </button>
+      </form>
     </div>
   )
 }
