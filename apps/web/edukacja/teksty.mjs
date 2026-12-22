@@ -16,7 +16,6 @@ export const DOCS = [
     slug: "jak-pracuje",
     name: "Jak pracuję — metoda P-DTR i ćwiczenia",
     body_part: "Ogólne",
-    kicker: "Para Leczy · jak pracuję",
     title: "Dlaczego boli — i jak to zmieniamy",
     lead: "Krótko i prostym językiem: na czym polega metoda P-DTR, dlaczego sam masaż zwykle daje ulgę tylko na chwilę i po co są ćwiczenia w aplikacji.",
     blocks: [
@@ -69,7 +68,6 @@ export const DOCS = [
     name: "Ból przewlekły — gdy alarm nie chce się wyłączyć",
     body_part: "Ogólne",
     replaces: "Bol Przewlekly",
-    kicker: "Para Leczy · edukacja",
     title: "Ból przewlekły — gdy alarm nie chce się wyłączyć",
     lead: "Dlaczego ból potrafi trwać, mimo że tkanki dawno się zagoiły, i co realnie możesz z tym zrobić.",
     blocks: [
@@ -110,7 +108,6 @@ export const DOCS = [
     name: "Świeży uraz — co robić w pierwszych dniach",
     body_part: "Ogólne",
     replaces: "Stan Ostry Tkanek Miekkich",
-    kicker: "Para Leczy · edukacja",
     title: "Świeży uraz — co robić w pierwszych dniach",
     lead: "Skręcenie, naciągnięcie, stłuczenie. Co pomaga tkankom się goić, czego unikać i dlaczego po wygojeniu czasem zostaje „pamiątka” w układzie nerwowym.",
     blocks: [
@@ -147,7 +144,6 @@ export const DOCS = [
     name: "Ból dolnego odcinka kręgosłupa — co naprawdę pomaga",
     body_part: "Kręgosłup lędźwiowy",
     replaces: "LBP",
-    kicker: "Para Leczy · edukacja",
     title: "Ból krzyża — co naprawdę pomaga",
     lead: "Ból dolnego odcinka pleców to jeden z najczęstszych problemów, z którymi przychodzą pacjenci. Zwykle nie oznacza poważnego uszkodzenia — i zwykle da się go dobrze opanować.",
     blocks: [
@@ -173,7 +169,6 @@ export const DOCS = [
     name: "HRV — jak sprawdzić, czy układ nerwowy odpoczywa",
     body_part: "Ogólne",
     replaces: "HRV I Regeneracja",
-    kicker: "Para Leczy · edukacja",
     title: "HRV — podgląd tego, czy układ nerwowy odpoczywa",
     lead: "Jeśli masz zegarek lub opaskę sportową, możesz zobaczyć, jak bardzo Twój organizm jest teraz w trybie „walcz albo uciekaj”, a jak bardzo w trybie regeneracji.",
     blocks: [
@@ -214,7 +209,6 @@ export const DOCS = [
     name: "Sen a ból — dlaczego wyspany układ nerwowy boli mniej",
     body_part: "Ogólne",
     replaces: "Sen A Bol",
-    kicker: "Para Leczy · edukacja",
     title: "Sen a ból",
     lead: "Ból psuje sen, a zły sen nasila ból. Dobra wiadomość: to koło da się przerwać — od strony snu też.",
     blocks: [
@@ -250,7 +244,6 @@ export const DOCS = [
     name: "Jedzenie a ból — dieta przeciwzapalna w praktyce",
     body_part: "Ogólne",
     replaces: "Dieta Przeciwzapalna",
-    kicker: "Para Leczy · edukacja",
     title: "Jedzenie a ból — dieta przeciwzapalna w praktyce",
     lead: "To, co jesz, nie wyleczy samo urazu ani bólu. Ale może sprawić, że organizm będzie mniej „rozpalony”, a układ nerwowy mniej czujny.",
     blocks: [
@@ -285,7 +278,6 @@ export const DOCS = [
     name: "Rwa kulszowa — gdy ból schodzi do nogi",
     body_part: "Kręgosłup lędźwiowy",
     replaces: "Rwa Kulszowa",
-    kicker: "Para Leczy · edukacja",
     title: "Rwa kulszowa — gdy ból schodzi do nogi",
     lead: "Ból, mrowienie albo drętwienie wzdłuż nogi potrafią przestraszyć. W większości przypadków stopniowo ustępują — a dobrze dobrany ruch ten proces wspiera.",
     blocks: [
@@ -311,10 +303,10 @@ export const DOCS = [
   },
   {
     slug: "lokiec-golfisty",
+    ciasno: true,
     name: "Łokieć golfisty — ból po wewnętrznej stronie łokcia",
     body_part: "Łokieć",
     replaces: "Lokiec Golfisty",
-    kicker: "Para Leczy · edukacja",
     title: "Łokieć golfisty",
     lead: "Ból po wewnętrznej stronie łokcia przy chwytaniu, dźwiganiu czy pracy przy komputerze. Ścięgno jest przeciążone — i potrzebuje mądrego obciążania, nie całkowitego odpoczynku.",
     blocks: [
@@ -339,10 +331,10 @@ export const DOCS = [
   },
   {
     slug: "dieta-tendinopatia",
+    ciasno: true,
     name: "Jedzenie a ścięgna — jak wspierać regenerację",
     body_part: "Ogólne",
     replaces: "Dieta Tendinopatia Regeneracja",
-    kicker: "Para Leczy · edukacja",
     title: "Jedzenie a ścięgna — jak wspierać regenerację",
     lead: "Ścięgno przebudowuje się dzięki obciążaniu w ćwiczeniach. Jedzenie tego nie zastąpi — ale może dać mu materiał do budowy.",
     blocks: [
@@ -372,7 +364,6 @@ export const DOCS = [
     name: "Cukrzyca typu 2 — ruch, nerwy i stopy",
     body_part: "Ogólne",
     replaces: "Zrozumiec Cukrzyce",
-    kicker: "Para Leczy · edukacja",
     title: "Cukrzyca typu 2 — ruch, nerwy i stopy",
     lead: "Cukrzycę prowadzi lekarz. Ruch jest ważną częścią leczenia — tu znajdziesz, jak ćwiczyć bezpiecznie i jak dbać o nerwy.",
     blocks: [
@@ -412,7 +403,6 @@ export const DOCS = [
     name: "Reumatoidalne zapalenie stawów — jak ruszać się mądrze",
     body_part: "Ogólne",
     replaces: "Reumatoidalne Zapalenie Stawow",
-    kicker: "Para Leczy · edukacja",
     title: "Reumatoidalne zapalenie stawów — jak ruszać się mądrze",
     lead: "RZS prowadzi reumatolog. Dobrze dobrany ruch pomaga zachować siłę, sprawność i niezależność — w lepsze i w gorsze dni.",
     blocks: [
@@ -449,7 +439,6 @@ export const DOCS = [
     name: "Zdrowe jelita — 12 tygodni małych kroków",
     body_part: "Ogólne",
     replaces: "Protokol Odbudowy Jelit 12 Tygodni",
-    kicker: "Para Leczy · edukacja",
     title: "Zdrowe jelita — 12 tygodni małych kroków",
     lead: "Bez głodówek i listy zakazów. Co kilka tygodni dokładasz jedną zmianę i obserwujesz, jak reaguje Twój organizm.",
     blocks: [

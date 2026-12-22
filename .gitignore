@@ -8,3 +8,5 @@ drizzle/
 seed-surveys*.mjs
 # generowane: protocols-v2/build-guides.mjs, wersje dla pacjentów są w Supabase Storage
 PDF/przewodniki-v2/
+# generowane: edukacja/build.mjs, wersje dla pacjentów są w Supabase Storage
+PDF/edukacja-v3/
