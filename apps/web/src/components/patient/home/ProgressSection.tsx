@@ -1,14 +1,14 @@
-import type { CalendarCell, PainTrend, Streak, WeekAdherence } from "@/lib/analytics/patient-progress"
-import { daysWord, formatVas } from "./format"
+import type { CalendarCell, PainTrend, WeekAdherence } from "@/lib/analytics/patient-progress"
+import { formatVas } from "./format"
 
-/** Liczby w jednej linijce: dni z rzędu, ten tydzień, ból. Pokazujemy tylko te, które już coś mówią. */
-export function StatsLine({ streak, adherence, trend }: { streak: Streak; adherence: WeekAdherence; trend: PainTrend }) {
+/** Liczby w jednej linijce: ten tydzień i ból. Pokazujemy tylko te, które już coś mówią. */
+export function StatsLine({ adherence, trend }: { adherence: WeekAdherence; trend: PainTrend }) {
   const stats = [
-    streak.current > 0 && { value: String(streak.current), label: `${daysWord(streak.current)} z rzędu` },
     !!adherence.percent && { value: `${adherence.percent}%`, label: "planu tygodnia" },
     trend.recent !== null && { value: `${formatVas(trend.recent)}/10`, label: "średni ból" },
   ].filter((s) => s !== false)
-  if (stats.length === 0) return null
+  // Jedna samotna liczba tylko powtarzałaby kartę pod spodem.
+  if (stats.length < 2) return null
   return (
     <dl className="mt-5 flex divide-x divide-gray-200">
       {stats.map((s) => <Stat key={s.label} {...s} />)}
@@ -25,21 +25,14 @@ function Stat({ value, label }: { value: string; label: string }) {
   )
 }
 
-function streakMessage(streak: Streak) {
-  if (streak.current === 0) return "Jedna sesja dziś zaczyna nową passę."
-  if (!streak.activeToday) return "Poćwicz dziś, żeby nie przerwać passy."
-  if (streak.current >= streak.best && streak.current >= 3) return "To Twoja najdłuższa passa. Brawo!"
-  return `Dzisiejszy dzień zaliczony. Twój rekord to ${streak.best} ${daysWord(streak.best)} z rzędu.`
-}
-
 /** Dni z ćwiczeniami z ostatnich 4 tygodni. */
-export function MonthCalendar({ streak, weeks }: { streak: Streak; weeks: CalendarCell[][] }) {
+export function MonthCalendar({ weeks }: { weeks: CalendarCell[][] }) {
   const days = weeks.flat().filter((c) => c.active).length
   return (
     <div>
       <h3 className="text-[17px] font-semibold text-gray-900">Ostatnie 4 tygodnie</h3>
       <p className="mt-1 text-[15px] leading-[21px] text-gray-600">
-        {days > 0 && `Ćwiczenia w ${days} ${days === 1 ? "dniu" : "dniach"}. `}{streakMessage(streak)}
+        {days > 0 ? `Ćwiczenia w ${days} ${days === 1 ? "dniu" : "dniach"}.` : "Dni z ćwiczeniami zaznaczą się na niebiesko."}
       </p>
       <div className="mt-4 space-y-1" aria-hidden>
         {weeks.map((row) => (

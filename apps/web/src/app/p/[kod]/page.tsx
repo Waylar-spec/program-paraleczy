@@ -7,6 +7,7 @@ import { ProtocolSummary } from "@/components/patient/ProtocolJourney"
 import {
   activeDaySet,
   activityCalendar,
+  allowedGap,
   computeStreak,
   painSeries,
   painTrend,
@@ -20,6 +21,7 @@ import { TodayCard, type TodayProgram } from "@/components/patient/home/TodayCar
 import { MaterialsCard } from "@/components/patient/home/MaterialsCard"
 import { METHOD, materialsOf } from "@/components/patient/home/materials"
 import { MonthCalendar, StatsLine } from "@/components/patient/home/ProgressSection"
+import { StreakCard } from "@/components/patient/home/StreakCard"
 import { WeekCard } from "@/components/patient/home/WeekCard"
 import { PainCard } from "@/components/patient/home/PainCard"
 import { photoExercise } from "@/components/patient/home/photo"
@@ -95,7 +97,7 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
   }))
 
   const activeDays = activeDaySet(logs)
-  const streak = computeStreak(activeDays, today)
+  const streak = computeStreak(activeDays, today, allowedGap(planned))
   const calendar = activityCalendar(activeDays, today, 4)
   const adherence = weeklyAdherence(planned, logs, today)
   const pain = painSeries(logs, today, 28)
@@ -117,24 +119,28 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
   const hello = `${greeting(localHour(now))}, ${capitalize(patient.first_name)}. ${day[0].toLocaleUpperCase("pl-PL")}${day.slice(1)}.`
 
   return (
+    // Na telefonie szare tło i białe karty, na komputerze białe tło i szary panel z boku.
+    <div className="max-lg:bg-gray-50">
     <div className="mx-auto max-w-2xl px-5 pb-12 lg:max-w-6xl lg:px-10 lg:pt-10">
       <SurveyPopup pending={pendingSurveys} kod={kod} />
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start lg:gap-12">
         {/* Co robić */}
         <div className="min-w-0">
-          <TodayCard kod={kod} programs={todayPrograms} hello={hello} />
+          <TodayCard kod={kod} programs={todayPrograms} hello={hello} streak={<StreakCard streak={streak} today={today} />} />
 
           {/* Ankiety do wypełnienia są pilne → zaraz pod planem dnia */}
           {pendingSurveys.length > 0 && <div className="mt-8">{surveys}</div>}
 
           <Section title="Do poczytania">
-            <MaterialsCard materials={[...materialsOf(active), METHOD]} />
+            <div className="max-lg:rounded-[24px] max-lg:bg-white max-lg:px-5 max-lg:[&_ul]:border-0">
+              <MaterialsCard materials={[...materialsOf(active), METHOD]} />
+            </div>
           </Section>
 
           {patientProtocols.length > 0 && (
             <Section title="Twoja droga rehabilitacji">
-              <ProtocolSummary protocols={patientProtocols} kod={kod} />
+              <div className={CARD}><ProtocolSummary protocols={patientProtocols} kod={kod} /></div>
             </Section>
           )}
 
@@ -149,21 +155,25 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
 
         {/* Jak idzie */}
         {(hasPlan || activeDays.size > 0) && (
-          <aside className="mt-12 min-w-0 space-y-9 lg:mt-0 lg:rounded-[28px] lg:bg-gray-50 lg:p-7">
+          <aside className="mt-10 min-w-0 space-y-3 lg:space-y-9 lg:mt-0 lg:rounded-[28px] lg:bg-gray-50 lg:p-7">
             <div>
               <h2 className="text-[24px] font-semibold text-gray-900">Twoje postępy</h2>
-              <StatsLine streak={streak} adherence={adherence} trend={trend} />
+              <StatsLine adherence={adherence} trend={trend} />
             </div>
-            <WeekCard adherence={adherence} today={today} />
-            <PainCard series={pain} trend={trend} today={today} kod={kod} />
-            <MonthCalendar streak={streak} weeks={calendar} />
+            <div className={CARD}><WeekCard adherence={adherence} today={today} /></div>
+            <div className={CARD}><PainCard series={pain} trend={trend} today={today} kod={kod} /></div>
+            <div className={CARD}><MonthCalendar weeks={calendar} /></div>
             {pendingSurveys.length === 0 && surveys}
           </aside>
         )}
       </div>
     </div>
+    </div>
   )
 }
+
+/** Na telefonie każda sekcja jest białą kartą. */
+const CARD = "max-lg:rounded-[24px] max-lg:bg-white max-lg:p-5"
 
 /** Imię wpisane małą literą ("anna") wygląda w powitaniu jak błąd. */
 function capitalize(name: string) {
@@ -173,7 +183,7 @@ function capitalize(name: string) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-12">
+    <section className="mt-10 lg:mt-12">
       <h2 className="mb-4 text-[24px] font-semibold text-gray-900">{title}</h2>
       {children}
     </section>

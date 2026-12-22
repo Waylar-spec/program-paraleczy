@@ -108,6 +108,43 @@ export async function logExercise(params: {
   if (error) throw new Error(error.message)
 }
 
+/**
+ * „Już zrobione”: odhacza wszystkie ćwiczenia programu, których pacjent dziś jeszcze nie zapisał
+ * (ćwiczył z pamięci albo z wydruku). Ból zapisujemy raz, przy ostatnim — tak jak po treningu w aplikacji.
+ */
+export async function logSessionDone(params: { kod: string; programId: string; pain: number | null }) {
+  const { kod, programId, pain } = params
+  if (pain !== null && !(Number.isInteger(pain) && pain >= 0 && pain <= 10)) throw new Error("Nieprawidłowe dane")
+  const supabase = createServiceClient()
+
+  const { data: program } = await supabase
+    .from("patient_programs")
+    .select("id, patient_id, patients!inner(access_code, archived_at), patient_program_items(id, order, sets, reps)")
+    .eq("id", programId)
+    .eq("status", "active")
+    .eq("patients.access_code", kod.toUpperCase())
+    .is("patients.archived_at", null)
+    .maybeSingle()
+  if (!program) throw new Error("Nie znaleziono programu")
+
+  const done = new Set(await getTodayLogs(program.patient_id, programId))
+  const todo = [...program.patient_program_items].sort((a, b) => a.order - b.order).filter((i) => !done.has(i.id))
+  if (todo.length === 0) return
+
+  const { error } = await supabase.from("patient_exercise_logs").insert(
+    todo.map((i, idx) => ({
+      patient_id: program.patient_id,
+      program_id: programId,
+      program_item_id: i.id,
+      completed_sets: i.sets ?? 1,
+      completed_reps: i.reps,
+      pain_after: idx === todo.length - 1 ? pain : null,
+      notes: "Odhaczone bez aplikacji",
+    })),
+  )
+  if (error) throw new Error(error.message)
+}
+
 export async function getPatientProtocolsForPortal(patientId: string) {
   const supabase = createServiceClient()
 

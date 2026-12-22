@@ -116,33 +116,45 @@ export type Streak = {
   best: number
   /** Czy dziś już coś zrobiono (jeśli nie, passa „czeka" do północy). */
   activeToday: boolean
+  /** Plan przewiduje dni przerwy, więc `current` to treningi, a nie dni. */
+  restDays: boolean
+  /** Czy dziś jest ostatni dzień, żeby passa nie przepadła. */
+  lastChance: boolean
+}
+
+/** Ile dni może minąć między treningami przy danej liczbie sesji w tygodniu (np. pn/śr/pt → 3). */
+const MAX_GAP: Record<number, number> = { 1: 7, 2: 4, 3: 3, 4: 3, 5: 3, 6: 2 }
+
+/** Najczęstszy z aktywnych programów wyznacza rytm; brak liczby = codziennie. */
+export function allowedGap(programs: PlannedProgram[]): number {
+  const gaps = programs.filter((p) => p.status === "active").map((p) => (p.sessionsPerWeek && MAX_GAP[p.sessionsPerWeek]) || 1)
+  return gaps.length ? Math.min(...gaps) : 1
 }
 
 /**
  * Passa = liczba kolejnych dni z co najmniej jednym zapisanym ćwiczeniem.
  * Dzień bez ćwiczeń przerywa ją dopiero, gdy się skończy: jeśli dziś jeszcze
  * nic nie zrobiono, liczymy od wczoraj, żeby rano nie pokazywać zera.
+ * Gdy plan ma dni wolne (`maxGap` > 1), odpoczynek zgodny z planem passy nie przerywa,
+ * a liczymy dni treningowe — inaczej aplikacja zachęcałaby do ćwiczeń ponad zalecenie.
  */
-export function computeStreak(activeDays: Set<DayKey>, today: DayKey): Streak {
+export function computeStreak(activeDays: Set<DayKey>, today: DayKey, maxGap = 1): Streak {
   const activeToday = activeDays.has(today)
-  let current = 0
-  let cursor = activeToday ? today : addDays(today, -1)
-  while (activeDays.has(cursor)) {
-    current++
-    cursor = addDays(cursor, -1)
-  }
+  const sorted = [...activeDays].filter((d) => d <= today).sort()
+  const last = sorted[sorted.length - 1] ?? null
+  const sinceLast = last === null ? Infinity : daysBetween(last, today)
 
   let best = 0
-  const sorted = [...activeDays].sort()
   let run = 0
   let prev: DayKey | null = null
   for (const day of sorted) {
-    run = prev !== null && daysBetween(prev, day) === 1 ? run + 1 : 1
+    run = prev !== null && daysBetween(prev, day) <= maxGap ? run + 1 : 1
     best = Math.max(best, run)
     prev = day
   }
 
-  return { current, best: Math.max(best, current), activeToday }
+  const current = sinceLast <= maxGap ? run : 0
+  return { current, best, activeToday, restDays: maxGap > 1, lastChance: current > 0 && sinceLast === maxGap }
 }
 
 // ─── Plan i wykonanie ────────────────────────────────────────────────────────

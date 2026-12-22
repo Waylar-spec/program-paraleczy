@@ -1,8 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { useRef, useState } from "react"
+import { useRef, useState, type ReactNode } from "react"
+import { useRouter } from "next/navigation"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { MarkDoneFlow } from "../MarkDoneFlow"
 import { clearQuickStart, requestExercise, requestQuickStart } from "../player/quickStart"
 import { ExerciseRow } from "../session/ExerciseRow"
 import { ExerciseThumb } from "../session/ExerciseThumb"
@@ -24,8 +26,22 @@ export type TodayProgram = {
 // Przy kilku programach zdjęcia przesuwa się palcem (scroll-snap), a lista pod spodem
 // pokazuje ten, który jest widoczny. Pierwszy jest program, który ma jeszcze coś na dziś.
 
-export function TodayCard({ kod, programs, hello }: { kod: string; programs: TodayProgram[]; hello: string }) {
+export function TodayCard({ kod, programs, hello, streak }: { kod: string; programs: TodayProgram[]; hello: string; streak: ReactNode }) {
+  const router = useRouter()
   const [active, setActive] = useState(0)
+  const [marking, setMarking] = useState<TodayProgram | null>(null)
+  // Okno jest poza karuzelą, żeby jej przewijanie i maska nie łapały dotyku.
+  const flow = marking && (
+    <MarkDoneFlow
+      kod={kod}
+      programId={marking.id}
+      left={marking.items.length - doneCount(marking)}
+      onClose={(saved) => {
+        setMarking(null)
+        if (saved) router.refresh()
+      }}
+    />
+  )
 
   if (programs.length === 0) {
     return (
@@ -52,21 +68,30 @@ export function TodayCard({ kod, programs, hello }: { kod: string; programs: Tod
           {isDone(p) ? "Na dziś zrobione" : "Dzisiejszy trening"}
         </h1>
         <Meta p={p} label={p.phase ?? p.name} />
-        <Start kod={kod} p={p} />
+        <Start kod={kod} p={p} onMark={() => setMarking(p)} />
+        {streak}
         <Plan kod={kod} p={p} />
+        {flow}
       </section>
     )
   }
 
-  return <Carousel kod={kod} programs={programs} hello={hello} active={active} setActive={setActive} />
+  return (
+    <>
+      <Carousel kod={kod} programs={programs} hello={hello} active={active} setActive={setActive} onMark={setMarking} streak={streak} />
+      {flow}
+    </>
+  )
 }
 
-function Carousel({ kod, programs, hello, active, setActive }: {
+function Carousel({ kod, programs, hello, active, setActive, onMark, streak }: {
   kod: string
   programs: TodayProgram[]
   hello: string
   active: number
   setActive: (i: number) => void
+  onMark: (p: TodayProgram) => void
+  streak: ReactNode
 }) {
   const scroller = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null)
@@ -183,7 +208,7 @@ function Carousel({ kod, programs, hello, active, setActive }: {
             <div inert={i !== active} className={`flex flex-1 flex-col transition-opacity duration-200 ${i === active ? "" : "opacity-0"}`}>
               <h2 className="mt-4 text-[24px] font-semibold leading-[1.15] text-gray-900 lg:text-[28px]">{p.name}</h2>
               <Meta p={p} label={p.phase} />
-              <div className="mt-auto"><Start kod={kod} p={p} /></div>
+              <div className="mt-auto"><Start kod={kod} p={p} onMark={() => onMark(p)} /></div>
             </div>
           </div>
         ))}
@@ -202,6 +227,7 @@ function Carousel({ kod, programs, hello, active, setActive }: {
         ))}
       </div>
 
+      {streak}
       <Plan kod={kod} p={current} />
     </section>
   )
@@ -232,19 +258,26 @@ function Meta({ p, label }: { p: TodayProgram; label: string | null }) {
   )
 }
 
-function Start({ kod, p }: { kod: string; p: TodayProgram }) {
+function Start({ kod, p, onMark }: { kod: string; p: TodayProgram; onMark: () => void }) {
   const allDone = isDone(p)
   return (
+    <div className="mt-5 flex gap-2.5 lg:max-w-md">
     <Link
       href={`/p/${kod}/program/${p.id}`}
       prefetch={false}
       onClick={() => (allDone ? clearQuickStart() : requestQuickStart(p.id))}
-      className={`mt-5 flex h-14 items-center justify-center rounded-full text-[17px] font-semibold transition-colors lg:max-w-sm ${
-        allDone ? "border border-gray-300 text-gray-900 hover:bg-gray-50" : "bg-navy-500 text-white hover:bg-navy-600"
+      className={`flex h-14 min-w-0 flex-1 items-center justify-center rounded-full text-[17px] font-semibold transition-colors ${
+        allDone ? "border border-gray-300 bg-white text-gray-900 hover:bg-gray-50" : "bg-navy-500 text-white hover:bg-navy-600"
       }`}
     >
       {allDone ? "Zobacz ćwiczenia" : doneCount(p) === 0 ? "Ćwicz teraz" : "Ćwicz dalej"}
     </Link>
+    {!allDone && p.items.length > 0 ? (
+      <button type="button" onClick={onMark} className="h-14 shrink-0 rounded-full border border-gray-300 bg-white px-5 text-[16px] font-semibold text-gray-900 transition-colors hover:bg-gray-50">
+        Już zrobione
+      </button>
+    ) : null}
+    </div>
   )
 }
 
@@ -252,7 +285,7 @@ function Plan({ kod, p }: { kod: string; p: TodayProgram }) {
   const done = new Set(p.doneIds)
   const href = `/p/${kod}/program/${p.id}`
   return (
-    <div className="mt-6">
+    <div className="mt-4 max-lg:rounded-[24px] max-lg:bg-white max-lg:px-4 max-lg:pb-3 max-lg:pt-1 lg:mt-6">
       <ul className="divide-y divide-gray-200">
         {groupConsecutive(p.items).map((group) => {
           const target = group.find((i) => !done.has(i.id)) ?? group[0]

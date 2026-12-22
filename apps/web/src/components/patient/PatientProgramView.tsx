@@ -5,6 +5,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { logExercise } from "@/lib/actions/patient-portal"
+import { MarkDoneFlow } from "./MarkDoneFlow"
 import { WorkoutPlayer, isGuidedExercise } from "./WorkoutPlayer"
 import { clearQuickStart, unlockPlayerAudio, wantsExercise, wantsQuickStart } from "./player/quickStart"
 import { PhaseHelp } from "./session/PhaseHelp"
@@ -32,6 +33,7 @@ interface Props {
 
 export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easier }: Props) {
   const [done, setDone] = useState<Set<string>>(new Set(doneTodayIds))
+  const [marking, setMarking] = useState(false)
   const listScroll = useRef(0)
   const scrolled = useScrolledPast(270)
 
@@ -197,6 +199,8 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
 
       {hasBar ? (
         <BottomActionBar>
+          <div className="flex gap-2.5">
+          <div className="min-w-0 flex-1">
           {guidedUndone.length === 0 && soloUndone ? (
             <PillButton onClick={() => open(soloUndone)}>
               <span className="truncate">Teraz: {exOf(soloUndone)?.name}</span>
@@ -208,7 +212,23 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
                 : allDone || guidedUndone.length === 0 ? "Powtórz trening" : "Ćwicz teraz"}
             </PillButton>
           )}
+          </div>
+          {!allDone && program.status === "active" ? (
+            <button type="button" onClick={() => setMarking(true)} className="h-14 shrink-0 rounded-full border border-gray-300 bg-white px-5 text-[16px] font-semibold text-gray-900 transition-colors hover:bg-gray-50">
+              Już zrobione
+            </button>
+          ) : null}
+          </div>
         </BottomActionBar>
+      ) : null}
+      {marking ? (
+        <MarkDoneFlow
+          kod={kod}
+          programId={program.id}
+          left={items.length - doneCount}
+          onSaved={() => setDone(new Set(items.map((i) => i.id)))}
+          onClose={() => setMarking(false)}
+        />
       ) : null}
     </>
   )

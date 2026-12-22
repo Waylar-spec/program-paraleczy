@@ -78,7 +78,7 @@ export function SharedSetView({ set, phase }: { set: SharedSet; phase: PhaseInfo
       {phase ? <p className="mt-2 text-[16px] leading-[23px] text-gray-600">{phase.name}</p> : null}
       <p className="mt-2 text-[16px] leading-[23px] text-gray-600">
         {items.length} {plural(items.length, "ćwiczenie", "ćwiczenia", "ćwiczeń")}, {estimateMinutes(items)} min,{" "}
-        {set.sessions_per_week ? `${set.sessions_per_week} razy w tygodniu` : "codziennie"}
+        {set.sessions_per_week && set.sessions_per_week < 7 ? `${set.sessions_per_week} razy w tygodniu` : "codziennie"}
       </p>
       {phase ? <div className="mt-4"><PhaseHelp phase={phase} /></div> : null}
       {!phase && set.description ? <p className="mt-4 whitespace-pre-line text-[16px] leading-[25px] text-gray-700">{set.description}</p> : null}

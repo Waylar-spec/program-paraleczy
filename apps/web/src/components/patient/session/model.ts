@@ -50,6 +50,7 @@ export type Program = {
   name: string
   patient_program_items: ExerciseItem[]
   patient_program_content?: ContentItem[]
+  status?: string
   /** Ile dni w tygodniu zlecił fizjoterapeuta; null = codziennie. */
   sessions_per_week?: number | null
 }
