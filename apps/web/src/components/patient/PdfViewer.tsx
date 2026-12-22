@@ -57,6 +57,10 @@ export function PdfViewer({ name, url, onClose }: { name: string; url: string; o
       destroy = () => void task.destroy()
       const doc = await task.promise
       host.replaceChildren()
+      // Poradnik na telefon ma wąskie strony: na komputerze nie rozciągamy ich do szerokości A4.
+      const narrow = (await doc.getPage(1)).getViewport({ scale: 1 }).width < 400
+      if (cancelled) return
+      host.style.maxWidth = narrow ? "480px" : ""
       // Zapas rozdzielczości, żeby tekst był ostry po powiększeniu palcami.
       const width = Math.min(1600, host.clientWidth * Math.max(2, window.devicePixelRatio || 1))
       for (let n = 1; n <= doc.numPages; n++) {
