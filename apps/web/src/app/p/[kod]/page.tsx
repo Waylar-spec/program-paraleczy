@@ -128,12 +128,18 @@ export default async function PatientDashboard({ params }: { params: Promise<{ k
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start lg:gap-12">
         {/* Co robić */}
         <div className="min-w-0">
-          <TodayCard kod={kod} programs={todayPrograms} hello={hello} streak={<StreakCard streak={streak} today={today} />} />
+          <TodayCard kod={kod} programs={todayPrograms} hello={hello} streak={
+            <>
+              <StreakCard streak={streak} today={today} />
+              <InstallApp app="pacjent" className="mt-4" />
+            </>
+          } />
 
           {/* Ankiety do wypełnienia są pilne → zaraz pod planem dnia */}
           {pendingSurveys.length > 0 && <div className="mt-8">{surveys}</div>}
 
-          <InstallApp app="pacjent" className="mt-8" />
+          {/* Z programem podpowiedź jest wyżej, zaraz pod „Ćwicz teraz” */}
+          {active.length === 0 && <InstallApp app="pacjent" className="mt-8" />}
 
           <Section title="Do poczytania">
             <div className="max-lg:rounded-[24px] max-lg:bg-white max-lg:px-5 lg:border-y lg:border-gray-200">

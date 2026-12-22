@@ -73,24 +73,29 @@ export async function askToInstall() {
 }
 
 const DISMISS_KEY = "paraleczy:apka-ukryta"
+const DISMISS_DAYS = 14
+
+/** Zapisany jest moment zamknięcia — po dwóch tygodniach podpowiedź wraca (np. gdy ktoś usunął ikonę). */
+function isDismissed() {
+  try {
+    const at = Number(localStorage.getItem(DISMISS_KEY))
+    return Date.now() - at < DISMISS_DAYS * 86_400_000
+  } catch {
+    return false
+  }
+}
 
 export function useInstallDismissed(): boolean {
   return useSyncExternalStore(
     subscribe,
-    () => {
-      try {
-        return localStorage.getItem(DISMISS_KEY) === "1"
-      } catch {
-        return false
-      }
-    },
+    isDismissed,
     () => true,
   )
 }
 
 export function dismissInstall() {
   try {
-    localStorage.setItem(DISMISS_KEY, "1")
+    localStorage.setItem(DISMISS_KEY, String(Date.now()))
   } catch {
     // tryb prywatny — podpowiedź wróci przy następnej wizycie
   }

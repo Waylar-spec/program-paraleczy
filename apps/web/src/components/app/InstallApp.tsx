@@ -29,7 +29,7 @@ const STEPS: Record<Exclude<InstallKind, "installed" | "prompt">, ReactNode[]> =
 }
 
 /**
- * Podpowiedź „dodaj do ekranu głównego”. Domyślnie tylko na telefonie i do zamknięcia na stałe;
+ * Podpowiedź „dodaj do ekranu głównego”. Domyślnie tylko na telefonie a po zamknięciu wraca za dwa tygodnie;
  * `always` (Ustawienia) pokazuje ją też na komputerze i po dodaniu.
  */
 export function InstallApp({ app, always = false, className = "" }: { app: "pacjent" | "panel"; always?: boolean; className?: string }) {
@@ -48,7 +48,7 @@ export function InstallApp({ app, always = false, className = "" }: { app: "pacj
         <img src={`/app/${app}-192.png`} alt="" width={52} height={52} className="shrink-0 rounded-[13px] ring-1 ring-gray-200" />
         <div className="min-w-0 flex-1">
           <h2 className="text-[18px] font-semibold leading-[1.25] text-gray-900">
-            {kind === "installed" ? "Masz już aplikację" : "Miej to jako aplikację"}
+            {kind === "installed" ? "Masz już aplikację" : "Otwieraj jako aplikację"}
           </h2>
           <p className="mt-1 text-[15px] leading-[21px] text-gray-600">
             {kind === "installed"
@@ -59,7 +59,7 @@ export function InstallApp({ app, always = false, className = "" }: { app: "pacj
           </p>
         </div>
         {!always && (
-          <button type="button" onClick={dismissInstall} aria-label="Nie pokazuj więcej" className="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100">
+          <button type="button" onClick={dismissInstall} aria-label="Nie teraz" className="-mr-2 -mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100">
             <X size={18} />
           </button>
         )}
