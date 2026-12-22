@@ -93,7 +93,7 @@ export function PatientChatHead() {
       {picking && <div aria-hidden className="fixed inset-0 z-[39] bg-gray-900/30 animate-in fade-in duration-150" onClick={() => setPicking(false)} />}
 
       <div
-        className={`fixed right-4 z-40 flex flex-col items-end gap-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:right-6 lg:bottom-6 ${
+        className={`fixed right-4 z-40 flex flex-col items-end gap-3 bottom-[calc(var(--bar)+0.75rem)] lg:right-6 lg:bottom-6 ${
           open || onProgram ? "max-lg:hidden" : ""
         }`}
       >

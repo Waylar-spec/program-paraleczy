@@ -31,7 +31,7 @@ export default async function DashboardLayout({
     <div className="min-h-screen bg-gray-50 text-foreground">
       <Topbar userName={displayName} />
       <div className="md:pl-60">
-      <main className="max-w-7xl mx-auto px-4 md:px-10 py-6 md:py-10 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-24">
+      <main className="max-w-7xl mx-auto px-4 md:px-10 py-6 md:py-10 pb-[calc(var(--bar)+2.5rem)] md:pb-24">
         {children}
       </main>
       </div>

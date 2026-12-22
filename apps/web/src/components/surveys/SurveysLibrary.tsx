@@ -122,7 +122,7 @@ export function SurveysLibrary({ surveys }: Props) {
 
       {/* Sticky builder bar */}
       {totalSelected > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30">
+        <div className="fixed bottom-[calc(var(--bar)+0.75rem)] md:bottom-6 left-1/2 -translate-x-1/2 z-30">
           <button
             onClick={open}
             className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-navy-500 hover:bg-navy-600 text-white text-sm font-medium shadow-lg transition-colors"

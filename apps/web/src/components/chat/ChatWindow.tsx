@@ -136,7 +136,7 @@ export function ChatWindow({ patientId, patientName, initialMessages, embedded =
       className={
         embedded
           ? "flex flex-col h-full min-h-0 bg-gray-50"
-          : "flex flex-col bg-gray-50 fixed inset-x-0 top-14 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 md:static md:z-auto md:h-[calc(100vh-3rem)]"
+          : "flex flex-col bg-gray-50 fixed inset-x-0 top-14 bottom-[calc(var(--bar)+0.5rem)] z-40 max-md:overflow-hidden max-md:rounded-b-[24px] md:static md:z-auto md:h-[calc(100vh-3rem)]"
       }
     >
       {/* Header */}

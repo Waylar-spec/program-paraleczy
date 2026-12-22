@@ -86,11 +86,11 @@ export function PillButton({
   )
 }
 
-/** Przycisk przyklejony nad dolnym menu (h-14); lista znika pod nim. */
+/** Przycisk przyklejony nad dolnym menu; lista znika pod nim, a tło sięga za menu do krawędzi ekranu. */
 export function BottomActionBar({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pointer-events-none fixed right-0 left-(--side,0px) bottom-(--nav,0px) z-20">
-      <div className="mx-auto max-w-2xl bg-gradient-to-b from-gray-50/0 to-gray-50 to-40% px-5 pb-3.5 pt-9 lg:pb-6">
+    <div className="pointer-events-none fixed right-0 left-(--side,0px) bottom-0 z-20">
+      <div className="mx-auto max-w-2xl bg-gradient-to-b from-gray-50/0 to-gray-50 to-40% px-5 pb-[calc(max(var(--nav,0px),env(safe-area-inset-bottom))+0.75rem)] pt-9 lg:pb-6">
         <div className="pointer-events-auto flex flex-col gap-2.5">{children}</div>
       </div>
     </div>

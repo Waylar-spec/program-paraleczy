@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
+import { GlassNav } from "@/components/layout/GlassNav"
 import { ProgramBuilderButton } from "@/components/exercises/ProgramBuilderButton"
 import { ProgramBuilderPanel } from "@/components/exercises/ProgramBuilderPanel"
 
@@ -138,27 +139,7 @@ export function Topbar({ userName }: TopbarProps) {
       </header>
 
       {/* Phone: bottom tab bar */}
-      <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 flex"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-      >
-        {mobileNav.map(({ href, short }) => {
-          const active = pathname.startsWith(href)
-          return (
-            <Link
-              key={href}
-              href={href}
-              prefetch={false}
-              className={cn(
-                "flex h-14 flex-auto items-center justify-center px-1 text-[14px]",
-                active ? "font-semibold text-navy-600" : "font-medium text-gray-700",
-              )}
-            >
-              {short}
-            </Link>
-          )
-        })}
-      </nav>
+      <GlassNav label="Nawigacja" className="z-50 md:hidden" items={mobileNav.map(({ href, short }) => ({ href, label: short }))} />
     </>
   )
 }

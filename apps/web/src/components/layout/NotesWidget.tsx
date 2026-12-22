@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
 import { NotebookPen, X, Plus, Trash2, Loader2, Check } from "lucide-react"
 import { formatDistanceToNow } from "date-fns"
 import { pl } from "date-fns/locale"
@@ -19,6 +20,8 @@ const ARCHIVE_RETENTION_DAYS = 30
 type Tab = "active" | "archived"
 
 export function NotesWidget() {
+  // W otwartej rozmowie na telefonie ikona zasłaniałaby przycisk „Wyślij”
+  const inChat = usePathname().startsWith("/komunikacja/")
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [notes, setNotes] = useState<PractitionerNote[]>([])
@@ -113,7 +116,7 @@ export function NotesWidget() {
   }
 
   return (
-    <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-6 z-50">
+    <div className={cn("fixed bottom-[calc(var(--bar)+0.75rem)] right-4 md:bottom-6 md:right-6 z-50", inChat && "max-md:hidden")}>
       {open && (
         <div
           ref={panelRef}
