@@ -1,13 +1,15 @@
 "use client"
 
-import { useState, useMemo, useRef, useEffect } from "react"
+import { useState, useMemo, useRef, useEffect, Fragment } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { LayoutTemplate, X, Dumbbell, Search, Check, Pencil, ExternalLink, Trash2 } from "lucide-react"
+import { LayoutTemplate, X, Dumbbell, Search, Check, Pencil, ExternalLink, Trash2, ChevronDown } from "lucide-react"
 import { useProgramBuilder } from "@/store/programBuilder"
 import { updateTemplate, deleteTemplate } from "@/lib/actions/templates"
 import { toast } from "sonner"
 import { BODY_PARTS } from "@/lib/exercise-taxonomy"
+import { plural } from "@/lib/analytics/alerts"
+import { groupTemplates, type PhaseLink, type TemplateGroup } from "@/lib/template-groups"
 
 
 type TemplateItem = {
@@ -122,7 +124,51 @@ function EditModal({ template, onClose, onSaved }: EditModalProps) {
 
 const PAGE_SIZE = 24
 
-export function TemplateSelector({ templates: initialTemplates }: { templates: Template[] }) {
+const exercisesLabel = (n: number) => `${n} ${plural(n, "ćwiczenie", "ćwiczenia", "ćwiczeń")}`
+const exerciseOf = (item: TemplateItem) => (Array.isArray(item.exercises) ? item.exercises[0] : item.exercises)
+
+/** Program z fazami: jedna karta, fazy pokazują się pod spodem po kliknięciu. */
+function GroupCard({ group, open, selected, onToggle }: { group: TemplateGroup<Template>; open: boolean; selected: boolean; onToggle: () => void }) {
+  // Po jednym zdjęciu z każdej fazy, bez powtórek
+  const thumbs: string[] = []
+  for (const { template } of group.phases) {
+    const url = template.program_template_items.map((i) => exerciseOf(i)?.thumbnail_url).find((u) => u && !thumbs.includes(u))
+    if (url && thumbs.length < 4) thumbs.push(url)
+  }
+  const bodyPart = group.phases.map((p) => p.template.body_part).find(Boolean)
+  const n = group.phases.length
+  const modules = group.phases[0].label.startsWith("Moduł")
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={open}
+      aria-controls={open ? `fazy-${group.key}` : undefined}
+      className={`flex flex-col overflow-hidden rounded-[20px] border bg-white text-left transition-all hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-500 ${
+        open || selected ? "border-navy-400 ring-1 ring-navy-300" : "border-transparent hover:border-gray-300"
+      }`}
+    >
+      <span className="flex h-28 w-full shrink-0 items-center justify-center bg-gray-100">
+        {thumbs.length > 0
+          // eslint-disable-next-line @next/next/no-img-element
+          ? thumbs.map((url) => <span key={url} className="h-full min-w-0 flex-1 overflow-hidden"><img src={url} alt="" loading="lazy" className="h-full w-full object-cover" /></span>)
+          : <LayoutTemplate size={24} className="text-gray-300" />}
+      </span>
+      <span className="flex w-full flex-1 items-start gap-3 p-4">
+        <span className="min-w-0 flex-1">
+          <span className="block text-[17px] font-semibold leading-snug text-gray-900">{group.name}</span>
+          {group.subtitle && <span className="mt-0.5 line-clamp-1 text-sm text-gray-500">{group.subtitle}</span>}
+          <span className="mt-2 block text-sm text-gray-600">
+            {bodyPart ? `${bodyPart}, ` : ""}{n} {modules ? plural(n, "moduł", "moduły", "modułów") : plural(n, "faza", "fazy", "faz")}
+          </span>
+        </span>
+        <ChevronDown size={20} aria-hidden className={`mt-0.5 shrink-0 text-gray-500 transition-transform ${open ? "rotate-180" : ""}`} />
+      </span>
+    </button>
+  )
+}
+
+export function TemplateSelector({ templates: initialTemplates, phaseLinks = [] }: { templates: Template[]; phaseLinks?: PhaseLink[] }) {
   const [templates, setTemplates] = useState(initialTemplates)
   const [search, setSearch] = useState("")
   const [editing, setEditing] = useState<Template | null>(null)
@@ -130,23 +176,12 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
   const [deleting, setDeleting] = useState(false)
   const [loadedId, setLoadedId] = useState<string | null>(null)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [openKey, setOpenKey] = useState<string | null>(null)
   const sentinelRef = useRef<HTMLDivElement>(null)
   const { clearAll, addExercise, setProgramName } = useProgramBuilder()
 
   // Reset visible count when search changes
   useEffect(() => { setVisibleCount(PAGE_SIZE) }, [search])
-
-  // Infinite scroll sentinel
-  useEffect(() => {
-    const el = sentinelRef.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisibleCount(c => c + PAGE_SIZE) },
-      { rootMargin: "200px" }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
 
   async function handleDelete(templateId: string) {
     setDeleting(true)
@@ -163,15 +198,31 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
     }
   }
 
+  const entries = useMemo(() => groupTemplates(templates, phaseLinks), [templates, phaseLinks])
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
-    if (!q) return templates
-    return templates.filter(t =>
-      t.name.toLowerCase().includes(q) ||
-      (t.body_part ?? "").toLowerCase().includes(q) ||
-      (t.description ?? "").toLowerCase().includes(q)
+    if (!q) return entries
+    const hit = (...texts: (string | null)[]) => texts.some((x) => x?.toLowerCase().includes(q))
+    const templateHit = (t: Template) => hit(t.name, t.body_part, t.description)
+    return entries.filter((e) => e.kind === "single"
+      ? templateHit(e.template)
+      : hit(e.group.name, e.group.subtitle) || e.group.phases.some((p) => templateHit(p.template)))
+  }, [entries, search])
+  // Jedyny wynik wyszukiwania otwieramy od razu
+  const onlyGroup = search.trim() && filtered.length === 1 && filtered[0].kind === "group" ? filtered[0].group.key : null
+  const hasMore = visibleCount < filtered.length
+
+  // Infinite scroll sentinel
+  useEffect(() => {
+    const el = sentinelRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setVisibleCount(c => c + PAGE_SIZE) },
+      { rootMargin: "200px" }
     )
-  }, [templates, search])
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [hasMore, visibleCount])
 
   function toggleTemplate(template: Template) {
     if (loadedId === template.id) {
@@ -205,6 +256,122 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
     setEditing(null)
   }
 
+  function renderCard(template: Template, phase?: { label: string; title: string }) {
+    const selected = loadedId === template.id
+    const itemCount = template.program_template_items?.length ?? 0
+    const thumbs = (template.program_template_items ?? []).slice(0, 4).map((item) => {
+      const ex = Array.isArray(item.exercises) ? item.exercises[0] : item.exercises
+      return ex?.thumbnail_url ?? null
+    })
+
+    return (
+      <div
+        key={template.id}
+        onClick={() => toggleTemplate(template)}
+        className={`relative bg-white rounded-[20px] border cursor-pointer hover:shadow-sm transition-all flex flex-col overflow-hidden ${
+          selected ? "border-navy-400 ring-1 ring-navy-300" : "border-transparent hover:border-gray-300"
+        }`}
+      >
+        {/* Checkbox */}
+        <div
+          className={`absolute top-3 left-3 z-10 w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${
+            selected ? "bg-navy-500 border-navy-500" : "bg-white border-gray-300 hover:border-navy-400"
+          }`}
+        >
+          {selected && <Check size={12} className="text-white" strokeWidth={3} />}
+        </div>
+
+        {/* Edit + external link + delete icons */}
+        <div className="absolute top-2 right-2 z-10 flex gap-1">
+          {confirmDeleteId === template.id ? (
+            <>
+              <button
+                onClick={e => { e.stopPropagation(); setConfirmDeleteId(null) }}
+                className="h-7 px-2 rounded-full bg-white border border-gray-300 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+              >
+                Anuluj
+              </button>
+              <button
+                onClick={e => { e.stopPropagation(); handleDelete(template.id) }}
+                disabled={deleting}
+                className="h-7 px-2 rounded-full bg-red-500 hover:bg-red-600 text-white text-xs font-medium disabled:opacity-50 transition-colors"
+              >
+                {deleting ? "..." : "Usuń"}
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                onClick={e => { e.stopPropagation(); setEditing(template) }}
+                className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-gray-200 text-gray-400 hover:text-gray-600 transition-colors"
+                title="Edytuj szablon"
+              >
+                <Pencil size={11} />
+              </button>
+              <Link
+                href={`/biblioteka/szablony/${template.id}`}
+                prefetch={false}
+                onClick={e => e.stopPropagation()}
+                className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-gray-200 text-gray-400 hover:text-gray-600 transition-colors"
+                title="Otwórz pełny edytor"
+              >
+                <ExternalLink size={11} />
+              </Link>
+              <button
+                onClick={e => { e.stopPropagation(); setConfirmDeleteId(template.id) }}
+                className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-gray-200 text-gray-400 hover:text-red-500 transition-colors"
+                title="Usuń szablon"
+              >
+                <Trash2 size={11} />
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Thumbnail strip */}
+        {thumbs.some(Boolean) ? (
+          <div className="flex h-28 bg-gray-100 shrink-0">
+            {thumbs.map((url, i) => (
+              <div key={i} className="flex-1 overflow-hidden">
+                {url
+                  ? <img src={url} alt="" className="w-full h-full object-cover" />
+                  : <div className="w-full h-full bg-gray-100 flex items-center justify-center"><Dumbbell size={14} className="text-gray-300" /></div>
+                }
+              </div>
+            ))}
+            {itemCount > 4 && (
+              <div className="w-10 bg-gray-800/60 flex items-center justify-center shrink-0">
+                <span className="text-white text-xs font-medium">+{itemCount - 4}</span>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className={`h-28 flex items-center justify-center shrink-0 transition-colors ${selected ? "bg-navy-50" : "bg-gray-50"}`}>
+            <LayoutTemplate size={24} className={selected ? "text-navy-400" : "text-gray-300"} />
+          </div>
+        )}
+
+        {/* Info */}
+        <div className="p-4 flex flex-col flex-1">
+          {phase && <p className="text-sm font-medium text-navy-600">{phase.label}</p>}
+          <p className="text-[17px] font-semibold text-gray-900 leading-snug pr-2">{phase ? phase.title || template.name : template.name}</p>
+          {template.description && (
+            <p className="text-sm text-gray-500 mt-0.5 line-clamp-1">{template.description}</p>
+          )}
+          <div className="flex items-center gap-1 mt-2">
+            {template.body_part
+              ? <span className="text-sm text-gray-600">{template.body_part},</span>
+              : <span className="text-xs text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full">Brak okolicy</span>
+            }
+            <span className="text-sm text-gray-600">
+              {itemCount === 0 ? "Brak ćwiczeń" : exercisesLabel(itemCount)}
+            </span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div>
       <div className="relative mb-5">
@@ -223,130 +390,39 @@ export function TemplateSelector({ templates: initialTemplates }: { templates: T
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-flow-row-dense grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {filtered.length === 0 && (
-          <div className="col-span-3 py-16 text-center text-sm text-gray-400">
-            Brak szablonów pasujących do „{search}"
+          <div className="col-span-full py-16 text-center text-sm text-gray-400">
+            Brak szablonów pasujących do „{search}”
           </div>
         )}
-        {filtered.slice(0, visibleCount).map((template) => {
-          const selected = loadedId === template.id
-          const itemCount = template.program_template_items?.length ?? 0
-          const thumbs = (template.program_template_items ?? []).slice(0, 4).map((item) => {
-            const ex = Array.isArray(item.exercises) ? item.exercises[0] : item.exercises
-            return ex?.thumbnail_url ?? null
-          })
-
+        {filtered.slice(0, visibleCount).map((entry) => {
+          if (entry.kind === "single") return renderCard(entry.template)
+          const { group } = entry
+          const open = openKey === group.key || onlyGroup === group.key
           return (
-            <div
-              key={template.id}
-              onClick={() => toggleTemplate(template)}
-              className={`relative bg-white rounded-[20px] border cursor-pointer hover:shadow-sm transition-all flex flex-col overflow-hidden ${
-                selected ? "border-navy-400 ring-1 ring-navy-300" : "border-transparent hover:border-gray-300"
-              }`}
-            >
-              {/* Checkbox */}
-              <div
-                className={`absolute top-3 left-3 z-10 w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${
-                  selected ? "bg-navy-500 border-navy-500" : "bg-white border-gray-300 hover:border-navy-400"
-                }`}
-              >
-                {selected && <Check size={12} className="text-white" strokeWidth={3} />}
-              </div>
-
-              {/* Edit + external link + delete icons */}
-              <div className="absolute top-2 right-2 z-10 flex gap-1">
-                {confirmDeleteId === template.id ? (
-                  <>
-                    <button
-                      onClick={e => { e.stopPropagation(); setConfirmDeleteId(null) }}
-                      className="h-7 px-2 rounded-full bg-white border border-gray-300 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
-                    >
-                      Anuluj
-                    </button>
-                    <button
-                      onClick={e => { e.stopPropagation(); handleDelete(template.id) }}
-                      disabled={deleting}
-                      className="h-7 px-2 rounded-full bg-red-500 hover:bg-red-600 text-white text-xs font-medium disabled:opacity-50 transition-colors"
-                    >
-                      {deleting ? "..." : "Usuń"}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      onClick={e => { e.stopPropagation(); setEditing(template) }}
-                      className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-gray-200 text-gray-400 hover:text-gray-600 transition-colors"
-                      title="Edytuj szablon"
-                    >
-                      <Pencil size={11} />
-                    </button>
-                    <Link
-                      href={`/biblioteka/szablony/${template.id}`}
-                      prefetch={false}
-                      onClick={e => e.stopPropagation()}
-                      className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-gray-200 text-gray-400 hover:text-gray-600 transition-colors"
-                      title="Otwórz pełny edytor"
-                    >
-                      <ExternalLink size={11} />
-                    </Link>
-                    <button
-                      onClick={e => { e.stopPropagation(); setConfirmDeleteId(template.id) }}
-                      className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-gray-200 text-gray-400 hover:text-red-500 transition-colors"
-                      title="Usuń szablon"
-                    >
-                      <Trash2 size={11} />
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {/* Thumbnail strip */}
-              {thumbs.some(Boolean) ? (
-                <div className="flex h-28 bg-gray-100 shrink-0">
-                  {thumbs.map((url, i) => (
-                    <div key={i} className="flex-1 overflow-hidden">
-                      {url
-                        ? <img src={url} alt="" className="w-full h-full object-cover" />
-                        : <div className="w-full h-full bg-gray-100 flex items-center justify-center"><Dumbbell size={14} className="text-gray-300" /></div>
-                      }
-                    </div>
-                  ))}
-                  {itemCount > 4 && (
-                    <div className="w-10 bg-gray-800/60 flex items-center justify-center shrink-0">
-                      <span className="text-white text-xs font-medium">+{itemCount - 4}</span>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className={`h-28 flex items-center justify-center shrink-0 transition-colors ${selected ? "bg-navy-50" : "bg-gray-50"}`}>
-                  <LayoutTemplate size={24} className={selected ? "text-navy-400" : "text-gray-300"} />
-                </div>
+            <Fragment key={group.key}>
+              <GroupCard
+                group={group}
+                open={open}
+                selected={group.phases.some((p) => p.template.id === loadedId)}
+                onToggle={() => setOpenKey(open ? null : group.key)}
+              />
+              {open && (
+                <section id={`fazy-${group.key}`} aria-label={`Fazy: ${group.name}`} className="col-span-full rounded-[24px] bg-navy-50 p-4 sm:p-5">
+                  <h2 className="mb-4 text-[19px] font-semibold text-gray-900">{group.name}</h2>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {group.phases.map((p) => renderCard(p.template, p))}
+                  </div>
+                </section>
               )}
-
-              {/* Info */}
-              <div className="p-4 flex flex-col flex-1">
-                <p className="text-[17px] font-semibold text-gray-900 leading-snug pr-2">{template.name}</p>
-                {template.description && (
-                  <p className="text-sm text-gray-500 mt-0.5 line-clamp-1">{template.description}</p>
-                )}
-                <div className="flex items-center gap-1 mt-2">
-                  {template.body_part
-                    ? <span className="text-sm text-gray-600">{template.body_part},</span>
-                    : <span className="text-xs text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full">Brak okolicy</span>
-                  }
-                  <span className="text-sm text-gray-600">
-                    {itemCount === 0 ? "Brak ćwiczeń" : `${itemCount} ćwiczenie${itemCount === 1 ? "" : itemCount < 5 ? "a" : "ń"}`}
-                  </span>
-                </div>
-              </div>
-            </div>
+            </Fragment>
           )
         })}
       </div>
 
       {/* Infinite scroll sentinel */}
-      {visibleCount < filtered.length && (
+      {hasMore && (
         <div ref={sentinelRef} className="col-span-3 py-4 text-center text-xs text-gray-400">
           Ładowanie... ({visibleCount} / {filtered.length})
         </div>

@@ -3,6 +3,7 @@
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import type { PhaseLink } from "@/lib/template-groups"
 
 // ─── Cached query ─────────────────────────────────────────────────────────────
 
@@ -47,6 +48,24 @@ export async function getTemplates() {
   const user = await getAuthUser()
   if (!user) return []
   return _cachedFetchTemplates(user.id)
+}
+
+/** Do których protokołów i faz podpięte są szablony (do grupowania w bibliotece). */
+export async function getTemplatePhaseLinks(templateIds: string[]): Promise<PhaseLink[]> {
+  const user = await getAuthUser()
+  if (!user || templateIds.length === 0) return []
+  const { data } = await createServiceClient()
+    .from("protocol_phases")
+    .select("template_id, order, name, protocol_id, rehabilitation_protocols!inner(name, practitioner_id, is_public)")
+    .not("template_id", "is", null)
+    .order("order")
+  const own = new Set(templateIds)
+  return (data ?? []).flatMap((r) => {
+    const protocol = Array.isArray(r.rehabilitation_protocols) ? r.rehabilitation_protocols[0] : r.rehabilitation_protocols
+    if (!r.template_id || !own.has(r.template_id) || !protocol) return []
+    if (protocol.practitioner_id !== user.id && !protocol.is_public) return []
+    return [{ templateId: r.template_id, order: r.order, phaseName: r.name, protocolId: r.protocol_id, protocolName: protocol.name }]
+  })
 }
 
 export async function getTemplate(id: string) {

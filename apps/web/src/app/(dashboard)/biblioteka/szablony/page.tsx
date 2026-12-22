@@ -1,10 +1,12 @@
-import { getTemplates } from "@/lib/actions/templates"
+import { getTemplatePhaseLinks, getTemplates } from "@/lib/actions/templates"
 import { NewTemplateModal } from "@/components/templates/NewTemplateModal"
 import { TemplateSelector } from "@/components/templates/TemplateSelector"
+import { plural } from "@/lib/analytics/alerts"
 import { LibraryTabs } from "@/components/library/LibraryTabs"
 
 export default async function SzablonyPage() {
   const templates = await getTemplates()
+  const phaseLinks = await getTemplatePhaseLinks(templates.map((t) => t.id))
 
   return (
     <div className="space-y-5">
@@ -13,7 +15,7 @@ export default async function SzablonyPage() {
           <h1 className="text-[32px] font-semibold leading-[1.1] text-gray-900">Biblioteka</h1>
           <p className="text-sm text-gray-500 mt-1">
             {templates.length > 0
-              ? `${templates.length} ${templates.length === 1 ? "szablon" : templates.length < 5 ? "szablony" : "szablonów"}`
+              ? `${templates.length} ${plural(templates.length, "szablon", "szablony", "szablonów")}`
               : "Twórz szablony ćwiczeń do wielokrotnego przypisywania pacjentom"}
           </p>
         </div>
@@ -31,7 +33,7 @@ export default async function SzablonyPage() {
           <NewTemplateModal />
         </div>
       ) : (
-        <TemplateSelector templates={templates} />
+        <TemplateSelector templates={templates} phaseLinks={phaseLinks} />
       )}
     </div>
   )
