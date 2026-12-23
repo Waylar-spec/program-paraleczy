@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { createClient, getAuthUser } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { PRINT_PROGRAM_SELECT } from "@/lib/print/program"
 
 export async function assignTemplateToPatient(patientId: string, templateId: string, params: {
   startDate: string
@@ -401,18 +402,7 @@ export async function getPatientProgramForPrint(programId: string) {
   const sb = createServiceClient()
   const { data } = await sb
     .from("patient_programs")
-    .select(`
-      id, name, status, start_date, end_date, template_id, sessions_per_week,
-      patients(first_name, last_name, access_code),
-      patient_program_items(
-        id, order, sets, reps, duration_seconds, rest_seconds, notes,
-        exercises(id, name, description, thumbnail_url, animated_gif_url, video_url, step_images, body_part, default_sets, default_reps, default_duration_seconds, default_rest_seconds, exercise_type, breathing_config, running_config)
-      ),
-      patient_program_content(
-        id, order, content_id,
-        educational_content(id, name, type, file_url, external_url)
-      )
-    `)
+    .select(PRINT_PROGRAM_SELECT)
     .eq("id", programId)
     .eq("practitioner_id", user.id)
     .single()
