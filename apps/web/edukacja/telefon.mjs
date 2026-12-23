@@ -51,6 +51,8 @@ ${b.dane.map(([n, m, a, z], i) => `<text x="${X(0)}" y="${i * 58 + 17}" class="e
   sytuacja: (b) => `<div class="syt"><b>${esc(b.sytuacja)}</b><ul>${b.rady.map((x) => `<li>${t(x)}</li>`).join("")}</ul></div>`,
   bol: () => `<div class="bol"><div class="g"><b>0–2 na 10</b>Bezpiecznie. Ćwicz dalej.</div><div class="y"><b>3–5 na 10</b>W porządku, jeśli do rana wraca do normy.</div><div class="r"><b>Powyżej 5</b>Za dużo. Zmniejsz zakres albo opór i napisz do mnie w aplikacji.</div></div>`,
   neuro: (b) => `<div class="neuro">${b.neuro.map((x) => `<p>${t(x)}</p>`).join("")}</div>`,
+  // Spokojna ramka na końcu: [od razu, zadzwoń do lekarza].
+  lekarz: (b) => `<div class="lek">${["Od razu 112 lub SOR", "Zadzwoń do lekarza"].map((n, i) => `<b>${n}</b><ul>${b.lekarz[i].map((x) => `<li>${t(x)}</li>`).join("")}</ul>`).join("")}</div>`,
   alarm: (b) => `<div class="alarm"><b>${esc(b.alarm)}</b><ul>${b.objawy.map((x) => `<li>${t(x)}</li>`).join("")}</ul></div>`,
   stopka: () => `<div class="stopka"><b>Para Leczy</b>, Gabinet Fizjoterapii i Rehabilitacji<br>mgr Wojciech Dymek<br>ul. Wyszyńskiego 2/5, Łomża, tel. 665 064 377<br>paraleczy.pl<br><br>Materiał edukacyjny. Nie zastępuje konsultacji lekarskiej.</div>`,
   zrodla: (b) => `<ol class="zr">${b.zrodla.map((x) => `<li>${t(x)}</li>`).join("")}</ol>`,
@@ -86,6 +88,7 @@ ol { list-style: none; padding: 0; } ol li { display: flex; gap: 14px; } ol li +
 .bol div { border-radius: 14px; padding: 13px 16px; } .bol div + div { margin-top: 8px; } .bol b { display: block; } .g { background: #e3f9e5; } .y { background: #fff3c4; } .r { background: #ffe3e3; }
 .neuro { background: #1a1a2e; color: #fff; border-radius: 18px; padding: 20px; } .neuro p + p { margin-top: 12px; }
 .alarm { border: 2px solid #e12d39; border-radius: 18px; padding: 16px 18px; } .alarm > b { color: #c81d25; display: block; margin-bottom: 8px; font-size: 18px; } .alarm li::marker { color: #e12d39; }
+.lek { background: #f3f5fa; border-radius: 18px; padding: 18px; } .lek > b { font: 600 20px/1.25 "Outfit"; display: block; margin-bottom: 8px; } .lek ul + b { margin-top: 20px; }
 .zr { counter-reset: z; } .zr li { display: block; font-size: 14.5px; line-height: 1.42; color: #40465a; } .zr li + li { margin-top: 10px; } .zr b { display: inline; color: #1a1a2e; }
 .stopka { border-top: 1px solid #e1e4ec; padding-top: 14px; font-size: 14.5px; color: #5b6275; } .stopka b { color: #1a1a2e; }
 </style></head><body>

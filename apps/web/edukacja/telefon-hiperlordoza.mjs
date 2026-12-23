@@ -6,14 +6,8 @@ export default {
   strony: [
     [
       { h: "W skrócie" },
-      { kroki: [
-        ["Wygięcie lędźwi jest normalne", "Każdy ma je inne. Miednica pochylona do przodu to najczęstsze ustawienie."],
-        ["Plecy mogą mniej boleć", "Nie trzeba do tego idealnej postawy. Liczy się siła, ruch i spokojniejszy układ nerwowy."],
-        ["Ciało się adaptuje", "Mięśnie i układ nerwowy uczą się przez całe życie. Pomaga regularność."],
-      ] },
+      { kroki: [["Wygięcie lędźwi jest normalne", "Każdy ma je inne. Miednica pochylona do przodu to najczęstsze ustawienie."], ["Plecy mogą mniej boleć", "Nie trzeba do tego idealnej postawy. Liczy się siła, ruch i spokojniejszy układ nerwowy."], ["Ciało się adaptuje", "Mięśnie i układ nerwowy uczą się przez całe życie. Pomaga regularność."]] },
       { p: "**Dolny zespół skrzyżowany** to nazwa pewnego układu napięć wokół miednicy. Pomaga dobrać ćwiczenia. Nie oznacza, że coś jest zepsute." },
-      { sytuacja: "Zrób to dziś", rady: ["Idź na 10 minut spokojnego marszu.", "Połóż się na plecach, ugnij kolana i 10 razy powoli kołysz miednicą.", "Połóż na lędźwie coś ciepłego na 15 minut."] },
-      { uwaga: "To wskazówki praktyczne." },
     ],
     [
       { h: "Pochylona miednica to codzienność" },
@@ -21,14 +15,12 @@ export default {
       { slupki: "Ile osób na 100 miało miednicę pochyloną do przodu", max: 100, dane: [["Mężczyźni", 85, "85"], ["Kobiety", 75, "75"]] },
       { p: "Część tego kąta to po prostu kształt kości. W innym badaniu 30 miednic ustawiono dokładnie tak samo, a kąt i tak wahał się od **0 do 23 stopni**." },
       { wniosek: "Widzisz w lustrze pochyloną miednicę? Najpewniej widzisz zwykłą ludzką budowę." },
-      { uwaga: "Średnia wieku 24 lata. Źródła 1 i 2." },
     ],
     [
       { h: "Jest wiele zdrowych kształtów pleców" },
       { zakresy: "Kąt wygięcia lędźwi u dorosłych bez dolegliwości", max: 75, jedn: "°", os: [0, 25, 50, 75], dane: [["Kobiety", 47.9, 34.6, 61.2], ["Mężczyźni", 40, 28.6, 51.4]] },
       { p: "Zmierzono 1608 osób w wieku od 20 do 85 lat. Typowy zakres obejmuje mniej więcej dwie trzecie z nich. Reszta ma wygięcie mniejsze albo większe i też nie zgłaszała dolegliwości." },
       { wniosek: "Nie ma jednego kąta, do którego trzeba dojść." },
-      { uwaga: "Pomiar giętką linijką na skórze, badanie z Iranu. Liczby z Twojego RTG mogą być inne, bo mierzy się je inaczej. Źródło 3." },
     ],
     [
       { h: "Ważniejsze od kąta jest to, co plecy potrafią" },
@@ -36,7 +28,6 @@ export default {
       { p: "Osoby z bólem ruszały się średnio wolniej i w mniejszym zakresie. A ruch można ćwiczyć." },
       { p: "W innym badaniu 600 osób sprawdzono 17 cech ciała. Z bólem najmocniej wiązała się **wytrzymałość mięśni pleców**, a nie wygięcie lędźwi." },
       { wniosek: "To dobra wiadomość, bo wytrzymałość można trenować." },
-      { uwaga: "To związki, a nie dowód przyczyny. Przegląd 43 badań, w tym 8 o wygięciu i 3 o miednicy (źródło 4), oraz badanie 600 osób (źródło 5)." },
     ],
     [
       { h: "Plecy mogą mniej boleć bez prostowania" },
@@ -44,7 +35,6 @@ export default {
       { slupki: "Średni ból w skali 0–10", max: 10, dane: [["Na początku", 5.5, "5,5"], ["Po 12 tygodniach", 3.5, "3,5"], ["Po 24 tygodniach", 1.8, "1,8"]] },
       { p: "Ból wyraźnie się zmniejszył, a wygięcie lędźwi nawet **trochę wzrosło**, o około 3 stopnie." },
       { p: "Duży przegląd też wspiera ćwiczenia. Ból był u ćwiczących o **15 punktów na 100** mniejszy niż bez leczenia, przy zwykłej opiece lub placebo." },
-      { uwaga: "W pierwszym badaniu ćwiczyli wszyscy, więc część poprawy mogła przyjść sama. Wykres łączy obie grupy (źródło 6). Przegląd: 249 badań, ból ponad 3 miesiące (źródło 7)." },
     ],
     [
       { h: "Kąt może się zmienić, ale nie musi" },
@@ -52,7 +42,6 @@ export default {
       { slupki: "Średni kąt wygięcia lędźwi po 8 tygodniach", max: 85, dane: [["Z ćwiczeniami", 44, "44° (było 50°)"], ["Bez ćwiczeń", 51.6, "52° (było 50°)"]] },
       { p: "Gdy zebrano 23 badania zdrowych osób, ćwiczenia **nie zmieniały wyraźnie** ustawienia lędźwi i miednicy. To w porządku, bo ból może maleć także bez zmiany kąta." },
       { wniosek: "Celem są silne i swobodne plecy. Mniejszy kąt to możliwy dodatek." },
-      { uwaga: "W małym badaniu nie mierzono bólu (źródło 8). Przegląd 23 badań: źródło 10. Podobny wniosek dał przegląd o pochylonej miednicy (źródło 9)." },
     ],
     [
       { h: "Ruch to najlepsza podstawa" },
@@ -60,61 +49,34 @@ export default {
       { p: "Światowa Organizacja Zdrowia radzi dorosłym **150–300 minut** umiarkowanego ruchu w tygodniu i regularne wzmacnianie. Każda ilość jest lepsza niż żadna." },
       { tydzien: "Przykładowy tydzień na start", wiersze: [["Marsz 30 min", "xxx-xx-"], ["Zestaw", "x-x-x--"]] },
       { wniosek: "Pół godziny to za dużo na dziś? Zacznij od 10 minut." },
-      { uwaga: "Źródła 11 i 12. Układ tygodnia to mój przykład. Ćwiczenia rób tak, jak masz w swoim planie." },
-    ],
-    [
-      { h: "Mini-zestaw dla miednicy i pleców" },
-      { p: "Najpierw swoboda bioder i siła pośladków." },
-      { cwiczenia: [
-        ["hl-kneeling-hip-flexor-stretch.jpg", "Rozciąganie przodu biodra", "30 sekund na stronę, 2 razy", "Lekko podwiń miednicę i napnij pośladek. Ma ciągnąć z przodu biodra."],
-        ["hl-glute-bridge.jpg", "Mostek", "10 powtórzeń", "Najpierw napnij pośladki, potem unieś biodra. Pracują pośladki, nie lędźwie."],
-      ] },
-    ],
-    [
-      { p: "Teraz brzuch i nauka pochylania się z bioder." },
-      { cwiczenia: [
-        ["deadbug-kadr.jpg", "Dead Bug", "10 powtórzeń", "Opuszczaj przeciwną rękę i nogę. Plecy zostają blisko maty."],
-        ["hl-hbc-rdl.jpg", "Skłon z kijem na plecach", "10 powtórzeń", "Kij dotyka głowy, pleców i pośladków. Cofaj biodra, kolana lekko ugięte."],
-      ] },
-      { uwaga: "Dobór i liczba powtórzeń to wskazówki praktyczne. Ból schodzi do nogi albo pojawia się drętwienie? Przerwij i napisz do mnie." },
     ],
     [
       { h: "Co robić, gdy…" },
       { sytuacja: "Długo stoisz", rady: ["Postaw jedną stopę na niskim stopniu i zmieniaj nogi.", "Rozluźnij kolana i pośladki. Nie musisz stać na baczność."] },
       { sytuacja: "Dużo siedzisz", rady: ["Najlepsza pozycja to następna. Wstań co 30–45 minut na minutę lub dwie."] },
       { sytuacja: "Lędźwie są spięte wieczorem", rady: ["Połóż na nie coś ciepłego na 15 minut.", "Ułóż łydki na krześle i zrób 5 oddechów z długim wydechem."] },
-      { sytuacja: "Masz gorszy dzień", rady: ["To nie krok wstecz. Zrób połowę zestawu albo sam spacer."] },
-      { uwaga: "To wskazówki praktyczne z gabinetu." },
+      { sytuacja: "Masz gorszy dzień", rady: ["To nie krok wstecz. Zrób połowę ćwiczeń albo sam spacer."] },
     ],
     [
       { h: "Twój program krok po kroku" },
       { tytul: "Ile tygodni trwa każdy etap", os: [["Rozluźnienie", 3, "Swoboda bioder, oddech i czucie miednicy."], ["Wzmacnianie", 9, "Pośladki, brzuch i plecy. Coraz więcej siły na co dzień."], ["Utrzymanie", 12, "Krótszy zestaw, żeby efekt został z Tobą."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
+      { wniosek: "Pojawia się drętwienie albo ból schodzi niżej? Przerwij i napisz do mnie." },
     ],
     [
       { h: "Układ nerwowy a napięcie" },
       { neuro: ["Mięśnie wokół miednicy napinają się, gdy układ nerwowy włącza ochronę. Czasem powodem jest dawny uraz albo blizna.", "Na wizycie szukam metodą **P-DTR** bodźców, które ją włączają, i pracuję nad jej wyciszeniem.", "Ćwiczenia utrwalają zmianę."] },
-      { p: "Poważne przyczyny bólu krzyża są rzadkie. Dobrze znać te objawy." },
-      { alarm: "Jedź od razu na SOR, gdy masz:", objawy: ["drętwienie krocza lub pośladków", "kłopot z oddaniem moczu lub kontrolą stolca", "narastające osłabienie nogi, np. opadającą stopę"] },
-      { alarm: "Zgłoś się pilnie do lekarza przy:", objawy: ["gorączce razem z bólem pleców", "utracie wagi bez przyczyny", "bólu pleców, gdy w przeszłości był nowotwór", "silnym bólu w nocy, niezależnym od pozycji"] },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["drętwienie krocza lub pośladków", "kłopot z oddaniem moczu lub kontrolą stolca", "noga szybko słabnie, np. opada stopa"], ["**pilnie:** gorączka razem z bólem pleców", "ból pleców, gdy w przeszłości był nowotwór", "silny ból w nocy, niezależny od pozycji", "chudniesz bez powodu"]] },
     ],
     [
       { h: "Skąd te liczby" },
-      { zrodla: [
-        "**1.** Herrington 2011, Man Ther. Ustawienie miednicy u 120 zdrowych osób.",
-        "**2.** Preece i wsp. 2008, J Man Manip Ther. Kształt 30 miednic.",
-        "**3.** Rajabi i wsp. 2024, Asian Spine J. Normy wygięcia lędźwi.",
-        "**4.** Laird i wsp. 2014, BMC Musculoskelet Disord. Ruch i postawa a ból krzyża.",
-        "**5.** Nourbakhsh i Arab 2002, JOSPT. 17 cech ciała a ból krzyża.",
-        "**6.** Park i wsp. 2023, Medicine. Ćwiczenia stabilizacyjne, 67 osób.",
-        "**7.** Hayden i wsp. 2021, Cochrane. Ćwiczenia w przewlekłym bólu krzyża.",
-        "**8.** Ghaffari i wsp. 2026, PLoS One. Ćwiczenia w dolnym zespole skrzyżowanym.",
-        "**9.** Falk Brekke i wsp. 2020, EFORT Open Rev. Leczenie pochylonej miednicy.",
-        "**10.** Warneke i wsp. 2024, Sports Med Open. Rozciąganie i siła a postawa.",
-        "**11.** Corp i wsp. 2021, Eur J Pain. Przegląd wytycznych w Europie.",
-        "**12.** Wytyczne WHO 2020 o aktywności fizycznej, Br J Sports Med.",
-      ] },
+      { uwaga: "Kąt mierzono w różny sposób, więc liczby z Twojego zdjęcia mogą być inne. W badaniu 67 osób ćwiczyli wszyscy, bez grupy porównawczej. Badanie kobiet z dolnym zespołem skrzyżowanym było małe i nie mierzono w nim bólu." },
+      { zrodla: ["**1.** Herrington 2011, Man Ther. Ustawienie miednicy u 120 zdrowych osób.", "**2.** Preece i wsp. 2008, J Man Manip Ther. Kształt 30 miednic.", "**3.** Rajabi i wsp. 2024, Asian Spine J. Normy wygięcia lędźwi.", "**4.** Laird i wsp. 2014, BMC Musculoskelet Disord. Ruch i postawa a ból krzyża.", "**5.** Nourbakhsh i Arab 2002, JOSPT. 17 cech ciała a ból krzyża.", "**6.** Park i wsp. 2023, Medicine. Ćwiczenia stabilizacyjne, 67 osób.", "**7.** Hayden i wsp. 2021, Cochrane. Ćwiczenia w przewlekłym bólu krzyża.", "**8.** Ghaffari i wsp. 2026, PLoS One. Ćwiczenia w dolnym zespole skrzyżowanym.", "**9.** Falk Brekke i wsp. 2020, EFORT Open Rev. Leczenie pochylonej miednicy.", "**10.** Warneke i wsp. 2024, Sports Med Open. Rozciąganie i siła a postawa.", "**11.** Corp i wsp. 2021, Eur J Pain. Przegląd wytycznych w Europie.", "**12.** Wytyczne WHO 2020 o aktywności fizycznej, Br J Sports Med."] },
       { stopka: true },
     ],
   ],

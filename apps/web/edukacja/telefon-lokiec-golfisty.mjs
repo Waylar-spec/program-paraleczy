@@ -7,13 +7,7 @@ export default {
   strony: [
     [
       { h: "W skrócie" },
-      { kroki: [
-        ["Rokowanie jest dobre", "U większości osób ten ból z czasem ustępuje, bez operacji."],
-        ["Ręka lubi ruch", "Zmniejsz to, co drażni, ale używaj ręki normalnie."],
-        ["Wzmacniaj krok po kroku", "Ścięgno i układ nerwowy przyzwyczajają się do siły, którą dodajesz powoli."],
-      ] },
-      { sytuacja: "Zrób to dziś", rady: ["Ściśnij miękką piłkę lub zwinięty ręcznik 10 razy po 5 sekund, bez ostrego bólu.", "Ogrzej przedramię przez 10–15 minut, jeśli łokieć nie jest gorący ani spuchnięty.", "Wybierz jedną rzecz, którą dziś złapiesz lżej, np. torbę lub myszkę."] },
-      { uwaga: "Trzy rzeczy na dziś to wskazówki praktyczne." },
+      { kroki: [["Rokowanie jest dobre", "U większości osób ten ból z czasem ustępuje, bez operacji."], ["Ręka lubi ruch", "Zmniejsz to, co drażni, ale używaj ręki normalnie."], ["Wzmacniaj krok po kroku", "Ścięgno i układ nerwowy przyzwyczajają się do siły, którą dodajesz powoli."]] },
     ],
     [
       { h: "Nie trzeba grać w golfa" },
@@ -21,7 +15,6 @@ export default {
       { p: "Większość osób z tym bólem **to nie sportowcy**. Często pracują rękami i mocno chwytają." },
       { slupki: "Ile nowych rozpoznań przypada w roku na 1000 osób (Korea Południowa)", max: 12, dane: [["Łokieć golfisty", 2.9, "2,9"], ["Łokieć tenisisty", 9.7, "9,7"]] },
       { wniosek: "Najczęściej dotyczy osób między 50. a 59. rokiem życia. Siłę chwytu i nawyki możesz zmieniać w każdym wieku." },
-      { uwaga: "Dane krajowe: źródło 1. Kogo dotyczy: źródło 2. W badaniach częściej miały go osoby palące, z większą masą ciała i pracujące z dużą siłą. To związek, a nie dowód przyczyny (źródła 3 i 4)." },
     ],
     [
       { h: "Ten ból zwykle ustępuje" },
@@ -29,7 +22,6 @@ export default {
       { p: "W danych z Korei **99 na 100** osób z tym rozpoznaniem obeszło się bez operacji." },
       { p: "Dokładniej zbadano **łokieć tenisisty**, czyli ból po drugiej stronie łokcia. Po roku bez leczenia wyraźną poprawę czuło tam około **9 na 10 osób**." },
       { wniosek: "Boli już kilka miesięcy? W łokciu tenisisty szansa na poprawę nie malała z czasem trwania bólu." },
-      { uwaga: "Łokieć golfisty: badanie osób z pracą powtarzalną (źródło 4) i dane krajowe z lat 2013–2017 (źródło 1). Łokieć tenisisty: 24 badania, 1085 osób (źródło 5). Przy łokciu golfisty tempo może być inne." },
     ],
     [
       { h: "Ścięgno się adaptuje" },
@@ -37,7 +29,6 @@ export default {
       { p: "W **łokciu golfisty** badano powolne opuszczanie ciężaru nadgarstkiem. Po takich ćwiczeniach ból malał, a ręka działała sprawniej." },
       { liczba: "143", opis: "osoby z łokciem golfisty wzięły udział w 5 takich badaniach." },
       { wniosek: "Nie musisz dźwigać dużo. Liczy się regularność i ciężar, który rośnie powoli." },
-      { uwaga: "Ścięgna: 27 badań u zdrowych osób, ścięgno Achillesa i rzepki, a nie łokcia (źródło 6). Łokieć golfisty: badania są małe, a dowody wstępne. Część z nich nie pokazała wyraźnej przewagi nad innym leczeniem (źródło 7)." },
     ],
     [
       { h: "Fizjoterapia pomaga szybciej ruszyć" },
@@ -45,7 +36,6 @@ export default {
       { slupki: "Łokieć tenisisty: ile osób na 100 po 4 tygodniach było zdrowych lub czuło się dużo lepiej", max: 100, dane: [["Z fizjoterapią", 39, "39"], ["Bez fizjoterapii", 10, "10"]] },
       { p: "Po roku wyniki się wyrównały i były dobre: około 9 na 10 osób czuło się dużo lepiej." },
       { wniosek: "Ćwiczenia mogą przyspieszyć powrót do sprawnej ręki. Czas też działa na Twoją korzyść." },
-      { uwaga: "Obie grupy na wykresie, razem 82 osoby, dostały zastrzyk z soli fizjologicznej (źródło 8). W przeglądzie 12 badań łokcia tenisisty ćwiczenia i terapia manualna zmniejszały ból średnio o pół punktu na 10, na krótko (źródło 9). Takich badań dla łokcia golfisty brakuje." },
     ],
     [
       { h: "Zastrzyk ze sterydem: 6 tygodni i cały rok" },
@@ -53,27 +43,6 @@ export default {
       { slupki: "Łokieć tenisisty: ile osób na 100 po roku było zdrowych lub czuło się dużo lepiej", max: 100, dane: [["Bez sterydu", 96, "96"], ["Po sterydzie", 83, "83"]] },
       { p: "W łokciu tenisisty nawrót w ciągu roku miało 12 na 100 osób bez sterydu i 54 na 100 po sterydzie." },
       { wniosek: "Rozważasz zastrzyk? Omów z lekarzem i pierwsze tygodnie, i cały rok." },
-      { uwaga: "Łokieć golfisty: 58 osób, obie grupy miały też fizjoterapię i leki (źródło 10). Na jednej ze skal bólu różnicy nie było także po 6 tygodniach. Łokieć tenisisty: 165 osób, porównanie z zastrzykiem z soli fizjologicznej (źródło 8). To informacja, a nie zalecenie." },
-    ],
-    [
-      { h: "Trzy ćwiczenia dla łokcia" },
-      { p: "Usiądź i oprzyj przedramię na stole. Dłoń wystaje poza krawędź i jest zwrócona **do góry**." },
-      { kroki: [
-        ["Napięcie bez ruchu", "Drugą ręką przytrzymaj dłoń i próbuj zgiąć nadgarstek. Trzymaj 20–30 sekund, 5 razy."],
-        ["Powolne opuszczanie", "Weź mały ciężar, np. butelkę wody. Drugą ręką pomóż go unieść, a potem opuszczaj przez 3–4 sekundy. 10 razy."],
-        ["Ściskanie piłki", "Ściśnij miękką piłkę na 5 sekund i powoli puść. 10 razy."],
-      ] },
-      { wniosek: "Lekki ból jest w porządku, jeśli rano łokieć czuje się jak zwykle." },
-      { uwaga: "Dobór i liczba powtórzeń to wskazówki praktyczne. Mrowieją palce? Przerwij i napisz do mnie." },
-    ],
-    [
-      { h: "Bark i łopatka też pomagają" },
-      { p: "Gdy pracuje cała ręka, łokieć ma lżej." },
-      { cwiczenia: [
-        ["resisted-row.jpg", "Wiosłowanie z gumą", "10 powtórzeń", "Łokcie blisko tułowia, chwyt lekki."],
-        ["lokiec-rotacje-z-guma.jpg", "Rotacje z łokciem przy tułowiu", "10 powtórzeń na stronę", "Łokieć zostaje przy boku, nadgarstek prosto."],
-      ] },
-      { uwaga: "Dobór ćwiczeń to wskazówka praktyczna. Mocny chwyt drażni łokieć? Weź lżejszą gumę." },
     ],
     [
       { h: "Co robić, gdy…" },
@@ -81,13 +50,12 @@ export default {
       { sytuacja: "Pracujesz przy komputerze", rady: ["Podeprzyj całe przedramię, nie sam łokieć.", "Trzymaj myszkę luźno i rób krótkie przerwy."] },
       { sytuacja: "Używasz narzędzi", rady: ["Ściskaj uchwyt tylko tak mocno, jak trzeba.", "Przeplataj zadania, zmieniaj ręce."] },
       { sytuacja: "Trenujesz lub grasz", rady: ["Na jakiś czas zmniejsz ciężar albo liczbę uderzeń. Potem dodawaj powoli."] },
-      { uwaga: "To wskazówki praktyczne z gabinetu." },
+      { sytuacja: "Mrowieją Ci palce", rady: ["Nerw biegnie tuż obok bolesnego miejsca. Nie opieraj się długo na łokciu.", "Napisz do mnie, nawet gdy mrowienie jest lekkie."] },
     ],
     [
       { h: "Twój program krok po kroku" },
       { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Lżejszy chwyt, napięcia bez ruchu, praca łopatki."], ["Wzmacnianie", 11, "Powolne ćwiczenia nadgarstka z oporem, chwyt, bark. Powrót do pracy i sportu."], ["Utrzymanie", 12, "Krótszy zestaw, żeby siła została z Tobą."]] },
       { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Nadgarstek i chwyt", "x-x-x--"], ["Bark i łopatka", "x-x-x--"], ["Marsz", "-x-x-xx"]] },
-      { uwaga: "Na pierwszym etapie zwykle ćwiczy się codziennie. Tydzień to przykład, trzymaj się planu z aplikacji." },
     ],
     [
       { h: "Czułość alarmu można zmienić" },
@@ -97,26 +65,14 @@ export default {
       { wniosek: "Gorszy dzień to nie krok wstecz. Weź mniejszy ciężar i ćwicz dalej." },
     ],
     [
-      { h: "Kiedy potrzebny jest lekarz" },
-      { p: "Pilna pomoc lekarska jest potrzebna rzadko. Warto jednak znać te objawy." },
-      { alarm: "SOR/112, od razu:", objawy: ["ból ręki razem z bólem w klatce, dusznością lub zimnymi potami: dzwoń pod 112", "ból po upadku lub urazie, zwłaszcza z obrzękiem łokcia albo nadgarstka (możliwe złamanie)", "staw gorący, czerwony i spuchnięty, a do tego gorączka", "nagła utrata siły chwytu"] },
-      { alarm: "Umów szybko wizytę u lekarza:", objawy: ["drętwienie lub mrowienie małego i serdecznego palca, które nie mija", "stałe drętwienie innych palców", "wyraźne osłabienie dłoni, wypadanie przedmiotów", "chudnące mięśnie u podstawy kciuka"] },
-      { uwaga: "Nerw łokciowy biegnie tuż obok bolesnego miejsca. Napisz mi o każdym mrowieniu palców i nie opieraj się długo na łokciu." },
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["ból ręki z bólem w klatce, dusznością lub zimnymi potami", "ból po upadku, zwłaszcza z obrzękiem łokcia lub nadgarstka", "staw gorący, czerwony i spuchnięty, a do tego gorączka", "nagła utrata siły chwytu"], ["palce drętwieją i to nie mija", "dłoń wyraźnie słabnie, wypadają z niej przedmioty", "chudną mięśnie u podstawy kciuka"]] },
     ],
     [
       { h: "Skąd te liczby" },
-      { zrodla: [
-        "**1.** Lee i wsp. 2025, Medicine. Dane krajowe z Korei.",
-        "**2.** Li i wsp. 2026. Medial Epicondylitis, omówienie.",
-        "**3.** Shiri i wsp. 2006, Am J Epidemiol. Badanie w Finlandii.",
-        "**4.** Descatha i wsp. 2003, J Occup Environ Med. Łokieć golfisty u pracowników.",
-        "**5.** Ikonen i wsp. 2022, Clin Orthop Relat Res. Łokieć tenisisty bez leczenia.",
-        "**6.** Bohm i wsp. 2015, Sports Med Open. Ścięgna a trening.",
-        "**7.** See i wsp. 2026, Complement Ther Med. Ćwiczenia w łokciu golfisty.",
-        "**8.** Coombes i wsp. 2013, JAMA. Łokieć tenisisty, 165 osób.",
-        "**9.** Wallis i wsp. 2024, Cochrane. Łokieć tenisisty, ćwiczenia i terapia manualna.",
-        "**10.** Stahl i Kaufman 1997, J Bone Joint Surg Am. Zastrzyk w łokciu golfisty.",
-      ] },
+      { uwaga: "Badań o łokciu golfisty jest mało, więc część liczb dotyczy łokcia tenisisty i jest tak podpisana. Tempo powrotu może się różnić. W przeglądzie 12 badań łokcia tenisisty ćwiczenia i terapia manualna zmniejszały ból na krótko, średnio o pół punktu na 10. O zastrzyku decydujesz z lekarzem." },
+      { zrodla: ["**1.** Lee i wsp. 2025, Medicine. Dane krajowe z Korei.", "**2.** Li i wsp. 2026. Medial Epicondylitis, omówienie.", "**3.** Shiri i wsp. 2006, Am J Epidemiol. Badanie w Finlandii.", "**4.** Descatha i wsp. 2003, J Occup Environ Med. Łokieć golfisty u pracowników.", "**5.** Ikonen i wsp. 2022, Clin Orthop Relat Res. Łokieć tenisisty bez leczenia.", "**6.** Bohm i wsp. 2015, Sports Med Open. Ścięgna a trening.", "**7.** See i wsp. 2026, Complement Ther Med. Ćwiczenia w łokciu golfisty.", "**8.** Coombes i wsp. 2013, JAMA. Łokieć tenisisty, 165 osób.", "**9.** Wallis i wsp. 2024, Cochrane. Łokieć tenisisty, ćwiczenia i terapia manualna.", "**10.** Stahl i Kaufman 1997, J Bone Joint Surg Am. Zastrzyk w łokciu golfisty."] },
       { stopka: true },
     ],
   ],
