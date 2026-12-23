@@ -101,12 +101,16 @@ document.fonts.ready.then(() => { let css = ""; document.querySelectorAll("secti
   const e = document.createElement("style"); e.textContent = css; document.head.append(e) })
 </script></body></html>`
 
-mkdirSync(OUT, { recursive: true })
-const TU = fileURLToPath(new URL("./", import.meta.url))
-const slugi = process.argv.length > 2 ? process.argv.slice(2) : readdirSync(TU).map((f) => f.match(/^telefon-(.+)\.mjs$/)?.[1]).filter(Boolean)
-const PORADNIKI = await Promise.all(slugi.map(async (s) => (await import(`./telefon-${s}.mjs`)).default))
-await Promise.all(PORADNIKI.map(async (d) => {
-  writeFileSync(`${OUT}${d.slug}.html`, html(d))
-  await promisify(execFile)(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", `--print-to-pdf=${OUT}${d.slug}.pdf`, `file://${OUT}${d.slug}.html`])
-  console.log("PDF:", `${OUT}${d.slug}.pdf`)
-}))
+/** Składa jeden poradnik do PDF w podanym folderze. */
+export async function zbuduj(d, out = OUT) {
+  mkdirSync(out, { recursive: true })
+  writeFileSync(`${out}${d.slug}.html`, html(d))
+  await promisify(execFile)(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", `--print-to-pdf=${out}${d.slug}.pdf`, `file://${out}${d.slug}.html`])
+  console.log("PDF:", `${out}${d.slug}.pdf`)
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const TU = fileURLToPath(new URL("./", import.meta.url))
+  const slugi = process.argv.length > 2 ? process.argv.slice(2) : readdirSync(TU).map((f) => f.match(/^telefon-(.+)\.mjs$/)?.[1]).filter(Boolean)
+  await Promise.all(slugi.map(async (s) => zbuduj((await import(`./telefon-${s}.mjs`)).default)))
+}
