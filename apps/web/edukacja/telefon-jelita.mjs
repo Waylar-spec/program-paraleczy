@@ -72,7 +72,7 @@ export default {
     ],
     [
       { h: "Mniej czujności, więcej spokoju" },
-      { neuro: ["Układ nerwowy zbiera sygnały z całego ciała, także z brzucha. Gdy długo jest w pogotowiu, wszystko odczuwa mocniej.", "Uczy się jednak przez całe życie. Regularny posiłek, sen i spokojny oddech codziennie mówią mu: jest bezpiecznie.", "W gabinecie metodą **P-DTR** pracuję z napięciem i bólem w układzie ruchu. Jelit w ten sposób nie leczę. Od nich jest lekarz i dietetyk."] },
+      { neuro: ["Układ nerwowy zbiera sygnały z całego ciała, także z brzucha. Gdy długo jest w pogotowiu, wszystko odczuwa mocniej.", "Uczy się jednak przez całe życie. Regularny posiłek, sen i spokojny oddech codziennie mówią mu: jest bezpiecznie.", "Pracą jelit steruje między innymi układ współczulny, czyli Twój tryb „alarm”. Na wizycie metodą **P-DTR** sprawdzam też strefy odruchowe związane z brzuchem i szukam tego, co trzyma ciało w napięciu.", "Cel: więcej spokoju w układzie nerwowym, a przez to lepsze warunki do pracy jelit. Badania i leki zostają u lekarza."] },
     ],
     [
       { h: "Kiedy zadzwonić do lekarza" },

@@ -23,7 +23,7 @@ Plan 12 tygodni i próba 2–3 tygodni z jednym produktem (ze starej ulotki; to 
 Zachowano wszystkie ze starej ulotki. PTG, tabela V: m.in. "Occurrence of symptoms at night; Unintentional weight loss; Fever; ... blood in the stool; Abdominal tumour or mass", wiek powyżej 50 lat, choroby w rodzinie. NHS: obfite lub nieustające krwawienie to 999, czarny stolec to pilny kontakt; w poradniku czarny stolec stoi ostrożniej, w „od razu”. Niedrożność i objawy ucisku nerwów (krocze, trzymanie moczu): ogólna wiedza kliniczna, bez osobnego źródła.
 
 ## Co zmieniono ze starej ulotki
-- Usunięto test mięśniowy reakcji na pokarmy; dodano, że P-DTR nie leczy jelit.
+- Usunięto test mięśniowy reakcji na pokarmy; opis P-DTR i stref odruchowych brzucha dodano na prośbę fizjoterapeuty (23.12.2026). To opis jego pracy i celu, bez obietnicy efektu; badań nad P-DTR w chorobach jelit nie szukano. Udział układu współczulnego w pracy jelit to ogólna wiedza z fizjologii.
 - Nie sugerujemy, że spokojniejsze jelita zmniejszą ból pleców lub stawów. Mówi o tym `uwaga`.
 
 ## Czego nie udało się sprawdzić
