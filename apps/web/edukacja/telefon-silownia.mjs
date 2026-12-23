@@ -1,0 +1,85 @@
+// Przewodnik do szablonów „Rozszerzenie siłownia”. Każda liczba ma źródło i cytat w zrodla/silownia.md (23.12.2026).
+export default {
+  slug: "silownia",
+  tytul: "Siłownia po rehabilitacji",
+  wstep: "Ból ucichł i chcesz ćwiczyć mocniej. Tak dokładasz ciężar, żeby ciało za nim nadążyło.",
+  program: "Rozszerzenie siłownia – kolano i biodro, bark, kręgosłup",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Siła chroni", "Mocne mięśnie i ścięgna lepiej znoszą codzienność i sport."], ["Zostaw 2–3 powtórzenia w zapasie", "Nie trzeba ćwiczyć do upadłego."], ["Dwa treningi w tygodniu wystarczą", "Regularność wygrywa z ambicją."], ["Dokładaj jedną rzecz naraz", "Ciężar, powtórzenia albo dzień."]] },
+    ],
+    [
+      { h: "Ciężar buduje, nie psuje" },
+      { p: "Kości, ścięgna i mięśnie robią się mocniejsze, gdy dostają obciążenie i czas na odpoczynek." },
+      { p: "Zebrano 25 badań, głównie u sportowców i osób aktywnych. Sprawdzono, co zmniejsza liczbę urazów." },
+      { slupki: "Liczba urazów (bez programu = 100)", max: 100, dane: [["Bez programu", 100, "100"], ["Rozciąganie", 96.3, "96"], ["Trening siły", 31.5, "32"]] },
+      { wniosek: "Nie musisz mieć idealnego kręgosłupa ani kolan, żeby podnosić. Trzeba zacząć od swojej dawki." },
+    ],
+    [
+      { h: "Jak ciężko? Skala wysiłku" },
+      { p: "W planie widzisz **RPE**. To Twoja ocena, jak trudna była seria, od 1 do 10." },
+      { slupki: "Ile powtórzeń zostaje jeszcze w zapasie", max: 5, dane: [["RPE 6", 4, "4"], ["RPE 7 (tu zaczynasz)", 3, "3"], ["RPE 8", 2, "2"], ["RPE 10", 0, "0"]] },
+      { p: "Zebrano 15 badań u młodych dorosłych. Siła i mięśnie rosły podobnie, czy ktoś ćwiczył do upadłego, czy kończył wcześniej." },
+      { wniosek: "Ostatnie powtórzenie ma wyglądać tak samo dobrze jak pierwsze. Technika się psuje? To koniec serii." },
+    ],
+    [
+      { h: "Ile i jak często" },
+      { p: "Najnowsze stanowisko ACSM zebrało 137 przeglądów badań. Dla siły najlepiej sprawdza się:" },
+      { lista: ["**2 lub więcej** treningi w tygodniu,", "**2–3 serie** każdego ćwiczenia,", "**pełny zakres ruchu**, jeśli nie boli,", "najważniejsze ćwiczenie na początku treningu."] },
+      { p: "Do dużych ciężarów dochodzimy powoli. Maszyny i wolne ciężary działają podobnie, wybierz to, przy czym czujesz się pewnie." },
+      { p: "Masz tylko jeden dzień? **Jeden trening w tygodniu też buduje siłę.** Mniej, ale to wciąż dużo więcej niż nic." },
+    ],
+    [
+      { h: "Siła daje też zakres ruchu" },
+      { p: "Boisz się, że od ciężarów zesztywniejesz? W 55 badaniach trening z obciążeniem **zwiększał zakres ruchu**, podobnie jak rozciąganie." },
+      { p: "Warunek jest prosty: ruch powolny i możliwie pełny." },
+      { h: "Zdrowie na lata" },
+      { liczba: "15%", opis: "o tyle niższe było ryzyko śmierci u osób, które robiły jakikolwiek trening siły, w porównaniu z tymi, które go nie robiły." },
+      { p: "To obserwacje, więc nie dowodzą, że to zasługa samych ćwiczeń. Kierunek jest jednak dobry." },
+    ],
+    [
+      { h: "Jak dokładać ciężar" },
+      { kroki: [["Tydzień 1: poznaj ruch", "Lekko. Skończ z dużym zapasem."], ["Dodaj powtórzenia", "Na przykład z 8 do 10 lub 12, z tym samym ciężarem."], ["Dopiero potem ciężar", "Najmniejszy możliwy krok i znów mniej powtórzeń."], ["Co kilka tygodni lżej", "Jeden spokojniejszy tydzień pozwala ciału nadrobić."]] },
+      { p: "Sprawdzaj się następnego ranka. Jest jak zwykle? Dawka była dobra. Bolące miejsce jest gorsze niż przed treningiem? Cofnij się o krok." },
+      { wniosek: "Zakwasy przez dzień lub dwa są normalne, zwłaszcza po nowym ćwiczeniu. Nie mierzą jakości treningu." },
+    ],
+    [
+      { h: "Na co uważać" },
+      { sytuacja: "Kolano i biodro", rady: ["Przysiad tak głęboki, jak pozwala wygodny ruch.", "Kolana mogą wyjść przed palce. Ważne, że ruch jest spokojny."] },
+      { sytuacja: "Bark", rady: ["Nad głowę dopiero wtedy, gdy unosisz rękę bez bólu.", "Na każde wyciskanie zrób też przyciąganie."] },
+      { sytuacja: "Kręgosłup", rady: ["Trzymaj ciężar blisko ciała i oddychaj.", "Zacznij martwy ciąg od podwyższenia, nie z podłogi."] },
+      { p: "To rady z praktyki. Po operacji obowiązują Cię terminy od lekarza i z Twojego przewodnika." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Zaczyna boleć w trakcie serii", rady: ["Zmniejsz ciężar albo zakres i sprawdź jeszcze raz.", "Nadal powyżej 5 na 10? Zostaw to ćwiczenie na dziś."] },
+      { sytuacja: "Była przerwa, urlop lub choroba", rady: ["Wróć z około połową ciężaru.", "Siła wraca szybciej, niż się ją budowało."] },
+      { sytuacja: "Sprzęt jest zajęty", rady: ["Zamień na podobny ruch: prasa zamiast przysiadu, guma zamiast wyciągu."] },
+      { sytuacja: "Ktoś obok podnosi dwa razy więcej", rady: ["Porównuj się tylko ze sobą sprzed miesiąca."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { kroki: [["Dołączam siłownię", "Obok ćwiczeń z planu, z lekkim ciężarem i dobrą techniką."], ["Buduję", "Powtórzenia, potem ciężar. RPE 7, z czasem 8."], ["Trzymam", "Dwa treningi w tygodniu na stałe i sport, który lubisz."]] },
+      { tydzien: "Przykładowy tydzień", wiersze: [["Siłownia", "x--x---"], ["Marsz, rower, basen", "-x---x-"], ["Lekko lub wolne", "--x-x-x"]] },
+      { p: "Między treningami tych samych mięśni zostaw co najmniej jeden dzień." },
+    ],
+    [
+      { h: "Ciężar to wiadomość dla mózgu" },
+      { neuro: ["Po bólu układ nerwowy długo pilnuje dawnego miejsca. Spokojnie podniesiony ciężar mówi mu: to miejsce jest mocne.", "Gdy jedna strona wciąż „nie chce” pracować, na wizycie metodą **P-DTR** szukam bodźca, który ją hamuje. Potem utrwalasz to na treningu.", "Zacznij od ruchów, którym ufasz. Pewność siebie też się trenuje."] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Zdarza się to rzadko. Masz chorobę serca, wysokie ciśnienie albo jesteś w ciąży? Zapytaj lekarza, zanim zaczniesz podnosić." },
+      { lekarz: [["ból lub ucisk w klatce, duszność, omdlenie", "nagły, najsilniejszy w życiu ból głowy", "trzask i nagły brak siły, np. nie możesz stanąć na palcach lub unieść ręki", "drętwieje krocze lub tracisz kontrolę nad moczem albo stolcem", "mięśnie bardzo bolą i puchną, a mocz jest ciemny jak cola"], ["staw spuchł i nie wraca do normy przez 2–3 dni", "kolano blokuje się lub ucieka", "ręka lub noga drętwieje albo słabnie", "ból budzi Cię co noc"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Badania urazów dotyczyły głównie sportowców, a wynik treningu siły pochodzi z niewielu z nich, więc u Ciebie różnica może być mniejsza. Stanowisko ACSM dotyczy zdrowych dorosłych, nie osób po urazie. Ćwiczenia z samym ciężarem ciała nie zwiększały wyraźnie zakresu ruchu. Skala RPE i zapas powtórzeń to ocena na wyczucie. Zasady dokładania ciężaru, powrotu po przerwie i rady dla kolana, barku i kręgosłupa to praktyka." },
+      { zrodla: ["**1.** ACSM 2026, Med Sci Sports Exerc. Trening siły, 137 przeglądów.", "**2.** Lauersen i wsp. 2014, Br J Sports Med. Zapobieganie urazom.", "**3.** Grgic i wsp. 2022, J Sport Health Sci. Trening do upadłego.", "**4.** Nuzzo i wsp. 2024, Sports Med. Najmniejsza dawka.", "**5.** Alizadeh i wsp. 2023, Sports Med. Siła a zakres ruchu.", "**6.** Shailendra i wsp. 2022, Am J Prev Med. Siła a zdrowie."] },
+      { stopka: true },
+    ],
+  ],
+}

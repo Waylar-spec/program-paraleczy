@@ -77,7 +77,7 @@ const plan = protokoly.map((p) => {
   const stary = edu.find((e) => e.name === `Przewodnik — ${p.name}`)
   const nowy = edu.find((e) => (e.file_url ?? "").split("?")[0] === adres(slug)) ?? (osobny ? stary : null)
   if (!nowy) throw new Error("brak wpisu: " + slug)
-  return { p, slug, nowy, stary: stary && stary.id !== nowy.id ? stary : null, nazwa: slug === "rwa-kulszowa" ? RWA : p.name }
+  return { p, slug, nowy, stary: stary && stary.id !== nowy.id ? stary : null, nazwa: `Przewodnik — ${slug === "rwa-kulszowa" ? RWA : p.name}` }
 })
 const cel = new Map(plan.filter((x) => x.stary).map((x) => [x.stary.id, x.nowy.id]))
 const wpis = new Map(plan.map((x) => [x.slug, x]))
