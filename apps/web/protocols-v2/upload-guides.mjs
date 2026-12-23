@@ -7,6 +7,8 @@ import { createRequire } from "module"
 import fs from "fs"
 import path from "path"
 import { GUIDES } from "./guides.mjs"
+// Od 23.12.2026 PDF-y programów wgrywa protocols-v2/polacz-przewodniki.mjs. Ten skrypt przywróciłby stare wpisy.
+if (!process.argv.includes("--mimo-to")) { console.log("Użyj protocols-v2/polacz-przewodniki.mjs"); process.exit(1) }
 const require = createRequire(process.cwd() + "/package.json")
 const { createClient } = require("@supabase/supabase-js")
 const DIR = path.resolve(process.cwd(), "../../PDF/przewodniki-v2")

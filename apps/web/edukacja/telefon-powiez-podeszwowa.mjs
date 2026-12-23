@@ -2,6 +2,7 @@
 export default {
   slug: "powiez-podeszwowa",
   tytul: "Ból pięty: powięź podeszwowa",
+  program: "Fasciitis Plantaris (Zapalenie Rozcięgna Podeszwowego)",
   wstep: "Pierwszy krok rano może znów być zwyczajny. Zobacz, co uspokaja piętę i jak ją wzmocnić.",
   strony: [
     [
@@ -62,8 +63,12 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Miękko pod piętą, rozciąganie stopy rano, krótsze stanie."], ["Wzmacnianie", 10, "Powolne wspięcia, łuk stopy i równowaga. Dawka rośnie po trochu."], ["Utrzymanie", 12, "Krótszy zestaw i powrót do długich spacerów lub biegania."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Miękko pod piętą, rozciąganie stopy rano, krótsze stanie."], ["Wzmacnianie", 10, "3 razy w tygodniu. Powolne wspięcia, łuk stopy i równowaga. Dawka rośnie po trochu."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw i powrót do długich spacerów lub biegania."]] },
       { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Rozciąganie stopy", "xxxxxxx"], ["Siła łydki i stopy", "x-x-x--"], ["Rower lub spacer", "-x-x-x-"]] },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz FAAM – Funkcja Stopy i Kostki. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Pięta uczy się spokoju" },
@@ -75,7 +80,7 @@ export default {
     [
       { h: "Kiedy zadzwonić do lekarza" },
       { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
-      { lekarz: [["po upadku lub skoku z wysokości mocno boli pięta albo nie zrobisz 4 kroków", "pięta gorąca, czerwona i spuchnięta, a do tego gorączka", "stopa nagle zimna, blada lub drętwa", "duszność lub ból w klatce"], ["**jeszcze dziś:** łydka boli, puchnie i jest ciepła (możliwy zakrzep)", "**jeszcze dziś:** masz cukrzycę i na stopie jest rana albo stopa jest ciepła i spuchnięta", "**pilnie:** nagły trzask pod stopą i siniak", "**pilnie:** boli ściskanie pięty z boków, a ból rośnie z każdym krokiem. Do wizyty nie biegaj", "stopa drętwieje lub piecze", "ból budzi w nocy i nie zależy od chodzenia", "bolą obie pięty, a rano plecy lub stawy długo są sztywne"]] },
+      { lekarz: [["po upadku lub skoku z wysokości mocno boli pięta albo nie zrobisz 4 kroków", "pięta gorąca, czerwona i spuchnięta, a do tego gorączka", "stopa nagle zimna, blada lub drętwa", "duszność lub ból w klatce", "nagły trzask lub „kopnięcie” w łydkę i brak siły przy wspięciu na palce"], ["**jeszcze dziś:** łydka boli, puchnie i jest ciepła (możliwy zakrzep)", "**jeszcze dziś:** masz cukrzycę i na stopie jest rana albo stopa jest ciepła i spuchnięta", "**pilnie:** nagły trzask pod stopą i siniak", "**pilnie:** boli ściskanie pięty z boków, a ból rośnie z każdym krokiem. Do wizyty nie biegaj", "stopa drętwieje lub piecze", "ból budzi w nocy i nie zależy od chodzenia", "bolą obie pięty, a rano plecy lub stawy długo są sztywne"]] },
     ],
     [
       { h: "Skąd te liczby" },

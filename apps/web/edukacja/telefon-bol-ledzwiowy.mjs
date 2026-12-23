@@ -2,6 +2,7 @@
 export default {
   slug: "bol-ledzwiowy",
   tytul: "Ból dolnych pleców",
+  program: "Nieswoiste Bóle Kręgosłupa Lędźwiowego (NLBP)",
   wstep: "Twoje plecy są stworzone do ruchu. Zobacz, jak zwykle wracają do formy i co im pomaga.",
   strony: [
     [
@@ -67,10 +68,14 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Krótkie spacery, wygodne pozycje, lekki ruch."], ["Wzmacnianie", 8, "Tułów, biodra i nogi. Coraz dłuższy marsz, powrót do pracy i sportu."], ["Utrzymanie", 12, "Krótszy zestaw i stały marsz."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Krótkie spacery, wygodne pozycje, lekki ruch."], ["Wzmacnianie", 8, "3 razy w tygodniu. Tułów, biodra i nogi. Coraz dłuższy marsz, powrót do pracy i sportu."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw i stały marsz."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
       { wniosek: "Pojawia się drętwienie albo ból schodzi niżej? Przerwij i napisz do mnie." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz Oswestry – Niepełnosprawność kręgosłupa. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Alarm można uspokoić" },
@@ -79,7 +84,7 @@ export default {
     [
       { h: "Kiedy zadzwonić do lekarza" },
       { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
-      { lekarz: [["kłopot z oddaniem moczu albo utrata kontroli nad moczem lub stolcem", "drętwienie krocza lub wewnętrznej strony ud", "noga lub ręka szybko słabnie"], ["**pilnie:** gorączka razem z bólem pleców", "**pilnie:** ból po upadku lub wypadku", "silny ból w nocy, niezależny od pozycji", "chudniesz bez powodu"]] },
+      { lekarz: [["kłopot z oddaniem moczu albo utrata kontroli nad moczem lub stolcem", "drętwienie krocza lub wewnętrznej strony ud", "noga lub ręka szybko słabnie"], ["**pilnie:** gorączka razem z bólem pleców", "**pilnie:** ból po upadku lub wypadku", "silny ból w nocy, niezależny od pozycji", "chudniesz bez powodu", "w przeszłości był nowotwór, a ból pleców jest nowy"]] },
     ],
     [
       { h: "Skąd te liczby" },

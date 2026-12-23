@@ -49,7 +49,8 @@ ${b.dane.map(([n, m, a, z], i) => `<text x="${X(0)}" y="${i * 58 + 17}" class="e
   os: (b) => { const s = b.os.reduce((a, x) => a + x[1], 0); return `<figure><figcaption>${t(b.tytul)}</figcaption><div class="osc">${b.os.map(([, w], i) => `<u class="f${i}" style="flex:${w}">${w}</u>`).join("")}</div>${b.os.map(([n, , d], i) => `<div class="faza"><i class="f${i}"></i><div><b>${esc(n)}</b>${t(d)}</div></div>`).join("")}<p class="klucz">Razem ${s} ${s % 10 > 1 && s % 10 < 5 && (s < 10 || s > 20) ? "tygodnie" : "tygodni"}. O zmianie etapu decyduje fizjoterapeuta.</p></figure>` },
   cwiczenia: (b) => b.cwiczenia.map(([img, n, ile, d]) => `<div class="cw"><img src="${plik(img, "jpeg")}" alt=""><div><b>${esc(n)}</b><em>${esc(ile)}</em><span>${t(d)}</span></div></div>`).join(""),
   sytuacja: (b) => `<div class="syt"><b>${esc(b.sytuacja)}</b><ul>${b.rady.map((x) => `<li>${t(x)}</li>`).join("")}</ul></div>`,
-  bol: () => `<div class="bol"><div class="g"><b>0–2 na 10</b>Bezpiecznie. Ćwicz dalej.</div><div class="y"><b>3–5 na 10</b>W porządku, jeśli do rana wraca do normy.</div><div class="r"><b>Powyżej 5</b>Za dużo. Zmniejsz zakres albo opór i napisz do mnie w aplikacji.</div></div>`,
+  // `bol: true` = zwykła skala; po operacji lista [[próg, co robić], ...].
+  bol: (b) => Array.isArray(b.bol) ? `<div class="bol">${b.bol.map(([a, d], i) => `<div class="${"gyr"[i]}"><b>${t(a)}</b>${t(d)}</div>`).join("")}</div>` : `<div class="bol"><div class="g"><b>0–2 na 10</b>Bezpiecznie. Ćwicz dalej.</div><div class="y"><b>3–5 na 10</b>W porządku, jeśli do rana wraca do normy.</div><div class="r"><b>Powyżej 5</b>Za dużo. Zmniejsz zakres albo opór i napisz do mnie w aplikacji.</div></div>`,
   neuro: (b) => `<div class="neuro">${b.neuro.map((x) => `<p>${t(x)}</p>`).join("")}</div>`,
   // Spokojna ramka na końcu: [od razu, zadzwoń do lekarza].
   lekarz: (b) => `<div class="lek">${["Od razu 112 lub SOR", "Zadzwoń do lekarza"].map((n, i) => `<b>${n}</b><ul>${b.lekarz[i].map((x) => `<li>${t(x)}</li>`).join("")}</ul>`).join("")}</div>`,
@@ -71,7 +72,7 @@ h1 { font-size: 36px; line-height: 1.1; font-weight: 700; } h2 { font-size: 27px
 ul { padding-left: 20px; } li + li { margin-top: 8px; } li::marker { color: #2d6ae0; }
 .uwaga, .klucz { font-size: 15px; line-height: 1.45; color: #5b6275; }
 .okl { box-shadow: 0 1px #1a1a2e; background: #1a1a2e; color: #fff; padding-top: 26px; } .okl .marka { display: flex; align-items: center; gap: 9px; font: 600 18px "Outfit"; } .okl .marka img { width: 30px; }
-.okl p { color: #d3d8ea; font-size: 18px; } .okl svg { display: block; width: 100%; } .okl svg text { font: 500 15px "DM Sans"; fill: #d3d8ea; }
+.okl p { color: #d3d8ea; font-size: 18px; } .okl .prog { font-size: 15px; line-height: 1.4; color: #a9c4f5; } .okl svg { display: block; width: 100%; } .okl svg text { font: 500 15px "DM Sans"; fill: #d3d8ea; }
 .wniosek { background: #eaf1fe; border-radius: 16px; padding: 16px 18px; font-weight: 500; }
 .liczba { display: flex; align-items: center; gap: 18px; } .liczba strong { font-size: 68px; line-height: 1; color: #2d6ae0; flex: none; }
 figure { border: 1px solid #e1e4ec; border-radius: 18px; padding: 18px; } figcaption { font-weight: 700; line-height: 1.35; margin-bottom: 14px; }
@@ -92,7 +93,7 @@ ol { list-style: none; padding: 0; } ol li { display: flex; gap: 14px; } ol li +
 .zr { counter-reset: z; } .zr li { display: block; font-size: 14.5px; line-height: 1.42; color: #40465a; } .zr li + li { margin-top: 10px; } .zr b { display: inline; color: #1a1a2e; }
 .stopka { border-top: 1px solid #e1e4ec; padding-top: 14px; font-size: 14.5px; color: #5b6275; } .stopka b { color: #1a1a2e; }
 </style></head><body>
-<section class="okl"><div class="marka"><img src="${LOGO}" alt="">Para Leczy</div><h1>${t(d.tytul)}</h1><p>${t(d.wstep)}</p>${d.rysunek ? `<svg viewBox="0 -12 342 247">${kregoslup(1, 88, "#8fb2ff")}${kregoslup(0, 246, "#ffffff")}<text x="88" y="225" text-anchor="middle">bardziej zaokrąglone</text><text x="250" y="225" text-anchor="middle">mniej zaokrąglone</text></svg>` : ""}</section>
+<section class="okl"><div class="marka"><img src="${LOGO}" alt="">Para Leczy</div><h1>${t(d.tytul)}</h1><p>${t(d.wstep)}</p>${d.program ? `<p class="prog">Do programu: ${t(d.program)}</p>` : ""}${d.rysunek ? `<svg viewBox="0 -12 342 247">${kregoslup(1, 88, "#8fb2ff")}${kregoslup(0, 246, "#ffffff")}<text x="88" y="225" text-anchor="middle">bardziej zaokrąglone</text><text x="250" y="225" text-anchor="middle">mniej zaokrąglone</text></svg>` : ""}</section>
 ${d.strony.map((s) => `<section>${s.map(blok).join("\n")}</section>`).join("\n")}
 <script>
 document.fonts.ready.then(() => { let css = ""; document.querySelectorAll("section").forEach((s, i) => {

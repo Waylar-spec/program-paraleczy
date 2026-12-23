@@ -2,6 +2,7 @@
 export default {
   slug: "rwa-kulszowa",
   tytul: "Rwa kulszowa: gdy ból schodzi do nogi",
+  program: "Rwa Kulszowa / Radikulopatia Lędźwiowa oraz Przepuklina Dysku Lędźwiowego (Z Rwą Lub Bez)",
   wstep: "Ciało ma tu duże możliwości naprawy. Zobacz, jak zwykle wraca do formy i jak mu pomóc.",
   strony: [
     [
@@ -64,15 +65,25 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Wygodne pozycje, ruch, który uspokaja nogę, krótkie spacery."], ["Wzmacnianie", 9, "Biodra, tułów i nogi. Dłuższy marsz."], ["Powrót", 12, "Praca, sport i dźwiganie, krok po kroku."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Wygodne pozycje, ruch, który uspokaja nogę, krótkie spacery."], ["Wzmacnianie", 9, "Codziennie. Biodra, tułów i nogi. Dłuższy marsz."], ["Powrót", 12, "2 razy w tygodniu. Praca, sport i dźwiganie, krok po kroku."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
       { wniosek: "Przy rwie patrz też na nogę. Gdy ból schodzi niżej, odpuść nawet przy małej liczbie." },
     ],
     [
+      { h: "Masz program na przepuklinę dysku?" },
+      { p: "Przepuklina to przesunięty fragment dysku, który może drażnić nerw. Brzmi groźnie, ale u większości osób objawy wyraźnie słabną, a przepuklina często sama się zmniejsza. Operacji potrzebuje niewiele osób." },
+      { p: "Zasady są te same co przy rwie. Inne są tylko etapy:" },
+      { tytul: "Etapy przy przepuklinie, w tygodniach", os: [["Uspokojenie", 3, "Codziennie. Pozycje i ruchy, które cofają ból z nogi w stronę pleców."], ["Wzmacnianie", 5, "3 razy w tygodniu. Mięśnie tułowia i podnoszenie z bioder. Stopniowo większe obciążenia."], ["Utrzymanie", 12, "2 razy w tygodniu, ok. 15–20 minut. Krótszy zestaw, żeby efekt został z Tobą."]] },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz Oswestry – Niepełnosprawność kręgosłupa. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
+    ],
+    [
       { h: "Kiedy zadzwonić do lekarza" },
       { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
-      { lekarz: [["kłopot z oddaniem moczu albo utrata kontroli nad moczem lub stolcem", "drętwienie krocza, wewnętrznej strony ud lub nowe zaburzenia seksualne", "noga szybko słabnie albo opada stopa", "objawy pojawiają się w obu nogach"], ["**pilnie:** gorączka razem z bólem kręgosłupa", "**pilnie:** ból po upadku lub wypadku", "silny ból w nocy, niezależny od pozycji", "chudniesz bez powodu"]] },
+      { lekarz: [["kłopot z oddaniem moczu albo utrata kontroli nad moczem lub stolcem", "drętwienie krocza, wewnętrznej strony ud lub nowe zaburzenia seksualne", "noga szybko słabnie albo opada stopa", "objawy pojawiają się w obu nogach"], ["**pilnie:** gorączka razem z bólem kręgosłupa", "**pilnie:** ból po upadku lub wypadku", "silny ból w nocy, niezależny od pozycji", "chudniesz bez powodu", "w przeszłości był nowotwór, a ból pleców jest nowy"]] },
     ],
     [
       { h: "Skąd te liczby" },

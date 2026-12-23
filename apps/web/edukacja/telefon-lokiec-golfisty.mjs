@@ -3,6 +3,7 @@
 export default {
   slug: "lokiec-golfisty",
   tytul: "Łokieć golfisty",
+  program: "Epikondyloza Przyśrodkowa (Łokieć Golfisty)",
   wstep: "Ból po wewnętrznej stronie łokcia zwykle mija. Zobacz, jak pomóc ścięgnu i układowi nerwowemu.",
   strony: [
     [
@@ -54,8 +55,12 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Lżejszy chwyt, napięcia bez ruchu, praca łopatki."], ["Wzmacnianie", 11, "Powolne ćwiczenia nadgarstka z oporem, chwyt, bark. Powrót do pracy i sportu."], ["Utrzymanie", 12, "Krótszy zestaw, żeby siła została z Tobą."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Lżejszy chwyt, napięcia bez ruchu, praca łopatki."], ["Wzmacnianie", 11, "3 razy w tygodniu. Powolne ćwiczenia nadgarstka z oporem, chwyt, bark. Powrót do pracy i sportu."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, żeby siła została z Tobą."]] },
       { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Nadgarstek i chwyt", "x-x-x--"], ["Bark i łopatka", "x-x-x--"], ["Marsz", "-x-x-xx"]] },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz PRTEE – Łokieć (ocena przez pacjenta). Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Czułość alarmu można zmienić" },

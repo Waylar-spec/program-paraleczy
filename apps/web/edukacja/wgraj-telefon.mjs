@@ -23,6 +23,8 @@ const OKOLICA = {
   kregozmyk: "Kręgosłup lędźwiowy", "plaskostopie-dorosli": "Stopa / Kostka", "plaskostopie-dzieci": "Stopa / Kostka", "radikulopatia-szyjna": "Kręgosłup szyjny",
 }
 
+// Od 23.12.2026 PDF-y programów wgrywa protocols-v2/polacz-przewodniki.mjs. Ten skrypt przywróciłby stare wpisy.
+if (!process.argv.includes("--mimo-to")) { console.log("Użyj protocols-v2/polacz-przewodniki.mjs"); process.exit(1) }
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 // Klucz idzie tylko w nagłówku apikey: w chmurze podstawia go tam proxy, a drugi nagłówek z atrapą klucza by przeszkadzał.
 const bezAuth = (u, o = {}) => { const headers = new Headers(o.headers); headers.delete("authorization"); return fetch(u, { ...o, headers }) }

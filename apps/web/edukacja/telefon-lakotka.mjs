@@ -3,6 +3,7 @@
 export default {
   slug: "lakotka",
   tytul: "Łąkotka: jak odzyskać spokojne kolano",
+  program: "Łąkotka (Leczenie Zachowawcze / Post-op Meniscektomia)",
   wstep: "Pęknięcie w opisie rezonansu nie przesądza o tym, co możesz robić. Ćwiczenia często pomagają.",
   strony: [
     [
@@ -69,9 +70,13 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Mniejszy obrzęk, pełny wyprost, pobudzenie uda."], ["Wzmacnianie", 10, "Uda, biodra, stopnie, równowaga."], ["Powrót", 12, "Trucht, zwroty i kucanie, krok po kroku."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Mniejszy obrzęk, pełny wyprost, pobudzenie uda."], ["Wzmacnianie", 10, "3 razy w tygodniu. Uda, biodra, stopnie, równowaga."], ["Powrót", 12, "2 razy w tygodniu. Trucht, zwroty i kucanie, krok po kroku."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz KOOS – Wyniki leczenia kolana. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Kolano i układ nerwowy" },

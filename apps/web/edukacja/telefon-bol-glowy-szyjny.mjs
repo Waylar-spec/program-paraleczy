@@ -2,6 +2,7 @@
 export default {
   slug: "bol-glowy-szyjny",
   tytul: "Ból głowy, który zaczyna się w szyi",
+  program: "Cervicogenny Ból Głowy (CGH)",
   wstep: "Na taki ból masz wpływ. Zobacz, co pomaga szyi i jak uspokoić alarm.",
   strony: [
     [
@@ -62,9 +63,13 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Lekki ruch szyi, oddech i dzienniczek."], ["Wzmacnianie", 8, "Głębokie mięśnie szyi i łopatki. Coraz więcej swobody."], ["Utrzymanie", 12, "Krótszy zestaw, żeby efekt został z Tobą."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Lekki ruch szyi, oddech i dzienniczek."], ["Wzmacnianie", 8, "3 razy w tygodniu. Głębokie mięśnie szyi i łopatki. Coraz więcej swobody."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, żeby efekt został z Tobą."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz NDI – Wskaźnik Niepełnosprawności Szyi. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Kiedy zadzwonić do lekarza" },

@@ -2,6 +2,7 @@
 export default {
   slug: "kifoza",
   tytul: "Zaokrąglone plecy i głowa z przodu",
+  program: "Górny Skrzyżowany Zespół (Kifoza + Głowa do Przodu)",
   wstep: "Twoje plecy potrafią się zmieniać. Zobacz, co im pomaga i od czego zacząć.",
   rysunek: true,
   strony: [

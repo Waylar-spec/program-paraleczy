@@ -3,6 +3,7 @@
 export default {
   slug: "plaskostopie-dzieci",
   tytul: "Płaskie stopy u dziecka",
+  program: "Płaskostopie Dziecięce (6-12 lat)",
   wstep: "Poradnik dla rodzica. Stopa dojrzewa razem z dzieckiem. Zobacz, kiedy jej kształt jest normą i jak pomóc, gdy boli.",
   strony: [
     [
@@ -64,9 +65,13 @@ export default {
     ],
     [
       { h: "Wasz program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Poznanie", 3, "Krótkie zabawy, wygodne buty, chodzenie boso. Dziecko uczy się czuć stopę."], ["Wzmacnianie", 9, "Chodzenie na palcach, łuk stopy, równowaga. Coraz trudniejsze zadania."], ["Utrzymanie", 12, "Ulubiony sport i kilka zabaw w tygodniu."]] },
-      { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Zabawa dla stóp", "x-x-x-x"], ["Bieganie, rower, plac zabaw", "xxxxxxx"]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Poznanie", 3, "5 razy w tygodniu. Krótkie zabawy, wygodne buty, chodzenie boso. Dziecko uczy się czuć stopę."], ["Wzmacnianie", 9, "5 razy w tygodniu. Chodzenie na palcach, łuk stopy, równowaga. Coraz trudniejsze zadania."], ["Utrzymanie", 12, "3 razy w tygodniu. Ulubiony sport i krótkie zabawy."]] },
+      { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Zabawa dla stóp", "xx-xx-x"], ["Bieganie, rower, plac zabaw", "xxxxxxx"]] },
       { p: "Opuszczony dzień to nic złego. Po prostu wróćcie do zabawy jutro." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankietę w aplikacji", "Czeka tam krótka ankieta wstępna."], ["Po każdej sesji zaznacz, jak poszło", "Zapisz ból i trudność. Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Stopa rozmawia z mózgiem" },

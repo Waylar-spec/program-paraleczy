@@ -2,6 +2,7 @@
 export default {
   slug: "ciesn-nadgarstka",
   tytul: "Cieśń nadgarstka",
+  program: "Cieśnia Nadgarstka (Zespół Kanału Nadgarstka)",
   wstep: "Mrowienie dłoni często da się uspokoić. Zobacz, jak pomóc nerwowi i kiedy warto działać szybciej.",
   strony: [
     [
@@ -67,9 +68,13 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Szyna na noc, lżejszy chwyt, delikatne ślizgi."], ["Wzmacnianie", 8, "Chwyt, kciuk i przedramię. Powoli więcej pracy dłonią."], ["Utrzymanie", 12, "Krótszy zestaw i dobre nawyki na co dzień."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Codziennie. Szyna na noc, lżejszy chwyt, delikatne ślizgi."], ["Wzmacnianie", 8, "Codziennie. Chwyt, kciuk i przedramię. Powoli więcej pracy dłonią."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw i dobre nawyki na co dzień."]] },
       { tydzien: "Przykładowy tydzień wzmacniania", wiersze: [["Szyna na noc", "xxxxxxx"], ["Ślizgi", "xxxxxxx"], ["Chwyt i kciuk", "x-x-x--"]] },
       { p: "Po około 6 tygodniach sprawdzamy, czy jest lepiej. Jeśli nie, rozważamy dalsze kroki z lekarzem." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz BCTQ – Zespół cieśni nadgarstka (objawy). Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Czułość alarmu można zmienić" },
