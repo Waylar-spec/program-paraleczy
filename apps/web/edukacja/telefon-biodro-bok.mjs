@@ -1,0 +1,93 @@
+// Poradnik „ból z boku biodra” (tendinopatia pośladkowa, GTPS). Każda liczba sprawdzona w pracy: zrodla/biodro-bok.md (23.12.2026).
+export default {
+  slug: "biodro-bok",
+  tytul: "Ból z boku biodra",
+  wstep: "Boli przy leżeniu na boku i na schodach? Ścięgna pośladków potrafią się uspokoić i wzmocnić.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["To zwykle ścięgna pośladków", "Kiedyś mówiono „zapalenie kaletki”. Dziś wiemy, że kaletka zwykle nie jest głównym problemem."], ["Zmień pozycje, które uciskają", "Noga na nogę, stanie na jednym biodrze, spanie na bolącym boku."], ["Wzmacniaj pośladki", "Wiedza i ćwiczenia razem dały w badaniu najlepszy wynik."]] },
+    ],
+    [
+      { h: "Co boli z boku" },
+      { p: "Z boku biodra wyczujesz twardą kość, czyli krętarz. Przyczepiają się do niego ścięgna mięśni pośladkowych. Gdy dostają więcej pracy lub ucisku, niż zdążyły się przyzwyczaić, robią się wrażliwe." },
+      { slupki: "Co pokazało USG u 877 osób z bólem z boku biodra (na 100)", max: 100, dane: [["Zmiany w ścięgnach pośladków", 49.9, "50"], ["Podrażniona kaletka", 20.2, "20"]] },
+      { p: "Najczęściej dotyczy to kobiet po czterdziestce, ale też osób biegających." },
+      { wniosek: "Ból siedzi w pachwinie, a nie z boku? To może być staw biodrowy. Mam o tym osobne poradniki." },
+    ],
+    [
+      { h: "Opis zdjęcia to nie wyrok" },
+      { p: "Obejrzano rezonanse 256 bioder i sprawdzono, które z nich bolą z boku." },
+      { slupki: "Zmiany w ścięgnach pośladków w rezonansie (na 100 bioder)", max: 100, dane: [["Z bólem z boku", 88, "88"], ["Bez bólu z boku", 50, "50"]] },
+      { p: "Zmiany są częstsze, gdy boli. Ma je jednak także **co drugie biodro bez bólu z boku**." },
+      { wniosek: "Ścięgno nie musi wyglądać idealnie, żeby dobrze pracować. Liczy się to, na co jest gotowe." },
+    ],
+    [
+      { h: "Wiedza i ćwiczenia działają" },
+      { p: "W Australii zbadano 204 osoby, które bolało **ponad 3 miesiące**. Jedna grupa miała 14 spotkań z fizjoterapeutą: naukę odciążania ścięgien i ćwiczenia. Druga dostała zastrzyk ze sterydem. Trzecia czekała." },
+      { slupki: "Ile osób na 100 czuło wyraźną poprawę po 8 tygodniach", max: 100, dane: [["Wiedza i ćwiczenia", 77, "77"], ["Zastrzyk", 58, "58"], ["Czekanie", 29, "29"]] },
+      { p: "Średni ból po 8 tygodniach wynosił 1,5 na 10 u osób ćwiczących, 2,7 po zastrzyku i 3,8 u czekających." },
+      { wniosek: "Większość osób poczuła różnicę już po 2 miesiącach, choć bolało je od dawna." },
+    ],
+    [
+      { h: "A po roku?" },
+      { slupki: "Ile osób na 100 czuło wyraźną poprawę po roku", max: 100, dane: [["Wiedza i ćwiczenia", 78, "78"], ["Zastrzyk", 57, "57"], ["Czekanie", 52, "52"]] },
+      { p: "Dobry wynik po ćwiczeniach się utrzymał. Sam ból był już po roku podobny u osób ćwiczących i po zastrzyku: około 2 na 10." },
+      { p: "Zwróć uwagę na ostatni słupek. Połowa osób, które tylko czekały, też czuła się wyraźnie lepiej. **Ciało samo ciągnie w dobrą stronę,** a Ty możesz mu pomóc." },
+      { wniosek: "W badaniu ćwiczący lepiej radzili sobie w codziennych sprawach i mocniej wierzyli, że panują nad bólem. To szło w parze z poprawą." },
+    ],
+    [
+      { h: "Najpierw zabierz ucisk" },
+      { p: "Gdy kolano ucieka do środka, a biodro na bok, ścięgna dociskają się do kości. Drobna zmiana pozycji daje im odpocząć." },
+      { sytuacja: "Siedzenie", rady: ["Obie stopy na podłodze, kolana na szerokość bioder.", "Zamiast nogi na nogę: wstań na chwilę."] },
+      { sytuacja: "Stanie", rady: ["Ciężar na obu nogach, bez wieszania się na jednym biodrze."] },
+      { sytuacja: "Spanie", rady: ["Na plecach, z poduszką pod kolanami.", "Albo na zdrowym boku, z grubą poduszką między kolanami i kostkami."] },
+      { sytuacja: "Rozciąganie", rady: ["Odpuść przyciąganie kolana do przeciwnego barku. Zamiast tego wzmacniaj."] },
+      { p: "To rada na czas, gdy biodro jest drażliwe. Potem stopniowo wracaj do pozycji, które lubisz." },
+    ],
+    [
+      { h: "Zastrzyk i fala uderzeniowa" },
+      { p: "**Zastrzyk ze sterydem** może dać szybką ulgę. W innym badaniu, na 229 osobach, po miesiącu wypadał najlepiej. Po 15 miesiącach było odwrotnie:" },
+      { slupki: "Ile osób na 100 uznało po 15 miesiącach, że leczenie pomogło", max: 100, dane: [["Ćwiczenia w domu", 80, "80"], ["Fala uderzeniowa", 74, "74"], ["Zastrzyk", 48, "48"]] },
+      { p: "W tym badaniu same ćwiczenia rozkręcały się powoli. Po miesiącu poprawę czuło 7 na 100 osób, a po 4 miesiącach już 41." },
+      { wniosek: "Pierwsze tygodnie bywają ciche. To nie znaczy, że ćwiczenia nie działają. O zastrzyku zdecyduj z lekarzem." },
+    ],
+    [
+      { h: "Co mówią przeglądy badań" },
+      { lista: ["**Wiedza i ćwiczenia** to dobra podstawa leczenia.", "**Zastrzyk lub fala uderzeniowa** mogą być dodatkiem.", "**Rodzaj ćwiczeń** jest mniej ważny, niż się wydaje. U kobiet po menopauzie, które uczyły się odciążać ścięgna, lekki i celowany zestaw dały podobną poprawę."] },
+      { tydzien: "Przykładowy tydzień", wiersze: [["Siła pośladków", "x-x-x--"], ["Marsz po płaskim", "xx-x-xx"], ["Wygodne pozycje", "xxxxxxx"]] },
+      { wniosek: "Najlepszy zestaw to ten, który naprawdę robisz." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Boli na schodach", rady: ["Trzymaj się poręczy i stawiaj stopy trochę szerzej.", "W gorszy dzień: w górę zdrowsza noga pierwsza, w dół ta bolesna."] },
+      { sytuacja: "Lubisz chodzić", rady: ["Chodź dalej: krócej, ale częściej, po płaskim.", "Podbiegi i strome trasy dołóż później, po trochu."] },
+      { sytuacja: "Zakładasz spodnie lub skarpetki", rady: ["Usiądź. Stanie na jednej nodze to dla ścięgien duża praca."] },
+      { sytuacja: "Dużo stoisz w pracy", rady: ["Stopy na szerokość bioder, co jakiś czas kilka kroków."] },
+      { sytuacja: "Chcesz biegać", rady: ["Zacznij od marszu przeplatanego truchtem, po równym.", "Nie zwiększaj naraz dystansu i tempa."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Wygodne pozycje, lekkie napięcia pośladków, krótsze spacery."], ["Wzmacnianie", 9, "Mostki, przysiady, odwodzenie nogi i stopnie. Coraz trudniej."], ["Utrzymanie", 12, "Krótszy zestaw, dłuższe trasy, podejścia i sport."]] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+      { wniosek: "Sprawdzaj też noc. Jeśli po ćwiczeniach biodro budzi częściej niż zwykle, następnym razem zrób trochę mniej." },
+    ],
+    [
+      { h: "Pośladek słucha układu nerwowego" },
+      { neuro: ["Gdy bok biodra jest wrażliwy, układ nerwowy oszczędza pośladek. Miednica opada wtedy na bok, a ścięgna dostają jeszcze więcej ucisku.", "Na wizycie szukam metodą **P-DTR** bodźców, które podtrzymują tę ochronę. Czasem to dawne skręcenie kostki albo blizna.", "Ćwiczenia utrwalają zmianę. Spokojny, pewny krok to dla mózgu wiadomość: tu jest bezpiecznie."] },
+      { wniosek: "Gorszy dzień to nie krok wstecz. Wróć do wygodnych pozycji, zrób połowę ćwiczeń i idź dalej." },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["po upadku silnie boli i nie możesz stanąć na nodze", "gorączka i bardzo bolesne biodro", "drętwieje krocze, masz kłopot z moczem lub stolcem albo słabną obie nogi", "duszność lub ból w klatce"], ["**jeszcze dziś:** skóra na biodrze jest gorąca i czerwona", "**jeszcze dziś:** łydka lub udo boli, puchnie i jest ciepłe (możliwy zakrzep)", "ból schodzi poniżej kolana, a noga drętwieje lub słabnie", "ból w pachwinie rośnie z każdym krokiem lub przy biegu. Do wizyty nie biegaj", "nagle nie możesz utrzymać miednicy prosto i mocno utykasz", "silny ból w nocy w każdej pozycji, chudnięcie bez powodu albo nowotwór w przeszłości"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "W badaniu australijskim uczestnicy wiedzieli, jakie leczenie dostają, a osoby ćwiczące miały dużo więcej spotkań. W badaniu na 229 osobach grup nie losowano, tylko przydzielano po kolei. Przeglądy oceniają pewność dowodów jako niską lub umiarkowaną. U części osób ból wraca: w małej obserwacji 20 osób po 11 latach miało go 9. Porady z „Co robić, gdy…” to praktyka." },
+      { zrodla: ["**1.** Mellor i wsp. 2018, BMJ. Badanie LEAP, 204 osoby.", "**2.** Mellor i wsp. 2022, J Orthop Sports Phys Ther. LEAP, co sprzyjało poprawie.", "**3.** Long i wsp. 2013, AJR. USG, 877 osób.", "**4.** Blankenbaker i wsp. 2008, Skeletal Radiol. Rezonans, 256 bioder.", "**5.** Grimaldi i wsp. 2015, Sports Med. Ucisk ścięgien.", "**6.** Rompe i wsp. 2009, Am J Sports Med. Ćwiczenia, zastrzyk, fala.", "**7.** Ganderton i wsp. 2018, J Womens Health. Dwa zestawy ćwiczeń.", "**8.** Bremer i wsp. 2025, Clin Rehabil. Przegląd leczenia.", "**9.** Patricio Cordeiro i wsp. 2024, Sci Rep. Przegląd ćwiczeń.", "**10.** Rossignol-Aveline i wsp. 2026, Pain Res Manag. Zastrzyki.", "**11.** Bicket i wsp. 2021, BMC Musculoskelet Disord. 11 lat obserwacji.", "**12.** NHS Dynamic Health. Pozycje i sen."] },
+      { stopka: true },
+    ],
+  ],
+}

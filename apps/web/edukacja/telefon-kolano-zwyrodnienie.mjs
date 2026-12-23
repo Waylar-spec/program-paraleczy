@@ -1,0 +1,88 @@
+// Poradnik „zwyrodnienie kolana”. Każda liczba sprawdzona w pracy: zrodla/kolano-zwyrodnienie.md (23.12.2026).
+export default {
+  slug: "kolano-zwyrodnienie",
+  tytul: "Zwyrodnienie kolana",
+  wstep: "Z takim kolanem można chodzić, ćwiczyć i żyć po swojemu. Zobacz, co mu pomaga.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Twoje kolano to żywy staw", "Przebudowuje się i odpowiada na to, co robisz."], ["Ruch jest bezpieczny i pomaga", "To podstawa leczenia w międzynarodowych wytycznych."], ["Masz wybór", "Ćwiczenia, spacery, lżejsza waga, leki od lekarza, a gdy trzeba, także operacja."]] },
+    ],
+    [
+      { h: "Co znaczy „zwyrodnienie”" },
+      { p: "To nazwa zmian w całym stawie: w chrząstce, kości i błonie, która go wyściela. Staw próbuje się dostosować i czasem robi się przy tym drażliwy." },
+      { p: "Podobne zmiany widać też u osób, których **kolana nie bolą** i nie miały urazu." },
+      { slupki: "Ile zdrowych, niebolesnych kolan na 100 miało zmiany chrząstki w rezonansie", max: 100, dane: [["Przed czterdziestką", 11, "11"], ["Po czterdziestce", 43, "43"]] },
+      { wniosek: "Zdjęcie nie mówi, ile będzie Cię boleć ani co możesz robić. Na ból wpływają też siła, sen, stres i czułość układu nerwowego." },
+    ],
+    [
+      { h: "Ruch nie niszczy chrząstki" },
+      { p: "Naukowcy zebrali 9 badań, w których oglądano chrząstkę kolana w rezonansie przed ćwiczeniami i po nich. Wniosek: ćwiczenia obciążające kolano **nie wydają się jej szkodzić.**" },
+      { p: "A spacery? Obserwowano 1212 osób ze zwyrodnieniem kolana, w wieku 50 lat i więcej. U tych, które chodziły dla zdrowia, **rzadziej pojawiał się nowy, częsty ból kolana** niż u tych, które nie chodziły." },
+      { p: "To obserwacja, więc sam spacer nie musi być jedyną przyczyną. Kierunek jest jednak dobry." },
+      { wniosek: "Kolano trochę boli przy ćwiczeniach? To nie znaczy, że coś się w nim niszczy. Ważne, żeby do rana wróciło do normy." },
+    ],
+    [
+      { h: "Ile dają ćwiczenia" },
+      { p: "Największy przegląd zebrał badania, w których jedni ćwiczyli, a drudzy nie mieli leczenia albo dostali zwykłą opiekę." },
+      { slupki: "O ile punktów (na 100) lepiej było po ćwiczeniach", max: 30, dane: [["Mniejszy ból", 13.14, "13"], ["Łatwiejsze ruchy na co dzień", 12.53, "13"]] },
+      { p: "To średnia poprawa **niewielka do umiarkowanej,** tuż po programie. Jedni poczują ją wyraźnie, inni słabiej. Z czasem efekt maleje, dlatego warto zostać przy ruchu, który lubisz." },
+      { p: "Rodzaj ćwiczeń nie robił różnicy. Ciężki trening siłowy nie był też lepszy niż lekki." },
+      { wniosek: "Nie musisz dźwigać dużo. Wybierz to, co utrzymasz. Osoby z większym bólem na starcie zyskiwały zwykle więcej." },
+    ],
+    [
+      { h: "Masa ciała: tylko jeśli chcesz się tym zająć" },
+      { p: "Waga zależy od wielu rzeczy: genów, leków, snu, stresu. Nie jest miarą charakteru. Przy nadwadze może być jednak dodatkową dźwignią, która odciąży kolano." },
+      { p: "W badaniu wzięły udział 454 osoby z nadwagą lub otyłością i bólem kolana. Trwało 18 miesięcy." },
+      { slupki: "Ból kolana na koniec (skala 0–20, mniej znaczy lepiej)", max: 10, dane: [["Dieta i ćwiczenia", 3.6, "3,6"], ["Same ćwiczenia", 4.7, "4,7"], ["Sama dieta", 4.8, "4,8"]] },
+      { p: "Osoby z pierwszej grupy schudły średnio o 11%." },
+      { wniosek: "Najlepiej działało połączenie. Chcesz spróbować? Poproś o pomoc lekarza lub dietetyka. Nie chcesz teraz? Ruch i tak się liczy." },
+    ],
+    [
+      { h: "Co zalecają wytyczne" },
+      { p: "Europejskie (EULAR) i międzynarodowe (OARSI) zalecenia są zgodne. Na początek:" },
+      { lista: ["**wiedza** o tym, co się dzieje i co możesz robić", "**ćwiczenia** dopasowane do Ciebie, stopniowo trudniejsze", "**wsparcie w redukcji wagi** przy nadwadze", "**wygodne buty i laska,** gdy ułatwiają życie"] },
+      { p: "**Leki** mogą ułatwić ruch w gorszym czasie. Przy kolanie wytyczne wysoko oceniają przeciwzapalne żele i maści. Rodzaj i czas ustal z lekarzem lub farmaceutą, zwłaszcza gdy bierzesz inne leki." },
+      { tydzien: "Przykładowy tydzień", wiersze: [["Siła", "x-x-x--"], ["Spacer lub rower", "-x-x-xx"], ["Lekki ruch w domu", "xxxxxxx"]] },
+    ],
+    [
+      { h: "A endoproteza?" },
+      { p: "To dobra opcja, gdy mimo leczenia ból mocno ogranicza Ci życie. W badaniu 100 osób, które kwalifikowały się do operacji, porównano dwie drogi." },
+      { slupki: "O ile punktów (na 100) poprawiło się kolano po roku", max: 50, dane: [["Endoproteza, potem ćwiczenia", 32.5, "33"], ["Ćwiczenia, wiedza, dieta, leki", 16, "16"]] },
+      { p: "Operacja dała **większą poprawę,** ale też więcej poważnych powikłań: 24 wobec 6 zdarzeń. W grupie bez operacji 68 na 100 osób nie miało jej w ciągu 2 lat." },
+      { p: "Endoproteza całego kolana służy długo: 82 na 100 działało po 25 latach." },
+      { wniosek: "Zacząć od ćwiczeń to nie strata czasu. Wybrać operację to nie porażka. Porozmawiaj z ortopedą, gdy ból zabiera Ci sen, spacery i ważne sprawy." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Rano kolano jest sztywne", rady: ["Zanim wstaniesz, kilka razy je zegnij i wyprostuj.", "Pomaga ciepły prysznic, jeśli kolano nie jest gorące ani spuchnięte."] },
+      { sytuacja: "Bolą schody", rady: ["Trzymaj się poręczy i idź wolniej.", "W gorszy dzień: w górę zdrowsza noga pierwsza, w dół ta bolesna."] },
+      { sytuacja: "Kolano spuchło po większym wysiłku", rady: ["Przez 2–3 dni zrób połowę tego, co zwykle.", "Chłodny okład przez materiał może dać ulgę."] },
+      { sytuacja: "Chcesz dłużej chodzić", rady: ["Podziel trasę na dwie krótsze i siadaj, zanim zaboli mocno.", "Laskę trzymaj w ręce po przeciwnej stronie niż bolesne kolano."] },
+      { sytuacja: "Kolano strzela", rady: ["Bez bólu i obrzęku zwykle nic złego to nie znaczy. Ruszaj się dalej."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Łagodny ruch, pierwsze napięcia uda, krótkie spacery."], ["Wzmacnianie", 13, "Uda i biodra, wstawanie z krzesła, stopnie, równowaga."], ["Utrzymanie", 12, "Krótszy zestaw i aktywność, którą lubisz."]] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+    ],
+    [
+      { h: "Czułość alarmu da się zmienić" },
+      { neuro: ["Ból to alarm układu nerwowego. Przy drażliwym kolanie włącza się wcześniej, niż trzeba, a mięsień uda jest wtedy przyhamowany.", "Na wizycie szukam metodą **P-DTR** bodźców, które podtrzymują tę ochronę. Czasem to stara blizna, dawny uraz albo stopa.", "Potem ćwiczenia. Każde spokojne wstanie z krzesła uczy mózg, że kolano jest bezpieczne."] },
+      { p: "Gorszy tydzień się zdarza. Zrób mniej, ale zostań w ruchu. To zwykłe wahanie, a nie krok wstecz." },
+      { wniosek: "Zadbaj też o sen. Wypoczęty układ nerwowy ma spokojniejszy alarm." },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["kolano nagle gorące, czerwone i bardzo bolesne, zwłaszcza z gorączką", "po urazie nie zrobisz 4 kroków albo kolano szybko i mocno spuchło", "kolano zablokowało się i nie da się go wyprostować", "duszność lub ból w klatce", "stopa zimna, blada lub nagle bez czucia"], ["**jeszcze dziś:** łydka boli, puchnie i jest ciepła (możliwy zakrzep)", "kolano często ucieka pod Tobą", "ból szybko narasta albo budzi każdej nocy", "chudniesz bez powodu lub masz za sobą chorobę nowotworową, a ból jest nowy", "rano przez ponad godzinę sztywnieje wiele stawów"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Uczestnicy wiedzieli, że ćwiczą, a to mogło poprawiać oceny. Autorzy przeglądu nie są pewni, czy średnia zmiana jest odczuwalna dla każdego. Nowszy przegląd z 2026 roku ocenia efekt skromniej: mały i krótki. W analizie kolan i bioder razem ból był po 3 miesiącach mniejszy o 6 punktów na 100, a po roku o 3. W badaniu ciężkiego i lekkiego treningu po 18 miesiącach żaden nie był lepszy od zajęć edukacyjnych. Porady z „Co robić, gdy…” to praktyka." },
+      { zrodla: ["**1.** Culvenor i wsp. 2019, Br J Sports Med. Rezonans kolan bez bólu, 63 badania.", "**2.** Bricca i wsp. 2019, Br J Sports Med. Ćwiczenia a chrząstka.", "**3.** Lo i wsp. 2022, Arthritis Rheumatol. Spacery, 1212 osób.", "**4.** Lawford i wsp. 2024, Cochrane. Ćwiczenia w zwyrodnieniu kolana.", "**5.** Messier i wsp. 2021, JAMA. Ciężki i lekki trening siłowy.", "**6.** Holden i wsp. 2023, Lancet Rheumatol. Dane 4241 osób, kolana i biodra.", "**7.** Schleimer i wsp. 2026, RMD Open. Przegląd przeglądów.", "**8.** Messier i wsp. 2013, JAMA. Dieta i ćwiczenia, 454 osoby.", "**9.** Moseng i wsp. 2024, Ann Rheum Dis. Zalecenia EULAR.", "**10.** Bannuru i wsp. 2019, Osteoarthritis Cartilage. Wytyczne OARSI.", "**11.** Skou i wsp. 2015, N Engl J Med. Endoproteza lub leczenie bez operacji.", "**12.** Skou i wsp. 2018, Osteoarthritis Cartilage. Wyniki po 2 latach.", "**13.** Evans i wsp. 2019, Lancet. Trwałość endoprotez kolana."] },
+      { stopka: true },
+    ],
+  ],
+}

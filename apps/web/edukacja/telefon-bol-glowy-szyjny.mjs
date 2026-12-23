@@ -1,0 +1,81 @@
+// Poradnik „ból głowy od szyi”. Każda liczba sprawdzona w pracy: zrodla/bol-glowy-szyjny.md (23.12.2026).
+export default {
+  slug: "bol-glowy-szyjny",
+  tytul: "Ból głowy, który zaczyna się w szyi",
+  wstep: "Na taki ból masz wpływ. Zobacz, co pomaga szyi i jak uspokoić alarm.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Szyja lubi ćwiczenia", "Spokojny, lekki trening może zmniejszyć liczbę dni z bólem głowy."], ["Efekt może zostać na długo", "W badaniu 200 osób poprawa była widoczna także po roku."], ["Czułość alarmu da się zmienić", "Ruch, sen i mniej stresu pomagają układowi nerwowemu się wyciszyć."]] },
+    ],
+    [
+      { h: "Dlaczego szyję czuć w głowie?" },
+      { p: "Sygnały z górnej części szyi i z głowy spotykają się w układzie nerwowym. Dlatego mózg może odczuć kłopot z szyi jako ból potylicy, skroni albo oka." },
+      { liczba: "97%", opis: "takich bólów w badaniu z Norwegii narastało od karku lub potylicy." },
+      { p: "Ból głowy od szyi miało tam **około 4 na 100** dorosłych. Nie tylko Ty to znasz." },
+      { neuro: ["Napięty kark to często ochrona. Układ nerwowy włącza ją po urazie, w stresie albo po słabym śnie. Czasem trzyma ją dłużej, niż trzeba.", "Na wizycie szukam metodą **P-DTR** bodźców, które ją włączają, i pracuję nad jej wyciszeniem. Ćwiczenia utrwalają zmianę."] },
+    ],
+    [
+      { h: "Od szyi czy migrena?" },
+      { p: "Rozpoznanie pomaga dobrać leczenie. Te cechy są wskazówką." },
+      { sytuacja: "Częściej ból od szyi", rady: ["zaczyna się w karku, zwykle po jednej stronie", "nasila go ruch głowy, jedna pozycja albo ucisk karku", "szyja rusza się mniej niż zwykle"] },
+      { sytuacja: "Częściej migrena", rady: ["ból pulsuje, a wysiłek go nasila", "są nudności lub przeszkadza światło i dźwięk", "czasem pojawia się aura, np. błyski przed oczami"] },
+      { sytuacja: "Częściej ból napięciowy", rady: ["uciska jak obręcz po obu stronach", "ruch zwykle nie przeszkadza"] },
+      { p: "Można mieć więcej niż jeden rodzaj bólu. Migrenę leczy lekarz, a praca z szyją może być dodatkiem." },
+    ],
+    [
+      { h: "Ćwiczenia mogą dać dni bez bólu" },
+      { p: "200 osób z bólem głowy od szyi podzielono na 4 grupy. Trzy leczono przez 6 tygodni, a jedna nie dostała leczenia." },
+      { slupki: "O ile dni w tygodniu rzadziej bolała głowa po roku", max: 3, dane: [["Lekkie ćwiczenia szyi i łopatek", 2.5, "2,5"], ["Terapia manualna", 2.2, "2,2"], ["Jedno i drugie", 2.1, "2,1"]] },
+      { p: "Każda z tych dróg dała lepszy wynik niż brak leczenia. Ból był też słabszy." },
+      { wniosek: "Kilka tygodni spokojnej pracy może procentować przez wiele miesięcy." },
+    ],
+    [
+      { h: "Praca rękami też może pomóc" },
+      { p: "W innym badaniu wzięło udział 256 osób z przewlekłym bólem głowy od szyi. Jedna z grup miała 18 zabiegów manualnych w 6 tygodni." },
+      { slupki: "Dni z bólem głowy w ciągu 4 tygodni w tej grupie", max: 20, dane: [["Przed leczeniem", 16, "około 16"], ["Po leczeniu", 8, "około 8"]] },
+      { p: "Dni z bólem było o połowę mniej. To o około **3 dni w miesiącu** lepiej niż po lekkim masażu." },
+      { p: "W badaniu były to manipulacje kręgosłupa. Ja pracuję delikatnie, bez trzaskania." },
+      { wniosek: "Masz więcej niż jedną dobrą drogę. Dobierzemy ją razem." },
+    ],
+    [
+      { h: "Leki: dobrze policzyć dni" },
+      { p: "Lek przeciwbólowy może być dobrym wsparciem. Brany bardzo często potrafi jednak sam podtrzymywać ból głowy. Temu da się zapobiec." },
+      { liczba: "10–15", opis: "dni z lekiem w miesiącu, zależnie od leku, przez ponad 3 miesiące. To już za często." },
+      { wniosek: "Bierzesz lek częściej niż 2 dni w tygodniu? Porozmawiaj z lekarzem już teraz. Nie odstawiaj ani nie zmieniaj leków na własną rękę." },
+      { sytuacja: "Umów się do neurologa, gdy:", rady: ["bóle wracają kilka razy w miesiącu lub wyłączają Cię z życia", "leki przestają działać albo potrzebujesz ich coraz częściej", "masz migrenę z aurą i stosujesz lub planujesz antykoncepcję hormonalną"] },
+    ],
+    [
+      { h: "Wytyczne stawiają na ruch" },
+      { p: "Przy bólu głowy od szyi, który trwa ponad 3 miesiące, kanadyjskie wytyczne radzą rozważyć:" },
+      { lista: ["**lekkie ćwiczenia wytrzymałościowe** szyi i łopatek", "**terapię manualną** szyi i górnych pleców"] },
+      { p: "Do tego rzetelna wiedza i plan ustalony razem z Tobą." },
+      { tydzien: "Przykładowy tydzień na start", wiersze: [["Szyja, kilka minut", "xxxxxxx"], ["Zestaw z gumą", "x-x-x--"], ["Marsz 20–30 min", "-x-x-xx"]] },
+      { wniosek: "Krótko i regularnie. Układ nerwowy uczy się przez powtarzanie, nie przez zmęczenie." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Czujesz, że ból się zaczyna", rady: ["Zmień pozycję i przejdź się kilka minut.", "Połóż na kark coś ciepłego i oddychaj z długim wydechem.", "Zapisz datę, siłę bólu i ewentualny lek. Dzienniczek pokaże, co pomaga."] },
+      { sytuacja: "Pracujesz przy ekranie", rady: ["Ekran na wprost, przedramiona podparte.", "Co pół godziny wstań i rozejrzyj się na boki."] },
+      { sytuacja: "Budzisz się ze sztywną szyją", rady: ["Na boku poduszka wypełnia miejsce między barkiem a głową.", "Zacznij dzień od kilku wolnych obrotów głowy."] },
+      { sytuacja: "Masz gorszy tydzień", rady: ["To nie krok wstecz. Zostaw najlżejsze ćwiczenie i spacer.", "Pilnuj snu, posiłków i wody.", "Patrz w dzienniczku na cały miesiąc, nie na jeden dzień."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Lekki ruch szyi, oddech i dzienniczek."], ["Wzmacnianie", 8, "Głębokie mięśnie szyi i łopatki. Coraz więcej swobody."], ["Utrzymanie", 12, "Krótszy zestaw, żeby efekt został z Tobą."]] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["nagły, najsilniejszy w życiu ból głowy albo ból po urazie", "opadnięty kącik ust, słabsza ręka lub noga, kłopot z mową lub połykaniem", "podwójne widzenie, nagła utrata wzroku lub silne zawroty", "ból głowy z gorączką, sztywnym karkiem, splątaniem lub drgawkami"], ["**pilnie:** ręce słabną lub drętwieją, chód jest chwiejny, masz zawroty głowy", "nowy rodzaj bólu głowy, zwłaszcza po 50. roku życia, w ciąży lub po porodzie", "ból narasta z tygodnia na tydzień", "wymiotujesz i nie możesz utrzymać płynów"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Wykres z ćwiczeniami pochodzi z jednego badania 200 osób i pokazuje zmianę w każdej grupie. W badaniu terapii manualnej spadła liczba dni z bólem, a jego siła prawie się nie zmieniła. Wszystkie dowody razem są jeszcze niepewne." },
+      { zrodla: ["**1.** Sjaastad i Bakketeig 2008, Acta Neurol Scand. Ból głowy od szyi, badanie Vågå.", "**2.** Bogduk i Govind 2009, Lancet Neurol. Jak szyja wywołuje ból głowy.", "**3.** Sjaastad i Bakketeig 2008, Acta Neurol Scand. Porównanie z migreną.", "**4.** Anarte-Lazo i wsp. 2021, BMC Musculoskelet Disord. Badanie szyi w migrenie i bólu od szyi.", "**5.** Jull i wsp. 2002, Spine. Ćwiczenia i terapia manualna, 200 osób.", "**6.** Bini i wsp. 2022, Chiropr Man Therap. Przegląd 20 badań, dane z badania Jull.", "**7.** Martins i wsp. 2026, Ann Phys Rehabil Med. Przegląd 29 badań.", "**8.** Haas i wsp. 2018, Spine J. Liczba zabiegów a dni z bólem, 256 osób.", "**9.** Melchior i wsp. 2026, Front Pain Res. Ból głowy od nadużywania leków.", "**10.** Côté i wsp. 2019, Eur J Pain. Wytyczne OPTIMa."] },
+      { stopka: true },
+    ],
+  ],
+}

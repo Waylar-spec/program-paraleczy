@@ -1,0 +1,93 @@
+// Poradnik „stres i ból”. Każda liczba ma źródło i cytat w zrodla/stres-i-bol.md (23.12.2026).
+export default {
+  slug: "stres-i-bol",
+  tytul: "Stres i ból",
+  wstep: "Twój ból jest prawdziwy. Zobacz, jak stres go podgłaśnia i co pomaga go ściszyć.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Ból jest prawdziwy", "Stres może go nasilać, ale to nie znaczy, że go sobie wymyślasz."], ["Masz na to wpływ", "Ruch, bliscy ludzie i praca z emocjami naprawdę się liczą."], ["Pomoc to siła", "Rozmowa ze specjalistą jest częścią leczenia bólu."]] },
+    ],
+    [
+      { h: "Jak stres podgłaśnia ból" },
+      { p: "Układ nerwowy pilnuje Twojego bezpieczeństwa. Gdy dużo się dzieje, robi się czujniejszy. Mięśnie się napinają, sen jest lżejszy, a zwykły sygnał z pleców brzmi głośniej." },
+      { p: "Działa to w obie strony. 74 weteranów wojskowych prowadziło dziennik nawet przez 3 miesiące. U osób z silniejszym bólem przewlekłym większy stres szedł w parze z większym bólem następnego dnia, a większy ból z większym stresem." },
+      { wniosek: "To dobra wiadomość: skoro jedno wpływa na drugie, możesz zacząć z tej strony, z której jest Ci łatwiej." },
+    ],
+    [
+      { h: "Każdy reaguje po swojemu" },
+      { p: "133 zdrowe osoby rozwiązywały zadania pod presją. Przed nimi i po nich sprawdzono, przy jakiej temperaturze ciepło zaczyna boleć." },
+      { slupki: "Jak krótki stres zmienił czułość na ból (na 100 osób)", max: 100, dane: [["Bez zmiany", 47.4, "47"], ["Czułość mniejsza", 27.8, "28"], ["Czułość większa", 24.8, "25"]] },
+      { p: "Przy silnej reakcji na stres czułość częściej rosła u osób, które **bardziej bały się bólu**." },
+      { wniosek: "Stres nie musi oznaczać bólu. Im lepiej rozumiesz swój ból, tym mniej jest powodów do strachu." },
+    ],
+    [
+      { h: "Obniżony nastrój przy bólu jest częsty" },
+      { liczba: "39%", opis: "dorosłych z bólem przewlekłym ma wyraźne objawy depresji. Lęk ma 40%." },
+      { p: "Tak wyszło z 376 badań w 50 krajach. Jedna osoba może mieć jedno i drugie." },
+      { p: "To nie słabość ani dowód, że ból jest „w głowie”. Długi ból po prostu obciąża." },
+      { wniosek: "Depresję i lęk da się leczyć. Powiedz o nich lekarzowi tak samo otwarcie jak o bólu pleców." },
+    ],
+    [
+      { h: "Uważność: zauważ i nie walcz" },
+      { p: "**Uważność** to ćwiczenie uwagi. Zauważasz, co jest teraz, i nie oceniasz tego. Myśli uciekają, a Ty spokojnie wracasz." },
+      { p: "342 osoby z przewlekłym bólem krzyża podzielono losowo. Kursy trwały 8 tygodni." },
+      { slupki: "U ilu osób na 100 ból po pół roku był wyraźnie mniej dokuczliwy", max: 100, dane: [["Kurs uważności", 43.6, "44"], ["Terapia CBT", 44.9, "45"], ["Zwykła opieka", 26.6, "27"]] },
+      { p: "**CBT** to terapia poznawczo-behawioralna. Uczy zmieniać myśli i nawyki, które nasilają ból. Po obu kursach częściej poprawiała się też codzienna sprawność." },
+    ],
+    [
+      { h: "Emocje też można rozładować" },
+      { p: "126 weteranów w wieku 60–95 lat miało przewlekły ból. Jedni chodzili na terapię, która uczy rozpoznawać i wyrażać trudne emocje. Drudzy na CBT." },
+      { slupki: "U ilu osób na 100 ból zmalał o co najmniej 30%", max: 100, dane: [["Praca z emocjami", 63, "63"], ["CBT", 17, "17"]] },
+      { p: "Po pół roku pierwsza grupa nadal miała mniejszy ból, choć różnica zmalała." },
+      { wniosek: "Złość, żal czy napięcie to nie powód do wstydu. Gdy znajdą ujście, ciału bywa lżej." },
+      { p: "Trudnych wspomnień nie rozgrzebuj w samotności. Do tego jest psychoterapeuta." },
+    ],
+    [
+      { h: "Ruch pomaga ciału i głowie" },
+      { p: "Zebrano 97 przeglądów badań, razem ponad 128 tysięcy osób. Aktywność fizyczna **zmniejszała napięcie psychiczne, lęk i objawy depresji** bardziej niż zwykła opieka." },
+      { p: "Przy przewlekłym bólu krzyża terapia psychologiczna najlepiej działała **razem z fizjoterapią**, głównie z ćwiczeniami." },
+      { tydzien: "Przykładowy tydzień", wiersze: [["Ćwiczenia z aplikacji", "x-x-x--"], ["Spacer", "-x-x-xx"], ["Czas z kimś bliskim", "--x--x-"]] },
+      { wniosek: "Nie musisz wybierać między głową a ciałem. Najlepiej pracować z jednym i drugim." },
+    ],
+    [
+      { h: "Co mówią wytyczne" },
+      { p: "Amerykańskie towarzystwo lekarzy internistów radzi przy przewlekłym bólu krzyża zacząć **bez leków**. Na liście są między innymi:" },
+      { lista: ["ćwiczenia", "kurs uważności (MBSR)", "terapia poznawczo-behawioralna", "relaksacja mięśni", "joga i tai-chi"] },
+      { p: "Przyjmujesz już leki? Nie zmieniaj ich bez rozmowy z lekarzem." },
+      { wniosek: "Wybierz to, co do Ciebie pasuje. Lista jest długa właśnie po to." },
+    ],
+    [
+      { h: "Uważność nie jest dla każdego" },
+      { p: "Większość osób dobrze ją znosi. W badaniach mniej więcej **8 na 100** osób miało przy medytacji coś nieprzyjemnego, najczęściej lęk lub smutek." },
+      { p: "Rośnie niepokój albo wracają trudne wspomnienia? **Przerwij.** Otwórz oczy, rozejrzyj się, wyjdź na spacer." },
+      { p: "Masz za sobą traumę, psychozę lub ciężką depresję? Zacznij tylko z pomocą psychologa lub psychiatry." },
+      { wniosek: "Zamiast medytacji możesz wybrać spacer, muzykę, ogród albo rozmowę. To też jest w porządku." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Za Tobą ciężki dzień i boli mocniej", rady: ["Powiedz sobie: alarm jest dziś głośniejszy.", "Zrób krótszą wersję ćwiczeń albo spacer."] },
+      { sytuacja: "Nie wiesz, co Cię tak napina", rady: ["Przez tydzień zapisuj jednym zdaniem, co się działo i jak bolało.", "Przynieś notatki na wizytę."] },
+      { sytuacja: "Masz za dużo na głowie", rady: ["Wybierz jedną rzecz, która dziś może poczekać.", "Ustal godzinę, po której nie odbierasz służbowych wiadomości."] },
+      { sytuacja: "Ktoś mówi, że „to tylko nerwy”", rady: ["Możesz odpowiedzieć: ból jest prawdziwy, a stres go nasila."] },
+      { sytuacja: "Dźwigasz to w pojedynkę", rady: ["Zadzwoń do kogoś, przy kim odpoczywasz.", "W badaniach z bólem wywołanym w laboratorium ciepłe słowa wsparcia go zmniejszały."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { kroki: [["Zauważ", "Sprawdź, w jakich sytuacjach boli mocniej, a w jakich lżej."], ["Rozładuj", "Dodaj codziennie trochę ruchu i jedną rzecz, która sprawia Ci przyjemność."], ["Poproś o wsparcie", "Bliska osoba, psycholog albo lekarz. Nie czekaj, aż będzie bardzo źle."], ["Utrzymaj", "Zostaw to, co działa, także na lepsze czasy."]] },
+      { h: "Jak pracuję z takim bólem" },
+      { neuro: ["Układ nerwowy zbiera wszystko naraz: stary uraz, nieprzespaną noc, kłopoty w pracy. Gdy tego za dużo, włącza ochronę, czyli napięcie i ból.", "Metodą **P-DTR** szukam bodźców z ciała, które dokładają się do tej sumy. To praca z ciałem, a nie psychoterapia.", "Jedno może wspierać drugie. Powiedz mi, jeśli masz trudny czas. Dopasuję wizytę i ćwiczenia."] },
+    ],
+    [
+      { h: "Gdzie szukać pomocy" },
+      { sytuacja: "Gdy jest Ci bardzo ciężko", rady: ["**800 70 2222**, Centrum Wsparcia dla dorosłych w kryzysie psychicznym. Bezpłatnie, całą dobę, 7 dni w tygodniu.", "**Centrum Zdrowia Psychicznego** w Twojej okolicy. Bezpłatnie i bez skierowania.", "Gdy życie jest zagrożone, dzwoń pod **112**."] },
+      { lekarz: [["myślisz o odebraniu sobie życia albo boisz się, że zrobisz sobie krzywdę. Nie zostawaj w samotności", "ból w klatce piersiowej lub duszność, nawet jeśli wygląda to na stres"], ["lęk lub smutek trwa ponad dwa tygodnie i utrudnia codzienne życie", "wracają napady paniki", "nie śpisz mimo zmęczenia", "sięgasz po alkohol lub leki, żeby się uspokoić"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Dziennik weteranów pokazuje związek, a nie przyczynę. Terapię emocji zbadano na małej grupie, w 92% mężczyzn, średnio po siedemdziesiątce. W dużym przeglądzie Cochrane korzyść z CBT dla samego bólu była mała. Wyniki kursu uważności dotyczą bólu krzyża i zajęć w grupie, a nie kilku minut z aplikacją." },
+      { zrodla: ["**1.** Saba i wsp. 2026, Stress Health. Dziennik stresu i bólu.", "**2.** Gera i wsp. 2025, Pain. Krótki stres a czułość na ból.", "**3.** Aaron i wsp. 2025, JAMA Netw Open. Depresja i lęk przy bólu.", "**4.** Cherkin i wsp. 2016, JAMA. Uważność i CBT.", "**5.** Yarns i wsp. 2024, JAMA Netw Open. Praca z emocjami.", "**6.** Singh i wsp. 2023, Br J Sports Med. Ruch a psychika.", "**7.** Ho i wsp. 2022, BMJ. Terapia razem z fizjoterapią.", "**8.** Qaseem i wsp. 2017, Ann Intern Med. Wytyczne ACP.", "**9.** Farias i wsp. 2020, Acta Psychiatr Scand. Medytacja, działania niepożądane.", "**10.** Che i wsp. 2018, Neurosci Biobehav Rev. Wsparcie bliskich.", "**11.** Williams i wsp. 2020, Cochrane. Terapie psychologiczne.", "**12.** centrumwsparcia.pl i gov.pl. Telefon wsparcia, sprawdzony 23.12.2026."] },
+      { stopka: true },
+    ],
+  ],
+}

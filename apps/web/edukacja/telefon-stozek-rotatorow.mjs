@@ -1,0 +1,86 @@
+// Poradnik „ból barku, stożek rotatorów”. Każda liczba sprawdzona w pracy: zrodla/stozek-rotatorow.md (23.12.2026).
+export default {
+  slug: "stozek-rotatorow",
+  tytul: "Ból barku i stożek rotatorów",
+  wstep: "Twój bark potrafi się wzmocnić i uspokoić. Zobacz, co mu pomaga.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Bark się adaptuje", "Mięśnie i ścięgna uczą się znosić coraz więcej, a układ nerwowy im w tym pomaga."], ["Opis badania to nie wyrok", "Zmiany w stożku ma po czterdziestce prawie każdy, także bez bólu."], ["Najpierw fizjoterapia", "Przy bólu bez urazu to dobry pierwszy krok."]] },
+      { p: "**Stożek rotatorów** to cztery mięśnie, które prowadzą ramię w stawie." },
+    ],
+    [
+      { h: "Zmiany w stożku to często zwykły wiek" },
+      { p: "W Finlandii zrobiono rezonans obu barków 602 losowo wybranym osobom. Miały od 41 do 76 lat." },
+      { slupki: "W ilu barkach rezonans pokazał zmiany w stożku", max: 100, dane: [["Barki bez objawów", 96, "96%"], ["Barki z objawami", 98, "98%"]] },
+      { wniosek: "„Tendinopatia” lub „częściowe naderwanie” w opisie to po czterdziestce coś zwyczajnego. Bark może z tym dobrze pracować i nie boleć." },
+    ],
+    [
+      { h: "Bark zwykle się poprawia" },
+      { p: "Tak zmieniał się wynik osób, które ćwiczyły z fizjoterapeutą. **Im mniej punktów, tym lepiej.**" },
+      { slupki: "Ból i trudności z barkiem (0–100)", max: 100, dane: [["Na początku", 52.1, "52"], ["Po 8 tygodniach", 38.7, "39"], ["Po pół roku", 25.4, "25"], ["Po roku", 19.9, "20"]] },
+      { wniosek: "Poprawa narasta miesiącami. Zauważaj małe kroki, np. łatwiejsze zakładanie kurtki." },
+      { p: "**A zastrzyk ze sterydem?** Może ułatwić start. Po 8 tygodniach dawał niewielką przewagę, około 6 punktów na 100. Po pół roku i po roku wyniki były podobne z nim i bez niego." },
+      { p: "O zastrzyku i lekach decydujesz z lekarzem." },
+    ],
+    [
+      { h: "Fizjoterapia czy operacja?" },
+      { p: "Chodzi o operację „poszerzania miejsca” w barku, przy bólu **bez urazu**. Pacjentów obserwowano **10 lat**." },
+      { slupki: "O ile punktów (na 100) zmalał ból przy ruchu ręką po 10 latach", max: 100, dane: [["Operacja", 57, "57"], ["Operacja pozorowana", 54.9, "55"], ["Fizjoterapia z ćwiczeniami", 48.8, "49"]] },
+      { p: "Poprawa była duża w każdej grupie. Różnice między grupami mogły być przypadkowe." },
+      { wniosek: "Możesz spokojnie zacząć od fizjoterapii." },
+    ],
+    [
+      { h: "Co z tego wynika dla Ciebie" },
+      { p: "Międzynarodowy zespół ekspertów **zdecydowanie odradza** tę operację przy bólu barku bez urazu. Nie dawała ważnej przewagi nad operacją pozorowaną ani innym leczeniem." },
+      { p: "**Kiedy szybko do ortopedy:**" },
+      { lista: ["świeże naderwanie po urazie", "nagła utrata siły w ręce", "złamanie lub zwichnięcie"] },
+      { p: "Operację rozważa się też przy naderwaniu, gdy 3–6 miesięcy ćwiczeń nie przynosi poprawy." },
+      { p: "Jesteś po szyciu stożka? Trzymaj się zaleceń operatora i osobnego przewodnika." },
+      { wniosek: "Masz już termin albo wątpliwości? Porozmawiaj z ortopedą i zapytaj, co operacja da Ci więcej niż ćwiczenia." },
+    ],
+    [
+      { h: "A jeśli w opisie jest naderwanie?" },
+      { p: "Obserwowano 452 osoby z **pełnym naderwaniem bez urazu**. Zaczęły od fizjoterapii." },
+      { liczba: "73%", opis: "osób przez **10 lat** obyło się bez operacji." },
+      { p: "Ich barki poprawiły się po ćwiczeniach, a ten dobry wynik utrzymywał się przez kolejne lata." },
+      { p: "Naderwanie może się z czasem zmieniać, dlatego umawiamy się na kontrole." },
+      { wniosek: "Naderwanie nie skreśla ruchu. Inne mięśnie potrafią pomóc, a mózg uczy się prowadzić rękę na nowo." },
+    ],
+    [
+      { h: "To, co robisz w domu, naprawdę się liczy" },
+      { p: "W 12 badaniach ćwiczenia w domu dały po 12 tygodniach **podobny efekt** jak ćwiczenia pod okiem fizjoterapeuty." },
+      { tydzien: "Przykładowy tydzień", wiersze: [["Lekki ruch", "xxxxxxx"], ["Siła", "x-x-x--"], ["Marsz", "-x-x-xx"]] },
+      { p: "**Ruch nad głowę:** najpierw bez ciężaru, potem z lekkim, potem tak szybko, jak w pracy lub sporcie." },
+      { wniosek: "Gorszy dzień to nie krok wstecz. Zmniejsz opór i zrób połowę." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Bark nie daje spać", rady: ["Na plecach: połóż poduszkę pod ramieniem.", "Na zdrowym boku: oprzyj rękę na poduszce przed sobą."] },
+      { sytuacja: "Zakładasz kurtkę", rady: ["Bolącą rękę włóż jako pierwszą, a wyjmij jako ostatnią."] },
+      { sytuacja: "Sięgasz lub pracujesz w górze", rady: ["Podejdź bliżej i prowadź rękę lekko bokiem.", "Dziel pracę na krótsze części. Na jakiś czas ogranicz dźwiganie nad głową i sięganie do tyłu.", "Potem wracaj do tych ruchów stopniowo."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Wygodny ruch, lepszy sen, pierwsze lekkie napięcia."], ["Wzmacnianie", 9, "Stożek i łopatka. Coraz większy zakres i opór."], ["Utrzymanie", 12, "Pełny ruch nad głową, powrót do pracy i sportu."]] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+    ],
+    [
+      { h: "Bark słucha układu nerwowego" },
+      { neuro: ["Bark pracuje w zespole z łopatką, szyją i klatką piersiową. Gdy układ nerwowy coś chroni, jedne mięśnie napina, a inne wycisza.", "Na wizycie sprawdzam metodą **P‑DTR**, które ogniwo zostawia bark samego z robotą.", "Ćwiczenia utrwalają nową drogę. Każde spokojne powtórzenie mówi mózgowi: ten ruch jest bezpieczny."] },
+      { p: "Nastawienie też ma znaczenie. Osoby, które liczyły na **pełny powrót do zdrowia**, miały po pół roku fizjoterapii lepszy wynik niż te, które liczyły na niewielką poprawę." },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["ból barku z uciskiem w klatce, dusznością albo potami", "po urazie nagle mocno boli, bark jest zniekształcony albo nie uniesiesz ręki", "bark gorący i czerwony, a do tego gorączka"], ["**pilnie:** nagle ubyło siły w barku, nawet bez urazu", "**pilnie:** ręka coraz bardziej drętwieje lub słabnie"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Pełne naderwanie było częstsze w barkach z objawami (15% wobec 7%). Średnia poprawa z drugiego badania to także naturalne zdrowienie, a część osób dostała zastrzyk. W badaniu operacji 19 z 71 osób z grupy ćwiczeń miało później zabieg. Naderwania obserwowano bez grupy porównawczej. Wpływ nastawienia to związek, a nie dowód przyczyny." },
+      { zrodla: ["**1.** Ibounig i wsp. 2026, JAMA Intern Med. Rezonans barków, 602 osoby.", "**2.** Hopewell i wsp. 2021, Lancet. Badanie GRASP, 708 osób.", "**3.** Kanto i wsp. 2025, BMJ. Badanie FIMPACT, 10 lat obserwacji.", "**4.** Vandvik i wsp. 2019, BMJ. Wytyczne o operacji barku.", "**5.** Lambers Heerspink i wsp. 2026, Acta Orthop. Wytyczne holenderskie, część 2.", "**6.** Kuhn i wsp. 2024, J Bone Joint Surg Am. Badanie MOON, 10 lat obserwacji.", "**7.** Hernández-Sánchez i wsp. 2025, Eur J Phys Rehabil Med. Ćwiczenia w domu.", "**8.** Tena-Portilla i wsp. 2026, Physiother Theory Pract. Ćwiczenia w bólu barku.", "**9.** Chester i wsp. 2018, Br J Sports Med. Co sprzyja poprawie barku."] },
+      { stopka: true },
+    ],
+  ],
+}

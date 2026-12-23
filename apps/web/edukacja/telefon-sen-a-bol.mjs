@@ -1,0 +1,97 @@
+// Poradnik „sen a ból”. Każda liczba ma źródło i cytat w zrodla/sen-a-bol.md (23.12.2026).
+export default {
+  slug: "sen-a-bol",
+  tytul: "Sen a ból",
+  wstep: "Dobry sen wycisza układ nerwowy. Zobacz, jak go odzyskać krok po kroku.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["To działa w obie strony", "Po złej nocy ciało jest wrażliwsze na ból. Dlatego warto zadbać o jedno i drugie."], ["Bezsenność da się leczyć", "I to skutecznie. Na pierwszym miejscu jest terapia CBT-I."], ["Zacznij od pobudki", "Wstawaj codziennie o tej samej porze. To prosty pierwszy krok."]] },
+    ],
+    [
+      { h: "Nie tylko Ty źle śpisz" },
+      { slupki: "Ile osób na 100 miało dane zaburzenie w badaniach osób z bólem przewlekłym", max: 100, dane: [["Bezsenność", 72, "72"], ["Zespół niespokojnych nóg", 32, "32"], ["Bezdech senny", 32, "32"]] },
+      { p: "Jedna osoba może mieć więcej niż jedno zaburzenie, dlatego liczby nie sumują się do 100." },
+      { wniosek: "Każde z nich da się leczyć, ale każde inaczej. Podejrzewasz bezdech albo niespokojne nogi? Powiedz lekarzowi." },
+    ],
+    [
+      { h: "Mocniej boli po złej nocy? To alarm" },
+      { p: "W laboratorium zdrowe osoby spędziły w łóżku 4 godziny zamiast 8. Następnego dnia sprawdzano, po jakim czasie cofną palec od gorąca." },
+      { liczba: "25%", opis: "o tyle krócej wytrzymywały gorąco po krótkiej nocy." },
+      { p: "Przegląd 31 badań wskazuje na to samo: zdrowi ludzie po niedospaniu są wrażliwsi na ból." },
+      { wniosek: "Po złej nocy alarm jest czulszy. To nie znaczy, że coś się popsuło, i kolejna dobra noc działa na Twoją korzyść." },
+    ],
+    [
+      { h: "Dbanie o sen to dbanie o plecy, kark i stawy" },
+      { liczba: "2–3×", opis: "większe ryzyko bólu miały osoby, którym sen się pogorszył." },
+      { p: "Tak wyszło w przeglądzie 16 badań, w których obserwowano łącznie 61 tysięcy osób." },
+      { wniosek: "Sen to coś, na co masz wpływ już dziś wieczorem." },
+    ],
+    [
+      { h: "Ile snu potrzebujesz?" },
+      { liczba: "7–9", opis: "godzin na dobę to zalecenie dla dorosłych. Dla osób starszych 7–8." },
+      { p: "To wskazówka dla zdrowych ludzi, a nie norma do odhaczenia. Potrzeby się różnią. Jedna gorsza noc to nie katastrofa." },
+      { p: "Liczy się też regularność. Panel ekspertów uznał, że stałe pory snu są ważne dla zdrowia. Śpisz za krótko przez pracę? Dłuższy sen w dni wolne może pomóc." },
+      { tydzien: "Przykładowy tydzień na start", wiersze: [["Stała pora pobudki", "xxxxxxx"], ["Rano na światło", "xxxxxxx"], ["Marsz 30 min", "x-x-xx-"]] },
+      { p: "Przy bezsenności trzymaj stałą porę pobudki także w weekend." },
+    ],
+    [
+      { h: "Bezsenność można pokonać" },
+      { p: "Terapia poznawczo-behawioralna bezsenności, w skrócie **CBT-I**. To kilka spotkań, na których zmieniasz nawyki i myśli wokół snu." },
+      { slupki: "Ile osób na 100 uwalnia się od bezsenności po leczeniu", max: 100, dane: [["Sama edukacja o śnie", 14, "14"], ["Najskuteczniejszy zestaw CBT-I", 47, "47"]] },
+      { p: "U osób z bólem przewlekłym sen też poprawiał się **wyraźnie**." },
+      { wniosek: "Lepszy sen daje siłę do ruchu i pracy nad bólem. Najlepiej robić jedno i drugie." },
+    ],
+    [
+      { h: "Ruch też pomaga spać" },
+      { p: "200 osób w wieku 50 lat i więcej, z bezsennością, przez 3 miesiące chodziło na tai-chi albo na CBT-I." },
+      { slupki: "O ile punktów zmalała bezsenność (skala 0–28)", max: 14, dane: [["Po kursie: tai-chi", 6.67, "6,7"], ["Po kursie: CBT-I", 11.19, "11,2"], ["Rok później: tai-chi", 9.51, "9,5"], ["Rok później: CBT-I", 10.18, "10,2"]] },
+      { p: "Terapia działała szybciej. Rok po kursie wyniki były podobne." },
+      { p: "Marsz, rower czy joga też się liczą. W przeglądzie 22 badań zdrowi dorośli, którzy regularnie ćwiczyli, oceniali swój sen lepiej niż ci z grup porównawczych." },
+    ],
+    [
+      { h: "Co mówią wytyczne" },
+      { p: "Europejskie wytyczne leczenia bezsenności z 2023 roku:" },
+      { lista: ["**Najpierw CBT-I**, w każdym wieku, także przy innych chorobach.", "Można ją przejść **na żywo albo przez internet**.", "**Ruch i terapia światłem** mogą być dodatkiem.", "**Leki** wchodzą w grę, gdy terapia nie wystarcza. Decyduje lekarz. Nie odstawiaj ich bez rozmowy."] },
+      { p: "Przewlekła bezsenność to kłopot z zaśnięciem lub spaniem co najmniej **3 noce w tygodniu przez co najmniej 3 miesiące**, który psuje Ci dzień." },
+      { wniosek: "Brzmi znajomo? Zapytaj lekarza rodzinnego albo psychologa o CBT-I." },
+    ],
+    [
+      { h: "Łóżko ma znaczyć sen" },
+      { p: "To ważna część CBT-I. Uczysz układ nerwowy, że łóżko oznacza odpoczynek. Możesz zacząć od dziś." },
+      { kroki: [["Wstawaj o tej samej porze", "Codziennie, także po złej nocy."], ["Kładź się, gdy czujesz senność", "Nie wcześniej „na zapas”."], ["Nie śpisz? Wstań", "Zrób coś spokojnego przy słabym świetle. Wróć, gdy przyjdzie senność."], ["Łóżko tylko do snu i seksu", "Telefon, praca i seriale poza łóżkiem."], ["Bez drzemek w dzień", "Senność przyda Ci się wieczorem."]] },
+      { p: "Masz zawroty głowy albo łatwo tracisz równowagę? Zostaw w nocy małe światło i wstawaj powoli." },
+      { wniosek: "Nie skracaj snu na siłę bez opieki. Tę część terapii prowadzi specjalista." },
+    ],
+    [
+      { h: "Kawa, alkohol i wieczór" },
+      { sytuacja: "Kawa", rady: ["Jedna kawa 4 godziny przed snem nie zepsuła snu w badaniu 23 młodych mężczyzn.", "Dawka jak z czterech kaw naraz przeszkadzała nawet 12 godzin przed snem.", "Reagujesz mocniej? Pij kawę tylko rano."] },
+      { sytuacja: "Alkohol", rady: ["Już około dwóch porcji skraca fazę REM, czyli fazę marzeń sennych.", "Nie traktuj go jako środka na sen."] },
+      { sytuacja: "Wieczór", rady: ["Przyciemnij światło i odłóż telefon.", "Zadbaj, żeby w sypialni było ciemno, cicho i trochę chłodno.", "Zrób coś przyjemnego: książka, ciepły prysznic, spokojny oddech."] },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Boli Cię w łóżku", rady: ["Na boku: poduszka między kolanami.", "Na plecach: poduszka pod kolanami.", "Boli bark: połóż się na zdrowym boku i podeprzyj bolącą rękę poduszką."] },
+      { sytuacja: "Za Tobą zła noc", rady: ["Zrób lżejszą wersję ćwiczeń.", "Wyjdź rano na dzienne światło.", "Nie siadaj za kierownicą, jeśli oczy same się zamykają."] },
+      { sytuacja: "W nocy kręcą się myśli", rady: ["Wypisz zmartwienia jeszcze przed snem, a obok każdego jeden następny krok.", "Odwróć zegarek, żeby nie liczyć godzin."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { kroki: [["Stała pobudka", "Najpierw jedna godzina wstawania, codziennie. Rano wyjdź na światło."], ["Spokojny wieczór", "Potem telefon poza łóżkiem i pół godziny wyciszenia."], ["Łóżko tylko do snu", "Nie śpisz? Wstań na chwilę i wróć, gdy przyjdzie senność."], ["Ruch w dzień", "Rób swój program. Regularny ruch też pomaga spać."]] },
+      { wniosek: "Dokładaj jeden krok naraz. Sen się nie poprawia? Zapytaj lekarza o CBT-I." },
+      { h: "Sen i układ nerwowy" },
+      { neuro: ["Noc to czas, gdy układ nerwowy może zejść z posterunku. Wyspany rzadziej włącza ochronę, czyli napięcie i ból.", "Na wizycie szukam metodą **P-DTR** miejsc, które tę ochronę podtrzymują: starych urazów, blizn, przeciążeń.", "Ćwiczenia utrwalają zmianę, a sen daje ciału czas na odpoczynek. Dlatego pytam Cię też o noce."] },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["duszność lub ból w klatce", "ręka lub noga szybko słabnie"], ["**pilnie:** ból nocny z gorączką lub chudnięciem bez powodu", "głośne chrapanie z przerwami w oddychaniu", "zasypiasz w dzień w nieodpowiednich momentach", "ból budzi Cię w nocy niezależnie od pozycji", "niepokój nóg nie daje zasnąć"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Wynik o 25% pochodzi z badania 7 zdrowych osób. U osób z bólem przewlekłym takich eksperymentów jest mało. Związek snu z bólem nie dowodzi przyczyny. CBT-I wyraźnie poprawia sen, a sam ból niewiele lub wcale, dlatego nad bólem pracujemy osobno." },
+      { zrodla: ["**1.** Mathias i wsp. 2018, Sleep Med. Zaburzenia snu.", "**2.** Roehrs i wsp. 2006, Sleep. Krótka noc a ból.", "**3.** Chang i wsp. 2022, Sleep Med Rev. Niedospanie.", "**4.** Afolalu i wsp. 2018, Sleep Med Rev. Zmiany snu.", "**5.** Hirshkowitz i wsp. 2015, Sleep Health. Ile spać.", "**6.** Sletten i wsp. 2023, Sleep Health. Stałe pory.", "**7.** Furukawa i wsp. 2024, JAMA Psychiatry. CBT-I.", "**8.** Selvanathan i wsp. 2021, Sleep Med Rev. CBT-I.", "**9.** Salazar-Méndez i wsp. 2024, Sleep Med. CBT-I.", "**10.** Siu i wsp. 2025, BMJ. Tai-chi lub CBT-I.", "**11.** Xie i wsp. 2021, Front Psychiatry. Ruch.", "**12.** Riemann i wsp. 2023, J Sleep Res. Wytyczne.", "**13.** Palagini i wsp. 2026, Sage Open Chronic Dis. Opis wytycznych.", "**14.** Gardiner i wsp. 2025, Sleep. Kofeina a sen.", "**15.** Gardiner i wsp. 2025, Sleep Med Rev. Alkohol."] },
+      { stopka: true },
+    ],
+  ],
+}

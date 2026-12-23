@@ -1,0 +1,91 @@
+// Poradnik „ból dolnych pleców”. Każda liczba sprawdzona w pracy: zrodla/bol-ledzwiowy.md (23.12.2026).
+export default {
+  slug: "bol-ledzwiowy",
+  tytul: "Ból dolnych pleców",
+  wstep: "Twoje plecy są stworzone do ruchu. Zobacz, jak zwykle wracają do formy i co im pomaga.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Świeży ból zwykle szybko słabnie", "Największa poprawa przychodzi przeciętnie w ciągu 6 tygodni."], ["Zostań w ruchu", "Spacer i ćwiczenia to podstawa. Nie czekaj, aż ból całkiem zniknie."], ["Opis rezonansu to nie wyrok", "Takie same zmiany ma wiele osób, których plecy nie bolą."], ["Alarm da się uspokoić", "Ból to sygnał ochronny układu nerwowego. Ruch uczy go, że jest bezpiecznie."]] },
+      { p: "Nie tylko Ty to masz. W 2020 roku ból krzyża miała mniej więcej **1 na 13 osób** na świecie." },
+    ],
+    [
+      { h: "Jak szybko to mija?" },
+      { p: "Tak zmieniał się średni ból u osób, u których trwał on na początku **krócej niż 6 tygodni**." },
+      { slupki: "Średni ból w skali 0–100", max: 100, dane: [["Na początku", 56, "56"], ["Po 6 tygodniach", 26, "26"], ["Po pół roku", 22, "22"], ["Po roku", 21, "21"]] },
+      { p: "Średni ból spadł o ponad połowę już w 6 tygodni." },
+      { wniosek: "Boli już dłużej niż 3 miesiące? Poprawa też jest możliwa, zwykle przychodzi wolniej. Pomaga wtedy dobry plan." },
+    ],
+    [
+      { h: "Co znaczy opis rezonansu?" },
+      { p: "Naukowcy zebrali badania osób, których **plecy nie bolały**. Wypuklenie krążka było u nich czymś częstym." },
+      { slupki: "U ilu osób bez bólu pleców widać wypuklenie krążka", max: 100, dane: [["W wieku 30 lat", 40, "40%"], ["W wieku 40 lat", 50, "50%"], ["W wieku 50 lat", 60, "60%"], ["W wieku 60 lat", 69, "69%"]] },
+      { wniosek: "Takie zmiany są jak zmarszczki, tylko w środku. Można je mieć i czuć się świetnie." },
+    ],
+    [
+      { h: "Ćwiczenia zmniejszają ból" },
+      { p: "Tu badano osoby z bólem trwającym **ponad 3 miesiące**." },
+      { slupki: "O ile punktów (w skali 0–100) ból był mniejszy u ćwiczących", max: 20, dane: [["Niż bez leczenia, przy zwykłej opiece lub placebo", 15.2, "15"], ["Niż przy innych metodach bez operacji", 9.1, "9"]] },
+      { p: "Pierwszą różnicę autorzy uznali za ważną dla pacjenta. Każde powtórzenie to też sygnał dla układu nerwowego, że ruch jest bezpieczny." },
+      { wniosek: "Najlepsze ćwiczenia to te, które lubisz i robisz regularnie." },
+    ],
+    [
+      { h: "Marsz daje dłuższy spokój" },
+      { p: "Ból krzyża bywa nawracający, ale masz na to wpływ. Osoby, które maszerowały, miały spokój **prawie dwa razy dłużej**." },
+      { slupki: "Ile dni minęło, zanim u połowy osób wrócił ból utrudniający życie", max: 260, dane: [["Program marszu i edukacji", 208, "208 dni"], ["Bez programu", 112, "112 dni"]] },
+      { p: "Celem było dojść stopniowo do **30 minut marszu, 5 razy w tygodniu**. Pomagało w tym 6 spotkań z fizjoterapeutą." },
+    ],
+    [
+      { h: "Co mówią wytyczne?" },
+      { p: "**Warto**, gdy ból trwa ponad 3 miesiące:" },
+      { lista: ["ćwiczenia i rzetelna wiedza o bólu", "terapia manualna lub masaż jako część leczenia", "terapia poznawczo-behawioralna, czyli praca z myślami i nawykami wokół bólu"] },
+      { p: "**Nie jako rutyna:** pasy i gorsety, wyciągi, ultradźwięki, prądy TENS." },
+      { p: "**Leżenie w łóżku** nie jest zalecane, poza kilkoma dniami przy ostrym, silnym bólu. Zostań w ruchu." },
+      { p: "**Rezonans** ma sens, gdy są objawy alarmowe albo gdy wynik może zmienić leczenie." },
+    ],
+    [
+      { h: "Tydzień na dobry start" },
+      { p: "Zacznij od tego, co dziś jest możliwe. Nawet 5 lub 10 minut marszu to początek." },
+      { tydzien: "Przykładowy tydzień", wiersze: [["Marsz", "xxx-xx-"], ["Zestaw", "x-x-x--"]] },
+      { lista: ["**Tydzień 1–2:** krótki marsz, po którym plecy czują się dobrze.", "**Potem:** co tydzień dodaj kilka minut.", "**Cel:** 30 minut marszu, 5 razy w tygodniu."] },
+      { wniosek: "Gorszy dzień? Skróć marsz o połowę, ale go nie skreślaj." },
+    ],
+    [
+      { h: "Ciepło pomaga plecom" },
+      { p: "Przy świeżym bólu krzyża sprawdzono pasy rozgrzewające. Po 5 dniach ból był mniejszy niż po tabletce placebo." },
+      { liczba: "1", opis: "punkt na 5: o tyle większą ulgę dawało ciepło." },
+      { p: "Najlepiej działa w parze: **ciepło i ruch**. Dodanie ćwiczeń zmniejszało ból jeszcze bardziej." },
+      { lista: ["Termofor lub poduszka rozgrzewająca, przez materiał, na 15–20 minut.", "Potem kilka spokojnych ruchów albo krótki spacer.", "Nie zasypiaj z termoforem.", "Nie grzej skóry ze słabszym czuciem ani miejsca gorącego i spuchniętego."] },
+      { wniosek: "Ciepło to dla układu nerwowego sygnał: „jest bezpiecznie, możesz odpuścić”." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Plecy nagle złapało", rady: ["Znajdź wygodną pozycję, np. na plecach z łydkami na krześle.", "Co godzinę lub dwie wstań na kilka kroków."] },
+      { sytuacja: "Dużo siedzisz", rady: ["Najlepsza pozycja to następna. Zmieniaj ją często i wstawaj choć na minutę."] },
+      { sytuacja: "Musisz coś podnieść", rady: ["Podejdź blisko i trzymaj ciężar przy sobie.", "Schylanie jest dozwolone. Plecy lubią przyzwyczajać się stopniowo."] },
+      { sytuacja: "Źle śpisz lub masz stres", rady: ["Na boku włóż poduszkę między kolana, na plecach pod kolana.", "Zrób 5 spokojnych oddechów z długim wydechem."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Krótkie spacery, wygodne pozycje, lekki ruch."], ["Wzmacnianie", 8, "Tułów, biodra i nogi. Coraz dłuższy marsz, powrót do pracy i sportu."], ["Utrzymanie", 12, "Krótszy zestaw i stały marsz."]] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+      { wniosek: "Pojawia się drętwienie albo ból schodzi niżej? Przerwij i napisz do mnie." },
+    ],
+    [
+      { h: "Alarm można uspokoić" },
+      { neuro: ["Ból to alarm układu nerwowego. Po urazie, przy bliźnie albo w długim stresie bywa zbyt czuły. Tę czułość da się zmienić.", "Na wizycie szukam metodą **P-DTR** bodźców, na które ciało reaguje ochroną. Czasem są daleko od pleców.", "Ćwiczenia utrwalają zmianę. Dlatego łączę jedno z drugim."] },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["kłopot z oddaniem moczu albo utrata kontroli nad moczem lub stolcem", "drętwienie krocza lub wewnętrznej strony ud", "noga lub ręka szybko słabnie"], ["**pilnie:** gorączka razem z bólem pleców", "**pilnie:** ból po upadku lub wypadku", "silny ból w nocy, niezależny od pozycji", "chudniesz bez powodu"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Średni ból to wynik z 95 badań. U części osób trochę bólu zostaje i nawroty są częste. Przewaga ćwiczeń nad innymi metodami była niewielka. Ciepło badano na małych grupach. Zmiana w rezonansie może mieć znaczenie, gdy pasuje do objawów." },
+      { zrodla: ["**1.** WHO 2023, komunikat do wytycznych o bólu krzyża.", "**2.** Wallwork i wsp. 2024, CMAJ. Jak zmienia się ból krzyża w czasie.", "**3.** Brinjikji i wsp. 2015, AJNR. Zmiany w kręgosłupie u osób bez bólu.", "**4.** Hayden i wsp. 2021, Cochrane. Ćwiczenia w przewlekłym bólu krzyża.", "**5.** da Silva i wsp. 2019, J Physiother. Nawroty, 250 osób.", "**6.** Pocovi i wsp. 2024, Lancet. Badanie WalkBack, 701 osób.", "**7.** Pocovi i wsp. 2020, BMJ Open. Plan badania WalkBack.", "**8.** Wytyczne WHO 2023 o przewlekłym bólu krzyża.", "**9.** Corp i wsp. 2021, Eur J Pain. Przegląd wytycznych w Europie.", "**10.** Nicol i wsp. 2023, J Clin Med. Przegląd wytycznych, w tym belgijskich o rezonansie.", "**11.** French i wsp. 2006, Cochrane. Ciepło i zimno w bólu krzyża."] },
+      { stopka: true },
+    ],
+  ],
+}

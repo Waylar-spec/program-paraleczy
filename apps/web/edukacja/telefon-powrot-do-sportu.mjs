@@ -1,0 +1,96 @@
+// Poradnik „powrót do sportu”. Każda liczba sprawdzona w pracy: zrodla/powrot-do-sportu.md (23.12.2026).
+export default {
+  slug: "powrot-do-sportu",
+  tytul: "Powrót do sportu po urazie",
+  wstep: "Ciało adaptuje się do tego, co robisz. Zobacz, jak wrócić pewnie i po czym poznać, że to już.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Liczy się gotowość, nie data", "Kalendarz podpowiada. Decydują siła, kontrola ruchu i zaufanie do ciała."], ["Dokładaj po trochu", "Każdy udany trening uczy tkanki i układ nerwowy, że dają radę."], ["Rozgrzewka to ochrona", "Dobry program z siłą i równowagą zmniejsza liczbę urazów."]] },
+    ],
+    [
+      { h: "Trzy rzeczy, które mają być gotowe" },
+      { sytuacja: "Ciało", rady: ["pełny ruch i siła podobna po obu stronach", "po treningu nie ma obrzęku, a ból szybko mija"] },
+      { sytuacja: "Sterowanie", rady: ["pewna równowaga, lądowanie, hamowanie i zwroty", "bez uciekania na zdrową stronę"] },
+      { sytuacja: "Głowa", rady: ["ufasz tej nodze lub ręce i myślisz o grze, a nie o urazie"] },
+      { p: "Podobną listę ułożyło 155 specjalistów z różnych krajów dla skręconej kostki: ból, sprawność stawu, zaufanie, równowaga i **cały trening zrobiony bez kłopotu.**" },
+      { wniosek: "Brak bólu to świetny początek. Gdy gotowe są wszystkie trzy, wracasz z większym spokojem." },
+    ],
+    [
+      { h: "Każdy trening przed meczem pomaga" },
+      { p: "Przez 16 sezonów śledzono zawodowych piłkarzy. Sprawdzono 4805 pierwszych meczów po przerwie z powodu urazu." },
+      { liczba: "7%", opis: "O tyle spadała szansa kolejnego urazu z każdym treningiem zrobionym przed pierwszym meczem." },
+      { slupki: "Urazy na 1000 godzin gry", max: 60, dane: [["Pierwszy mecz po przerwie", 46.9, "47"], ["Średnio w sezonie", 25, "25"]] },
+      { wniosek: "Zielone światło to początek treningów, a nie od razu mecz. Kilka dodatkowych jednostek to dobra inwestycja." },
+    ],
+    [
+      { h: "Dokładaj małymi porcjami" },
+      { p: "Ponad 5200 biegaczy obserwowano przez 18 miesięcy. Porównano długość biegu z najdłuższym biegiem z ostatnich 30 dni." },
+      { slupki: "Ile razy częściej zdarzał się uraz", max: 3, dane: [["Krócej lub do 10% dalej", 1, "1 (punkt odniesienia)"], ["10–30% dalej", 1.64, "1,6"], ["30–100% dalej", 1.52, "1,5"], ["Ponad 2 razy dalej", 2.28, "2,3"]] },
+      { p: "Liczył się **skok w jednym treningu,** a nie suma z całego tygodnia." },
+      { wniosek: "Wracasz do biegania? Nie wydłużaj jednego biegu o więcej niż 10% ponad to, co ciało zna z ostatniego miesiąca." },
+    ],
+    [
+      { h: "Rozgrzewka, która chroni" },
+      { p: "**FIFA 11+** to rozgrzewka z biegiem, siłą, równowagą i skokami. W USA sprawdziło ją 61 akademickich drużyn piłkarskich." },
+      { slupki: "Urazy na 1000 treningów i meczów jednego zawodnika", max: 20, dane: [["Zwykła rozgrzewka", 15.04, "15"], ["FIFA 11+", 8.09, "8"]] },
+      { p: "Gdy połączono wyniki wielu badań, urazów było **o około jedną trzecią mniej.** To dane z piłki nożnej, ale zasada przyda się w wielu sportach." },
+      { wniosek: "Najwięcej zyskasz, gdy robisz ją regularnie. Niech zastąpi zwykłe truchtanie, a nie wydłuża trening." },
+    ],
+    [
+      { h: "Siła i równowaga robią różnicę" },
+      { p: "Zebrano 25 badań z udziałem ponad 26 tysięcy osób. Jedni robili program ochronny, drudzy trenowali jak zwykle." },
+      { slupki: "Ile urazów było z programem na każde 100 bez niego", max: 125, dane: [["Trening siłowy", 31.5, "32"], ["Ćwiczenia równowagi", 55, "55"], ["Program mieszany", 65.5, "66"], ["Samo rozciąganie", 96.3, "96"]] },
+      { p: "Lubisz się rozciągać? Śmiało. Do ochrony przed urazem dodaj jednak siłę i równowagę." },
+      { wniosek: "Mocne mięśnie i sprawne sterowanie to Twój najlepszy ochraniacz." },
+    ],
+    [
+      { h: "Głowa też wraca do gry" },
+      { p: "Obawa przy powrocie jest częsta i naturalna. To układ nerwowy, który pamięta uraz i chce Cię chronić." },
+      { p: "W przeglądzie 11 badań z udziałem 983 sportowców **motywacja, pewność siebie i mniejszy lęk** szły w parze z częstszym i szybszym powrotem na dawny poziom." },
+      { h: "Jak budować zaufanie" },
+      { lista: ["Podziel straszny ruch na łatwe kawałki i powtarzaj je spokojnie.", "Zapisuj, co już umiesz. Mózg wierzy dowodom.", "Zostań w kontakcie z drużyną i trenerem, także zanim zagrasz.", "Powiedz głośno, czego się boisz. Ułożymy pod to ćwiczenia."] },
+    ],
+    [
+      { h: "Decydujemy razem" },
+      { p: "Międzynarodowy konsensus o powrocie do sportu mówi jasno: to **droga, która biegnie razem z rehabilitacją,** a nie jedna decyzja na końcu." },
+      { p: "W decyzji bierzesz udział Ty, ja i lekarz. Często też trener i rodzice." },
+      { tydzien: "Przykładowy tydzień w trakcie powrotu", wiersze: [["Siła", "x--x---"], ["Trening sportowy", "-x--x--"], ["Rozgrzewka ochronna", "-x--x--"], ["Lekki ruch lub wolne", "--x--xx"]] },
+      { wniosek: "Dzień lżejszy to też trening. Wtedy ciało się przebudowuje, a układ nerwowy utrwala nowe wzorce." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Następnego dnia jest obrzęk lub ból", rady: ["Zrób lżejszy dzień. Trwa dłużej niż dobę? Wróć na chwilę o krok wcześniej.", "To informacja o dawce, a nie krok wstecz."] },
+      { sytuacja: "Trener pyta, czy zagrasz w sobotę", rady: ["Powiedz, co masz już za sobą: ile pełnych treningów i jakie testy.", "Zaproponuj część meczu zamiast całego."] },
+      { sytuacja: "Oszczędzasz jedną stronę", rady: ["Nagraj telefonem przysiad, podskok lub lądowanie i pokaż mi na wizycie."] },
+      { sytuacja: "Musisz jeszcze czekać", rady: ["Trenuj to, co możesz: drugą nogę, tułów, kondycję na rowerze.", "Zadbaj o sen i regularne jedzenie. Z nich ciało buduje formę."] },
+      { sytuacja: "Już grasz", rady: ["Zostaw siłę i równowagę w planie na stałe, także gdy czujesz się świetnie."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { kroki: [["Podstawy", "Swobodny ruch, chód bez utykania, spokojny staw."], ["Siła i wytrzymałość", "Coraz większe obciążenia. Następnego dnia bez obrzęku."], ["Szybkość i skoki", "Bieg, podskoki, przyspieszenia. Gdy siła na to pozwala."], ["Ruchy z Twojego sportu", "Zwroty, rzuty, starty. Najpierw zaplanowane, potem z niespodzianką."], ["Drużyna, potem mecz", "Bez kontaktu, z kontaktem, część meczu, cały mecz."]] },
+      { p: "O przejściu dalej decydują testy na wizycie, a nie sama liczba tygodni. Po operacji lub złamaniu trzymaj się też terminów od lekarza." },
+    ],
+    [
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+      { wniosek: "Patrz też na staw. Obrzęk po treningu to znak, żeby zmniejszyć dawkę, nawet gdy prawie nie boli." },
+    ],
+    [
+      { h: "Ciało pamięta uraz" },
+      { neuro: ["Po kontuzji układ nerwowy włącza ochronę: napina jedne mięśnie i przyhamowuje inne. Czasem trzyma ją dłużej, niż potrzebujesz.", "Na wizycie sprawdzam metodą **P-DTR,** jakie bodźce ją podtrzymują, i pracuję nad jej wyciszeniem.", "Potem utrwalamy to w ruchu: przysiad, skok, zwrot, gra. Mózg uczy się przez powtarzanie."] },
+      { p: "Gorszy trening się zdarza. Nie kasuje tego, co już masz." },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Większość powrotów przebiega spokojnie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["nowy uraz z trzaskiem, szybkim obrzękiem lub zniekształceniem", "nie możesz obciążyć nogi albo ruszyć ręką", "stopa lub dłoń jest zimna, blada albo bez czucia", "uraz głowy z wymiotami, sennością, splątaniem lub utratą przytomności", "ból w klatce, duszność lub omdlenie przy wysiłku", "gorący, czerwony staw z gorączką"], ["**jeszcze dziś:** każdy uraz głowy z objawami. Zejdź z boiska i tego dnia już nie wracaj", "**jeszcze dziś:** łydka boli, puchnie i jest ciepła (możliwy zakrzep)", "staw blokuje się albo ucieka", "ból kości w jednym miejscu narasta z treningu na trening. Przerwij bieganie i skoki do czasu wizyty"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Dane o pierwszym meczu dotyczą zawodowych piłkarzy, a dane o biegaczach głównie osób w średnim wieku. To obserwacje, więc pokazują związek, a nie pewną przyczynę. Programy ochronne badano głównie jako zapobieganie urazom u zdrowych sportowców. Różnice między rodzajami ćwiczeń są przybliżone. Dowodów, które testy najlepiej przewidują bezpieczny powrót, jest wciąż mało." },
+      { zrodla: ["**1.** Ardern i wsp. 2016, Br J Sports Med. Konsensus z Berna o powrocie do sportu.", "**2.** Smith i wsp. 2021, Br J Sports Med. Skręcona kostka, 155 ekspertów.", "**3.** Bengtsson i wsp. 2020, Br J Sports Med. Pierwszy mecz po urazie.", "**4.** Schuster Brandt Frandsen i wsp. 2025, Br J Sports Med. Biegacze.", "**5.** Silvers-Granelli i wsp. 2015, Am J Sports Med. FIFA 11+.", "**6.** Al Attar i Alshehri 2019, Scand J Med Sci Sports. Programy FIFA.", "**7.** Lauersen i wsp. 2014, Br J Sports Med. Ćwiczenia a urazy, 25 badań.", "**8.** Ardern i wsp. 2013, Br J Sports Med. Psychika i powrót.", "**9.** Patricios i wsp. 2023, Br J Sports Med. Konsensus o wstrząśnieniu mózgu."] },
+      { stopka: true },
+    ],
+  ],
+}

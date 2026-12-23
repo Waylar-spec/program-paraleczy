@@ -1,0 +1,93 @@
+// Poradnik „cieśń nadgarstka”. Każda liczba sprawdzona w pracy: zrodla/ciesn-nadgarstka.md (23.12.2026).
+export default {
+  slug: "ciesn-nadgarstka",
+  tytul: "Cieśń nadgarstka",
+  wstep: "Mrowienie dłoni często da się uspokoić. Zobacz, jak pomóc nerwowi i kiedy warto działać szybciej.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Nerw potrzebuje luzu", "Prosty nadgarstek i lżejszy chwyt dają mu więcej spokoju."], ["Zacznij od nocy", "Szyna, która trzyma nadgarstek prosto, to prosty pierwszy krok."], ["Jest kilka dobrych dróg", "Szyna, ćwiczenia, zastrzyk i operacja. Dobieramy je do Twoich objawów."]] },
+    ],
+    [
+      { h: "Bywa, że nerw uspokaja się sam" },
+      { p: "Przez wąski kanał w nadgarstku biegnie **nerw pośrodkowy**. Gdy robi się tam ciasno, mrowieją kciuk, palec wskazujący i środkowy, często w nocy." },
+      { p: "Sprawdzono 132 osoby, które **nie miały żadnego leczenia**. Po około 2 latach:" },
+      { slupki: "Jak zmieniły się objawy, na 100 osób", max: 100, dane: [["Lepiej", 47.6, "48"], ["Bez zmian", 28.8, "29"], ["Gorzej", 23.4, "23"]] },
+      { wniosek: "U około 3 na 4 osób było lepiej lub tak samo. Zwykle jest czas, żeby spokojnie zacząć od prostych kroków." },
+      { p: "**W ciąży** objawy też najczęściej słabną po porodzie. Mniej więcej połowa kobiet nadal je jednak miała po roku." },
+    ],
+    [
+      { h: "Szyna na noc: spokojniejszy sen" },
+      { p: "Osoby z łagodną lub umiarkowaną cieśnią nosiły szynę nocą przez 6 tygodni." },
+      { slupki: "Ile osób na 100 źle spało z powodu dłoni", max: 100, dane: [["Na początku", 50.6, "51"], ["Po 6 tygodniach", 38.3, "38"], ["Po 6 miesiącach", 27.2, "27"]] },
+      { wniosek: "Daj szynie co najmniej 6 tygodni. Ma trzymać nadgarstek prosto i nie uciskać." },
+    ],
+    [
+      { h: "Mały zestaw, realna różnica" },
+      { p: "Zbadano 105 osób, które **czekały na wizytę u chirurga**. Połowa dostała jedno spotkanie z wyjaśnieniem problemu, szynę na noc i ćwiczenia dłoni. Reszta tylko czekała." },
+      { slupki: "Ile osób na 100 obyło się bez operacji w ciągu 24 tygodni", max: 100, dane: [["Wiedza, szyna i ćwiczenia", 41, "41"], ["Samo czekanie", 20, "20"]] },
+      { wniosek: "Wiedza, noc i ruch to dobry zestaw na start, także wtedy, gdy masz już termin u chirurga." },
+    ],
+    [
+      { h: "Zastrzyk ze sterydem: szybka ulga" },
+      { p: "Porównano jeden zastrzyk z szyną noszoną nocą. Badano 234 osoby z łagodną lub umiarkowaną cieśnią." },
+      { lista: ["**Po 6 tygodniach** lepiej miały się osoby po zastrzyku.", "**Po 6 miesiącach** wyniki obu grup były podobne."] },
+      { p: "W innym badaniu zastrzyk porównano z zastrzykiem bez leku. **Po 5 latach** nasilenie objawów było podobne." },
+      { wniosek: "Zastrzyk może dać oddech na trudny czas. Omów z lekarzem i najbliższe tygodnie, i dalszy plan." },
+    ],
+    [
+      { h: "Operacja też bywa dobrym wyborem" },
+      { p: "Zabieg daje nerwowi więcej miejsca. W dużym badaniu część osób zaczynała od operacji, a część od zastrzyku. Potem każdy mógł dostać dalsze leczenie." },
+      { slupki: "Ile osób na 100 spełniało próg wyzdrowienia po 18 miesiącach", max: 100, dane: [["Start od operacji", 61, "61"], ["Start od zastrzyku", 45, "45"]] },
+      { p: "W starszym badaniu porównano operację z szyną. Dużą poprawę po 18 miesiącach miało **90 na 100** osób po operacji i **75 na 100** w grupie z szyną. Z tej drugiej grupy 41 na 100 też zdecydowało się na zabieg." },
+      { wniosek: "Start bez operacji nie zamyka drogi do niej. Korzyści i ryzyko zabiegu omów z chirurgiem." },
+    ],
+    [
+      { h: "Kiedy nie warto zwlekać" },
+      { p: "Większość badań szyny i zastrzyku dotyczy łagodnych objawów. Porozmawiaj z chirurgiem **wcześniej**, gdy:" },
+      { lista: ["palce drętwieją **cały czas**", "kciuk słabnie, a przedmioty wypadają z dłoni", "mięsień u podstawy kciuka robi się płaski"] },
+      { p: "Tu też jest dobra wiadomość. Zbadano ręce osób ze stałym drętwieniem, które przeszły zabieg:" },
+      { liczba: "83%", opis: "miało po 6 miesiącach **lepsze czucie** w co najmniej jednym palcu." },
+      { p: "Siła wraca wolniej. Chwyt poprawia się wyraźnie zwykle dopiero po 5–7 miesiącach od zabiegu." },
+      { wniosek: "Nerw potrafi się odbudowywać. Im wcześniej dostanie miejsce, tym spokojniej można planować." },
+    ],
+    [
+      { h: "A praca rękami?" },
+      { p: "W Hiszpanii 120 kobiet z cieśnią dostało albo operację, albo **3 spotkania terapii manualnej**. Obie grupy ćwiczyły w domu ślizgi ścięgien i nerwu." },
+      { lista: ["**Po 1 i 3 miesiącach** mniej bólu i lepszą sprawność miała grupa z terapią.", "**Po roku i po 4 latach** wyniki były podobne.", "W ciągu 4 lat podobna część obu grup miała potem zabieg: **15 na 100** po terapii i **13 na 100** po operacji."] },
+      { wniosek: "Dotyk i ruch to dla układu nerwowego ważna informacja. U części osób to dobry pierwszy krok." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Budzi Cię mrowienie", rady: ["Wyprostuj nadgarstek i luźno poruszaj palcami.", "Połóż rękę na poduszce, nie pod głową."] },
+      { sytuacja: "Pracujesz przy komputerze", rady: ["Nadgarstki prosto, przedramiona podparte.", "Nie opieraj nasady dłoni o krawędź biurka. Rób krótkie przerwy.", "Trzymaj myszkę i telefon lżej."] },
+      { sytuacja: "Używasz narzędzi lub roweru", rady: ["Lżejszy chwyt, miękki uchwyt, przerwy od drgań."] },
+      { sytuacja: "Lubisz ciepło", rady: ["Ogrzej dłoń, jeśli nie jest gorąca ani spuchnięta. Temperaturę sprawdź drugą ręką, bo drętwa skóra czuje gorzej."] },
+      { p: "Cieśń częściej towarzyszy ciąży, cukrzycy i chorobom tarczycy. Lekarz może zlecić badania krwi." },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Szyna na noc, lżejszy chwyt, delikatne ślizgi."], ["Wzmacnianie", 8, "Chwyt, kciuk i przedramię. Powoli więcej pracy dłonią."], ["Utrzymanie", 12, "Krótszy zestaw i dobre nawyki na co dzień."]] },
+      { tydzien: "Przykładowy tydzień wzmacniania", wiersze: [["Szyna na noc", "xxxxxxx"], ["Ślizgi", "xxxxxxx"], ["Chwyt i kciuk", "x-x-x--"]] },
+      { p: "Po około 6 tygodniach sprawdzamy, czy jest lepiej. Jeśli nie, rozważamy dalsze kroki z lekarzem." },
+    ],
+    [
+      { h: "Czułość alarmu można zmienić" },
+      { neuro: ["Mrowienie to sygnał nerwu, który prosi o miejsce i spokój. Układ nerwowy zbiera takie sygnały z całej drogi: od szyi, przez bark i łokieć, aż po palce.", "Na wizycie sprawdzam całą tę drogę. Metodą **P‑DTR** szukam bodźców, które utrzymują rękę w napięciu.", "Gdy nerw jest mocno uciśnięty, moja praca nie zastępuje lekarza. Wtedy działamy razem."] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+      { wniosek: "Gorsza noc to nie krok wstecz. Wróć do szyny i lżejszych ćwiczeń." },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["nagle drętwieje połowa ciała, opada kącik ust albo trudno mówić", "ból ręki z bólem w klatce, dusznością lub potami", "nagła utrata siły chwytu", "ból i obrzęk po urazie, zwłaszcza gdy drętwienie szybko rośnie", "dłoń gorąca, czerwona i spuchnięta, a do tego gorączka", "niezdarne obie ręce, chwiejny chód, kłopot z moczem lub stolcem"], ["palce drętwieją cały czas", "dłoń słabnie, wypadają z niej przedmioty albo chudnie mięsień kciuka", "mrowienie nadal budzi Cię po około 6 tygodniach"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Większość badań szyny i zastrzyku dotyczy łagodnych objawów. W badaniu szyny nie było grupy bez leczenia, a przegląd 29 badań widzi z niej małą korzyść. Po zastrzyku pierwsze dni bywają bardziej bolesne. Terapię manualną badano w jednym ośrodku, u 120 kobiet. Nie była to metoda P-DTR. Większe badania dają przewagę operacji nad zastrzykiem i szyną." },
+      { zrodla: ["**1.** JOSPT 2026. Wytyczne fizjoterapii w cieśni, skrót.", "**2.** Ortiz-Corredor 2008, Clin Neurophysiol. Bez leczenia.", "**3.** Pazzaglia 2005, Acta Neurochir Suppl. Ciąża.", "**4.** Burton 2016, Arch Phys Med Rehabil. Przebieg.", "**5.** Chesterton 2018, Lancet. Zastrzyk i szyna.", "**6.** Karjalainen 2023, Cochrane. Szyna.", "**7.** Lewis 2020, J Physiother. Wiedza, szyna, ćwiczenia.", "**8.** Núñez de Arenas-Arroyo 2021, JOSPT. Ślizgi nerwu.", "**9.** Paraskevopoulos 2023, Physiother Theory Pract.", "**10.** Hofer 2021, JAMA Netw Open. Zastrzyk, 5 lat.", "**11.** Ashworth 2023, Cochrane. Zastrzyk.", "**12.** Palmbergen 2025, Lancet. Operacja i zastrzyk.", "**13.** Gerritsen 2002, JAMA. Operacja i szyna.", "**14.** Lusa 2024, Cochrane. Operacja.", "**15.** Nadeem 2026, J Wrist Surg. Stałe drętwienie.", "**16.** Sobeeh 2026, JOSPT. Powrót nerwu po zabiegu.", "**17.** Fernández-de-las-Peñas 2015, J Pain.", "**18.** Fernández-de-las-Peñas 2020, Phys Ther."] },
+      { stopka: true },
+    ],
+  ],
+}

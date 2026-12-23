@@ -1,0 +1,85 @@
+// Poradnik „ból z przodu kolana” (rzepkowo-udowy). Każda liczba sprawdzona w pracy: zrodla/kolano-przod.md (23.12.2026).
+export default {
+  slug: "kolano-przod",
+  tytul: "Ból z przodu kolana",
+  wstep: "Jak oswoić schody i przysiady, wzmocnić nogę i uspokoić wrażliwą rzepkę.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Kolano potrafi się wzmocnić", "Mięśnie i stawy przyzwyczajają się do obciążenia, gdy rośnie ono stopniowo."], ["Ćwicz udo i pośladki", "To podstawa leczenia. Taki zestaw masz w aplikacji."], ["Zostań w ruchu", "Na jakiś czas zmień ilość ruchu, zamiast z niego rezygnować."]] },
+      { p: "Nie tylko Ty to masz. W ciągu roku taki ból zgłasza około **23 na 100 osób**." },
+    ],
+    [
+      { h: "Twoja rzepka ma się lepiej, niż myślisz" },
+      { p: "Naukowcy porównali rezonans kolan osób z bólem z przodu kolana i osób zdrowych, w wieku 14–40 lat." },
+      { slupki: "U ilu osób na 100 widać drobne zmiany w chrząstce rzepki", max: 100, dane: [["Z bólem kolana", 23, "23"], ["Bez bólu kolana", 21, "21"]] },
+      { p: "Wynik był prawie taki sam. U nikogo nie znaleziono pełnego ubytku chrząstki." },
+      { wniosek: "Ten ból zwykle mówi o wrażliwości kolana, a nie o „startej” rzepce. Wrażliwość da się zmienić." },
+    ],
+    [
+      { h: "Większość osób czuje wyraźną poprawę" },
+      { p: "W jednym badaniu fizjoterapia trwała 6 tygodni. Były w niej ćwiczenia uda, praca z rzepką, taśma i wiedza o bólu." },
+      { slupki: "Ile osób na 100 zgłaszało umiarkowaną lub dużą poprawę po fizjoterapii", max: 100, dane: [["Po 6 tygodniach", 93, "93"], ["Po 12 tygodniach", 83, "83"], ["Po roku", 81, "81"]] },
+      { wniosek: "Zacznij teraz. Osoby, które bolało krócej, łatwiej wracały do formy. Ale i przy dłuższym bólu warto zacząć." },
+    ],
+    [
+      { h: "Obciążenie da się dawkować" },
+      { p: "Rzepka przyjmuje siłę przy każdym zgięciu kolana. To normalne. Różne ruchy dają różną dawkę, więc masz z czego wybierać." },
+      { slupki: "Największa siła na staw rzepki, jako wielokrotność masy ciała (osoby z bólem z przodu kolana)", max: 5, dane: [["Marsz", 0.8, "0,8"], ["Wchodzenie po schodach", 2.5, "2,5"], ["Schodzenie ze schodów", 2.6, "2,6"], ["Bieg", 4.1, "4,1"]] },
+      { p: "U osób bez bólu siły były podobne. Głębszy przysiad to większa dawka, płytszy to mniejsza." },
+      { wniosek: "Gdy boli, wybierz mniejszą dawkę: mniej schodów, płytszy przysiad, marsz zamiast biegu. Potem wracaj w górę." },
+    ],
+    [
+      { h: "Ćwiczenia zmniejszają ból" },
+      { p: "Najlepiej wzmacniać razem **udo i pośladki**." },
+      { slupki: "O ile punktów (w skali 0–10) ból przy ruchu był mniejszy, do 3 miesięcy", max: 3, dane: [["Ćwiczenia zamiast braku ćwiczeń", 1.46, "1,5"], ["Biodro i kolano zamiast samego kolana", 2.2, "2,2"]] },
+      { p: "W nowszym badaniu 200 osób ćwiczyło udo albo biodra. Obie grupy poprawiły się tak samo. Możesz więc zacząć od tego, co dziś jest wygodniejsze." },
+    ],
+    [
+      { h: "Co może ułatwić start" },
+      { p: "**Wkładki do butów.** Po 6 tygodniach poprawę czuło 85 na 100 osób z wkładkami profilowanymi i 58 na 100 z płaskimi." },
+      { p: "**Taśma na rzepce.** Warto ją wypróbować, jeśli od razu ułatwia Ci ruch." },
+      { p: "**Ciepło.** W małym badaniu osób z przewlekłym bólem kolana ciepłe opaski zmniejszyły ból i pomogły regularnie ćwiczyć. Nie grzej kolana gorącego lub spuchniętego." },
+      { p: "**Bieganie.** Pomaga miększe lądowanie albo trochę szybszy, krótszy krok. Pół roku później ból przy biegu był o około 3 punkty na 10 mniejszy niż bez takiej nauki." },
+    ],
+    [
+      { h: "Najpierw fizjoterapia" },
+      { p: "Tak mówią holenderskie wytyczne z 2025 roku:" },
+      { lista: ["ćwiczenia uda lub bioder przez **co najmniej 6–12 tygodni**, dopasowane do bólu", "rzetelna wiedza o tym, co się dzieje w kolanie", "wkładki, taśma lub orteza jako dodatek, gdy same ćwiczenia nie wystarczają", "bez zastrzyków w kolano"] },
+      { slupki: "O ile punktów (w skali 0–100) wzrosła sprawność kolana po 5 latach", max: 20, dane: [["Same ćwiczenia", 13.5, "13,5"], ["Artroskopia i ćwiczenia", 14.7, "14,7"]] },
+      { p: "Zabieg nie dał wyraźnej przewagi nad samymi ćwiczeniami." },
+      { p: "Uraz, zablokowane kolano albo wyskakująca rzepka to inne sytuacje. Wtedy o leczeniu decyduje ortopeda." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Bolą schody", rady: ["Trzymaj się poręczy i idź wolniej.", "Stawiaj całą stopę, pochyl się lekko do przodu."] },
+      { sytuacja: "Długo siedzisz", rady: ["Co pewien czas wyprostuj kolana i wstań na chwilę."] },
+      { sytuacja: "Chcesz biegać", rady: ["Skróć trasę i odpuść na razie podbiegi i zbiegi.", "Rób kroki krótsze i cichsze."] },
+      { sytuacja: "Kolano strzela", rady: ["Samo strzelanie, bez bólu i obrzęku, zwykle nie jest powodem do niepokoju. Ruszaj się dalej."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Mniejsza dawka ruchu i pierwsze ćwiczenia bioder."], ["Wzmacnianie", 7, "Udo i pośladki. Coraz głębszy przysiad, schody, powrót do biegania."], ["Utrzymanie", 12, "Krótszy zestaw, żeby siła została z Tobą."]] },
+      { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Siła uda i bioder", "x-x-x--"], ["Marsz lub rower", "-x-x-x-"]] },
+      { p: "Dokładaj jedną rzecz naraz: dystans, tempo albo głębokość." },
+    ],
+    [
+      { h: "Czułość alarmu można zmienić" },
+      { neuro: ["Ból to alarm układu nerwowego. Przy wrażliwej rzepce włącza się wcześniej, niż trzeba. Czasem ma w tym udział stare skręcenie kostki albo blizna.", "Na wizycie używam metody **P-DTR**. Sprawdzam, na jakie bodźce ciało reaguje ochroną.", "Spokojne powtórzenia uczą układ nerwowy, że ruch jest bezpieczny."] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+      { wniosek: "Gorszy dzień to nie krok wstecz. Zrób płytszy ruch i mniej powtórzeń, a jutro wróć do planu." },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["duszność lub ból w klatce", "kolano zablokowane, nie da się go wyprostować", "szybki, duży obrzęk po urazie albo nie możesz stanąć na nodze", "kolano gorące, czerwone i gorączka", "stopa drętwa, zimna lub blada"], ["**jeszcze dziś:** łydka boli, puchnie i jest ciepła (możliwy zakrzep)", "**jeszcze dziś:** z rany na kolanie coś wycieka", "kolano często „ucieka” mimo ćwiczeń"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "W badaniu fizjoterapii było około 40 osób. Pełniejszy powrót trwa dłużej: po roku dobry wynik miało 60 na 100. Badania ćwiczeń z przeglądu Cochrane były słabej jakości. Wkładki nie zwiększały efektu fizjoterapii, a taśma nie dała wyraźnej różnicy. Artroskopię badano u 56 osób." },
+      { zrodla: ["**1.** Smith i wsp. 2018, PLoS One. Częstość bólu rzepkowo-udowego.", "**2.** van der Heijden i wsp. 2016, Am J Sports Med. Rezonans kolan.", "**3.** Collins i wsp. 2008, BMJ. Wkładki i fizjoterapia, 179 osób.", "**4.** Collins i wsp. 2013, Br J Sports Med. Rokowanie, 310 osób.", "**5.** Hart i wsp. 2022, Br J Sports Med. Siły w stawie rzepki.", "**6.** van der Heijden i wsp. 2015, Cochrane. Ćwiczenia, 31 badań.", "**7.** Hansen i wsp. 2023, Br J Sports Med. Udo czy biodra.", "**8.** Callaghan i Selfe 2012, Cochrane. Taśma na rzepce.", "**9.** de Souza Júnior i wsp. 2024, PLoS One. Technika biegu.", "**10.** Esculier i wsp. 2018, Br J Sports Med. Edukacja, 69 biegaczy.", "**11.** Petrofsky i wsp. 2016, J Strength Cond Res. Ciepło.", "**12.** Ophey i wsp. 2025, Knee Surg Sports Traumatol Arthrosc. Wytyczne.", "**13.** Kettunen i wsp. 2012, Br J Sports Med. Artroskopia."] },
+      { stopka: true },
+    ],
+  ],
+}

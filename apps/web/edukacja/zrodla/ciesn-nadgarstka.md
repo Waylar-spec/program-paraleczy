@@ -1,0 +1,33 @@
+# Źródła: ciesn-nadgarstka (sprawdzone 23.12.2026)
+
+Numery jak w poradniku. „Abstrakt” = czytany tylko abstrakt w Europe PMC.
+
+| Nr i liczba w poradniku | Praca, kogo badano | Dosłowny fragment | Uwagi o jakości |
+|---|---|---|---|
+| 1. Szyna zalecana; ciąża, cukrzyca, masa ciała | JOSPT 2026, skrót wytycznych, 10.2519/jospt.2026.0502 (pełne: Erickson 2026, 10.2519/jospt.2026.0301) | "should include prescribing a neutral-positioned wrist orthosis plus instructing the patient on how to modify activities"; "often associated with medical conditions such as obesity and diabetes" | Tylko abstrakt. Pełnego tekstu wytycznych nie udało się otworzyć. |
+| 2. 48 / 29 / 23 na 100, 132 osoby, ok. 2 lata | Ortiz-Corredor 2008, 10.1016/j.clinph.2008.02.012. Bez leczenia | "In 31 patients (23.4% of the cases), the HiOb classification deteriorated, 28.8% remained stable, and 47.6% showed recovery" | Abstrakt. Jedna grupa. „3 na 4” = 47,6 + 28,8. |
+| 3. Ciąża: poprawa, ok. połowa z objawami po roku, 63 kobiety | Pazzaglia 2005, 10.1007/3-211-27458-8_9 | "about half of women with CTS during pregnancy still complained of CTS symptoms one year after delivery" | Abstrakt. Mała grupa. |
+| 4. Gorszy przebieg bez operacji | Burton 2016, 10.1016/j.apmr.2015.09.013 | "poor prognosis may be predicted by a longer symptom duration, a positive Phalen's test, and thenar wasting" | Abstrakt. Autorzy: wnioski ostrożne. Zły wynik po 3 latach 23–89%, operacja 57–66% (nie podano w poradniku: bardzo różne grupy). |
+| 5. Sen 51 / 38 / 27 na 100, 118 osób z szyną; zastrzyk lepszy po 6 tyg., podobnie po 6 mies.; 234 osoby | Chesterton 2018 (INSTINCTS), 10.1016/s0140-6736(18)31572-1, PMC6196880. Łagodna i umiarkowana cieśń | Tabela, wiersz „Insomnia due to hand or wrist problems”, szyna: 60 (50,6%), 45 (38,3%), 32 (27,2%); zastrzyk: 60,6%, 28,2%, 31,9%; "However, outcomes did not differ between treatment groups"; "53 (46%) had a more painful hand or wrist after the injection" | Pełny tekst. Badanie otwarte. Dane o śnie to jedna grupa, bez osób nieleczonych. Wykluczono stałe drętwienie i zanik mięśni. |
+| 6. Szyna: 29 badań; mała lub żadna zmiana; 80 osób | Karjalainen 2023, Cochrane, 10.1002/14651858.cd010003.pub2 | "splinting may provide little or no benefits in symptoms in the short term"; "Night-time splinting may result in a higher rate of overall improvement in the short term (risk ratio (RR) 3.86 ... 1 study, 80 participants"; "adverse events, which were transient" | Abstrakt. Pewność niska. |
+| 7. Bez operacji 41 i 20 na 100; poprawa 20/4 i 24/10; 105 osób | Lewis 2020, 10.1016/j.jphys.2020.03.007. Kolejka do chirurga | "conversion to surgery was 59% in the experimental group and 80% in the control group"; "(20% vs 4% ...) but not at 24 weeks (24% vs 10%" | Abstrakt. 41 = 100 − 59, 20 = 100 − 80. |
+| 8. Ślizgi nerwu, 22 badania | Núñez de Arenas-Arroyo 2021, 10.2519/jospt.2021.10533 | "very low-certainty evidence of neurodynamic techniques improving pain ... and function"; "no significant effect on symptom severity" | Abstrakt. Zaheer 2023 (12 RCT) podaje duży efekt, ale z wysoką niejednorodnością: pominięto. |
+| 9. Brak wyraźnej korzyści | Paraskevopoulos 2023, 10.1080/09593985.2022.2068097 | "there are no clinical benefits of NE in patients with mild to moderate CTS" | Abstrakt. |
+| 10. Po 5 latach podobnie, 111 osób | Hofer 2021, 10.1001/jamanetworkopen.2021.30753 | "no significant difference in mean change in symptom severity score from baseline to 5 years" | Abstrakt. Operację miało 84–92% po sterydzie i 97% po placebo; po sterydzie później. Szyna wcześniej nie pomogła (Atroshi 2013). |
+| 11. Korzyść do 6 miesięcy, 14 badań | Ashworth 2023, Cochrane, 10.1002/14651858.cd015148 | "benefits lasting up to six months and a reduced need for surgery up to 12 months" | Abstrakt. Pewność umiarkowana. |
+| 12. 61 i 45 na 100, 934 osoby, 86% | Palmbergen 2025 (DISTRICTS), 10.1016/s0140-6736(25)00368-x | "In the surgery group, 243 (61%) of 401 participants had recovered, significantly higher than the 180 (45%) of 404"; "805 (86%) of 934 participants had primary outcome data" | Abstrakt. Badanie otwarte. Próg: poniżej 8 punktów na 6-pytaniowej skali. |
+| 13. 90 i 75 na 100, 41 na 100, 176 osób | Gerritsen 2002, 10.1001/jama.288.10.1245 | "90% for the surgery group (61/68 patients) vs 75% for the splinting group (59/79 patients)"; "41% of patients (32/79) in the splint group had also received the surgery" | Abstrakt. |
+| 14. Mała średnia różnica, 14 badań | Lusa 2024, Cochrane, 10.1002/14651858.cd001552.pub3 | "Surgery probably does not provide clinically important benefit in symptoms or hand function compared with splinting"; "probably results in a higher rate of clinical improvement" | Abstrakt. Wyszukiwanie do 2022, bez DISTRICTS. |
+| 15. 83% i 40%, 41 rąk | Nadeem 2026, 10.1055/a-2558-7339 | "Six months postoperative, 83% of CN patients showed improved sensibility in any digit versus 40% of TA patients" | Abstrakt. Bez grupy porównawczej. |
+| 16. Chwyt po 5–7 miesiącach, 199 badań | Sobeeh 2026, 10.2519/jospt.2026.13846 | "Grip and pinch strength did not show marked recovery until 5 to 7 months postoperatively"; "persistent deficits in several electrodiagnostic measures even 1 year after surgery" | Abstrakt. |
+| 17. Terapia lepsza po 1 i 3 mies., 120 kobiet | Fernández-de-las-Peñas 2015, 10.1016/j.jpain.2015.07.012 | "an advantage (all, P < .01) for physical therapy at 1 and 3 months"; "similar between the groups at 6 and 12 months" | Abstrakt. Tylko kobiety. |
+| 18. 4 lata, 15 i 13 na 100, 81% | Fernández-de-las-Peñas 2020, 10.1093/ptj/pzaa150 | "(15% physical therapy vs 13% surgery) in surgery rate"; "At 4 years, 97 (81%) women completed the study" | Abstrakt. Kłóci się z nr 12–13, co poradnik mówi wprost. |
+
+## Bez badań (praktyczne)
+„Zrób to dziś”, dobór i liczba powtórzeń, ciepło, plan tygodnia, „Co robić, gdy…”, sprawdzenie po 6 tygodniach, długość etapów (z protokołu), skala bólu, opis P-DTR. Niedoczynność tarczycy: ze starego przewodnika, bez sprawdzonej pracy. Wskazania do wcześniejszej rozmowy z chirurgiem: stary przewodnik oraz to, że badania szyny i zastrzyku wykluczały ciężkie postacie (nr 5).
+Objawy alarmowe: `REGION.reka`, neuropatia i ergonomia ze starych ulotek; dodano ból w klatce i objawy z szyi.
+
+## Zmienione lub pominięte
+- „Szyna to jedna z najskuteczniejszych metod” i „skuteczne ślizgi nerwu”: osłabione (nr 6, 8, 9).
+- Metaanaliza o cukrzycy (PLoS One 2024): wycofana, nie użyto.
+- Wytyczne AAOS 2024: tylko skrót na stronie AAFP („do not provide long-term improvement but can be considered for short-term relief”), dlatego nie są źródłem w poradniku.

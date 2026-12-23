@@ -1,0 +1,93 @@
+// Poradnik „ból od szyi do ręki”. Każda liczba sprawdzona w pracy: zrodla/radikulopatia-szyjna.md (23.12.2026).
+export default {
+  slug: "radikulopatia-szyjna",
+  tytul: "Ból od szyi do ręki",
+  wstep: "Podrażniony nerw w szyi potrafi mocno dokuczyć, ale zwykle się uspokaja. Zobacz, jak mu w tym pomóc.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Rokowanie jest dobre", "U większości osób ból ręki wyraźnie słabnie w ciągu kilku miesięcy."], ["Spokój, potem ruch", "Najpierw pozycje, które dają ulgę. Potem coraz więcej ruchu i siły."], ["Siła i chód są ważne", "Jeśli słabnie ręka albo chwieje się chód, od razu szukamy pomocy lekarza."]] },
+    ],
+    [
+      { h: "Dlaczego boli ręka, skoro chodzi o szyję" },
+      { p: "Nerwy do ręki wychodzą z szyi. Gdy przy wyjściu któryś z nich jest podrażniony, mózg czuje to **wzdłuż całej drogi nerwu**: w barku, łopatce, przedramieniu, palcach." },
+      { p: "Stąd ból, mrowienie, drętwienie, a czasem słabsza ręka. Lekarz nazywa to **radikulopatią szyjną**." },
+      { p: "Podrażnienie bierze się zwykle z wypukliny krążka albo ze zmian, które przychodzą z wiekiem. Ważną rolę ma też stan zapalny wokół nerwu, a ten potrafi się wyciszyć." },
+      { liczba: "15%", opis: "osób miało przed początkiem bólu uraz lub duży wysiłek. **Zwykle nie ma jednego winnego ruchu.**" },
+    ],
+    [
+      { h: "Ten ból zwykle odpuszcza" },
+      { liczba: "90%", opis: "osób po kilku latach nie miało objawów albo miało **tylko łagodne**." },
+      { p: "Przegląd badań mówi podobnie: przy wypuklinie krążka **największa poprawa przychodzi zwykle w pierwszych 4–6 miesiącach**. Pełny powrót do zdrowia miało około 83% osób, a trwał on 2–3 lata." },
+      { p: "**Wypuklina też potrafi się zmniejszyć.** W powtórnym rezonansie widać to było u 15 z 38 osób. Ból biegnący do ręki leczono tam z dobrym wynikiem bez operacji." },
+      { wniosek: "Ból może być na początku bardzo silny. To nie mówi, jak będzie dalej." },
+    ],
+    [
+      { h: "Ćwiczenia mogą przyspieszyć ulgę" },
+      { p: "W Holandii zbadano 205 osób z **świeżym** bólem, krótszym niż miesiąc. Porównano trzy grupy." },
+      { slupki: "Ból ręki po 6 tygodniach (0–100, mniej znaczy lepiej)", max: 100, dane: [["Fizjoterapia i ćwiczenia", 36, "36"], ["Kołnierz i odpoczynek", 33.5, "34"], ["Bez leczenia", 48.6, "49"]] },
+      { p: "**Po pół roku** wyniki się wyrównały. W każdej grupie co najmniej połowa osób **nie miała już bólu ręki**." },
+      { wniosek: "Leczenie może skrócić najtrudniejszy czas. Ja zwykle zaczynam od ruchu." },
+      { p: "**Kołnierz to krótka pomoc.** W badaniu zalecano go na 3 tygodnie, najdłużej na 6. Zakładaj go tylko po ustaleniu z lekarzem lub ze mną." },
+    ],
+    [
+      { h: "Ruch, który lubisz, też się liczy" },
+      { p: "Przez 3 miesiące 144 osoby robiły albo **ćwiczenia szyi**, albo **ogólną aktywność** dobraną do siebie. " },
+      { wniosek: "Ból zmniejszył się w obu grupach, a żadna nie wygrała. Możesz wybrać to, co naprawdę będziesz robić." },
+      { p: "Przegląd 10 badań z udziałem 871 osób pokazał, że ćwiczenia, same lub z innym leczeniem, zmniejszają ból i poprawiają sprawność." },
+      { p: "**Ślizgi nerwu** to delikatne ruchy ręki i głowy. W przeglądzie ból szyi i ręki, który trwał długo, spadł po nich średnio o prawie **2 punkty na 10**." },
+    ],
+    [
+      { h: "Co mówią wytyczne?" },
+      { p: "**Duńskie wytyczne** dla bólu trwającego krócej niż 12 tygodni sugerują:" },
+      { lista: ["wyjaśnić, jakie jest rokowanie i na co uważać", "pozostać w ruchu", "ćwiczyć pod okiem fizjoterapeuty", "rozważyć terapię manualną i trakcję, czyli delikatne odciąganie szyi"] },
+      { p: "**Eksperci zapytani o kolejność** proponują:" },
+      { kroki: [["Na początku", "wiedza, pozycje ulgi i ruchy, które dają nerwowi miejsce"], ["Potem", "więcej aktywności, ćwiczenia kontroli i ślizgi nerwu"], ["Na koniec", "wysiłek ogólny i trening siły"]] },
+      { p: "Trakcji nie rób na własną rękę." },
+    ],
+    [
+      { h: "Operacja: komu i kiedy" },
+      { p: "U większości osób zaczynamy bez operacji. W Szwecji porównano fizjoterapię z operacją połączoną z fizjoterapią." },
+      { slupki: "Ile osób na 100 czuło się lepiej lub dużo lepiej", max: 100, dane: [["Po 2 latach: fizjoterapia", 69, "69"], ["Po 2 latach: z operacją", 81, "81"], ["Po 5–8 latach: fizjoterapia", 62, "62"], ["Po 5–8 latach: z operacją", 93, "93"]] },
+      { p: "Po roku lepiej wypadała operacja, po 2 latach różnica nie była już pewna. **Po 5–8 latach przewagę znów miała operacja**: mniej bólu szyi i lepsza sprawność. Ból ręki był w obu grupach podobny." },
+      { wniosek: "Obie drogi dały poprawę. Warto najpierw dać szansę fizjoterapii, a o operacji rozmawiać, gdy to nie wystarcza." },
+    ],
+    [
+      { h: "Przyczyna bólu ma znaczenie" },
+      { p: "W Norwegii zbadano 180 osób, którym ból ręki mocno utrudniał życie. Po roku:" },
+      { lista: ["**Przy wypuklinie krążka** operacja dała trochę lepszą sprawność: o 7 punktów na 100.", "**Przy zmianach, które przychodzą z wiekiem,** wyraźnej różnicy nie było."] },
+      { p: "Za różnicę ważną dla pacjenta uznano tam 15 punktów, więc średnia przewaga była mała." },
+      { h: "Porozmawiaj z chirurgiem, gdy:" },
+      { lista: ["ręka słabnie: **pilnie**", "są objawy ucisku rdzenia, np. chwiejny chód lub niezdarne dłonie: **od razu**", "silny ból ręki nie słabnie mimo co najmniej 6 tygodni leczenia"] },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Ręka boli w nocy", rady: ["Połóż się na plecach lub na zdrowym boku, a rękę ułóż na poduszce.", "Poduszka pod głową ma trzymać szyję prosto.", "Gdy siedzisz lub leżysz, podeprzyj przedramię poduszką."] },
+      { sytuacja: "Ból nagle rośnie w ciągu dnia", rady: ["Połóż dłoń na głowie. W badaniach ulgę dawało to około połowie osób.", "Połóż coś ciepłego na kark, nie na zdrętwiałą skórę."] },
+      { sytuacja: "Pracujesz lub prowadzisz auto", rady: ["Podeprzyj przedramiona i ustaw ekran na wysokości oczu.", "Zmieniaj pozycję co około pół godziny.", "Nie prowadź, gdy ręka jest słaba albo nie możesz swobodnie obrócić głowy."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Pozycje ulgi, spacery, łagodny ruch szyi."], ["Wzmacnianie", 10, "Głębokie mięśnie szyi, łopatki, ślizgi nerwu. Coraz więcej swobody."], ["Utrzymanie", 12, "Krótszy zestaw, siła i ulubiony ruch."]] },
+      { tydzien: "Przykładowy tydzień wzmacniania", wiersze: [["Ruch szyi i ślizgi", "xxxxxxx"], ["Siła", "x-x-x--"], ["Marsz", "xx-xxxx"]] },
+    ],
+    [
+      { h: "Czułość alarmu można zmienić" },
+      { neuro: ["Podrażniony nerw działa jak czuły alarm. Włącza się od drobiazgu, a kark i bark napinają się, żeby go chronić.", "Na wizycie szukam metodą **P‑DTR** bodźców, które tę ochronę podtrzymują. Czasem są w barku, szczęce albo starej bliźnie.", "Spokojny ruch uczy układ nerwowy, że szyja znów jest bezpieczna. Gdy słabnie siła, najpierw kieruję do lekarza."] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+      { wniosek: "Gorszy dzień to nie krok wstecz. Ale gdy drętwienie rośnie albo ból schodzi niżej w rękę, przerwij i napisz do mnie." },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["ręka lub noga szybko słabnie", "drętwe lub niezdarne obie ręce, chwiejny chód", "kłopot z moczem lub stolcem, drętwienie krocza", "ból po wypadku lub upadku", "nagłe silne zawroty, podwójne widzenie, kłopot z mową lub połykaniem", "nagły, bardzo silny ból głowy lub szyi albo gorączka ze sztywnym karkiem", "ból ręki z bólem w klatce lub dusznością"], ["**pilnie:** ręka jest słabsza niż dotąd", "ból i drętwienie trwają kilka tygodni", "ból stale budzi w nocy, chudniesz bez powodu lub w przeszłości był nowotwór"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "90% obejmuje też osoby po operacji, mniej więcej co czwartą. U około 3 na 10 objawy kiedyś wróciły. Szwedzkie badanie operacji objęło około 60 osób. Przeglądy ćwiczeń i ślizgów opierają się na małych badaniach." },
+      { zrodla: ["**1.** Radhakrishnan i wsp. 1994, Brain. 561 pacjentów.", "**2.** Woods i Hilibrand 2015, J Spinal Disord Tech.", "**3.** Wong i wsp. 2014, Spine J. Przebieg przy wypuklinie.", "**4.** Mochida i wsp. 1998, Spine. Rezonans w czasie.", "**5.** Kuijper i wsp. 2009, BMJ. Ćwiczenia i kołnierz.", "**6.** Dedering i wsp. 2018, Arch Phys Med Rehabil.", "**7.** Liang i wsp. 2019, Medicine. Przegląd ćwiczeń.", "**8.** Basson i wsp. 2017, JOSPT. Ślizgi nerwów.", "**9.** Kjaer i wsp. 2017, Eur Spine J. Wytyczne duńskie.", "**10.** Thoomes i wsp. 2022, Phys Ther. Zgoda ekspertów.", "**11.** Engquist i wsp. 2013, Spine. Wyniki po 2 latach.", "**12.** Engquist i wsp. 2017, J Neurosurg Spine. 5–8 lat.", "**13.** Taso i wsp. 2025, NEJM Evidence. Operacja.", "**14.** Thoomes i wsp. 2026, BMC Musculoskelet Disord."] },
+      { stopka: true },
+    ],
+  ],
+}
