@@ -55,8 +55,8 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Napięcia bez ruchu, wyższa pięta w bucie, marsz lub rower."], ["Wzmacnianie", 10, "Dni ćwiczeń zobaczysz w aplikacji. Wolne wspięcia z rosnącym ciężarem. Pod koniec skoki i trucht."], ["Utrzymanie", 12, "3 razy w tygodniu. Krótszy zestaw i pełny powrót do sportu."]] },
-      { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Siła łydki", "x-x-x--"], ["Marsz lub rower", "-x-x-x-"]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Napięcia bez ruchu, wyższa pięta w bucie, marsz lub rower."], ["Wzmacnianie", 10, "Codziennie. Wolne opuszczanie pięt z rosnącym ciężarem. Pod koniec skoki i trucht."], ["Utrzymanie", 12, "3 razy w tygodniu. Krótszy zestaw i pełny powrót do sportu."]] },
+      { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Siła łydki", "xxxxxxx"], ["Marsz lub rower", "-x-x-x-"]] },
     ],
     [
       { h: "Zanim zaczniesz program" },
