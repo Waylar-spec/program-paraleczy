@@ -44,6 +44,12 @@ export default {
       { wniosek: "Regularność jest ważniejsza niż wysiłek. Krótko i często działa lepiej niż długo i rzadko." },
     ],
     [
+      { h: "Znajdź swoją dawkę" },
+      { p: "Częsta pułapka: w dobry dzień robisz wszystko naraz, a potem kilka dni odpoczywasz. Spokojna, stała dawka uczy układ nerwowy, że ruch jest bezpieczny." },
+      { kroki: [["Zacznij od tego, co pewne", "Tyle, ile zrobisz także w gorszy dzień."], ["Powtarzaj przez tydzień lub dwa", "Tak samo w dobre dni."], ["Dokładaj jedną rzecz na raz", "Powtórzenia, opór albo czas."], ["Sprawdź następnego ranka", "Jest jak zwykle? Dawka jest dobra. Jest gorzej? Cofnij się o krok."]] },
+      { wniosek: "Zakwasy nie mierzą postępu. Sen i lżejsze dni też są częścią planu." },
+    ],
+    [
       { h: "Czego możesz się spodziewać" },
       { lista: ["**Po wizycie** ruch bywa lżejszy. Czasem zmiana przychodzi dopiero po kilku dniach ćwiczeń.", "**Przez dzień lub dwa** możesz czuć zmęczenie albo to, że ciało pracuje inaczej.", "**Gorszy dzień** po stresie, złym śnie lub dużym wysiłku to nie krok wstecz. Nowy nawyk się utrwala.", "**Zwykle potrzeba kilku wizyt** w odstępach, a między nimi ćwiczeń."] },
     ],
@@ -67,7 +73,7 @@ export default {
     [
       { h: "Kiedy zadzwonić do lekarza" },
       { p: "Większość bólu pleców, mięśni i stawów nie jest groźna. Te sygnały trzeba jednak sprawdzić szybko." },
-      { lekarz: [["nie kontrolujesz moczu lub stolca albo nie możesz oddać moczu", "drętwieje Ci krocze lub wewnętrzna strona ud", "ręka lub noga szybko słabnie", "silny ból po wypadku lub upadku"], ["**pilnie:** ból kręgosłupa razem z gorączką", "silny ból w nocy, który nie zależy od pozycji", "chudniesz bez powodu"]] },
+      { lekarz: [["nie kontrolujesz moczu lub stolca albo nie możesz oddać moczu", "drętwieje Ci krocze lub wewnętrzna strona ud", "ręka lub noga szybko słabnie", "silny ból po wypadku lub upadku", "ból w klatce piersiowej, duszność lub omdlenie przy wysiłku"], ["**pilnie:** ból kręgosłupa razem z gorączką", "silny ból w nocy, który nie zależy od pozycji", "chudniesz bez powodu", "ból narasta przez kilka dni mimo mniejszej dawki ćwiczeń", "staw puchnie po każdym treningu"]] },
       { stopka: true },
     ],
   ],
