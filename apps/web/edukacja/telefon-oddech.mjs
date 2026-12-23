@@ -1,0 +1,93 @@
+// Poradnik „spokojny oddech”. Każda liczba ma źródło i cytat w zrodla/oddech.md (23.12.2026).
+export default {
+  slug: "oddech",
+  tytul: "Spokojny oddech",
+  wstep: "Pięć minut, bez sprzętu, w dowolnym miejscu. Naucz się oddychać wolno i lekko.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Wolno i lekko", "Nie głęboko. Oddech ma być wygodny."], ["Pięć minut wystarczy", "Lepiej krótko i często niż długo i rzadko."], ["Wybierz swój rytm", "Nie ma jednego najlepszego. Dobry jest ten, który Ci pasuje."]] },
+      { wniosek: "Kręci Ci się w głowie? Przerwij i oddychaj zwyczajnie." },
+    ],
+    [
+      { h: "Oddech to pilot, który masz przy sobie" },
+      { p: "Serce i trawienie pracują same. Oddech też, ale możesz go w każdej chwili zwolnić. Rośnie wtedy aktywność nerwu błędnego, który pomaga sercu zwolnić. Potwierdził to przegląd ponad **200 badań**." },
+      { p: "**Stres.** W 12 badaniach z udziałem 785 dorosłych osoby, które ćwiczyły oddech, miały mniej stresu niż grupy porównawcze. Efekt był mały lub średni." },
+      { p: "**Ból.** Zebrano 11 badań osób z bólem krzyża. Po ćwiczeniach oddechowych ból był mniejszy średnio o **pół punktu na 10**." },
+      { wniosek: "Oddech to dobry dodatek na trudniejsze chwile. Główną pracę robi Twój program ruchu." },
+    ],
+    [
+      { h: "Kto najpierw pyta lekarza" },
+      { p: "Zwykły spokojny oddech jest łagodny. Z części badań wyłączano jednak osoby z chorobami serca i płuc, dlatego przy nich dobierz go z lekarzem." },
+      { lista: ["choroba serca, arytmia lub omdlenia", "astma, POChP lub inna choroba płuc", "ciąża", "padaczka", "napady paniki", "świeża operacja klatki piersiowej lub brzucha"] },
+      { p: "Do tej rozmowy **nie wstrzymuj oddechu** i nie rób szybkich, mocnych serii." },
+      { p: "Oddech nie zastępuje inhalatora ani innych leków. Bierz je tak, jak zalecił lekarz." },
+      { p: "**Nie zaklejaj ust na noc.** Przy zatkanym nosie grozi to uduszeniem. Chrapanie lepiej zbadać." },
+    ],
+    [
+      { h: "Jak to zrobić" },
+      { kroki: [["Usiądź albo połóż się", "Podeprzyj plecy. Jedną dłoń połóż na brzuchu."], ["Wdech nosem, około 4 sekund", "Zwykła porcja powietrza. Brzuch lekko się unosi, barki są luźne."], ["Wydech, około 6 sekund", "Nosem albo przez lekko ściągnięte usta. Bez wypychania."], ["Powtarzaj przez 5 minut", "Za wolno? Skróć liczenie, np. 3 sekundy i 4 sekundy."]] },
+      { p: "Masz zatkany nos? Oddychaj ustami. Też jest dobrze." },
+      { p: "**Przerwij,** gdy pojawią się zawroty głowy, mrowienie, brak tchu lub niepokój. Wróć do zwykłego oddechu. Nie ćwicz w wodzie ani za kierownicą." },
+    ],
+    [
+      { h: "Lekko, czyli bez nabierania na zapas" },
+      { p: "46 osób oddychało przez 10 minut wolno, około 6 razy na minutę. Połowa przeczytała przedtem: nie oddychaj za głęboko, oddychaj płytko i naturalnie." },
+      { slupki: "Zawroty głowy, mrowienie i napięcie podczas oddychania (skala 0–6)", max: 2, dane: [["Ze wskazówką „lekko”", 0.69, "0,7"], ["Bez wskazówki", 1.12, "1,1"]] },
+      { p: "Gdy oddychasz za mocno, wydychasz za dużo dwutlenku węgla. Stąd zawroty głowy i mrowienie. Mijają, gdy wracasz do zwykłego oddechu." },
+      { wniosek: "Jedno zdanie zrobiło różnicę: wolno, ale lekko." },
+    ],
+    [
+      { h: "Oddech pomaga w napiętej chwili" },
+      { p: "66 zdrowych młodych osób czekało stresujące zadanie. Wcześniej jedni oddychali zwyczajnie, a inni w spokojnym rytmie." },
+      { slupki: "O ile uderzeń na minutę wolniej biło serce po zadaniu niż przed nim", max: 10, dane: [["Oddech po kwadracie", 6.4, "6"], ["Oddechy z długim wydechem", 5.3, "5"]] },
+      { p: "U osób, które oddychały zwyczajnie, serce **przyspieszyło** o około 4 uderzenia. Czuły też więcej lęku." },
+      { wniosek: "Rozmowa, badanie, trudny telefon? Pooddychaj spokojnie, zanim zaczniesz." },
+    ],
+    [
+      { h: "Rytm możesz wybrać po swojemu" },
+      { p: "400 osób oddychało z nagraniem około 10 minut dziennie przez 4 tygodnie. Jedni bardzo wolno, 5–6 razy na minutę. Drudzy 12 razy na minutę." },
+      { slupki: "Poziom stresu (skala 0–42, mniej znaczy lepiej)", max: 42, dane: [["Bardzo wolno: na początku", 15.7, "16"], ["Bardzo wolno: po 4 tygodniach", 12.7, "13"], ["12 na minutę: na początku", 15.6, "16"], ["12 na minutę: po 4 tygodniach", 12.6, "13"]] },
+      { p: "Stres zmalał w obu grupach **podobnie**. Nie było grupy bez ćwiczeń, więc nie wiadomo, ile dał sam oddech." },
+      { p: "W innym badaniu 100 dorosłych ćwiczyło przez 12 tygodni. Dłuższy wydech nie był wyraźnie lepszy niż równy." },
+      { wniosek: "Nie musisz liczyć idealnie. Wybierz tempo, w którym jest Ci dobrze." },
+    ],
+    [
+      { h: "Trzy rytmy do wyboru" },
+      { sytuacja: "Równy", rady: ["5 sekund wdechu i 5 sekund wydechu.", "Dobry do codziennej praktyki. Jeśli masz w aplikacji „Oddech koherencyjny”, włącz go i oddychaj z animacją."] },
+      { sytuacja: "Z dłuższym wydechem", rady: ["4 sekundy wdechu i 6 sekund wydechu.", "Wygodny wieczorem i w napiętej chwili."] },
+      { sytuacja: "Po kwadracie", rady: ["Wdech, pauza, wydech i pauza, każde po 4 sekundy.", "Wybierz inny rytm, jeśli wstrzymywanie oddechu jest dla Ciebie nieprzyjemne."] },
+    ],
+    [
+      { h: "Ile i jak często" },
+      { p: "Młodzi dorośli próbowali wolnego oddechu przez 5, 10, 15 i 20 minut. Na rytm serca **5 minut działało podobnie jak 20**." },
+      { p: "W przeglądzie 58 badań dobrze wypadały programy, w których sesje trwały co najmniej 5 minut, powtarzano je wiele razy, a na początku ktoś pokazał, jak to robić." },
+      { tydzien: "Przykładowy tydzień", wiersze: [["5 minut spokojnie", "xxxxxxx"], ["Oddech w napiętej chwili", "-x--x--"]] },
+      { wniosek: "Połącz to z czymś stałym, np. z poranną kawą albo wieczornym myciem zębów." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Ciągle uciekają Ci myśli", rady: ["To normalne. Wróć do liczenia przy następnym wydechu."] },
+      { sytuacja: "Skupianie się na oddechu Cię niepokoi", rady: ["Otwórz oczy i popatrz na coś daleko.", "Przejdź się albo policz kroki. To też dobry sposób."] },
+      { sytuacja: "Ból nie daje się ruszyć", rady: ["Zrób kilka lekkich oddechów.", "Zacznij ruch na wydechu, w małym zakresie."] },
+      { sytuacja: "Nie masz pięciu minut", rady: ["Zrób pięć spokojnych oddechów przed wejściem do pracy, w kolejce albo w łóżku."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { kroki: [["Naucz się w spokoju", "Najpierw ćwicz wtedy, gdy nic Cię nie goni."], ["Znajdź swój rytm", "Wypróbuj dwa. Zostań przy tym, który jest wygodny."], ["Przenieś go do dnia", "Użyj go przed ćwiczeniami, trudną rozmową albo snem."]] },
+      { h: "Oddech i układ nerwowy" },
+      { neuro: ["Klatka piersiowa, żebra i przepona stale wysyłają sygnały do mózgu. Lekki, wolny oddech to dla niego spokojna wiadomość.", "Na wizycie metodą **P-DTR** sprawdzam, jak ciało reaguje na oddech, dotyk i ruch. Czasem ochronę włącza stara blizna albo dawny uraz żeber.", "Spokojna praktyka w domu utrwala to, nad czym pracujemy."] },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Nie próbuj ich wtedy „rozoddychać”, tylko zadzwoń." },
+      { lekarz: [["nagła duszność lub duszność w spoczynku", "ból lub ucisk w klatce piersiowej", "sine usta, splątanie lub omdlenie"], ["masz zadyszkę przy coraz mniejszym wysiłku", "głośno chrapiesz, masz przerwy w oddychaniu i senność w dzień", "napady szybkiego oddechu, mrowienia lub paniki wracają", "zawroty głowy nie mijają po powrocie do zwykłego oddechu"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Większość badań to zdrowe, często młode osoby, i krótki czas. W badaniu ze stresującym zadaniem w każdej grupie były 22 osoby. Badania o bólu krzyża są małe i słabej jakości, więc wynik jest niepewny. Lista osób, które mają zapytać lekarza, jest ostrożną praktyką, a nie wynikiem jednego badania." },
+      { zrodla: ["**1.** Laborde i wsp. 2022, Neurosci Biobehav Rev. Wolny oddech i serce.", "**2.** Szulczewski 2019, Appl Psychophysiol Biofeedback. Lekki oddech.", "**3.** McAllister i wsp. 2026, Compr Psychoneuroendocrinol. Oddech przed stresem.", "**4.** Fincham i wsp. 2023, Sci Rep. Dwa tempa, 400 osób.", "**5.** Birdee i wsp. 2023, Complement Ther Med. Długość wydechu.", "**6.** You i wsp. 2021, Int J Environ Res Public Health. 5 czy 20 minut.", "**7.** Bentley i wsp. 2023, Brain Sci. Jak ćwiczyć.", "**8.** Fincham i wsp. 2023, Sci Rep. Oddech a stres, przegląd.", "**9.** Shi i wsp. 2023, Complement Ther Med. Ból krzyża.", "**10.** Rhee i wsp. 2025, PLoS One. Zaklejanie ust."] },
+      { stopka: true },
+    ],
+  ],
+}
