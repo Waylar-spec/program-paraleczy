@@ -2,6 +2,7 @@
 export default {
   slug: "biodro-bok",
   tytul: "Ból z boku biodra",
+  program: "Tendinopatia Pośladkowa (GTPS)",
   wstep: "Boli przy leżeniu na boku i na schodach? Ścięgna pośladków potrafią się uspokoić i wzmocnić.",
   strony: [
     [
@@ -68,10 +69,14 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Wygodne pozycje, lekkie napięcia pośladków, krótsze spacery."], ["Wzmacnianie", 9, "Mostki, przysiady, odwodzenie nogi i stopnie. Coraz trudniej."], ["Utrzymanie", 12, "Krótszy zestaw, dłuższe trasy, podejścia i sport."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Codziennie. Wygodne pozycje, lekkie napięcia pośladków, krótsze spacery."], ["Wzmacnianie", 9, "3 razy w tygodniu. Mostki, przysiady, odwodzenie nogi i stopnie. Coraz trudniej."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, dłuższe trasy, podejścia i sport."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
       { wniosek: "Sprawdzaj też noc. Jeśli po ćwiczeniach biodro budzi częściej niż zwykle, następnym razem zrób trochę mniej." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz Oxford Hip Score (OHS). Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Pośladek słucha układu nerwowego" },

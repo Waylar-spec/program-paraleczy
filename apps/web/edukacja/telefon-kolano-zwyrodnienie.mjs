@@ -2,6 +2,7 @@
 export default {
   slug: "kolano-zwyrodnienie",
   tytul: "Zwyrodnienie kolana",
+  program: "Gonartroza (Choroba Zwyrodnieniowa Kolana)",
   wstep: "Z takim kolanem można chodzić, ćwiczyć i żyć po swojemu. Zobacz, co mu pomaga.",
   strony: [
     [
@@ -63,9 +64,13 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Łagodny ruch, pierwsze napięcia uda, krótkie spacery."], ["Wzmacnianie", 13, "Uda i biodra, wstawanie z krzesła, stopnie, równowaga."], ["Utrzymanie", 12, "Krótszy zestaw i aktywność, którą lubisz."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Codziennie. Łagodny ruch, pierwsze napięcia uda, krótkie spacery."], ["Wzmacnianie", 13, "3 razy w tygodniu. Uda i biodra, wstawanie z krzesła, stopnie, równowaga."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw i aktywność, którą lubisz."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz Oxford Knee Score. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Czułość alarmu da się zmienić" },

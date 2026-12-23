@@ -2,6 +2,7 @@
 export default {
   slug: "biodro-zwyrodnienie",
   tytul: "Zwyrodnienie biodra",
+  program: "Koksartroza (Choroba Zwyrodnieniowa Biodra)",
   wstep: "Skarpetki, spacer, spokojna noc. Zobacz, co pomaga biodru i jakie masz możliwości.",
   strony: [
     [
@@ -70,9 +71,13 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Łagodny ruch biodra, pierwsze napięcia pośladków, krótkie spacery."], ["Wzmacnianie", 13, "Pośladki i uda, wstawanie z krzesła, stopnie, dłuższy marsz."], ["Utrzymanie", 12, "Krótszy zestaw i ruch, który lubisz."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Codziennie. Łagodny ruch biodra, pierwsze napięcia pośladków, krótkie spacery."], ["Wzmacnianie", 13, "3 razy w tygodniu. Pośladki i uda, wstawanie z krzesła, stopnie, dłuższy marsz."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw i ruch, który lubisz."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz Oxford Hip Score (OHS). Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Biodro słucha układu nerwowego" },

@@ -3,6 +3,7 @@
 export default {
   slug: "biodro-przod",
   tytul: "Ból z przodu biodra i w pachwinie",
+  program: "Ból Przedni Biodra (FAI / Tendinopatia Przywodzicieli)",
   wstep: "Jak uspokoić pachwinę, wzmocnić biodro i wrócić do swobodnego ruchu.",
   strony: [
     [
@@ -56,8 +57,12 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Mniej głębokiego zgięcia, lekkie napięcia, marsz."], ["Wzmacnianie", 9, "Pośladki, przywodziciele, zginacze i tułów. Coraz głębszy przysiad i powrót do biegu."], ["Utrzymanie", 12, "Krótszy zestaw, żeby siła została z Tobą."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Codziennie. Mniej głębokiego zgięcia, lekkie napięcia, marsz."], ["Wzmacnianie", 9, "3 razy w tygodniu. Pośladki, przywodziciele, zginacze i tułów. Coraz głębszy przysiad i powrót do biegu."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, żeby siła została z Tobą."]] },
       { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Siła bioder i tułowia", "x-x-x--"], ["Marsz lub rower", "-x-x-x-"]] },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz HOOS – Wyniki leczenia biodra. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Czułość alarmu można zmienić" },

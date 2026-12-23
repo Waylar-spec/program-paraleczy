@@ -2,6 +2,7 @@
 export default {
   slug: "skolioza",
   tytul: "Skolioza",
+  program: "Skolioza – Stabilizacja i Korekcja",
   wstep: "Dla nastolatków, rodziców i dorosłych. Co pomaga, gdy rośniesz, a co, gdy wzrost już się skończył.",
   strony: [
     [
@@ -76,10 +77,14 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Nauka ustawienia", 3, "Wydłużenie tułowia i spokojny oddech w stronę, którą pokażę Ci na wizycie."], ["Wzmacnianie", 12, "Siła tułowia i bioder. Nowe ustawienie w zwykłym dniu."], ["Utrzymanie", 12, "Krótszy zestaw i sport, który lubisz."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Nauka ustawienia", 3, "5 razy w tygodniu. Wydłużenie tułowia i spokojny oddech w stronę, którą pokażę Ci na wizycie."], ["Wzmacnianie", 12, "5 razy w tygodniu. Siła tułowia i bioder. Nowe ustawienie w zwykłym dniu."], ["Utrzymanie", 12, "3 razy w tygodniu. Krótszy zestaw i sport, który lubisz."]] },
       { p: "**Nadal rośniesz?** Po programie zostają kontrole i ćwiczenia, zwykle do końca wzrostu." },
       { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Ćwiczenia z aplikacji", "xx-xx-x"], ["Sport lub marsz", "x-x-xx-"]] },
       { wniosek: "Połącz ćwiczenia z czymś stałym, np. z myciem zębów. Krótki zestaw łatwiej robić regularnie." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz VAS – Skala bólu. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Mózg uczy się Twoich pleców" },
@@ -90,7 +95,7 @@ export default {
     [
       { h: "Kiedy zadzwonić do lekarza" },
       { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
-      { lekarz: [["nie możesz oddać moczu albo tracisz kontrolę nad moczem lub stolcem", "drętwieje krocze lub wewnętrzna strona ud", "nogi szybko słabną", "nagła duszność lub ból w klatce"], ["**pilnie:** nogi drętwieją albo chód robi się niepewny", "**pilnie:** ból pleców z gorączką albo silny ból, który budzi w nocy", "skrzywienie szybko się zmienia, zwłaszcza gdy rośniesz", "brakuje Ci tchu przy małym wysiłku", "smutek, wstyd lub niechęć do jedzenia trwają dłużej niż 2 tygodnie"]] },
+      { lekarz: [["nie możesz oddać moczu albo tracisz kontrolę nad moczem lub stolcem", "drętwieje krocze lub wewnętrzna strona ud", "nogi szybko słabną", "nagła duszność lub ból w klatce"], ["**pilnie:** nogi drętwieją albo chód robi się niepewny", "**pilnie:** ból pleców z gorączką albo silny ból, który budzi w nocy", "skrzywienie szybko się zmienia, zwłaszcza gdy rośniesz", "brakuje Ci tchu przy małym wysiłku", "smutek, wstyd lub niechęć do jedzenia trwają dłużej niż 2 tygodnie", "chudniesz bez powodu albo w przeszłości był nowotwór, a ból pleców jest nowy"]] },
     ],
     [
       { h: "Skąd te liczby" },

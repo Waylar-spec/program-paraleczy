@@ -2,6 +2,7 @@
 export default {
   slug: "radikulopatia-szyjna",
   tytul: "Ból od szyi do ręki",
+  program: "Radikulopatia Szyjna",
   wstep: "Podrażniony nerw w szyi potrafi mocno dokuczyć, ale zwykle się uspokaja. Zobacz, jak mu w tym pomóc.",
   strony: [
     [
@@ -68,8 +69,12 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Pozycje ulgi, spacery, łagodny ruch szyi."], ["Wzmacnianie", 10, "Głębokie mięśnie szyi, łopatki, ślizgi nerwu. Coraz więcej swobody."], ["Utrzymanie", 12, "Krótszy zestaw, siła i ulubiony ruch."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Pozycje ulgi, spacery, łagodny ruch szyi."], ["Wzmacnianie", 10, "Codziennie. Głębokie mięśnie szyi, łopatki, ślizgi nerwu. Coraz więcej swobody."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, siła i ulubiony ruch."]] },
       { tydzien: "Przykładowy tydzień wzmacniania", wiersze: [["Ruch szyi i ślizgi", "xxxxxxx"], ["Siła", "x-x-x--"], ["Marsz", "xx-xxxx"]] },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz NDI – Wskaźnik Niepełnosprawności Szyi. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Czułość alarmu można zmienić" },

@@ -3,6 +3,7 @@
 export default {
   slug: "plaskostopie-dorosli",
   tytul: "Płaska stopa u dorosłych",
+  program: "Płaskostopie Nabyte (Dorosły)",
   wstep: "Płaska stopa może być silna i sprawna. Zobacz, co uspokaja ból i jak wzmocnić stopę krok po kroku.",
   strony: [
     [
@@ -69,8 +70,12 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Mniejsza dawka chodzenia, ćwiczenie łuku, wygodny but."], ["Wzmacnianie", 9, "Łydka, stopa i biodro. Coraz trudniejsze wspięcia, równowaga."], ["Utrzymanie", 12, "Krótszy zestaw, żeby siła została z Tobą."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Codziennie. Mniejsza dawka chodzenia, ćwiczenie łuku, wygodny but."], ["Wzmacnianie", 9, "3 razy w tygodniu. Łydka, stopa i biodro. Coraz trudniejsze wspięcia, równowaga."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, żeby siła została z Tobą."]] },
       { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Łuk stopy", "xxxxxxx"], ["Łydka i biodro", "x-x-x--"], ["Marsz lub rower", "-x-x-x-"]] },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz FAAM – Funkcja Stopy i Kostki. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Stopa rozmawia z mózgiem" },

@@ -2,6 +2,7 @@
 export default {
   slug: "stozek-rotatorow",
   tytul: "Ból barku i stożek rotatorów",
+  program: "Impingement + Tendinopatia Stożka Rotatorów",
   wstep: "Twój bark potrafi się wzmocnić i uspokoić. Zobacz, co mu pomaga.",
   strony: [
     [
@@ -62,9 +63,13 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Wygodny ruch, lepszy sen, pierwsze lekkie napięcia."], ["Wzmacnianie", 9, "Stożek i łopatka. Coraz większy zakres i opór."], ["Utrzymanie", 12, "Pełny ruch nad głową, powrót do pracy i sportu."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Wygodny ruch, lepszy sen, pierwsze lekkie napięcia."], ["Wzmacnianie", 9, "3 razy w tygodniu. Stożek i łopatka. Coraz większy zakres i opór."], ["Utrzymanie", 12, "2 razy w tygodniu. Pełny ruch nad głową, powrót do pracy i sportu."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz SPADI – Ból i niepełnosprawność barku. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Bark słucha układu nerwowego" },

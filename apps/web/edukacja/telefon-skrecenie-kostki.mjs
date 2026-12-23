@@ -3,6 +3,7 @@
 export default {
   slug: "skrecenie-kostki",
   tytul: "Skręcona i niepewna kostka",
+  program: "Niestabilność Stawu Skokowego Po Skręceniu",
   wstep: "Kostka potrafi odzyskać siłę, ruch i pewność. Zobacz, jak jej w tym pomóc, od pierwszego dnia do powrotu do sportu.",
   strony: [
     [
@@ -64,8 +65,12 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Ochrona i ruch", 2, "Mniejszy obrzęk, normalny krok, delikatny ruch stopy."], ["Siła i równowaga", 8, "Łydka, boki stopy, stanie na jednej nodze. Potem trucht i skoki."], ["Utrzymanie", 12, "Krótszy zestaw, żeby pewność została z Tobą."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Ochrona i ruch", 2, "Codziennie. Mniejszy obrzęk, normalny krok, delikatny ruch stopy."], ["Siła i równowaga", 8, "3 razy w tygodniu. Łydka, boki stopy, stanie na jednej nodze. Potem trucht i skoki."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, żeby pewność została z Tobą."]] },
       { tydzien: "Przykładowy tydzień na etapie siły i równowagi", wiersze: [["Równowaga i siła", "x-x-x--"], ["Marsz lub rower", "-x-x-x-"]] },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz FAAM – Funkcja Stopy i Kostki. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Ochronę można wyciszyć" },

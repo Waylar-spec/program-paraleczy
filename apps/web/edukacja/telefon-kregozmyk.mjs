@@ -2,6 +2,7 @@
 export default {
   slug: "kregozmyk",
   tytul: "Kręgozmyk",
+  program: "Kręgozmyk (Spondylolisteza) – Stopień I–II",
   wstep: "Plecy z kręgozmykiem mogą być silne i sprawne. Zobacz, co im pomaga.",
   strony: [
     [
@@ -74,8 +75,12 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 4, "Wygodne pozycje, spacery i nauka spokojnego napięcia tułowia."], ["Wzmacnianie", 8, "Mocniejszy brzuch, plecy i pośladki. Pewne schylanie się i dźwiganie."], ["Utrzymanie", 12, "Krótszy zestaw. Powrót do sportu i cięższej pracy."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 4, "Codziennie. Wygodne pozycje, spacery i nauka spokojnego napięcia tułowia."], ["Wzmacnianie", 8, "3 razy w tygodniu. Mocniejszy brzuch, plecy i pośladki. Pewne schylanie się i dźwiganie."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw. Powrót do sportu i cięższej pracy."]] },
       { wniosek: "Gorszy dzień to nie krok wstecz. Zrób połowę zestawu, a potem wróć do planu." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz Oswestry – Niepełnosprawność kręgosłupa. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Układ nerwowy pilnuje pleców" },

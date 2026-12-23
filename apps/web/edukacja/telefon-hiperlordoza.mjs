@@ -2,6 +2,7 @@
 export default {
   slug: "hiperlordoza",
   tytul: "Wygięte lędźwie i przechylona miednica",
+  program: "Dolny Skrzyżowany Zespół (Hiperlordoza + Przodopochylenie Miednicy)",
   wstep: "Plecy mają prawo do swojego kształtu. Zobacz, jak dodać im siły i swobody.",
   strony: [
     [
@@ -59,10 +60,14 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Rozluźnienie", 3, "Swoboda bioder, oddech i czucie miednicy."], ["Wzmacnianie", 9, "Pośladki, brzuch i plecy. Coraz więcej siły na co dzień."], ["Utrzymanie", 12, "Krótszy zestaw, żeby efekt został z Tobą."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Rozluźnienie", 3, "Codziennie. Swoboda bioder, oddech i czucie miednicy."], ["Wzmacnianie", 9, "3 razy w tygodniu. Pośladki, brzuch i plecy. Coraz więcej siły na co dzień."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, żeby efekt został z Tobą."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
       { wniosek: "Pojawia się drętwienie albo ból schodzi niżej? Przerwij i napisz do mnie." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz Oswestry – Niepełnosprawność kręgosłupa. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Układ nerwowy a napięcie" },

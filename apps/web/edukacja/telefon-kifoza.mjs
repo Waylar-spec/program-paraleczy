@@ -2,6 +2,7 @@
 export default {
   slug: "kifoza",
   tytul: "Zaokrąglone plecy i głowa z przodu",
+  program: "Górny Skrzyżowany Zespół (Kifoza + Głowa do Przodu)",
   wstep: "Twoje plecy potrafią się zmieniać. Zobacz, co im pomaga i od czego zacząć.",
   rysunek: true,
   strony: [
@@ -54,9 +55,13 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Rozluźnienie", 3, "Więcej ruchu w plecach i szyi, luźniejsza klatka piersiowa."], ["Wzmacnianie", 9, "Łopatki, plecy i głębokie mięśnie szyi. Tu dzieje się najwięcej."], ["Utrzymanie", 12, "Krótszy zestaw, żeby efekt został na dłużej."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Rozluźnienie", 3, "Codziennie. Więcej ruchu w plecach i szyi, luźniejsza klatka piersiowa."], ["Wzmacnianie", 9, "3 razy w tygodniu. Łopatki, plecy i głębokie mięśnie szyi. Tu dzieje się najwięcej."], ["Utrzymanie", 12, "2 razy w tygodniu, ok. 15–20 minut. Krótszy zestaw, żeby efekt został na dłużej."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz NDI o szyi. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Postawę ustawia układ nerwowy" },
@@ -65,7 +70,7 @@ export default {
     [
       { h: "Kiedy zadzwonić do lekarza" },
       { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
-      { lekarz: [["nagły, silny ból pleców po upadku", "nogi lub ręce szybko słabną albo drętwieją", "chwiejny chód, kłopot z moczem lub stolcem", "duszność lub ból w klatce"], ["nagły ból pleców przy osteoporozie", "gorączka albo chudnięcie bez powodu", "ból stale budzi Cię w nocy"]] },
+      { lekarz: [["nagły, silny ból pleców lub szyi po upadku albo wypadku", "nagły ból głowy, najsilniejszy w życiu", "zawroty głowy z podwójnym widzeniem, kłopotem z mową lub połykaniem", "gorączka ze sztywnym karkiem", "nogi lub ręce szybko słabną albo drętwieją", "chwiejny chód, kłopot z moczem lub stolcem", "duszność lub ból w klatce"], ["nagły ból pleców przy osteoporozie", "gorączka albo chudnięcie bez powodu", "ból stale budzi Cię w nocy"]] },
       { wniosek: "Masz osteoporozę albo wyraźnie ubyło Ci wzrostu? Powiedz mi o tym, zanim zaczniesz ćwiczyć." },
     ],
     [

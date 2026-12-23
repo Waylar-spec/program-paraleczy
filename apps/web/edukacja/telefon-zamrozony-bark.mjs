@@ -2,6 +2,7 @@
 export default {
   slug: "zamrozony-bark",
   tytul: "Zamrożony bark",
+  program: "Zamrożony Bark (Adhesive Capsulitis)",
   wstep: "Bark potrafi się rozruszać, choć potrzebuje na to miesięcy. Zobacz, co mu pomaga po drodze.",
   strony: [
     [
@@ -68,10 +69,14 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 6, "Mniej bólu, spokojniejszy sen, lekki ruch w wygodnym zakresie."], ["Odzyskiwanie ruchu", 16, "Rozciąganie i coraz więcej siły. Sięganie wyżej i dalej."], ["Powrót", 12, "Praca, sport i codzienność z tym zakresem, który już masz."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 6, "Codziennie. Mniej bólu, spokojniejszy sen, lekki ruch w wygodnym zakresie."], ["Odzyskiwanie ruchu", 16, "Codziennie. Rozciąganie i coraz więcej siły. Sięganie wyżej i dalej."], ["Powrót", 12, "2 razy w tygodniu. Praca, sport i codzienność z tym zakresem, który już masz."]] },
       { p: "Program ma koniec, a bark może poprawiać się dalej. Jeśli potrzebuje więcej czasu, po prostu wydłużymy etap." },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz SPADI – Ból i niepełnosprawność barku. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Bark ciasny i bark chroniony" },

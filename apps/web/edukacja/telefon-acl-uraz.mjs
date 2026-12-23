@@ -3,6 +3,7 @@
 export default {
   slug: "acl-uraz",
   tytul: "Uraz więzadła krzyżowego (ACL): jaką drogę wybrać",
+  program: "ACL – Leczenie Zachowawcze (Bez Operacji)",
   wstep: "Do sprawnego kolana prowadzi więcej niż jedna droga. Ten poradnik pomoże Ci wybrać swoją.",
   strony: [
     [
@@ -70,8 +71,12 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Droga bez operacji: ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Mniejszy obrzęk, pełny wyprost, chód bez kul."], ["Siła i stabilność", 6, "Mocne udo, biodro i łydka. Pewne stanie na jednej nodze."], ["Bieg i kontrola", 8, "Trucht, lądowanie, szybkie reakcje."], ["Powrót i decyzja", 10, "Twoja aktywność, testy i ocena: czy kolano jest wystarczająco stabilne."]] },
+      { tytul: "Droga bez operacji: ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Mniejszy obrzęk, pełny wyprost, chód bez kul."], ["Siła i stabilność", 6, "3 razy w tygodniu. Mocne udo, biodro i łydka. Pewne stanie na jednej nodze."], ["Bieg i kontrola", 8, "3 razy w tygodniu. Trucht, lądowanie, szybkie reakcje."], ["Powrót i decyzja", 10, "3 razy w tygodniu. Twoja aktywność, testy i ocena: czy kolano jest wystarczająco stabilne."]] },
       { p: "Wybierasz operację? Wtedy po niej prowadzi Cię inny program. Opisuję go w poradniku „Po rekonstrukcji ACL”." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusze Lysholm – Funkcja kolana oraz ACL-RSI – Gotowość psychiczna do powrotu do sportu. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Ile bólu jest w porządku?" },

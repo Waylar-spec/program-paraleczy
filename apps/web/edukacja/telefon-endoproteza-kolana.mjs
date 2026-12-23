@@ -2,6 +2,7 @@
 export default {
   slug: "endoproteza-kolana",
   tytul: "Po endoprotezie kolana",
+  program: "Endoproteza Kolana (TKA)",
   wstep: "Masz nowe kolano. Teraz krok po kroku uczysz się mu ufać: chodzić, spać i wracać do swoich spraw.",
   strony: [
     [
@@ -66,10 +67,14 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Pierwsze dni", 1, "Rana, opuchlizna, pierwsze kroki, delikatne zginanie i prostowanie."], ["Odbudowa", 11, "Pełniejszy ruch, siła, chód bez utykania, schody."], ["Powrót do swoich spraw", 12, "Dłuższe spacery, równowaga, praca i to, co lubisz."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Pierwsze dni", 1, "Codziennie. Rana, opuchlizna, pierwsze kroki, delikatne zginanie i prostowanie."], ["Odbudowa", 11, "Codziennie. Pełniejszy ruch, siła, chód bez utykania, schody."], ["Powrót do swoich spraw", 12, "2 razy w tygodniu. Dłuższe spacery, równowaga, praca i to, co lubisz."]] },
       { h: "Ile bólu jest w porządku?" },
       { p: "W pierwszych dniach po operacji ból bywa większy. Wtedy trzymaj się zaleceń z wypisu. Później pomoże Ci ta skala:" },
       { bol: true },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz Oxford Knee Score. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Nowe kolano i układ nerwowy poznają się na nowo" },
@@ -81,7 +86,7 @@ export default {
     [
       { h: "Kiedy zadzwonić do lekarza" },
       { p: "Większość osób nigdy nie potrzebuje tej strony. Dobrze po prostu wiedzieć, kiedy nie czekać." },
-      { lekarz: [["duszność, ból w klatce, krwioplucie albo omdlenie (możliwy zator)", "po upadku nie staniesz na nodze, kolano jest zniekształcone albo rana się otworzyła", "nagle nie wyprostujesz kolana lub nie obciążysz nogi", "kolano gorące i coraz bardziej bolesne, a do tego gorączka lub dreszcze", "stopa zimna, blada albo nagle bez czucia", "krwawienie, którego nie da się zatrzymać"], ["**jeszcze dziś:** łydka lub udo boli, puchnie i jest ciepłe (możliwy zakrzep). Nie masz kontaktu z lekarzem? Jedź na SOR", "**jeszcze dziś, na oddział:** rana sączy, czerwieni się coraz szerzej albo brzydko pachnie", "**jeszcze dziś:** upadek, nawet gdy możesz chodzić", "ból rośnie z tygodnia na tydzień, zamiast maleć", "nowy ból i obrzęk kolana, także po miesiącach lub latach"]] },
+      { lekarz: [["duszność, ból w klatce, krwioplucie albo omdlenie (możliwy zator)", "po upadku nie staniesz na nodze, kolano jest zniekształcone albo rana się otworzyła", "nagle nie wyprostujesz kolana lub nie obciążysz nogi", "kolano gorące i coraz bardziej bolesne, a do tego gorączka lub dreszcze", "stopa zimna, blada albo nagle bez czucia", "krwawienie, którego nie da się zatrzymać"], ["**jeszcze dziś:** łydka lub udo boli, puchnie i jest ciepłe (możliwy zakrzep). Nie masz kontaktu z lekarzem? Jedź na SOR", "**jeszcze dziś, na oddział:** rana sączy, czerwieni się coraz szerzej albo brzydko pachnie", "**jeszcze dziś:** upadek, nawet gdy możesz chodzić", "ból rośnie z tygodnia na tydzień, zamiast maleć", "nowy ból i obrzęk kolana, także po miesiącach lub latach", "kolano często „ucieka” mimo ćwiczeń"]] },
       { p: "Podejrzewasz zakażenie? Antybiotyk dobiera lekarz, najlepiej po kontakcie z oddziałem, który operował." },
     ],
     [

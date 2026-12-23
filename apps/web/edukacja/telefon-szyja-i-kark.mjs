@@ -2,6 +2,7 @@
 export default {
   slug: "szyja-i-kark",
   tytul: "Ból szyi i karku",
+  program: "Nieswoiste Bóle Szyi (NLBP Szyi)",
   wstep: "Twoja szyja lubi ruch i potrafi wrócić do swobody. Zobacz, co jej pomaga.",
   strony: [
     [
@@ -57,10 +58,14 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Łagodny ruch, ciepło i oddech."], ["Wzmacnianie", 8, "Głębokie mięśnie szyi, łopatki i barki. Coraz więcej swobody."], ["Utrzymanie", 12, "Krótszy zestaw, żeby nowy nawyk został na dłużej."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Codziennie. Łagodny ruch, ciepło i oddech."], ["Wzmacnianie", 8, "3 razy w tygodniu. Głębokie mięśnie szyi, łopatki i barki. Coraz więcej swobody."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, żeby nowy nawyk został na dłużej."]] },
       { h: "Ile bólu jest w porządku?" },
       { bol: true },
       { wniosek: "Pojawia się drętwienie albo ból schodzi niżej? Przerwij i napisz do mnie." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz NDI – Wskaźnik Niepełnosprawności Szyi. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Czułość alarmu da się zmienić" },

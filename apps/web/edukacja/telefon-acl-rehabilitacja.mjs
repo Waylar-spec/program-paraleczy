@@ -3,6 +3,7 @@
 export default {
   slug: "acl-rehabilitacja",
   tytul: "Po rekonstrukcji ACL: droga do sprawnego kolana",
+  program: "Po Rekonstrukcji ACL – Protokół Kryterialny",
   wstep: "Masz nowe więzadło. Teraz krok po kroku odbudujesz siłę, kontrolę i zaufanie do kolana.",
   strony: [
     [
@@ -58,8 +59,12 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Ochrona i wyprost", 2, "Spokojne kolano, pełny wyprost, praca uda."], ["Pierwsza siła", 4, "Chód, schody, równowaga na jednej nodze."], ["Mocniejsza siła", 6, "Cięższe ćwiczenia, dobra kontrola kolana."], ["Bieg i skoki", 8, "Marsz z truchtem, ciche lądowanie."], ["Powrót do sportu", 20, "Zwroty, sprinty, Twoja dyscyplina, testy."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Ochrona i wyprost", 2, "Codziennie. Spokojne kolano, pełny wyprost, praca uda."], ["Pierwsza siła", 4, "5 razy w tygodniu. Chód, schody, równowaga na jednej nodze."], ["Mocniejsza siła", 6, "3 razy w tygodniu. Cięższe ćwiczenia, dobra kontrola kolana."], ["Bieg i skoki", 8, "3 razy w tygodniu. Marsz z truchtem, ciche lądowanie."], ["Powrót do sportu", 20, "3 razy w tygodniu. Zwroty, sprinty, Twoja dyscyplina, testy."]] },
       { tydzien: "Przykładowy tydzień w etapie mocniejszej siły", wiersze: [["Trening siły z aplikacji", "x-x-x--"], ["Rower lub spacer", "-x-x-x-"], ["Wyprost i równowaga", "xxxxxxx"]] },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusze Lysholm – Funkcja kolana oraz ACL-RSI – Gotowość psychiczna do powrotu do sportu. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Co robić, gdy…" },

@@ -2,6 +2,7 @@
 export default {
   slug: "kolano-przod",
   tytul: "Ból z przodu kolana",
+  program: "Ból Przedni Kolana (PFP / Chondromalacja Rzepki)",
   wstep: "Jak oswoić schody i przysiady, wzmocnić nogę i uspokoić wrażliwą rzepkę.",
   strony: [
     [
@@ -59,9 +60,13 @@ export default {
     ],
     [
       { h: "Twój program krok po kroku" },
-      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Mniejsza dawka ruchu i pierwsze ćwiczenia bioder."], ["Wzmacnianie", 7, "Udo i pośladki. Coraz głębszy przysiad, schody, powrót do biegania."], ["Utrzymanie", 12, "Krótszy zestaw, żeby siła została z Tobą."]] },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 3, "Codziennie. Mniejsza dawka ruchu i pierwsze ćwiczenia bioder."], ["Wzmacnianie", 7, "3 razy w tygodniu. Udo i pośladki. Coraz głębszy przysiad, schody, powrót do biegania."], ["Utrzymanie", 12, "2 razy w tygodniu. Krótszy zestaw, żeby siła została z Tobą."]] },
       { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Siła uda i bioder", "x-x-x--"], ["Marsz lub rower", "-x-x-x-"]] },
       { p: "Dokładaj jedną rzecz naraz: dystans, tempo albo głębokość." },
+    ],
+    [
+      { h: "Zanim zaczniesz program" },
+      { kroki: [["Przygotuj sprzęt", "Guma oporowa i miniband w 2–3 oporach, krzesło bez podłokietników, ręcznik, plecak, kawałek ściany i podłogi oraz niski stopień."], ["Wypełnij ankiety w aplikacji", "Krótką ankietę wstępną i kwestionariusz Kujala (AKPS) – Ból przedniej części kolana. Po programie porównamy wyniki."], ["Po każdej sesji zaznacz ból i trudność", "Na tej podstawie decyduję, kiedy zmienić etap. Nowy zestaw ćwiczeń pojawi się w aplikacji sam."]] },
     ],
     [
       { h: "Czułość alarmu można zmienić" },

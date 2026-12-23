@@ -28,11 +28,11 @@ export const slugify = (s) =>
     .slice(0, 70)
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-const weeks = (n) => `${n} ${n === 1 ? "tydzień" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "tygodnie" : "tygodni"}`
-const freqLabel = (f) => (f && f < 7 ? `${f}× w tygodniu` : "codziennie")
-const cleanPhase = (s) => s.replace(/^\d+\.\s*/u, "").replace(/^(FAZA|Faza)\s*\d+\s*[—–:-]?\s*/u, "").replace(/\s*\(tyg\.[^)]*\)\s*$/u, "") || s
+export const weeks = (n) => `${n} ${n === 1 ? "tydzień" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "tygodnie" : "tygodni"}`
+export const freqLabel = (f) => (f && f < 7 ? `${f}× w tygodniu` : "codziennie")
+export const cleanPhase = (s) => s.replace(/^\d+\.\s*/u, "").replace(/^(FAZA|Faza)\s*\d+\s*[—–:-]?\s*/u, "").replace(/\s*\(tyg\.[^)]*\)\s*$/u, "") || s
 
-function frequencyFor(protocolName, order) {
+export function frequencyFor(protocolName, order) {
   for (const o of FREQUENCY_OVERRIDES) {
     if (!protocolName.includes(o.protocol)) continue
     if ("all" in o) return o.all
@@ -41,7 +41,7 @@ function frequencyFor(protocolName, order) {
   return FREQUENCY_DEFAULT(order)
 }
 
-function promLabel(prom) {
+export function promLabel(prom) {
   if (!prom) return null
   const s = SURVEYS.find((x) => x.key === prom)
   return s ? s.name : prom
