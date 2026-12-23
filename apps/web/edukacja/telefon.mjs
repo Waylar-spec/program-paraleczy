@@ -7,7 +7,7 @@ import { promisify } from "node:util"
 import { mkdirSync, writeFileSync, readFileSync, readdirSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 const OUT = fileURLToPath(new URL("../../../PDF/edukacja-telefon/", import.meta.url))
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 const plik = (n, typ) => `data:image/${typ};base64,` + readFileSync(fileURLToPath(new URL(`./assets/${n}`, import.meta.url))).toString("base64")
 const LOGO = plik("logo.png", "png")
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
