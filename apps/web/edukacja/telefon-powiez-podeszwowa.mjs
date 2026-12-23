@@ -1,0 +1,87 @@
+// Poradnik „ból pięty, powięź podeszwowa”. Każda liczba sprawdzona w pracy: zrodla/powiez-podeszwowa.md (23.12.2026).
+export default {
+  slug: "powiez-podeszwowa",
+  tytul: "Ból pięty: powięź podeszwowa",
+  wstep: "Pierwszy krok rano może znów być zwyczajny. Zobacz, co uspokaja piętę i jak ją wzmocnić.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Pięta potrafi się uspokoić", "Zwykle dzieje się to stopniowo, przez kolejne miesiące, i bez operacji."], ["Zacznij od prostych rzeczy", "Miękko pod piętą, rozciąganie stopy i mniej tego, co drażni."], ["Potem dodaj siłę", "Mocniejsza łydka i stopa to zapas na długie dni na nogach."]] },
+    ],
+    [
+      { h: "Co dzieje się w pięcie" },
+      { p: "Powięź podeszwowa to mocne pasmo od pięty do palców. Podtrzymuje łuk stopy przy każdym kroku. Gdy stania, chodzenia lub biegania przybywa szybciej, niż się przyzwyczaja, miejsce przy pięcie robi się wrażliwe." },
+      { p: "Dlatego najgorszy bywa pierwszy krok rano. Potem stopa się „rozchodzi”." },
+      { h: "A ostroga?" },
+      { liczba: "55", opis: "na 100 osób w wieku 62–94 lat miało ostrogę piętową na zdjęciu. To częsty widok." },
+      { wniosek: "W innym badaniu 174 osoby z bólem pięty obserwowano przez lata. Ostroga nie wpływała na to, komu ból minie. Nie trzeba jej usuwać, żeby poczuć się lepiej." },
+    ],
+    [
+      { h: "Poprawa narasta miesiącami" },
+      { p: "62 dorosłe osoby dostały rzetelną wiedzę, wskazówki, jak dawkować ruch, i miękką podkładkę pod piętę. Bez zastrzyków i bez specjalnych ćwiczeń." },
+      { slupki: "Ocena bólu stopy (0–100, więcej znaczy lepiej)", max: 100, dane: [["Na początku", 44.4, "44"], ["Po 4 tygodniach", 57.9, "58"], ["Po 12 tygodniach", 64.6, "65"], ["Po pół roku", 76, "76"], ["Po roku", 81.8, "82"]] },
+      { p: "W starszym badaniu 100 osób leczonych bez operacji objawy ustąpiły u **82**. Pytano je średnio po 4 latach." },
+      { wniosek: "Porównuj miesiąc z miesiącem, a nie dzień z dniem. U części osób trwa to dłużej, wtedy zmieniamy plan." },
+    ],
+    [
+      { h: "Rozciągaj samą stopę" },
+      { p: "Zbadano osoby, które pięta bolała od co najmniej 10 miesięcy. Po 8 tygodniach pierwszy krok rano bolał mniej u tych, które rozciągały **samą stopę**, niż u tych, które rozciągały łydkę." },
+      { p: "Potem wszyscy rozciągali stopę. Tak odpowiedziało 66 osób po 2 latach:" },
+      { slupki: "Ile osób na 100", max: 100, dane: [["Mniejszy ból", 94, "94"], ["Zadowolenie z leczenia", 92, "92"], ["Bez ograniczeń w rekreacji", 77, "77"]] },
+      { wniosek: "Najlepszy moment to rano, jeszcze przed wstaniem z łóżka. Film masz w aplikacji." },
+    ],
+    [
+      { h: "Siła: spokojnie i w swoim tempie" },
+      { p: "Podstawą są powolne wspięcia na palce. W badaniu 48 osób po 3 miesiącach lepszy wynik dały takie wspięcia z wkładkami niż rozciąganie z wkładkami. Po roku obie grupy czuły się podobnie." },
+      { p: "Nowsze i większe badanie sprawdziło, co dają wspięcia dodane do dobrych wskazówek i podkładki pod piętę:" },
+      { slupki: "Ocena bólu stopy (0–100, więcej znaczy lepiej)", max: 100, dane: [["12 tygodni: wskazówki i podkładka", 64.6, "65"], ["12 tygodni: to samo i wspięcia", 66.7, "67"], ["Rok: wskazówki i podkładka", 81.8, "82"], ["Rok: to samo i wspięcia", 81.8, "82"]] },
+      { wniosek: "Możesz więc zacząć od prostych rzeczy, a siłę dokładać bez pośpiechu. Przyda się do schodów, długiego stania i sportu." },
+    ],
+    [
+      { h: "Nie potrzebujesz drogich wkładek na start" },
+      { p: "185 osób z bólem pięty podzielono na trzy grupy. Wszystkie dostały też broszurę z ćwiczeniami. Na początku pierwszy krok bolał na około 7 w skali 0–10." },
+      { slupki: "Ból przy pierwszym kroku po 12 tygodniach (0–10, mniej znaczy lepiej)", max: 10, dane: [["Wkładki robione na miarę", 4.61, "4,6"], ["Wkładki pozorne", 4.84, "4,8"], ["Zwykła opieka lekarza rodzinnego", 4.26, "4,3"]] },
+      { p: "Wkładki na miarę nie wypadły lepiej." },
+      { wniosek: "Zacznij od wygodnego buta z miękką piętą albo prostej podkładki. Masz już wkładki i jest Ci w nich dobrze? Noś je dalej." },
+    ],
+    [
+      { h: "Gdy potrzeba czegoś więcej" },
+      { p: "**Taśma na stopie.** Może na krótko złagodzić pierwszy krok rano. Eksperci łączą ją z rozciąganiem i wiedzą." },
+      { p: "**Fala uderzeniowa.** W przeglądzie 22 badań częściej przynosiła poprawę niż zabieg pozorowany. Eksperci proponują ją, gdy po około 4 tygodniach podstaw jest za mało." },
+      { p: "**Zastrzyk ze sterydem.** Może trochę zmniejszyć ból w pierwszych tygodniach. Po pół roku i po roku wyniki były podobne z nim i bez niego. Rzadko zdarza się zakażenie lub pęknięcie powięzi. O zastrzyku zdecyduj z lekarzem." },
+      { p: "**Zabieg.** 82 osoby z uporczywym bólem miały zabieg falą radiową na powięzi albo trening siłowy. Po pół roku wyniki były podobne." },
+      { wniosek: "Długi ból też ma plan. Najpierw podstawy, potem dodatki, po kolei." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Boli pierwszy krok rano", rady: ["Jeszcze w łóżku przyciągnij palce stopy do siebie i przytrzymaj. Powtórz kilka razy.", "Buty lub kapcie z podeszwą postaw przy łóżku."] },
+      { sytuacja: "Długo stoisz w pracy", rady: ["Przenoś ciężar z nogi na nogę i rób krótkie przejścia.", "Wybierz but z miękką piętą. Jeśli możesz, stań na macie."] },
+      { sytuacja: "Lubisz chodzić boso", rady: ["Na jakiś czas omijaj twarde podłogi. Wracaj do tego po trochu."] },
+      { sytuacja: "Chcesz biegać", rady: ["Skróć trasę i zwolnij. Na gorsze dni masz rower i basen.", "Dodawaj najpierw czas, potem tempo."] },
+      { sytuacja: "Wieczorem pięta się odzywa", rady: ["Sprawdź, czego dziś było więcej: stania, kroków, twardej podłogi. Jutro zrób tego mniej."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { tytul: "Ile tygodni trwa każdy etap", os: [["Uspokojenie", 2, "Miękko pod piętą, rozciąganie stopy rano, krótsze stanie."], ["Wzmacnianie", 10, "Powolne wspięcia, łuk stopy i równowaga. Dawka rośnie po trochu."], ["Utrzymanie", 12, "Krótszy zestaw i powrót do długich spacerów lub biegania."]] },
+      { tydzien: "Przykładowy tydzień na etapie wzmacniania", wiersze: [["Rozciąganie stopy", "xxxxxxx"], ["Siła łydki i stopy", "x-x-x--"], ["Rower lub spacer", "-x-x-x-"]] },
+    ],
+    [
+      { h: "Pięta uczy się spokoju" },
+      { neuro: ["Ból to alarm układu nerwowego. Gdy pięta długo dostawała za dużo, alarm robi się czuły i włącza się już przy pierwszym kroku.", "Na wizycie szukam metodą **P-DTR** bodźców, które ten alarm podkręcają. Sprawdzam stopę, łydkę, stare urazy i blizny.", "Spokojne powtórzenia mówią mózgowi: ta pięta jest bezpieczna i silna."] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+      { wniosek: "Sprawdzianem jest następny poranek. Pierwszy krok boli jak zwykle albo mniej? Dawka była dobra." },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["po upadku lub skoku z wysokości mocno boli pięta albo nie zrobisz 4 kroków", "pięta gorąca, czerwona i spuchnięta, a do tego gorączka", "stopa nagle zimna, blada lub drętwa", "duszność lub ból w klatce"], ["**jeszcze dziś:** łydka boli, puchnie i jest ciepła (możliwy zakrzep)", "**jeszcze dziś:** masz cukrzycę i na stopie jest rana albo stopa jest ciepła i spuchnięta", "**pilnie:** nagły trzask pod stopą i siniak", "**pilnie:** boli ściskanie pięty z boków, a ból rośnie z każdym krokiem. Do wizyty nie biegaj", "stopa drętwieje lub piecze", "ból budzi w nocy i nie zależy od chodzenia", "bolą obie pięty, a rano plecy lub stawy długo są sztywne"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Poprawy po roku nie porównano z brakiem leczenia, więc to także naturalne zdrowienie. W poradni specjalistycznej po około 10 latach bez żadnych objawów było 54 na 100 osób, a u reszty coś jeszcze zostawało. Ostrogi częściej mają osoby, które boli lub bolała pięta. Dowody na ćwiczenia i falę uderzeniową są słabej jakości." },
+      { zrodla: ["**1.** Menz i wsp. 2008, J Foot Ankle Res. Ostrogi, 216 osób.", "**2.** Hansen i wsp. 2018, Orthop J Sports Med. 174 osoby przez lata.", "**3.** Riel i wsp. 2023, Br J Sports Med. Wskazówki, ćwiczenia, zastrzyk, 180 osób.", "**4.** Wolgin i wsp. 1994, Foot Ankle Int. 100 osób.", "**5.** DiGiovanni i wsp. 2003, J Bone Joint Surg Am. Rozciąganie.", "**6.** DiGiovanni i wsp. 2006, J Bone Joint Surg Am. Po 2 latach.", "**7.** Rathleff i wsp. 2015, Scand J Med Sci Sports. Siła, 48 osób.", "**8.** Gonçalves i wsp. 2026, Musculoskelet Sci Pract. Ćwiczenia, przegląd.", "**9.** Rasenberg i wsp. 2021, Br J Sports Med. Wkładki, 185 osób.", "**10.** Morrissey i wsp. 2021, Br J Sports Med. Przewodnik ekspertów.", "**11.** Zhao i wsp. 2025, PM R. Fala uderzeniowa, 22 badania.", "**12.** David i wsp. 2017, Cochrane. Zastrzyki ze sterydem.", "**13.** Møller i wsp. 2026, Sports Med Open. Zabieg czy siła."] },
+      { stopka: true },
+    ],
+  ],
+}
