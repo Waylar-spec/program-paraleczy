@@ -24,7 +24,9 @@ const OKOLICA = {
 }
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-const sb = createClient(url, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false } })
+// Klucz idzie tylko w nagłówku apikey: w chmurze podstawia go tam proxy, a drugi nagłówek z atrapą klucza by przeszkadzał.
+const bezAuth = (u, o = {}) => { const headers = new Headers(o.headers); headers.delete("authorization"); return fetch(u, { ...o, headers }) }
+const sb = createClient(url, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false }, global: { fetch: bezAuth } })
 const ok = ({ data, error }, co) => { if (error) throw new Error(`${co}: ${error.message}`); return data }
 const kopia = existsSync(KOPIA) ? JSON.parse(readFileSync(KOPIA, "utf8")) : { zmienione: [], dodane: [] }
 const zapisz = () => writeFileSync(KOPIA, JSON.stringify(kopia, null, 1))

@@ -7,7 +7,7 @@ export const METHOD: Material = {
   id: "jak-pracuje",
   name: "Jak pracuję — i dlaczego to działa",
   kind: "PDF, 3 min czytania",
-  url: "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/jak-pracuje.pdf",
+  url: "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-telefon/jak-pracuje.pdf",
 }
 
 const KIND: Record<string, string> = { pdf: "PDF", video: "Film" }

@@ -1,0 +1,239 @@
+{
+ "zmienione": [
+  {
+   "id": "67451233-50f2-4957-a8a4-9cf100fc0887",
+   "name": "Ból ścięgna Achillesa",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/achilles.pdf"
+  },
+  {
+   "id": "a9f4c07c-44ed-42ce-b625-7af892c385ef",
+   "name": "Rehabilitacja po rekonstrukcji ACL",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/acl-rehabilitacja.pdf"
+  },
+  {
+   "id": "3fb0d09e-2bff-438a-bc18-ace3834696cc",
+   "name": "Uraz więzadła krzyżowego (ACL) — co dalej",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/acl-uraz.pdf"
+  },
+  {
+   "id": "3ffd0b59-7b79-42c6-bee8-cbd43cda5711",
+   "name": "Ból z boku biodra",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/biodro-bok.pdf"
+  },
+  {
+   "id": "041c258b-0f6f-498a-ab80-f7c257803783",
+   "name": "Zwyrodnienie biodra — jak żyć aktywnie",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/biodro-zwyrodnienie.pdf"
+  },
+  {
+   "id": "949ad496-d268-4068-b94c-1d19812f4ca9",
+   "name": "Ból dolnego odcinka kręgosłupa — co naprawdę pomaga",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/bol-ledzwiowy.pdf"
+  },
+  {
+   "id": "7d29b3f6-ba02-4558-af75-ff694cf0fb3e",
+   "name": "Ból przewlekły — gdy alarm nie chce się wyłączyć",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/bol-przewlekly.pdf"
+  },
+  {
+   "id": "6c55efa1-f379-4a50-8e7c-e5e124516262",
+   "name": "Cukrzyca typu 2 — ruch, nerwy i stopy",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/cukrzyca.pdf"
+  },
+  {
+   "id": "12713fe1-5859-426f-a199-b78effaf211b",
+   "name": "Jedzenie po urazie i operacji",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/dieta-po-urazie.pdf"
+  },
+  {
+   "id": "77e51e97-cb6b-4267-a7f3-e2a335e71ec9",
+   "name": "Jedzenie a ból — dieta przeciwzapalna w praktyce",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/dieta-przeciwzapalna.pdf"
+  },
+  {
+   "id": "add399da-572d-49e4-b585-0057c48f0af3",
+   "name": "Jedzenie a ścięgna — jak wspierać regenerację",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/dieta-tendinopatia.pdf"
+  },
+  {
+   "id": "c5de6413-f80e-4e4d-a7b4-f1053ec41a77",
+   "name": "Praca przy biurku — jak nie dać się bólowi",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/ergonomia.pdf"
+  },
+  {
+   "id": "1bf3c865-36e3-481e-bd20-66aad3a95095",
+   "name": "Fibromialgia — gdy boli całe ciało",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/fibromialgia.pdf"
+  },
+  {
+   "id": "53a8eccc-7a0c-4650-af03-2a59de6d41d3",
+   "name": "HRV — jak sprawdzić, czy układ nerwowy odpoczywa",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/hrv.pdf"
+  },
+  {
+   "id": "b602053b-a6f0-4bf1-9ec8-10b74c109209",
+   "name": "Jak pracuję — metoda P-DTR i ćwiczenia",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/jak-pracuje.pdf"
+  },
+  {
+   "id": "2f767c97-ea9c-4099-957e-927d5fa7dd62",
+   "name": "Zdrowe jelita — 12 tygodni małych kroków",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/jelita.pdf"
+  },
+  {
+   "id": "ae8d96d4-9f5a-458e-a73c-c61074e004b9",
+   "name": "Ból z przodu kolana — rzepka i schody",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/kolano-przod.pdf"
+  },
+  {
+   "id": "e8b1e2a9-8e6a-45d3-8070-884f76f2f986",
+   "name": "Uszkodzona łąkotka — nie zawsze operacja",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/lakotka.pdf"
+  },
+  {
+   "id": "2811ac83-e16d-4193-a357-f3584ae20d46",
+   "name": "Łokieć golfisty — ból po wewnętrznej stronie łokcia",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/lokiec-golfisty.pdf"
+  },
+  {
+   "id": "e6b3a229-6856-4807-b083-6948e762c98c",
+   "name": "Naciągnięta łydka — jak wrócić do biegania",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/lydka.pdf"
+  },
+  {
+   "id": "453127b0-a464-463f-8be3-5d34df7310b1",
+   "name": "Migrena i bóle głowy",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/migrena.pdf"
+  },
+  {
+   "id": "5a02dfe6-d7d9-4f0d-96bb-70794305ff87",
+   "name": "Neuropatia — mrowienie i drętwienie",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/neuropatia.pdf"
+  },
+  {
+   "id": "c63ca351-0548-4816-87f1-213eaed86070",
+   "name": "Oddech — jak uspokoić układ nerwowy",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/oddech.pdf"
+  },
+  {
+   "id": "6cb32f29-766e-4a0c-bec3-f8f1f1d64799",
+   "name": "Osteoporoza — jak ćwiczyć bezpiecznie",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/osteoporoza.pdf"
+  },
+  {
+   "id": "d8ee0aba-b3e9-4113-8cbb-21d65a11390b",
+   "name": "Ból pięty — powięź podeszwowa",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/powiez-podeszwowa.pdf"
+  },
+  {
+   "id": "67edb098-61e6-4863-b686-32192eb4d691",
+   "name": "Powrót do sportu po urazie",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/powrot-do-sportu.pdf"
+  },
+  {
+   "id": "c76a0a03-5fd9-419a-a890-aef9e29025d0",
+   "name": "Rwa kulszowa — gdy ból schodzi do nogi",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/rwa-kulszowa.pdf"
+  },
+  {
+   "id": "83d1732c-eed2-4a30-bbc0-54ff648d48d8",
+   "name": "Reumatoidalne zapalenie stawów — jak ruszać się mądrze",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/rzs.pdf"
+  },
+  {
+   "id": "03494983-7940-42b8-905a-5a5dc8730888",
+   "name": "Sen a ból — dlaczego wyspany układ nerwowy boli mniej",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/sen-a-bol.pdf"
+  },
+  {
+   "id": "76c025e0-3d20-45d8-902b-54b0dba1808d",
+   "name": "Skolioza — ćwiczenia i codzienność",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/skolioza.pdf"
+  },
+  {
+   "id": "33c2b3bb-e2d5-40f1-8eb8-912b83061761",
+   "name": "Skręcona kostka — jak wrócić do formy",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/skrecenie-kostki.pdf"
+  },
+  {
+   "id": "3a5aad56-2622-4783-801d-65b76ed1b294",
+   "name": "Świeży uraz — co robić w pierwszych dniach",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/stan-ostry.pdf"
+  },
+  {
+   "id": "dc790cd3-a5c6-43e3-a3ed-52426be1f352",
+   "name": "Ból barku — stożek rotatorów",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/stozek-rotatorow.pdf"
+  },
+  {
+   "id": "ef9e39d9-b611-4870-bcf4-e355419a9953",
+   "name": "Stres, uważność i ból",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/stres-i-bol.pdf"
+  },
+  {
+   "id": "353f4f5f-6a56-4533-9915-643f5c2194d6",
+   "name": "Ból szyi i karku — co naprawdę pomaga",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/szyja-i-kark.pdf"
+  },
+  {
+   "id": "7f6ee36c-75b9-476d-be02-0336e661065b",
+   "name": "Wstrząśnienie mózgu — pierwsze dni i powrót",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/wstrzasnienie-mozgu.pdf"
+  },
+  {
+   "id": "13dc36fc-bfff-429b-b0a4-ede12ecf6d57",
+   "name": "Zamrożony bark — trzy etapy i co robić",
+   "file_url": "https://xehgkblqiixwhnhjupuv.supabase.co/storage/v1/object/public/education/edukacja-v3/zamrozony-bark.pdf"
+  }
+ ],
+ "dodane": [
+  {
+   "id": "8820ca2b-207d-4ac8-83de-c450bd2be952",
+   "name": "Ból z przodu biodra i w pachwinie"
+  },
+  {
+   "id": "30d22759-ac59-4148-9d71-d77266308649",
+   "name": "Ból głowy, który zaczyna się w szyi"
+  },
+  {
+   "id": "cd2ad0ad-4683-4f86-9cbb-d4a63b9d4e73",
+   "name": "Cieśń nadgarstka"
+  },
+  {
+   "id": "6a16bbbf-9d4a-49cf-b140-56d047d57126",
+   "name": "Po endoprotezie kolana"
+  },
+  {
+   "id": "61a8eb1a-557e-4474-9732-b2f609108eab",
+   "name": "Wygięte lędźwie i przechylona miednica"
+  },
+  {
+   "id": "1d2b73db-8a3a-463c-99a9-f5b8a6e82bee",
+   "name": "Zaokrąglone plecy i głowa z przodu"
+  },
+  {
+   "id": "64167f54-b5da-440e-90ff-07bd64ca58e0",
+   "name": "Zwyrodnienie kolana"
+  },
+  {
+   "id": "1ebed388-9c27-499f-946a-cfb1891c909c",
+   "name": "Koślawe kolana u dorosłych"
+  },
+  {
+   "id": "b4fae1d5-3624-44f9-91c3-fae9a96027e0",
+   "name": "Kręgozmyk"
+  },
+  {
+   "id": "28c9b72d-8de0-4eed-9ad3-2fda9d1ddc99",
+   "name": "Płaska stopa u dorosłych"
+  },
+  {
+   "id": "b941ba58-0b5c-459f-bdbc-c48f496d100b",
+   "name": "Płaskie stopy u dziecka"
+  },
+  {
+   "id": "9794a259-bba8-4677-abc5-c8ec58b8fb77",
+   "name": "Ból od szyi do ręki"
+  }
+ ]
+}
