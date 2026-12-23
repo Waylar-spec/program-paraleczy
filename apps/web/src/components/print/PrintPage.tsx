@@ -55,7 +55,6 @@ interface Props {
 }
 
 const PHONE = "665 064 377"
-const DAYS = ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"]
 
 const full = (ex: Exercise): ExerciseData => ({ video_url: null, description: null, ...ex })
 
@@ -99,7 +98,6 @@ export function PrintPage({ title, intro, phase, patientName, practitioner, item
     const text = (Array.isArray(i.exercises) ? i.exercises[0] : i.exercises)?.description
     return !!text && forPaper(text) !== text
   })
-  const weeks = Math.min(6, Math.max(2, phase?.duration_weeks ?? 4))
   const name = practitioner ? `mgr ${practitioner.first_name} ${practitioner.last_name}` : null
   const address = [practitioner?.practice_address, practitioner?.practice_city].filter(Boolean).join(", ")
 
@@ -174,26 +172,12 @@ export function PrintPage({ title, intro, phase, patientName, practitioner, item
           </ul>
         </section>
 
-        <section className="inline-block w-full break-inside-avoid align-top">
-          <Heading>Odhaczaj treningi</Heading>
-          <p className="text-gray-600">Po treningu wpisz w kratkę ból od 0 do 10. Na wizycie zobaczymy, czy idzie w dobrą stronę.</p>
-          <table className="mt-1 w-full table-fixed border-collapse">
-            <thead>
-              <tr>
-                <th className="w-[19%]" />
-                {DAYS.map((d) => <th key={d} className="pb-0.5 font-medium text-gray-600">{d}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {Array.from({ length: weeks }, (_, w) => (
-                <tr key={w}>
-                  <th className="text-left font-medium">Tydzień {w + 1}</th>
-                  {DAYS.map((d) => <td key={d} className="h-6 border border-gray-300" />)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
+        {/* Odhaczanie jest w aplikacji, nie na papierze: wtedy terapeuta widzi postęp i ból. */}
+        {patientName && qr ? (
+          <p className="mt-3 break-inside-avoid rounded-xl bg-navy-50 px-3.5 py-2">
+            <b className="font-semibold">Po treningu odhacz go w aplikacji:</b> zeskanuj kod z pierwszej strony, dotknij „Już zrobione” i zaznacz ból od 0 do 10.
+          </p>
+        ) : null}
 
         {content && content.length > 0 ? (
           <p className="mt-2 break-inside-avoid">
