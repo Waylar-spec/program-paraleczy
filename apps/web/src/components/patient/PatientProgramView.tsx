@@ -16,7 +16,7 @@ import { AreaChips, MaterialsSection } from "./session/ProgramInfoSections"
 import { nameWithoutPhase } from "./home/format"
 import { photoExercise } from "./home/photo"
 import { LIST_CARD } from "./card"
-import { BottomActionBar, PillButton, TopBar, useScrolledPast } from "./session/primitives"
+import { BottomActionBar, PillButton, PrintLink, TopBar, useScrolledPast } from "./session/primitives"
 import {
   estimateMinutes, exOf, groupConsecutive, plural,
   type ExerciseItem, type PhaseInfo, type Program,
@@ -143,7 +143,12 @@ export function PatientProgramView({ program, kod, doneTodayIds, phaseInfo, easi
 
   return (
     <>
-      <TopBar title={program.name} solid={scrolled} back={{ label: "Wróć na start", href: `/p/${kod}` }} />
+      <TopBar
+        title={program.name}
+        solid={scrolled}
+        back={{ label: "Wróć na start", href: `/p/${kod}` }}
+        action={items.length > 0 ? <PrintLink kod={kod} programId={program.id} round /> : null}
+      />
 
       <div className={`mx-auto max-w-2xl px-5 ${hasBar ? "pb-28" : "pb-10"}`}>
         {photo ? (

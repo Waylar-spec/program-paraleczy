@@ -5,7 +5,10 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ChevronDown, ChevronLeft, type LucideIcon } from "lucide-react"
+import { ChevronDown, ChevronLeft, Printer, type LucideIcon } from "lucide-react"
+
+const ROUND =
+  "pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-gray-900 transition-colors hover:bg-gray-50"
 
 /** Okrągły biały przycisk na zdjęciu (wróć, zamknij). */
 export function RoundButton({
@@ -19,13 +22,33 @@ export function RoundButton({
   onClick?: () => void
   href?: string
 }) {
-  const cls =
-    "pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-gray-900 transition-colors hover:bg-gray-50"
   const inner = <Icon size={20} strokeWidth={2.2} />
   if (href) {
-    return <Link href={href} prefetch={false} aria-label={label} className={cls}>{inner}</Link>
+    return <Link href={href} prefetch={false} aria-label={label} className={ROUND}>{inner}</Link>
   }
-  return <button type="button" onClick={onClick} aria-label={label} className={cls}>{inner}</button>
+  return <button type="button" onClick={onClick} aria-label={label} className={ROUND}>{inner}</button>
+}
+
+/** Ikonka drukarki przy programie: otwiera wersję na papier. `round` = sama ikonka na górnym pasku.
+ * Zwykły <a>, nie <Link>: z ikony na ekranie głównym wydruk ma się otworzyć w oknie Safari. */
+export function PrintLink({ kod, programId, round = false }: { kod: string; programId: string; round?: boolean }) {
+  const href = `/drukuj/pacjent/${kod}/${programId}`
+  if (round) {
+    return (
+      <a href={href} aria-label="Wydrukuj program" title="Wydrukuj program" className={ROUND}>
+        <Printer size={20} strokeWidth={2.2} aria-hidden />
+      </a>
+    )
+  }
+  return (
+    <a
+      href={href}
+      className="inline-flex shrink-0 h-10 items-center gap-2 rounded-full bg-navy-50 px-4 text-[15px] font-medium text-navy-600 transition-colors hover:bg-navy-100"
+    >
+      <Printer size={17} aria-hidden />
+      Wydrukuj
+    </a>
+  )
 }
 
 /** True once the window has scrolled past `threshold` px. */
@@ -45,9 +68,12 @@ export function TopBar({
   title,
   solid,
   back,
+  action,
 }: {
   title: string
   solid: boolean
+  /** Przycisk po prawej, np. drukarka. */
+  action?: React.ReactNode
   back: { label: string; href?: string; onClick?: () => void }
 }) {
   return (
@@ -60,6 +86,7 @@ export function TopBar({
         >
           {title}
         </p>
+        {action}
       </div>
     </div>
   )

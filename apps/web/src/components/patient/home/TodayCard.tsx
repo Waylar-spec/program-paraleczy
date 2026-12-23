@@ -8,6 +8,7 @@ import { MarkDoneFlow } from "../MarkDoneFlow"
 import { clearQuickStart, requestExercise, requestQuickStart } from "../player/quickStart"
 import { ExerciseRow } from "../session/ExerciseRow"
 import { ExerciseThumb } from "../session/ExerciseThumb"
+import { PrintLink } from "../session/primitives"
 import { groupConsecutive, type ExerciseData, type ExerciseItem } from "../session/model"
 import { exercisesWord, plural } from "./format"
 
@@ -302,9 +303,12 @@ function Plan({ kod, p }: { kod: string; p: TodayProgram }) {
           )
         })}
       </ul>
-      <Link href={href} prefetch={false} onClick={clearQuickStart} className="mt-3 inline-block py-1 text-[16px] font-medium text-navy-600 hover:underline underline-offset-4">
+      <div className="mt-3 flex items-center justify-between gap-3">
+      <Link href={href} prefetch={false} onClick={clearQuickStart} className="py-1 text-[16px] font-medium text-navy-600 hover:underline underline-offset-4">
         {p.phase ? "Opis programu i tej fazy" : "Opis programu"}
       </Link>
+      {p.items.length > 0 ? <PrintLink kod={kod} programId={p.id} /> : null}
+      </div>
     </div>
   )
 }
