@@ -12,7 +12,7 @@ const plik = (n, typ) => `data:image/${typ};base64,` + readFileSync(fileURLToPat
 const LOGO = plik("logo.png", "png")
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 /** **pogrubienie** w tekście; spójniki i zakresy liczb nie zostają na końcu linii */
-const t = (s) => esc(s).replace(/(^|[\s(„])([aiouwz]|na|do|że|po|nie|od) (?=\S)/gi, "$1$2\u00a0").replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+const t = (s) => esc(s).replace(/(^|[\s(„])([aiouwz]|na|do|że|po|nie|od) (?=\S)/gi, "$1$2\u00a0").replace(/P-DTR/g, "P\u2060-\u2060DTR").replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
 
 /** Kręgosłup z boku: kręgi wzdłuż krzywej, z głową. `g` = jak mocno zaokrąglone plecy (0–1). */
 function kregoslup(g, x0, kolor) {
