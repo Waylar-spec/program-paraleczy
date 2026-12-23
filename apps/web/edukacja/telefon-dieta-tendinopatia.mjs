@@ -1,0 +1,91 @@
+// Poradnik „jedzenie a ścięgna”. Każda liczba sprawdzona w źródle: zrodla/dieta-tendinopatia.md (23.12.2026).
+export default {
+  slug: "dieta-tendinopatia",
+  tytul: "Jedzenie a ścięgna",
+  wstep: "Ćwiczenia budują ścięgno. Zobacz, jak zwykły talerz może im w tym pomóc.",
+  strony: [
+    [
+      { h: "W skrócie" },
+      { kroki: [["Najpierw ruch", "Ścięgno wzmacnia się od dobrze dobranego obciążenia. To zawsze punkt pierwszy."], ["Jedz wystarczająco", "Białko w posiłkach, warzywa i dość energii. To materiał do budowy."], ["Suplement nie jest konieczny", "Kolagen jest ciekawy, ale badania są małe. Dobry start to zwykłe jedzenie."]] },
+    ],
+    [
+      { h: "Ścięgno żyje i się zmienia" },
+      { p: "Przegląd 27 badań objął 264 zdrowe osoby. Po co najmniej 8 tygodniach ćwiczeń z obciążeniem ich ścięgna stawały się **sztywniejsze i trochę grubsze**. W ścięgnie sztywność to zaleta: lepiej przenosi siłę." },
+      { p: "Jedzenie działa jak dostawa cegieł. Bez nich trudno budować, ale same cegły domu nie postawią." },
+      { wniosek: "Każdy trening to dla ścięgna sygnał „wzmocnij się”. Posiłek daje mu do tego materiał." },
+    ],
+    [
+      { h: "Białko razem z treningiem" },
+      { p: "22 osoby ćwiczyły uda przez 12 tygodni. Jedna grupa dostawała dodatek białka z węglowodanami, druga same węglowodany." },
+      { slupki: "O ile procent powiększył się przekrój ścięgna pod rzepką", max: 20, dane: [["Trening i białko", 14.9, "15%"], ["Trening bez dodatku białka", 8.1, "8%"]] },
+      { p: "To małe badanie. Większy przegląd, 49 badań i 1863 osoby, też pokazał, że dodatek białka pomaga w treningu siłowym. Zysk był jednak niewielki, a powyżej pewnej ilości białka już nie rósł." },
+      { wniosek: "Nie potrzebujesz odżywki. Zadbaj o białko w każdym posiłku." },
+    ],
+    [
+      { h: "Gdzie jest białko" },
+      { lista: ["**Śniadanie:** jajka, twaróg, jogurt naturalny, pasta z fasoli.", "**Obiad:** ryba, drób, chude mięso, soczewica, ciecierzyca, tofu.", "**Kolacja:** makrela, ser biały, hummus, kefir."] },
+      { p: "**Pół talerza** to warzywa i owoce. Kiszona kapusta, papryka, natka i owoce dają witaminę C, potrzebną do tworzenia kolagenu." },
+      { p: "**Ćwierć talerza** to kasza, ziemniaki, razowy chleb lub makaron. To paliwo na trening." },
+      { tydzien: "Przykładowy tydzień", wiersze: [["Białko w posiłkach", "xxxxxxx"], ["Ćwiczenia ścięgna", "x-x-x--"], ["Ryba", "-x--x--"]] },
+      { p: "Dni ćwiczeń ustaw według swojego planu w aplikacji." },
+    ],
+    [
+      { h: "Kolagen: obiecujący dodatek" },
+      { p: "20 osób z bólem ścięgna Achillesa wzmacniało łydki. Część na początku dostawała kolagen, część placebo." },
+      { slupki: "O ile punktów poprawił się wynik ankiety o bólu i sprawności po 3 miesiącach (skala 0–100)", max: 20, dane: [["Ćwiczenia i kolagen", 12.6, "13"], ["Ćwiczenia i placebo", 5.3, "5"]] },
+      { p: "Potem grupy się zamieniły i **poprawiały się dalej obie**. To bardzo małe badanie, opłacone przez producenta kolagenu." },
+      { p: "W przeglądzie 8 badań kolagen z treningiem częściej powiększał ścięgno, ale **nie dodawał siły** mięśniom. Badano głównie zdrowych, młodych mężczyzn." },
+      { wniosek: "Możesz, ale nie musisz. Chcesz spróbować? Zapytaj lekarza lub farmaceutę. Ćwiczeń kolagen nie zastąpi." },
+    ],
+    [
+      { h: "A galaretka, rosół i ryby?" },
+      { p: "**Galaretka i rosół** to smaczne jedzenie. Żelatynę z witaminą C sprawdzono u 8 zdrowych mężczyzn. We krwi wzrósł wskaźnik tworzenia kolagenu, ale bólu ścięgien nie badano. W rosole ilość kolagenu bywa bardzo różna." },
+      { p: "**Tłuste ryby** są dobre dla serca. Kapsułki z omega-3 sprawdzono u 73 osób z bólem barku, które też ćwiczyły. Po 2 miesiącach ocena barku była **podobna** z nimi i bez nich." },
+      { wniosek: "Jedz ryby, bo są zdrowe. Kapsułki nie są warunkiem dobrej rehabilitacji." },
+    ],
+    [
+      { h: "Jedz dość, żeby mieć z czego budować" },
+      { p: "Organizm w dużym niedoborze energii oszczędza na budowaniu. W przeglądzie badań osoby, które ćwiczyły siłowo i jadły za mało, **zyskiwały mniej mięśni**. Siła rosła u nich podobnie." },
+      { p: "Ścięgien w tych badaniach nie mierzono. Rozsądnie jest jednak nie zaczynać głodówki w środku rehabilitacji." },
+      { h: "Co jeszcze sprzyja ścięgnom" },
+      { lista: ["**Niepalenie.** W części badań osoby palące częściej miały kłopoty ze stożkiem rotatorów w barku. Chcesz rzucić? Poproś lekarza o wsparcie.", "**Mniej alkoholu.** Wyniki badań są niejednoznaczne, ale na mniejszej ilości nic nie tracisz.", "**Dobrze leczona cukrzyca.** Ból ścięgien zdarza się przy niej częściej, więc opieka lekarza to też troska o ścięgna.", "**Sen.** Daje siłę do ćwiczeń."] },
+    ],
+    [
+      { h: "Kto najpierw pyta lekarza lub dietetyka" },
+      { p: "Zwykłe, urozmaicone jedzenie jest dobre prawie dla każdego. Zapytaj przed większą zmianą, dodatkowym białkiem lub suplementem, jeśli:" },
+      { lista: ["masz **chorobę nerek**: więcej białka może być niewskazane", "masz **cukrzycę i bierzesz leki**", "bierzesz **lek przeciwkrzepliwy**: suplementy i nagła zmiana ilości zielonych warzyw mogą wpływać na jego działanie", "jesteś **w ciąży** lub karmisz piersią", "masz **alergię**, np. na ryby. Kolagen często robi się z ryb", "masz chorobę **wątroby lub jelit**", "masz za sobą **zaburzenia odżywiania**: nie licz i nie waż jedzenia na własną rękę"] },
+      { wniosek: "Leki od lekarza bierz dalej tak, jak zalecił." },
+    ],
+    [
+      { h: "Co robić, gdy…" },
+      { sytuacja: "Nie masz czasu", rady: ["Jajka na twardo, twaróg, kefir i ryba z puszki nie wymagają gotowania.", "Dodaj pomidora lub kiszonego ogórka i gotowe."] },
+      { sytuacja: "Trenujesz po pracy", rady: ["Zjedz coś lekkiego wcześniej, np. banana i jogurt.", "Po treningu wystarczy zwykła kolacja z białkiem."] },
+      { sytuacja: "Jesz na mieście", rady: ["Szukaj na talerzu trzech rzeczy: białka, warzyw i czegoś sycącego.", "Pierogi? Weź do nich surówkę i kefir."] },
+      { sytuacja: "Masz ochotę na słodkie", rady: ["Twaróg lub jogurt z owocami to deser z białkiem.", "Kawałek ciasta też się mieści. Ścięgno się nie obrazi."] },
+      { sytuacja: "Wyjeżdżasz", rady: ["Spakuj orzechy, ser lub hummus i owoce.", "Weź też gumę do ćwiczeń, jeśli masz ją w planie."] },
+      { sytuacja: "Nie jesz mięsa", rady: ["Łącz w ciągu dnia strączki, kasze, orzechy, nabiał lub tofu."] },
+    ],
+    [
+      { h: "Twój program krok po kroku" },
+      { kroki: [["Ćwicz według planu", "To główny sygnał dla ścięgna. Jedzenie pomaga, gdy jest do czego."], ["Białko do śniadania", "Tu najłatwiej o nim zapomnieć. Potem zadbaj o resztę posiłków."], ["Warzywo do każdego posiłku", "Świeże, kiszone, mrożone lub w zupie."], ["Regularne posiłki", "Bez głodówek, zwłaszcza w dni treningu."], ["Dopiero potem dodatki", "Suplement omów z lekarzem lub farmaceutą."]] },
+      { wniosek: "Dokładaj jeden krok naraz. Ścięgno adaptuje się miesiącami, więc wygrywa to, co da się utrzymać." },
+    ],
+    [
+      { h: "Ścięgno i układ nerwowy" },
+      { neuro: ["Ból ścięgna to alarm. Jego głośność zależy od obciążenia, ale też od snu, stresu i zmęczenia.", "Na wizycie szukam metodą **P-DTR** bodźców, przez które układ nerwowy chroni to miejsce na zapas.", "Ćwiczenia uczą go, że obciążenie jest bezpieczne. Dobre jedzenie i sen dają siłę, żeby to powtarzać."] },
+      { h: "Ile bólu jest w porządku?" },
+      { bol: true },
+    ],
+    [
+      { h: "Kiedy zadzwonić do lekarza" },
+      { p: "Takie sytuacje są rzadkie. Dobrze po prostu wiedzieć, kiedy nie czekać." },
+      { lekarz: [["nagły trzask lub szarpnięcie w ścięgnie i brak siły", "po jedzeniu lub suplemencie puchną usta, język lub gardło albo trudno oddychać", "duszność lub ból w klatce"], ["**jeszcze dziś:** łydka boli, puchnie i jest ciepła (możliwy zakrzep)", "**jeszcze dziś:** ścięgno boli przy antybiotyku, np. cyprofloksacynie. Nie odstawiaj leku bez rozmowy, a do tego czasu nie obciążaj ścięgna", "**pilnie:** miejsce jest gorące i czerwone, a do tego gorączka", "boli kilka ścięgien lub stawów naraz, a rano długo trzyma sztywność", "chudniesz bez powodu"]] },
+    ],
+    [
+      { h: "Skąd te liczby" },
+      { uwaga: "Badań o jedzeniu i ścięgnach jest mało. Przegląd z 2022 roku uznał, że nie da się jeszcze podać pewnych zaleceń dietetycznych przy bólu ścięgien. Badanie białka i większość badań kolagenu objęły zdrowe osoby, a nie pacjentów z bólem. Przy omega-3 główny wynik po 2 miesiącach był bez różnicy, a jedna z ankiet po 3 miesiącach wypadła trochę lepiej. Palenie, alkohol i cukrzyca to związki, a nie dowód przyczyny. Wybór produktów i kolejność kroków to rady praktyczne." },
+      { zrodla: ["**1.** Bohm i wsp. 2015, Sports Med Open. Ścięgna i obciążenie.", "**2.** Farup i wsp. 2014, Scand J Med Sci Sports. Białko i ścięgno.", "**3.** Morton i wsp. 2018, Br J Sports Med. Białko i siła.", "**4.** Praet i wsp. 2019, Nutrients. Kolagen i Achilles.", "**5.** Buchalski i wsp. 2026, J Funct Morphol Kinesiol. Kolagen.", "**6.** Shaw i wsp. 2017, Am J Clin Nutr. Żelatyna.", "**7.** Sandford i wsp. 2018, BMJ Open Sport Exerc Med. Omega-3.", "**8.** Murphy i Koehler 2022, Scand J Med Sci Sports. Za mało energii.", "**9.** Grusky i wsp. 2022, Am J Phys Med Rehabil. Palenie i bark.", "**10.** Ranger i wsp. 2016, Br J Sports Med. Cukrzyca.", "**11.** Hijlkema i wsp. 2022, J Int Soc Sports Nutr. Przegląd żywienia.", "**12.** NIZP PZH, Talerz zdrowego żywienia; pacjent.gov.pl, 2024.", "**13.** Alves i wsp. 2019, Eur J Clin Pharmacol. Antybiotyki i ścięgna."] },
+      { stopka: true },
+    ],
+  ],
+}
